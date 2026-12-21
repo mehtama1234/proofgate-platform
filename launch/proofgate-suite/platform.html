@@ -37,13 +37,13 @@
     .topbar {
       position: sticky; top: 0; z-index: 40; min-height: 48px; background: var(--card);
       border-bottom: 1px solid var(--rule-strong); display: flex; align-items: center;
-      justify-content: space-between; padding: 8px 20px; gap: 12px; flex-wrap: wrap;
+      justify-content: space-between; padding: 8px 20px; gap: 12px; flex-wrap: nowrap;
     }
-    .brand { font-family: var(--font-display); font-weight: 600; font-size: 17px; white-space: nowrap; }
-    .nav { display: flex; gap: 10px; flex-wrap: wrap; font-family: var(--font-ui); font-size: 12px; text-transform: uppercase; letter-spacing: 0.05em; }
+    .brand { font-family: var(--font-display); font-weight: 600; font-size: 17px; white-space: nowrap; flex-shrink: 0; }
+    .nav { display: flex; gap: 10px; flex-wrap: nowrap; white-space: nowrap; font-family: var(--font-ui); font-size: 12px; text-transform: uppercase; letter-spacing: 0.05em; }
     .nav a { color: var(--muted); text-decoration: none; }
     .nav a:hover, .nav a.active { color: var(--accent); font-weight: 600; }
-    .controls { display: flex; gap: 8px; }
+    .controls { display: flex; gap: 8px; flex-shrink: 0; }
     .pill {
       appearance: none; border: 1px solid var(--rule-strong); background: var(--sand); color: var(--ink);
       font-family: var(--font-ui); font-size: 12px; text-transform: uppercase; letter-spacing: 0.05em;
@@ -150,9 +150,213 @@
       margin-top: 6px;
       line-height: 1.4;
     }
+    .workspace-section { margin-top: 24px; }
+    .workspace-grid {
+      display: grid;
+      grid-template-columns: 1.25fr 1fr;
+      gap: 16px;
+      margin-top: 12px;
+    }
+    .workspace-grid > * { min-width: 0; }
+    .ws-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+    .ws-stats {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    .ws-stat-box {
+      background: var(--sand);
+      border: 1px solid var(--rule);
+      padding: 8px 10px;
+    }
+    .ws-stat-val {
+      font-family: var(--font-display);
+      font-size: 19px;
+      line-height: 1.15;
+      color: var(--ink);
+    }
+    .ws-stat-lbl {
+      font-family: var(--font-ui);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+    .ledger-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      max-height: 360px;
+      overflow-y: auto;
+    }
+    .ledger-row {
+      background: var(--sand);
+      border: 1px solid var(--rule-strong);
+      padding: 11px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .ledger-row-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .ledger-status {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 600;
+      padding: 2px 7px;
+      letter-spacing: 0.04em;
+    }
+    .ledger-status.proved {
+      background: var(--ink);
+      color: var(--bg);
+      border: 1px solid var(--ink);
+    }
+    .ledger-status.blocked {
+      background: var(--card);
+      color: var(--accent);
+      border: 1px solid var(--accent);
+    }
+    .ledger-summary {
+      font-size: 13.5px;
+      color: var(--ink);
+      line-height: 1.4;
+      margin: 0;
+      overflow-wrap: anywhere;
+    }
+    .ledger-actions {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      color: var(--muted);
+    }
+    .ledger-links {
+      display: inline-flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .mini-link {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 8px;
+      border: 1px solid var(--rule-strong);
+      background: var(--card);
+      color: var(--ink);
+      font-family: var(--font-ui);
+      font-size: 11.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      text-decoration: none;
+      cursor: pointer;
+    }
+    .mini-link:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+    .ledger-empty {
+      background: var(--sand);
+      border: 1px dashed var(--rule-strong);
+      padding: 16px;
+      font-size: 14px;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+    .ledger-empty a {
+      color: var(--accent);
+      font-weight: 600;
+    }
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 130px;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+    .field-label {
+      display: block;
+      font-family: var(--font-ui);
+      font-size: 11.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+    .field-input, .field-select {
+      width: 100%;
+      padding: 8px 10px;
+      border: 1px solid var(--rule-strong);
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-body);
+      font-size: 14px;
+    }
+    .field-input:focus, .field-select:focus {
+      outline: 2px solid var(--accent);
+      outline-offset: 1px;
+    }
+    .key-box {
+      margin-top: 12px;
+      background: var(--sand);
+      border: 1px solid var(--accent);
+      padding: 12px;
+      display: none;
+    }
+    .key-value-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 6px;
+    }
+    .key-code {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--ink);
+      word-break: break-all;
+      background: var(--card);
+      border: 1px solid var(--rule-strong);
+      padding: 6px 8px;
+      flex: 1;
+      min-width: 0;
+    }
+    .usage-box {
+      margin-top: 12px;
+      background: var(--sand);
+      border: 1px solid var(--rule-strong);
+      padding: 12px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--ink);
+      display: none;
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+    }
     [data-mode="plain"] .tech-only { display: none; }
     [data-mode="tech"] .plain-only { display: none; }
-    @media (max-width: 900px) { .grid-4, .grid-3, .start-paths { grid-template-columns: 1fr; } .nav { display: none; } }
+    @media (max-width: 900px) { .grid-4, .grid-3, .start-paths, .workspace-grid { grid-template-columns: 1fr; } .nav { display: none; } }
+    @media (max-width: 720px) {
+      .topbar { flex-wrap: wrap; padding: 8px 14px; }
+      .wrap { padding: 18px 14px 48px; }
+      .ws-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .form-row { grid-template-columns: 1fr; }
+    }
   </style>
 </head>
 <body>
@@ -280,6 +484,92 @@
       </div>
     </div>
 
+    <hr class="double-rule" />
+
+    <section class="workspace-section" id="proof-ledger-workspace" aria-label="Live Proof Ledger and Organization Workspace">
+      <h3>Persisted Proof History &amp; Tenant API Access</h3>
+      <h2>Live Proof Ledger &amp; Organization Workspace</h2>
+
+      <div class="workspace-grid">
+        <!-- Left Panel: Live Persisted Proof History -->
+        <div class="card" style="justify-content: flex-start;">
+          <div class="ws-header">
+            <div>
+              <span class="tag">GET /api/proofs?limit=10</span>
+              <h2 style="margin: 6px 0 0; font-size: 18px;">Live Persisted Proof History</h2>
+            </div>
+            <button type="button" class="btn" id="btnRefreshLedger" style="margin-top: 0;">Refresh Ledger</button>
+          </div>
+
+          <div class="ws-stats" aria-label="Live aggregate proof counters">
+            <div class="ws-stat-box">
+              <div class="ws-stat-val" id="statTotalRuns">&mdash;</div>
+              <div class="ws-stat-lbl">Total Live Runs</div>
+            </div>
+            <div class="ws-stat-box">
+              <div class="ws-stat-val" id="statBlockedCount">&mdash;</div>
+              <div class="ws-stat-lbl">Blocked Bugs</div>
+            </div>
+            <div class="ws-stat-box">
+              <div class="ws-stat-val" id="statProvedCount">&mdash;</div>
+              <div class="ws-stat-lbl">Proved Clean</div>
+            </div>
+            <div class="ws-stat-box">
+              <div class="ws-stat-val" id="statAvgMs">&mdash;</div>
+              <div class="ws-stat-lbl">Avg Time</div>
+            </div>
+          </div>
+
+          <div class="ledger-list" id="ledgerList" aria-live="polite">
+            <div class="ledger-empty">Loading persisted proof runs from this server...</div>
+          </div>
+        </div>
+
+        <!-- Right Panel: Enterprise API Key & Rate-Limit Tester -->
+        <div class="card" style="justify-content: flex-start;">
+          <div class="ws-header" style="margin-bottom: 8px;">
+            <div>
+              <span class="tag">POST /api/orgs/keys &middot; GET /api/orgs/usage</span>
+              <h2 style="margin: 6px 0 0; font-size: 18px;">Enterprise API Key &amp; Rate-Limit Tester</h2>
+            </div>
+          </div>
+          <p class="card-sub">
+            Create an organization-scoped API key (shown once on creation) and run an authenticated usage and rate-limit check using the <code>X-API-Key</code> request header.
+          </p>
+
+          <form id="orgKeyForm" style="margin-top: 6px;">
+            <div class="form-row">
+              <div>
+                <label class="field-label" for="orgNameInput">Organization Name</label>
+                <input class="field-input" id="orgNameInput" type="text" placeholder="Acme Financial Corp" required />
+              </div>
+              <div>
+                <label class="field-label" for="orgPlanSelect">Plan</label>
+                <select class="field-select" id="orgPlanSelect">
+                  <option value="Team" selected>Team</option>
+                  <option value="Enterprise">Enterprise</option>
+                </select>
+              </div>
+            </div>
+            <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+              <button type="submit" class="btn btn-accent" id="btnGenerateKey" style="margin-top: 4px;">Generate Scoped API Key</button>
+              <button type="button" class="btn" id="btnTestUsage" style="margin-top: 4px;" disabled>Test Authenticated Usage Check</button>
+            </div>
+          </form>
+
+          <div class="key-box" id="mintedKeyBox" aria-live="polite">
+            <div class="mono" style="color: var(--accent); font-weight: 500;" id="mintedKeyMeta">New API key generated (copy now — displayed once):</div>
+            <div class="key-value-row">
+              <code class="key-code" id="mintedKeyValue"></code>
+              <button type="button" class="mini-link" id="btnCopyApiKey">Copy</button>
+            </div>
+          </div>
+
+          <div class="usage-box" id="orgUsageBox" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+
     <div class="console" id="liveOut">Click any live button above to run real math checker proofs, auto-fix loop repairs, signed file receipt checks, or 50,000-event repeatable crash simulations directly on the local server (the computer running this app)...</div>
   </main>
 
@@ -325,11 +615,235 @@
           const data = await res.json();
           out.textContent = JSON.stringify(data, null, 2);
           loadSummary();
+          loadProofLedger();
         } catch (err) {
           out.textContent = 'Error: ' + String(err);
         }
       });
     });
+
+    // Live Persisted Proof History (GET /api/proofs?limit=10)
+    const ledgerListEl = document.getElementById('ledgerList');
+    const btnRefreshLedger = document.getElementById('btnRefreshLedger');
+    const statTotalRuns = document.getElementById('statTotalRuns');
+    const statBlockedCount = document.getElementById('statBlockedCount');
+    const statProvedCount = document.getElementById('statProvedCount');
+    const statAvgMs = document.getElementById('statAvgMs');
+
+    function formatMs(val) {
+      return typeof val === 'number' && !Number.isNaN(val) ? val.toFixed(1) + ' ms' : '—';
+    }
+
+    async function loadProofLedger() {
+      if (!ledgerListEl) return;
+      if (btnRefreshLedger) {
+        btnRefreshLedger.disabled = true;
+        btnRefreshLedger.textContent = 'Refreshing...';
+      }
+      try {
+        const res = await fetch('/api/proofs?limit=10');
+        const data = await res.json();
+        const stats = data && data.stats ? data.stats : {};
+        const runs = data && Array.isArray(data.runs) ? data.runs : [];
+
+        if (statTotalRuns) statTotalRuns.textContent = typeof stats.total_runs === 'number' ? String(stats.total_runs) : String(runs.length);
+        if (statBlockedCount) statBlockedCount.textContent = typeof stats.blocked_count === 'number' ? String(stats.blocked_count) : '0';
+        if (statProvedCount) statProvedCount.textContent = typeof stats.proved_count === 'number' ? String(stats.proved_count) : '0';
+        if (statAvgMs) statAvgMs.textContent = formatMs(stats.avg_ms);
+
+        ledgerListEl.innerHTML = '';
+        if (runs.length === 0) {
+          const empty = document.createElement('div');
+          empty.className = 'ledger-empty';
+          empty.innerHTML = 'No proof runs have been saved yet on this server. Run a live check in the <a href="/launch#live-sandbox">Interactive ProofGate Sandbox</a> and click Refresh Ledger to inspect its persisted receipt and SOC 2 bundle here.';
+          ledgerListEl.appendChild(empty);
+          return;
+        }
+
+        runs.forEach((run) => {
+          const row = document.createElement('div');
+          row.className = 'ledger-row';
+
+          const top = document.createElement('div');
+          top.className = 'ledger-row-top';
+
+          const badge = document.createElement('span');
+          const isProved = run.status === 'PROVED';
+          badge.className = 'ledger-status ' + (isProved ? 'proved' : 'blocked');
+          badge.textContent = (run.status || 'UNKNOWN') + (run.language ? ' · ' + run.language : '');
+
+          const meta = document.createElement('span');
+          meta.className = 'mono';
+          const elapsedText = typeof run.elapsed_ms === 'number' ? run.elapsed_ms.toFixed(2) + ' ms' : 'n/a';
+          const timeText = run.created_at ? String(run.created_at).replace('T', ' ').slice(0, 19) : '';
+          meta.textContent = elapsedText + (timeText ? ' · ' + timeText : '');
+
+          top.appendChild(badge);
+          top.appendChild(meta);
+
+          const summary = document.createElement('p');
+          summary.className = 'ledger-summary';
+          summary.textContent = run.plain_summary || 'Verification completed.';
+
+          const actions = document.createElement('div');
+          actions.className = 'ledger-actions';
+
+          const sha = document.createElement('span');
+          sha.textContent = 'SHA-256: ' + (run.receipt_sha256 ? String(run.receipt_sha256).slice(0, 16) + '…' : 'n/a');
+
+          const links = document.createElement('div');
+          links.className = 'ledger-links';
+
+          const shareUrl = run.share_url || ('/proof/' + encodeURIComponent(run.id));
+          const exportUrl = run.audit_export_url || ('/api/proofs/' + encodeURIComponent(run.id) + '/export');
+
+          const shareA = document.createElement('a');
+          shareA.className = 'mini-link';
+          shareA.href = shareUrl;
+          shareA.target = '_blank';
+          shareA.rel = 'noopener';
+          shareA.textContent = '/proof/' + String(run.id).slice(0, 10);
+
+          const exportA = document.createElement('a');
+          exportA.className = 'mini-link';
+          exportA.href = exportUrl;
+          exportA.setAttribute('download', '');
+          exportA.textContent = 'SOC 2 JSON';
+
+          links.appendChild(shareA);
+          links.appendChild(exportA);
+          actions.appendChild(sha);
+          actions.appendChild(links);
+
+          row.appendChild(top);
+          row.appendChild(summary);
+          row.appendChild(actions);
+          ledgerListEl.appendChild(row);
+        });
+      } catch (err) {
+        ledgerListEl.innerHTML = '';
+        const errBox = document.createElement('div');
+        errBox.className = 'ledger-empty';
+        errBox.textContent = 'Could not load persisted proof runs from /api/proofs: ' + String(err);
+        ledgerListEl.appendChild(errBox);
+      } finally {
+        if (btnRefreshLedger) {
+          btnRefreshLedger.disabled = false;
+          btnRefreshLedger.textContent = 'Refresh Ledger';
+        }
+      }
+    }
+
+    if (btnRefreshLedger) {
+      btnRefreshLedger.addEventListener('click', loadProofLedger);
+    }
+    loadProofLedger();
+
+    // Enterprise API Key & Rate-Limit Tester (POST /api/orgs/keys + GET /api/orgs/usage)
+    const orgKeyForm = document.getElementById('orgKeyForm');
+    const orgNameInput = document.getElementById('orgNameInput');
+    const orgPlanSelect = document.getElementById('orgPlanSelect');
+    const btnGenerateKey = document.getElementById('btnGenerateKey');
+    const btnTestUsage = document.getElementById('btnTestUsage');
+    const mintedKeyBox = document.getElementById('mintedKeyBox');
+    const mintedKeyMeta = document.getElementById('mintedKeyMeta');
+    const mintedKeyValue = document.getElementById('mintedKeyValue');
+    const btnCopyApiKey = document.getElementById('btnCopyApiKey');
+    const orgUsageBox = document.getElementById('orgUsageBox');
+    let activeMintedApiKey = '';
+
+    if (orgKeyForm) {
+      orgKeyForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const orgName = orgNameInput ? orgNameInput.value.trim() : '';
+        const plan = orgPlanSelect ? orgPlanSelect.value : 'Team';
+        if (!orgName) return;
+
+        btnGenerateKey.disabled = true;
+        btnGenerateKey.textContent = 'Generating...';
+        if (orgUsageBox) orgUsageBox.style.display = 'none';
+
+        try {
+          const res = await fetch('/api/orgs/keys', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              org_name: orgName,
+              label: plan + ' Workspace Key',
+              plan: plan
+            })
+          });
+          const data = await res.json();
+          if (!res.ok || !data.api_key) {
+            throw new Error(data.error || data.detail || ('HTTP ' + res.status));
+          }
+          activeMintedApiKey = data.api_key;
+          if (mintedKeyValue) mintedKeyValue.textContent = data.api_key;
+          if (mintedKeyMeta) {
+            const limitText = data.rate_limit_per_min ? (' · Limit: ' + data.rate_limit_per_min + '/min') : '';
+            mintedKeyMeta.textContent =
+              'Scoped key minted for ' + (data.org_name || orgName) +
+              ' (' + (data.plan || plan) + limitText + ') — shown once:';
+          }
+          if (mintedKeyBox) mintedKeyBox.style.display = 'block';
+          if (btnTestUsage) btnTestUsage.disabled = false;
+        } catch (err) {
+          if (orgUsageBox) {
+            orgUsageBox.style.display = 'block';
+            orgUsageBox.textContent = 'Key generation failed: ' + String(err);
+          }
+        } finally {
+          btnGenerateKey.disabled = false;
+          btnGenerateKey.textContent = 'Generate Scoped API Key';
+        }
+      });
+    }
+
+    if (btnCopyApiKey) {
+      btnCopyApiKey.addEventListener('click', async () => {
+        if (!activeMintedApiKey) return;
+        try {
+          await navigator.clipboard.writeText(activeMintedApiKey);
+        } catch (err) {
+          const ta = document.createElement('textarea');
+          ta.value = activeMintedApiKey;
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand('copy');
+          document.body.removeChild(ta);
+        }
+        btnCopyApiKey.textContent = 'Copied';
+        setTimeout(() => {
+          btnCopyApiKey.textContent = 'Copy';
+        }, 1800);
+      });
+    }
+
+    if (btnTestUsage) {
+      btnTestUsage.addEventListener('click', async () => {
+        if (!activeMintedApiKey || !orgUsageBox) return;
+        btnTestUsage.disabled = true;
+        btnTestUsage.textContent = 'Checking Usage...';
+        orgUsageBox.style.display = 'block';
+        orgUsageBox.textContent = 'Calling GET /api/orgs/usage with X-API-Key...';
+        try {
+          const res = await fetch('/api/orgs/usage', {
+            method: 'GET',
+            headers: { 'X-API-Key': activeMintedApiKey }
+          });
+          const data = await res.json();
+          if (!res.ok) {
+            throw new Error(data.error || data.detail || ('HTTP ' + res.status));
+          }
+          orgUsageBox.textContent = 'Authenticated Tenant Usage (HTTP ' + res.status + '):\n' + JSON.stringify(data, null, 2);
+        } catch (err) {
+          orgUsageBox.textContent = 'Usage check error: ' + String(err);
+        } finally {
+          btnTestUsage.disabled = false;
+          btnTestUsage.textContent = 'Test Authenticated Usage Check';
+        }
+      });
+    }
   </script>
 <script src="/academy/assets/basics_helper.js"></script>
 </body>

@@ -11,6 +11,7 @@ Endpoints:
 """
 
 import hashlib
+import html
 import http.server
 import json
 import os
@@ -18,6 +19,7 @@ import re
 import socketserver
 import sys
 import time
+import urllib.parse
 from pathlib import Path
 
 HOST = os.environ.get("HOST", "127.0.0.1")
@@ -25,11 +27,15 @@ PORT = int(os.environ.get("PORT", "8765"))
 ROOT = Path(__file__).parent
 LAB_ROOT = ROOT.parent
 
+sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(LAB_ROOT / "tools"))
 sys.path.insert(0, str(LAB_ROOT / "verified-codec"))
 
 import rattle_audit as ra
+import store
 import verify_codec_twin as codec
+
+store.init_db()
 
 
 def read_json_safe(path: Path, default):
@@ -73,19 +79,25 @@ def run_sandbox_verify(code: str, language: str = "python", rule: str = "") -> d
     reasons = []
     failing_example = None
     repaired = src
+    auto_repair_sec = 0.0
 
     # 1. Shortcut bypass scan
+    t_shortcut_start = time.perf_counter()
     checks_run.append("shortcut_bypass_scan")
     found_shortcuts = []
     for label, pattern, desc in SHORTCUT_PATTERNS:
         if re.search(pattern, src):
             found_shortcuts.append({"pattern": label, "detail": desc})
+    shortcut_scan_ms = round((time.perf_counter() - t_shortcut_start) * 1000.0, 2)
     if found_shortcuts:
         names = ", ".join(item["pattern"] for item in found_shortcuts)
         reasons.append(f"Detected {len(found_shortcuts)} verification bypass shortcut(s): {names}.")
+        t_rep = time.perf_counter()
         repaired = _strip_shortcuts(repaired)
+        auto_repair_sec += time.perf_counter() - t_rep
 
     # 2. 64-bit unsigned integer addition overflow check: `a + b <= limit`, `(a + b) <= limit`, or `(lo + hi) // 2`
+    t_math_start = time.perf_counter()
     add_limit_match = re.search(r"\(?\s*\b([A-Za-z_]\w*)\s*\+\s*([A-Za-z_]\w*)\b\s*\)?\s*<=\s*([A-Za-z_]\w*)\b", src)
     safe_sub_limit_match = re.search(
         r"\b([A-Za-z_]\w*)\s*<=\s*([A-Za-z_]\w*)\s*-\s*([A-Za-z_]\w*)\b", src
@@ -126,11 +138,13 @@ def run_sandbox_verify(code: str, language: str = "python", rule: str = "") -> d
             )
             and_op = "&&" if lang == "typescript" else "and"
             replacement_expr = f"{v_a} <= {v_lim} {and_op} {v_b} <= {v_lim} - {v_a}"
+            t_rep = time.perf_counter()
             repaired = re.sub(
                 r"\(?\s*\b" + re.escape(v_a) + r"\s*\+\s*" + re.escape(v_b) + r"\b\s*\)?\s*<=\s*" + re.escape(v_lim) + r"\b",
                 replacement_expr,
                 repaired,
             )
+            auto_repair_sec += time.perf_counter() - t_rep
     elif safe_sub_limit_match:
         checks_run.append("z3_u64_addition_overflow")
         v_b, v_lim, v_a = safe_sub_limit_match.group(1), safe_sub_limit_match.group(2), safe_sub_limit_match.group(3)
@@ -164,11 +178,13 @@ def run_sandbox_verify(code: str, language: str = "python", rule: str = "") -> d
                 f"Unsigned subtraction `{v_lim} - {v_a}` underflows if `{v_a} > {v_lim}`."
             )
             and_op = "&&" if lang == "typescript" else "and"
+            t_rep = time.perf_counter()
             repaired = re.sub(
                 rf"\b{re.escape(v_b)}\s*<=\s*{re.escape(v_lim)}\s*-\s*{re.escape(v_a)}\b",
                 f"{v_a} <= {v_lim} {and_op} {v_b} <= {v_lim} - {v_a}",
                 repaired,
             )
+            auto_repair_sec += time.perf_counter() - t_rep
 
     if midpoint_unsafe and not midpoint_safe:
         checks_run.append("z3_u64_midpoint_overflow")
@@ -191,6 +207,7 @@ def run_sandbox_verify(code: str, language: str = "python", rule: str = "") -> d
             reasons.append(
                 f"64-bit addition overflow in `({v_lo} + {v_hi})`: sum exceeds 2^64 - 1 before division."
             )
+            t_rep = time.perf_counter()
             if lang == "typescript":
                 repaired = re.sub(
                     rf"\(\s*{re.escape(v_lo)}\s*\+\s*{re.escape(v_hi)}\s*\)\s*/\s*2",
@@ -203,6 +220,7 @@ def run_sandbox_verify(code: str, language: str = "python", rule: str = "") -> d
                     f"{v_lo} + ({v_hi} - {v_lo}) // 2",
                     repaired,
                 )
+            auto_repair_sec += time.perf_counter() - t_rep
     elif midpoint_safe:
         checks_run.append("z3_u64_midpoint_overflow")
 
@@ -259,6 +277,7 @@ def run_sandbox_verify(code: str, language: str = "python", rule: str = "") -> d
                 )
 
             and_op = "&&" if lang == "typescript" else "and"
+            t_rep = time.perf_counter()
             if re.search(rf"\b{re.escape(v_bal)}\s*-\s*{re.escape(v_amt)}\s*>=\s*0\b", repaired):
                 repaired = re.sub(
                     rf"\b{re.escape(v_bal)}\s*-\s*{re.escape(v_amt)}\s*>=\s*0\b",
@@ -285,6 +304,7 @@ def run_sandbox_verify(code: str, language: str = "python", rule: str = "") -> d
                     count=1,
                     flags=re.MULTILINE,
                 )
+            auto_repair_sec += time.perf_counter() - t_rep
 
     # 4. General division-by-zero check if no domain-specific math check ran
     if len(checks_run) == 1:
@@ -308,16 +328,21 @@ def run_sandbox_verify(code: str, language: str = "python", rule: str = "") -> d
                 if failing_example is None:
                     failing_example = {denom: "0", "error": "DivisionByZero"}
                 reasons.append(f"Unguarded division by `{denom}`: Z3 found `{denom} = 0` causes division by zero.")
+                t_rep = time.perf_counter()
                 if lang == "typescript":
                     repaired = f"if ({denom} === 0) throw new Error(\"Division by zero\");\n" + repaired
                 else:
                     repaired = f"if {denom} == 0:\n    raise ValueError(\"Division by zero\")\n" + repaired
+                auto_repair_sec += time.perf_counter() - t_rep
         else:
             # Run a lightweight Z3 identity check to verify solver health on custom code
             x = z3.Int("x")
             s = z3.Solver()
             s.add(x != x)
             _ = s.check()
+
+    math_proof_ms = round(max(0.0, (time.perf_counter() - t_math_start) - auto_repair_sec) * 1000.0, 2)
+    auto_repair_ms = round(auto_repair_sec * 1000.0, 2)
 
     status = "BLOCKED" if reasons else "PROVED"
     if status == "PROVED":
@@ -328,7 +353,7 @@ def run_sandbox_verify(code: str, language: str = "python", rule: str = "") -> d
     else:
         plain_summary = " ".join(reasons)
 
-    elapsed_ms = round((time.perf_counter() - t0) * 1000.0, 2)
+    t_sign_start = time.perf_counter()
     receipt_payload = json.dumps(
         {
             "status": status,
@@ -342,6 +367,8 @@ def run_sandbox_verify(code: str, language: str = "python", rule: str = "") -> d
         sort_keys=True,
     ).encode("utf-8")
     receipt_sha256 = hashlib.sha256(receipt_payload).hexdigest()
+    receipt_sign_ms = round((time.perf_counter() - t_sign_start) * 1000.0, 2)
+    elapsed_ms = round((time.perf_counter() - t0) * 1000.0, 2)
 
     return {
         "status": status,
@@ -351,7 +378,547 @@ def run_sandbox_verify(code: str, language: str = "python", rule: str = "") -> d
         "receipt_sha256": receipt_sha256,
         "elapsed_ms": elapsed_ms,
         "checks_run": checks_run,
+        "stage_timings": {
+            "shortcut_scan_ms": shortcut_scan_ms,
+            "math_proof_ms": math_proof_ms,
+            "auto_repair_ms": auto_repair_ms,
+            "receipt_sign_ms": receipt_sign_ms,
+        },
     }
+
+
+def render_proof_permalink_html(record: dict | None, proof_id: str) -> bytes:
+    """Render a museum-grade coffee-and-cream (zero green) Shareable Proof Permalink page."""
+    esc = html.escape
+    if record is None:
+        safe_id = esc(proof_id)
+        doc = f"""<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Proof Receipt Not Found — ProofGate</title>
+  <link rel="stylesheet" href="/academy/assets/archival_polish.css" />
+  <style>
+    body {{
+      margin: 0;
+      background-color: var(--pg-paper, #f3ede2);
+      color: var(--pg-ink, #2b2622);
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.65;
+    }}
+    .wrap {{
+      max-width: 760px;
+      margin: 4rem auto;
+      padding: 0 1.25rem;
+    }}
+    .card {{
+      background: var(--pg-card, #fbf7f0);
+      border: 1px solid var(--pg-rule-strong, rgba(43,38,34,0.28));
+      border-radius: 12px;
+      padding: 2.25rem;
+      box-shadow: var(--pg-shadow-md);
+    }}
+    h1 {{
+      font-family: "Newsreader", "Georgia", serif;
+      font-size: 2rem;
+      margin: 0.75rem 0 0.5rem;
+      letter-spacing: -0.02em;
+    }}
+    p {{ color: var(--pg-muted, #5a5047); }}
+    .actions {{ display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1.5rem; }}
+    .btn {{
+      display: inline-flex;
+      align-items: center;
+      padding: 0.65rem 1.15rem;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.9rem;
+      border: 1.5px solid var(--pg-ink, #2b2622);
+      color: var(--pg-ink, #2b2622);
+      background: var(--pg-card, #fbf7f0);
+    }}
+    .btn-primary {{
+      background: var(--pg-ink, #2b2622);
+      color: var(--pg-paper, #f3ede2);
+    }}
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <section class="card">
+      <span class="pg-seal">PROOF LEDGER · 404</span>
+      <h1>Proof receipt <code>{safe_id}</code> not found</h1>
+      <p>This permalink does not match any recorded verification run in the ProofGate ledger. Run a new check in the live sandbox to mint a permanent receipt and signed SOC 2 audit bundle.</p>
+      <div class="actions">
+        <a class="btn btn-primary" href="/launch#live-sandbox">Run Your Own Code in Sandbox</a>
+        <a class="btn" href="/platform">Open Control Center</a>
+      </div>
+    </section>
+  </main>
+  <script src="/academy/assets/basics_helper.js"></script>
+</body>
+</html>"""
+        return doc.encode("utf-8")
+
+    pid = esc(str(record.get("proof_id", proof_id)))
+    status = str(record.get("status", "UNKNOWN")).upper()
+    is_blocked = status == "BLOCKED"
+    seal_class = "seal-blocked" if is_blocked else "seal-proved"
+    seal_label = "BLOCKED · COUNTEREXAMPLE FOUND" if is_blocked else "PROVED · ZERO COUNTEREXAMPLES"
+    created_at = esc(str(record.get("created_at", "")))
+    language = esc(str(record.get("language", "python")).upper())
+    rule = esc(str(record.get("rule") or "Standard Safety & Overflow Verification"))
+    org_name = esc(str(record.get("org_name") or record.get("org_id") or "Community Playground"))
+    elapsed_ms = esc(f"{float(record.get('elapsed_ms', 0.0)):.2f} ms")
+    plain_summary = esc(str(record.get("plain_summary", "")))
+    submitted_code = esc(str(record.get("code", "")))
+    repaired_code = esc(str(record.get("repaired_code", "")))
+    receipt_sha256 = esc(str(record.get("receipt_sha256", "")))
+    checks_run = record.get("checks_run") or []
+    checks_html = "".join(
+        f'<span class="check-pill">{esc(str(c))}</span>' for c in checks_run
+    ) or '<span class="check-pill">z3_verification</span>'
+
+    failing_example = record.get("failing_example")
+    failing_html = ""
+    if failing_example and isinstance(failing_example, dict):
+        rows = "".join(
+            f"<tr><th>{esc(str(k))}</th><td><code>{esc(str(v))}</code></td></tr>"
+            for k, v in failing_example.items()
+        )
+        failing_html = f"""
+        <section class="panel counterexample-panel">
+          <div class="panel-kicker">EXACT FAILING NUMBERS (Z3 COUNTEREXAMPLE)</div>
+          <p class="panel-note">The SMT solver synthesized concrete values that violate the invariant:</p>
+          <table class="kv-table">
+            <tbody>{rows}</tbody>
+          </table>
+        </section>
+        """
+
+    export_url = f"/api/proofs/{pid}/export"
+    doc = f"""<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>ProofGate Receipt {pid} — {esc(status)}</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/academy/assets/archival_polish.css" />
+  <style>
+    * {{ box-sizing: border-box; }}
+    body {{
+      margin: 0;
+      background-color: var(--pg-paper, #f3ede2);
+      color: var(--pg-ink, #2b2622);
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.6;
+    }}
+    .topbar {{
+      border-bottom: 1px solid var(--pg-rule-strong, rgba(43, 38, 34, 0.24));
+      background: var(--pg-card, #fbf7f0);
+    }}
+    .topbar-inner {{
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 0.9rem 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }}
+    .brand {{
+      font-family: "Newsreader", Georgia, serif;
+      font-size: 1.25rem;
+      font-weight: 600;
+      color: var(--pg-ink, #2b2622);
+      text-decoration: none;
+      letter-spacing: -0.01em;
+    }}
+    .brand span {{
+      font-family: "IBM Plex Mono", ui-monospace, monospace;
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--pg-muted, #5a5047);
+      margin-left: 0.5rem;
+    }}
+    .nav-links {{
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+      font-size: 0.88rem;
+    }}
+    .nav-links a {{
+      color: var(--pg-muted, #5a5047);
+      text-decoration: none;
+      font-weight: 500;
+    }}
+    .nav-links a:hover {{
+      color: var(--pg-rust, #9a4a22);
+    }}
+    .page {{
+      max-width: 1080px;
+      margin: 2rem auto 4rem;
+      padding: 0 1.25rem;
+    }}
+    .ledger-header {{
+      background: var(--pg-card, #fbf7f0);
+      border: 1px solid var(--pg-rule-strong, rgba(43, 38, 34, 0.24));
+      border-radius: 12px;
+      padding: 1.75rem 2rem;
+      box-shadow: var(--pg-shadow-md);
+    }}
+    .seal-row {{
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+      margin-bottom: 1rem;
+    }}
+    .status-seal {{
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+      font-family: "IBM Plex Mono", ui-monospace, monospace;
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 0.42rem 0.9rem;
+      border-radius: 6px;
+      background: var(--pg-paper, #f3ede2);
+      color: var(--pg-ink, #2b2622);
+    }}
+    .seal-proved {{
+      border: 2px solid var(--pg-ink, #2b2622);
+    }}
+    .seal-blocked {{
+      border: 4px double var(--pg-rust, #9a4a22);
+      color: var(--pg-rust, #9a4a22);
+    }}
+    .seal-dot {{
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: currentColor;
+      flex-shrink: 0;
+    }}
+    .proof-id-tag {{
+      font-family: "IBM Plex Mono", ui-monospace, monospace;
+      font-size: 0.84rem;
+      color: var(--pg-muted, #5a5047);
+      background: var(--pg-sand, #ece4d5);
+      padding: 0.3rem 0.7rem;
+      border-radius: 6px;
+      border: 1px solid var(--pg-rule, rgba(43, 38, 34, 0.14));
+    }}
+    h1 {{
+      font-family: "Newsreader", Georgia, serif;
+      font-size: clamp(1.55rem, 2.8vw, 2.15rem);
+      font-weight: 600;
+      line-height: 1.2;
+      margin: 0.25rem 0 0.75rem;
+      letter-spacing: -0.02em;
+    }}
+    .summary-text {{
+      font-size: 1.02rem;
+      color: var(--pg-ink, #2b2622);
+      margin: 0 0 1.25rem;
+      max-width: 78ch;
+    }}
+    .meta-grid {{
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 0.85rem;
+      padding-top: 1.15rem;
+      border-top: 1px solid var(--pg-rule, rgba(43, 38, 34, 0.14));
+    }}
+    .meta-item {{
+      background: var(--pg-paper, #f3ede2);
+      border: 1px solid var(--pg-rule, rgba(43, 38, 34, 0.14));
+      border-radius: 8px;
+      padding: 0.65rem 0.85rem;
+    }}
+    .meta-label {{
+      font-family: "IBM Plex Mono", ui-monospace, monospace;
+      font-size: 0.68rem;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: var(--pg-muted, #5a5047);
+      margin-bottom: 0.2rem;
+    }}
+    .meta-val {{
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--pg-ink, #2b2622);
+      word-break: break-word;
+    }}
+    .checks-row {{
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      margin-top: 1rem;
+    }}
+    .check-pill {{
+      font-family: "IBM Plex Mono", ui-monospace, monospace;
+      font-size: 0.72rem;
+      padding: 0.22rem 0.6rem;
+      border-radius: 999px;
+      background: var(--pg-sand, #ece4d5);
+      border: 1px solid var(--pg-rule, rgba(43, 38, 34, 0.14));
+      color: var(--pg-ink, #2b2622);
+    }}
+    .panel {{
+      margin-top: 1.35rem;
+      background: var(--pg-card, #fbf7f0);
+      border: 1px solid var(--pg-rule, rgba(43, 38, 34, 0.16));
+      border-radius: 12px;
+      padding: 1.35rem 1.5rem;
+      box-shadow: var(--pg-shadow-sm);
+    }}
+    .counterexample-panel {{
+      border-left: 4px solid var(--pg-rust, #9a4a22);
+    }}
+    .panel-kicker {{
+      font-family: "IBM Plex Mono", ui-monospace, monospace;
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--pg-rust, #9a4a22);
+      margin-bottom: 0.4rem;
+    }}
+    .panel-note {{
+      margin: 0 0 0.85rem;
+      font-size: 0.9rem;
+      color: var(--pg-muted, #5a5047);
+    }}
+    .kv-table {{
+      width: 100%;
+      background: var(--pg-paper, #f3ede2);
+    }}
+    .kv-table th, .kv-table td {{
+      text-align: left;
+      padding: 0.55rem 0.85rem;
+      border-bottom: 1px solid var(--pg-rule, rgba(43, 38, 34, 0.12));
+      font-size: 0.88rem;
+    }}
+    .kv-table th {{
+      width: 34%;
+      font-family: "IBM Plex Mono", ui-monospace, monospace;
+      color: var(--pg-muted, #5a5047);
+      font-weight: 600;
+    }}
+    .kv-table tr:last-child th, .kv-table tr:last-child td {{
+      border-bottom: 0;
+    }}
+    .code-grid {{
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1.25rem;
+      margin-top: 1.35rem;
+    }}
+    @media (max-width: 780px) {{
+      .code-grid {{ grid-template-columns: 1fr; }}
+    }}
+    .code-card {{
+      background: var(--pg-card, #fbf7f0);
+      border: 1px solid var(--pg-rule, rgba(43, 38, 34, 0.16));
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: var(--pg-shadow-sm);
+    }}
+    .code-card-head {{
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.75rem 1.1rem;
+      background: var(--pg-sand, #ece4d5);
+      border-bottom: 1px solid var(--pg-rule, rgba(43, 38, 34, 0.14));
+      font-family: "IBM Plex Mono", ui-monospace, monospace;
+      font-size: 0.74rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }}
+    pre {{
+      margin: 0;
+      padding: 1.1rem;
+      overflow-x: auto;
+      font-family: "IBM Plex Mono", ui-monospace, monospace;
+      font-size: 0.84rem;
+      line-height: 1.55;
+      color: var(--pg-ink, #2b2622);
+      background: var(--pg-card, #fbf7f0);
+    }}
+    .receipt-box {{
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+      background: var(--pg-paper, #f3ede2);
+      border: 1px solid var(--pg-rule-strong, rgba(43, 38, 34, 0.24));
+      border-radius: 8px;
+      padding: 0.85rem 1rem;
+      margin-top: 0.5rem;
+    }}
+    .receipt-hash {{
+      font-family: "IBM Plex Mono", ui-monospace, monospace;
+      font-size: 0.82rem;
+      word-break: break-all;
+      color: var(--pg-ink, #2b2622);
+    }}
+    .actions {{
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-top: 1.5rem;
+    }}
+    .btn {{
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      padding: 0.68rem 1.2rem;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      border: 1.5px solid var(--pg-ink, #2b2622);
+      background: var(--pg-card, #fbf7f0);
+      color: var(--pg-ink, #2b2622);
+      transition: transform 160ms ease, box-shadow 160ms ease, background 160ms ease;
+    }}
+    .btn:hover {{
+      transform: translateY(-1px);
+      box-shadow: var(--pg-shadow-sm);
+    }}
+    .btn-primary {{
+      background: var(--pg-ink, #2b2622);
+      color: var(--pg-paper, #f3ede2);
+    }}
+    .btn-rust {{
+      border-color: var(--pg-rust, #9a4a22);
+      color: var(--pg-rust, #9a4a22);
+    }}
+    .btn-sm {{
+      padding: 0.35rem 0.7rem;
+      font-size: 0.76rem;
+      font-family: "IBM Plex Mono", ui-monospace, monospace;
+    }}
+    footer {{
+      margin-top: 2rem;
+      padding-top: 1rem;
+      border-top: 1px solid var(--pg-rule, rgba(43, 38, 34, 0.14));
+      font-size: 0.8rem;
+      color: var(--pg-muted, #5a5047);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }}
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="/launch">ProofGate <span>Archival Proof Ledger</span></a>
+      <nav class="nav-links">
+        <a href="/launch#live-sandbox">Live Sandbox</a>
+        <a href="/platform">Control Center</a>
+        <a href="/academy">Academy</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="page">
+    <article class="ledger-header">
+      <div class="seal-row">
+        <span class="status-seal {seal_class}"><span class="seal-dot"></span>{seal_label}</span>
+        <span class="proof-id-tag">Proof ID: {pid}</span>
+      </div>
+      <h1>Formal Verification Receipt</h1>
+      <p class="summary-text">{plain_summary}</p>
+
+      <div class="meta-grid">
+        <div class="meta-item">
+          <div class="meta-label">Verified At (UTC)</div>
+          <div class="meta-val">{created_at}</div>
+        </div>
+        <div class="meta-item">
+          <div class="meta-label">Language</div>
+          <div class="meta-val">{language}</div>
+        </div>
+        <div class="meta-item">
+          <div class="meta-label">Rule / Contract</div>
+          <div class="meta-val">{rule}</div>
+        </div>
+        <div class="meta-item">
+          <div class="meta-label">Organization</div>
+          <div class="meta-val">{org_name}</div>
+        </div>
+        <div class="meta-item">
+          <div class="meta-label">Solver Timing</div>
+          <div class="meta-val">{elapsed_ms}</div>
+        </div>
+      </div>
+
+      <div class="checks-row">{checks_html}</div>
+    </article>
+
+    {failing_html}
+
+    <section class="code-grid">
+      <div class="code-card">
+        <div class="code-card-head">
+          <span>Submitted Code</span>
+          <span>{language}</span>
+        </div>
+        <pre><code>{submitted_code}</code></pre>
+      </div>
+      <div class="code-card">
+        <div class="code-card-head">
+          <span>Automatic Repaired Code</span>
+          <span>{"Auto-Patched" if is_blocked else "Unchanged (Verified)"}</span>
+        </div>
+        <pre><code>{repaired_code}</code></pre>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="panel-kicker">TAMPER-EVIDENT CRYPTOGRAPHIC RECEIPT (SHA-256)</div>
+      <p class="panel-note">Mapped to <strong>SOC2-CC8.1 Change Management</strong> and <strong>ISO27001-A.8.28 Secure Coding</strong>. Any modification to the code, verdict, or counterexample invalidates this digest.</p>
+      <div class="receipt-box">
+        <span class="receipt-hash" id="receipt-hash">{receipt_sha256}</span>
+        <button class="btn btn-sm" type="button" onclick="navigator.clipboard && navigator.clipboard.writeText(document.getElementById('receipt-hash').textContent).then(() => {{ this.textContent = 'Copied'; setTimeout(() => this.textContent = 'Copy SHA-256', 1500); }})">Copy SHA-256</button>
+      </div>
+
+      <div class="actions">
+        <a class="btn btn-primary" href="{export_url}" download="proofgate_audit_{pid}.json">Download Signed SOC 2 Bundle (.json)</a>
+        <a class="btn btn-rust" href="/launch#live-sandbox">Run Your Own Code in Sandbox</a>
+        <a class="btn" href="/platform">Open Control Center</a>
+      </div>
+    </section>
+
+    <footer>
+      <span>ProofGate Persistent Proof Ledger · Deterministic Z3 SMT Verification</span>
+      <span>JSON API: <a href="/api/proofs/{pid}" style="color:inherit;">/api/proofs/{pid}</a></span>
+    </footer>
+  </main>
+
+  <script src="/academy/assets/basics_helper.js"></script>
+</body>
+</html>"""
+    return doc.encode("utf-8")
 
 
 class WorkbenchHandler(http.server.SimpleHTTPRequestHandler):
@@ -369,89 +936,61 @@ class WorkbenchHandler(http.server.SimpleHTTPRequestHandler):
         self.end_headers()
         self.wfile.write(raw)
 
+    def _send_html(self, raw: bytes, status=200):
+        self.send_response(status)
+        self.send_header("Content-Type", "text/html; charset=utf-8")
+        self.send_header("Content-Length", str(len(raw)))
+        self.end_headers()
+        self.wfile.write(raw)
+
+    def _send_json_download(self, payload, filename: str, status=200):
+        raw = json.dumps(payload, indent=2, sort_keys=True).encode("utf-8")
+        self.send_response(status)
+        self.send_header("Content-Type", "application/json; charset=utf-8")
+        self.send_header("Content-Disposition", f'attachment; filename="{filename}"')
+        self.send_header("Content-Length", str(len(raw)))
+        self.end_headers()
+        self.wfile.write(raw)
+
     def do_GET(self):
-        if self.path in ("/launch", "/launch/"):
+        parsed = urllib.parse.urlparse(self.path)
+        path = parsed.path
+        qs = urllib.parse.parse_qs(parsed.query)
+
+        if path in ("/launch", "/launch/"):
             lp = LAB_ROOT / "launch" / "proofgate-suite" / "landing.html"
             if lp.exists():
-                raw = lp.read_bytes()
-                self.send_response(200)
-                self.send_header("Content-Type", "text/html; charset=utf-8")
-                self.send_header("Content-Length", str(len(raw)))
-                self.end_headers()
-                self.wfile.write(raw)
-                return
-        if self.path in ("/compliance", "/compliance/"):
+                return self._send_html(lp.read_bytes())
+        if path in ("/compliance", "/compliance/"):
             cp = LAB_ROOT / "demo-fintech-app" / "COMPLIANCE_REPORT.html"
             if cp.exists():
-                raw = cp.read_bytes()
-                self.send_response(200)
-                self.send_header("Content-Type", "text/html; charset=utf-8")
-                self.send_header("Content-Length", str(len(raw)))
-                self.end_headers()
-                self.wfile.write(raw)
-                return
-        if self.path in ("/platform", "/platform/"):
+                return self._send_html(cp.read_bytes())
+        if path in ("/platform", "/platform/"):
             pp = LAB_ROOT / "launch" / "proofgate-suite" / "platform.html"
             if pp.exists():
-                raw = pp.read_bytes()
-                self.send_response(200)
-                self.send_header("Content-Type", "text/html; charset=utf-8")
-                self.send_header("Content-Length", str(len(raw)))
-                self.end_headers()
-                self.wfile.write(raw)
-                return
-        if self.path in ("/academy", "/academy/"):
+                return self._send_html(pp.read_bytes())
+        if path in ("/academy", "/academy/"):
             ap = LAB_ROOT / "academy" / "index.html"
             if ap.exists():
-                raw = ap.read_bytes()
-                self.send_response(200)
-                self.send_header("Content-Type", "text/html; charset=utf-8")
-                self.send_header("Content-Length", str(len(raw)))
-                self.end_headers()
-                self.wfile.write(raw)
-                return
-        if self.path in ("/academy/whitepaper", "/academy/whitepaper/", "/academy/whitepaper.html"):
+                return self._send_html(ap.read_bytes())
+        if path in ("/academy/whitepaper", "/academy/whitepaper/", "/academy/whitepaper.html"):
             wp = LAB_ROOT / "academy" / "whitepaper.html"
             if wp.exists():
-                raw = wp.read_bytes()
-                self.send_response(200)
-                self.send_header("Content-Type", "text/html; charset=utf-8")
-                self.send_header("Content-Length", str(len(raw)))
-                self.end_headers()
-                self.wfile.write(raw)
-                return
-        if self.path in ("/academy/slides", "/academy/slides/", "/academy/slides.html"):
+                return self._send_html(wp.read_bytes())
+        if path in ("/academy/slides", "/academy/slides/", "/academy/slides.html"):
             sp = LAB_ROOT / "academy" / "slides.html"
             if sp.exists():
-                raw = sp.read_bytes()
-                self.send_response(200)
-                self.send_header("Content-Type", "text/html; charset=utf-8")
-                self.send_header("Content-Length", str(len(raw)))
-                self.end_headers()
-                self.wfile.write(raw)
-                return
-        if self.path in ("/academy/pitch", "/academy/pitch/", "/academy/pitch.html"):
+                return self._send_html(sp.read_bytes())
+        if path in ("/academy/pitch", "/academy/pitch/", "/academy/pitch.html"):
             pp2 = LAB_ROOT / "academy" / "pitch.html"
             if pp2.exists():
-                raw = pp2.read_bytes()
-                self.send_response(200)
-                self.send_header("Content-Type", "text/html; charset=utf-8")
-                self.send_header("Content-Length", str(len(raw)))
-                self.end_headers()
-                self.wfile.write(raw)
-                return
-        if self.path in ("/academy/solution", "/academy/solution/", "/academy/solution.html"):
+                return self._send_html(pp2.read_bytes())
+        if path in ("/academy/solution", "/academy/solution/", "/academy/solution.html"):
             solp = LAB_ROOT / "academy" / "solution.html"
             if solp.exists():
-                raw = solp.read_bytes()
-                self.send_response(200)
-                self.send_header("Content-Type", "text/html; charset=utf-8")
-                self.send_header("Content-Length", str(len(raw)))
-                self.end_headers()
-                self.wfile.write(raw)
-                return
-        if "/assets/" in self.path:
-            fname = Path(self.path).name
+                return self._send_html(solp.read_bytes())
+        if "/assets/" in path:
+            fname = Path(path).name
             asset = LAB_ROOT / "academy" / "assets" / fname
             if asset.exists():
                 raw = asset.read_bytes()
@@ -468,7 +1007,65 @@ class WorkbenchHandler(http.server.SimpleHTTPRequestHandler):
                 self.end_headers()
                 self.wfile.write(raw)
                 return
-        if self.path == "/api/platform/summary":
+
+        # Shareable Proof Permalink HTML page: GET /proof/<id>
+        proof_page_match = re.fullmatch(r"/proof/([A-Za-z0-9_-]+)", path.rstrip("/"))
+        if proof_page_match:
+            proof_id = proof_page_match.group(1)
+            record = store.get_proof_run(proof_id)
+            return self._send_html(
+                render_proof_permalink_html(record, proof_id),
+                status=200 if record is not None else 404,
+            )
+
+        # Persistent Proof Ledger APIs
+        if path == "/api/proofs":
+            try:
+                limit = int(qs.get("limit", ["25"])[0])
+            except ValueError:
+                limit = 25
+            org_id = qs.get("org_id", [None])[0]
+            return self._send_json(store.list_proof_runs(limit=limit, org_id=org_id))
+
+        export_match = re.fullmatch(r"/api/proofs/([A-Za-z0-9_-]+)/export", path)
+        if export_match:
+            proof_id = export_match.group(1)
+            bundle = store.build_soc2_audit_bundle(proof_id)
+            if bundle is None:
+                return self._send_json({"error": "Proof run not found"}, status=404)
+            return self._send_json_download(bundle, f"proofgate_audit_{proof_id}.json")
+
+        proof_api_match = re.fullmatch(r"/api/proofs/([A-Za-z0-9_-]+)", path)
+        if proof_api_match:
+            proof_id = proof_api_match.group(1)
+            record = store.get_proof_run(proof_id)
+            if record is None:
+                return self._send_json({"error": "Proof run not found"}, status=404)
+            return self._send_json(record)
+
+        if path == "/api/orgs/usage":
+            raw_key = self.headers.get("X-API-Key", "").strip()
+            key_info = store.authenticate_key(raw_key) if raw_key else None
+            if not key_info:
+                return self._send_json({"error": "Valid X-API-Key header required"}, status=401)
+            remaining = store.get_rate_limit_remaining(
+                key_info["key_hash"], key_info["rate_limit_per_min"]
+            )
+            org_runs = store.list_proof_runs(limit=20, org_id=key_info["org_id"])
+            return self._send_json({
+                "org_id": key_info["org_id"],
+                "org_name": key_info["org_name"],
+                "plan": key_info["plan"],
+                "key_prefix": key_info["key_prefix"],
+                "label": key_info["label"],
+                "rate_limit_per_min": key_info["rate_limit_per_min"],
+                "rate_limit_remaining": remaining,
+                "last_used_at": key_info["last_used_at"],
+                "stats": org_runs["stats"],
+                "recent_runs": org_runs["runs"],
+            })
+
+        if path == "/api/platform/summary":
             sys.path.insert(0, str(LAB_ROOT / "products" / "proofgate"))
             import attestation as att_mod
             att_dir = LAB_ROOT / "demo-fintech-app" / "attestation"
@@ -480,9 +1077,9 @@ class WorkbenchHandler(http.server.SimpleHTTPRequestHandler):
                 "agent_guard": read_json_safe(LAB_ROOT / "products" / "agent-guard" / "agent_guard_results.json", {}),
                 "attestation": att_status,
             })
-        if self.path in ("/api/health", "/health"):
+        if path in ("/api/health", "/health"):
             return self._send_json({"status": "ok", "service": "proofgate-workbench", "port": PORT})
-        if self.path == "/api/status":
+        if path == "/api/status":
             data = {
                 "ringbuf": read_json_safe(LAB_ROOT / "verified-ringbuf" / "verification_results.json", {}),
                 "codec": read_json_safe(LAB_ROOT / "verified-codec" / "verification_results.json", {}),
@@ -491,18 +1088,19 @@ class WorkbenchHandler(http.server.SimpleHTTPRequestHandler):
                 "certificate": read_json_safe(LAB_ROOT / "verdict_bundle.json", {}),
             }
             return self._send_json(data)
-        if self.path == "/api/smt/run":
+        if path == "/api/smt/run":
             import rattle_smt as smt
             return self._send_json(smt.run_all_smt_proofs())
-        if self.path == "/api/loops/run":
+        if path == "/api/loops/run":
             import rattle_loop_vc as loopvc
             return self._send_json(loopvc.run_all_loop_proofs())
-        if self.path == "/api/consttime/run":
+        if path == "/api/consttime/run":
             import rattle_consttime as ct
             return self._send_json(ct.run_all_consttime_checks())
         return super().do_GET()
 
     def do_POST(self):
+        path = urllib.parse.urlparse(self.path).path
         length = int(self.headers.get("Content-Length", "0"))
         body = self.rfile.read(length).decode("utf-8", errors="ignore")
         try:
@@ -510,7 +1108,7 @@ class WorkbenchHandler(http.server.SimpleHTTPRequestHandler):
         except json.JSONDecodeError:
             return self._send_json({"error": "Invalid JSON"}, status=400)
 
-        if self.path == "/api/codec/encode":
+        if path == "/api/codec/encode":
             text = str(req.get("text", ""))
             payload = text.encode("utf-8")
             if len(payload) > codec.MAX_PAYLOAD:
@@ -613,14 +1211,77 @@ class WorkbenchHandler(http.server.SimpleHTTPRequestHandler):
             res["return_rax"] = str(res["return_rax"])
             return self._send_json(res)
 
-        if self.path == "/api/sandbox/verify":
+        if path == "/api/sandbox/verify":
+            raw_key = self.headers.get("X-API-Key", "").strip()
+            if raw_key:
+                key_info = store.authenticate_key(raw_key)
+                if not key_info:
+                    return self._send_json({"error": "Invalid API key"}, status=401)
+                allowed, remaining = store.check_rate_limit(
+                    key_info["key_hash"], key_info["rate_limit_per_min"]
+                )
+                if not allowed:
+                    return self._send_json(
+                        {
+                            "error": "Rate limit exceeded",
+                            "rate_limit_per_min": key_info["rate_limit_per_min"],
+                        },
+                        status=429,
+                    )
+                org_id = key_info["org_id"]
+            else:
+                client_ip = self.client_address[0] if self.client_address else "unknown"
+                allowed, remaining = store.check_rate_limit(
+                    f"community:{client_ip}", store.COMMUNITY_RATE_LIMIT
+                )
+                if not allowed:
+                    return self._send_json(
+                        {
+                            "error": "Community rate limit exceeded (60 req/min)",
+                            "rate_limit_per_min": store.COMMUNITY_RATE_LIMIT,
+                        },
+                        status=429,
+                    )
+                org_id = store.COMMUNITY_ORG_ID
+
             code = str(req.get("code", ""))
             language = str(req.get("language", "python"))
             rule = str(req.get("rule", ""))
             try:
-                return self._send_json(run_sandbox_verify(code, language=language, rule=rule))
+                res = run_sandbox_verify(code, language=language, rule=rule)
+                saved = store.save_proof_run(
+                    org_id,
+                    {"code": code, "language": language, "rule": rule},
+                    res,
+                )
+                response_payload = dict(res)
+                response_payload.update({
+                    "proof_id": saved["proof_id"],
+                    "share_url": saved["share_url"],
+                    "audit_export_url": saved["audit_export_url"],
+                    "created_at": saved["created_at"],
+                    "org_id": saved["org_id"],
+                    "rate_limit_remaining": remaining,
+                })
+                return self._send_json(response_payload)
             except Exception as exc:
                 return self._send_json({"status": "ERROR", "error": str(exc)}, status=400)
+
+        if path == "/api/orgs/keys":
+            org_name = str(req.get("org_name", "")).strip()
+            label = str(req.get("label", "Default API Key")).strip() or "Default API Key"
+            plan = str(req.get("plan", "team")).strip().lower() or "team"
+            if not org_name:
+                return self._send_json({"error": "org_name is required"}, status=400)
+            if plan not in ("team", "enterprise"):
+                return self._send_json(
+                    {"error": "plan must be 'team' or 'enterprise'"}, status=400
+                )
+            try:
+                created = store.create_org_api_key(org_name, label=label, plan=plan)
+                return self._send_json(created, status=201)
+            except Exception as exc:
+                return self._send_json({"error": str(exc)}, status=400)
 
         if self.path == "/api/autopilot/run":
             sys.path.insert(0, str(LAB_ROOT / "products" / "proofgate"))

@@ -1150,6 +1150,151 @@
       font-weight: 600;
     }
 
+    /* 4-Stage Live Execution Progress Strip */
+    .sandbox-stages {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+      padding: 12px 20px;
+      background: var(--sand);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .stage-item {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 9px 11px;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      min-width: 0;
+      transition: border-color 0.25s ease, background-color 0.25s ease, transform 0.25s ease;
+    }
+
+    .stage-item.is-active {
+      border-color: var(--accent);
+      background: var(--accent-tint);
+    }
+
+    .stage-item.is-done {
+      border-color: var(--ink);
+    }
+
+    .stage-item.is-error {
+      border-color: var(--accent);
+      background: var(--diff-del-bg);
+    }
+
+    .stage-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .stage-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--border-strong);
+      flex-shrink: 0;
+      transition: background-color 0.25s ease;
+    }
+
+    .stage-item.is-active .stage-dot {
+      background: var(--accent);
+      animation: stagePulse 0.36s ease-in-out infinite alternate;
+    }
+
+    .stage-item.is-done .stage-dot {
+      background: var(--ink);
+    }
+
+    .stage-item.is-error .stage-dot {
+      background: var(--accent);
+    }
+
+    .stage-time {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--muted);
+    }
+
+    .stage-item.is-done .stage-time {
+      color: var(--ink-soft);
+      font-weight: 500;
+    }
+
+    @keyframes stagePulse {
+      from { opacity: 0.45; transform: scale(0.9); }
+      to { opacity: 1; transform: scale(1.15); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .stage-item,
+      .stage-dot {
+        transition: none !important;
+        animation: none !important;
+      }
+    }
+
+    .sandbox-receipt-actions {
+      display: none;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      width: 100%;
+      padding-top: 10px;
+      border-top: 1px dashed var(--border);
+    }
+
+    .receipt-action-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: var(--card);
+      color: var(--ink);
+      text-decoration: none;
+      cursor: pointer;
+      transition: border-color 0.15s ease, background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .receipt-action-btn:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    .receipt-action-btn.primary {
+      background: var(--ink);
+      color: var(--paper);
+      border-color: var(--ink);
+    }
+
+    .receipt-action-btn.primary:hover {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fbf7f0;
+    }
+
+    .receipt-action-btn.copied {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fbf7f0;
+    }
+
     /* Footer */
     footer {
       padding: 40px 0 56px;
@@ -1190,6 +1335,9 @@
       }
       .sandbox-grid {
         grid-template-columns: 1fr;
+      }
+      .sandbox-stages {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
       }
       .sandbox-editor-pane {
         border-right: none;
@@ -1247,6 +1395,13 @@
       }
       section {
         padding: 52px 0;
+      }
+      .sandbox-stages {
+        padding: 12px 14px;
+        gap: 8px;
+      }
+      .sandbox-receipt-bar {
+        padding: 12px 14px;
       }
     }
   </style>
@@ -1431,6 +1586,37 @@
         </div>
 
         <div class="sandbox-shell">
+          <div class="sandbox-stages" id="sandboxStages" role="status" aria-label="4-stage verification progress">
+            <div class="stage-item" data-stage="shortcut_scan_ms">
+              <div class="stage-head">
+                <span>1. Shortcut Scan</span>
+                <span class="stage-dot" aria-hidden="true"></span>
+              </div>
+              <div class="stage-time" data-stage-time="shortcut_scan_ms">Waiting</div>
+            </div>
+            <div class="stage-item" data-stage="math_proof_ms">
+              <div class="stage-head">
+                <span>2. Math Proof</span>
+                <span class="stage-dot" aria-hidden="true"></span>
+              </div>
+              <div class="stage-time" data-stage-time="math_proof_ms">Waiting</div>
+            </div>
+            <div class="stage-item" data-stage="auto_repair_ms">
+              <div class="stage-head">
+                <span>3. Auto-Repair</span>
+                <span class="stage-dot" aria-hidden="true"></span>
+              </div>
+              <div class="stage-time" data-stage-time="auto_repair_ms">Waiting</div>
+            </div>
+            <div class="stage-item" data-stage="receipt_sign_ms">
+              <div class="stage-head">
+                <span>4. Receipt Signed</span>
+                <span class="stage-dot" aria-hidden="true"></span>
+              </div>
+              <div class="stage-time" data-stage-time="receipt_sign_ms">Waiting</div>
+            </div>
+          </div>
+
           <div class="sandbox-grid">
             <!-- Left Panel: Code Editor -->
             <div class="sandbox-editor-pane">
@@ -1481,6 +1667,11 @@
           <div class="sandbox-receipt-bar">
             <span>SHA-256 Receipt: <code id="sandboxReceiptSha" class="sandbox-sha">Not yet run</code></span>
             <span id="sandboxMetaTiming">Checks: 0 &middot; Elapsed: &mdash;</span>
+            <div id="sandboxReceiptActions" class="sandbox-receipt-actions">
+              <a id="sandboxShareLink" class="receipt-action-btn primary" href="#" target="_blank" rel="noopener">Open Shareable Proof Link</a>
+              <button type="button" id="btnCopyShareLink" class="receipt-action-btn">Copy Link</button>
+              <a id="sandboxExportLink" class="receipt-action-btn" href="#" download>Download Signed SOC 2 Bundle</a>
+            </div>
           </div>
         </div>
       </div>
@@ -2134,6 +2325,8 @@
 
       let activeSandboxRule = "overflow";
       let lastRepairedCode = "";
+      let lastShareFullUrl = "";
+      let stageTimerId = null;
       const sandboxCodeEl = document.getElementById("sandboxCode");
       const sandboxLangEl = document.getElementById("sandboxLang");
       const btnRunSandbox = document.getElementById("btnRunSandbox");
@@ -2146,6 +2339,80 @@
       const btnLoadRepaired = document.getElementById("btnLoadRepaired");
       const sandboxReceiptSha = document.getElementById("sandboxReceiptSha");
       const sandboxMetaTiming = document.getElementById("sandboxMetaTiming");
+      const sandboxReceiptActions = document.getElementById("sandboxReceiptActions");
+      const sandboxShareLink = document.getElementById("sandboxShareLink");
+      const btnCopyShareLink = document.getElementById("btnCopyShareLink");
+      const sandboxExportLink = document.getElementById("sandboxExportLink");
+      const stageKeys = ["shortcut_scan_ms", "math_proof_ms", "auto_repair_ms", "receipt_sign_ms"];
+
+      function clearStageTimer() {
+        if (stageTimerId !== null) {
+          clearInterval(stageTimerId);
+          stageTimerId = null;
+        }
+      }
+
+      function startStageProgress() {
+        clearStageTimer();
+        const reducedMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        const items = stageKeys.map((k) => document.querySelector('[data-stage="' + k + '"]'));
+        const times = stageKeys.map((k) => document.querySelector('[data-stage-time="' + k + '"]'));
+        items.forEach((el, idx) => {
+          if (!el) return;
+          el.classList.remove("is-active", "is-done", "is-error");
+          if (times[idx]) times[idx].textContent = reducedMotion ? "Running..." : "Queued";
+        });
+        if (reducedMotion) {
+          items.forEach((el) => { if (el) el.classList.add("is-active"); });
+          return;
+        }
+        let step = 0;
+        if (items[0]) items[0].classList.add("is-active");
+        if (times[0]) times[0].textContent = "Running...";
+        stageTimerId = setInterval(() => {
+          if (step < items.length - 1) {
+            if (items[step]) {
+              items[step].classList.remove("is-active");
+              items[step].classList.add("is-done");
+            }
+            step += 1;
+            if (items[step]) items[step].classList.add("is-active");
+            if (times[step]) times[step].textContent = "Running...";
+          } else {
+            clearStageTimer();
+          }
+        }, 90);
+      }
+
+      function finishStageProgress(stageTimings) {
+        clearStageTimer();
+        const timings = stageTimings && typeof stageTimings === "object" ? stageTimings : {};
+        stageKeys.forEach((k) => {
+          const item = document.querySelector('[data-stage="' + k + '"]');
+          const timeEl = document.querySelector('[data-stage-time="' + k + '"]');
+          if (item) {
+            item.classList.remove("is-active", "is-error");
+            item.classList.add("is-done");
+          }
+          if (timeEl) {
+            const val = timings[k];
+            timeEl.textContent = typeof val === "number" ? val.toFixed(2) + " ms" : "Done";
+          }
+        });
+      }
+
+      function failStageProgress() {
+        clearStageTimer();
+        stageKeys.forEach((k) => {
+          const item = document.querySelector('[data-stage="' + k + '"]');
+          const timeEl = document.querySelector('[data-stage-time="' + k + '"]');
+          if (item) {
+            item.classList.remove("is-active", "is-done");
+            item.classList.add("is-error");
+          }
+          if (timeEl) timeEl.textContent = "Error";
+        });
+      }
 
       function loadSandboxPreset(key) {
         const preset = sandboxPresets[key];
@@ -2164,6 +2431,9 @@
         btnRunSandbox.textContent = "Proving with Z3...";
         sandboxBadge.className = "status-badge-idle";
         sandboxBadge.textContent = "RUNNING Z3 SOLVER";
+        if (sandboxReceiptActions) sandboxReceiptActions.style.display = "none";
+        lastShareFullUrl = "";
+        startStageProgress();
         try {
           const res = await fetch("/api/sandbox/verify", {
             method: "POST",
@@ -2175,6 +2445,7 @@
             })
           });
           const data = await res.json();
+          finishStageProgress(data.stage_timings);
           const isProved = data.status === "PROVED";
           sandboxBadge.className = isProved ? "status-badge-proved" : "status-badge-blocked";
           sandboxBadge.textContent = isProved ? "PROVED (0 VIOLATIONS)" : "BLOCKED (BUG FOUND)";
@@ -2213,7 +2484,17 @@
           const checksCount = Array.isArray(data.checks_run) ? data.checks_run.length : 0;
           const elapsed = typeof data.elapsed_ms === "number" ? data.elapsed_ms.toFixed(2) + " ms" : "n/a";
           sandboxMetaTiming.textContent = "Checks: " + checksCount + " (" + (data.checks_run || []).join(", ") + ") · Elapsed: " + elapsed;
+
+          if (data.proof_id && sandboxReceiptActions) {
+            const sharePath = data.share_url || ("/proof/" + encodeURIComponent(data.proof_id));
+            const exportPath = data.audit_export_url || ("/api/proofs/" + encodeURIComponent(data.proof_id) + "/export");
+            if (sandboxShareLink) sandboxShareLink.href = sharePath;
+            if (sandboxExportLink) sandboxExportLink.href = exportPath;
+            lastShareFullUrl = window.location.origin + sharePath;
+            sandboxReceiptActions.style.display = "flex";
+          }
         } catch (err) {
+          failStageProgress();
           sandboxBadge.className = "status-badge-blocked";
           sandboxBadge.textContent = "REQUEST ERROR";
           sandboxSummary.textContent = "Could not reach /api/sandbox/verify: " + String(err);
@@ -2240,6 +2521,28 @@
           sandboxCodeEl.value = lastRepairedCode;
           document.querySelectorAll("[data-sandbox-preset]").forEach((b) => b.classList.remove("active"));
           runSandboxVerification();
+        });
+      }
+
+      if (btnCopyShareLink) {
+        btnCopyShareLink.addEventListener("click", async () => {
+          if (!lastShareFullUrl) return;
+          try {
+            await navigator.clipboard.writeText(lastShareFullUrl);
+          } catch (err) {
+            const ta = document.createElement("textarea");
+            ta.value = lastShareFullUrl;
+            document.body.appendChild(ta);
+            ta.select();
+            document.execCommand("copy");
+            document.body.removeChild(ta);
+          }
+          btnCopyShareLink.textContent = "Copied";
+          btnCopyShareLink.classList.add("copied");
+          setTimeout(() => {
+            btnCopyShareLink.textContent = "Copy Link";
+            btnCopyShareLink.classList.remove("copied");
+          }, 1800);
         });
       }
 
