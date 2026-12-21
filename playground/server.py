@@ -31,6 +31,7 @@ sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(LAB_ROOT / "tools"))
 sys.path.insert(0, str(LAB_ROOT / "verified-codec"))
 
+import enterprise_adapters as enterprise
 import rattle_audit as ra
 import store
 import verify_codec_twin as codec
@@ -952,6 +953,11 @@ class WorkbenchHandler(http.server.SimpleHTTPRequestHandler):
         self.end_headers()
         self.wfile.write(raw)
 
+    def _get_base_url(self) -> str:
+        proto = self.headers.get("X-Forwarded-Proto", "http").split(",")[0].strip() or "http"
+        host = self.headers.get("Host", "").strip() or f"{HOST}:{PORT}"
+        return f"{proto}://{host}"
+
     def do_GET(self):
         parsed = urllib.parse.urlparse(self.path)
         path = parsed.path
@@ -1033,7 +1039,17 @@ class WorkbenchHandler(http.server.SimpleHTTPRequestHandler):
             bundle = store.build_soc2_audit_bundle(proof_id)
             if bundle is None:
                 return self._send_json({"error": "Proof run not found"}, status=404)
+            bundle["enterprise_signature"] = enterprise.sign_receipt_envelope(
+                bundle.get("sha256_receipt", ""),
+                proof_id,
+            )
             return self._send_json_download(bundle, f"proofgate_audit_{proof_id}.json")
+
+        if path == "/api/enterprise/status":
+            return self._send_json(enterprise.get_enterprise_capabilities())
+
+        if path == "/api/auth/login":
+            return self._send_json(enterprise.get_oauth_login_url(self._get_base_url()))
 
         proof_api_match = re.fullmatch(r"/api/proofs/([A-Za-z0-9_-]+)", path)
         if proof_api_match:
@@ -1102,11 +1118,64 @@ class WorkbenchHandler(http.server.SimpleHTTPRequestHandler):
     def do_POST(self):
         path = urllib.parse.urlparse(self.path).path
         length = int(self.headers.get("Content-Length", "0"))
-        body = self.rfile.read(length).decode("utf-8", errors="ignore")
+        raw_body = self.rfile.read(length)
+
+        if path == "/api/billing/webhook":
+            sig_header = self.headers.get("Stripe-Signature", "").strip()
+            webhook_secret = os.environ.get("STRIPE_WEBHOOK_SECRET", "").strip()
+            if not webhook_secret or not enterprise.verify_stripe_signature(
+                raw_body, sig_header, webhook_secret
+            ):
+                return self._send_json(
+                    {"error": "Invalid or missing Stripe webhook signature"},
+                    status=401,
+                )
+            try:
+                event = json.loads(raw_body.decode("utf-8")) if raw_body else {}
+            except (UnicodeDecodeError, json.JSONDecodeError):
+                return self._send_json({"error": "Invalid JSON webhook payload"}, status=400)
+
+            event_type = str(event.get("type", ""))
+            if event_type == "checkout.session.completed":
+                session_obj = event.get("data", {}).get("object", {}) or {}
+                metadata = session_obj.get("metadata", {}) or {}
+                org_identifier = str(
+                    metadata.get("org_id")
+                    or metadata.get("org_name")
+                    or session_obj.get("client_reference_id")
+                    or ""
+                ).strip()
+                plan = str(metadata.get("plan") or "team").strip().lower()
+                if org_identifier:
+                    upgraded = store.upgrade_org_plan(org_identifier, plan)
+                    return self._send_json(
+                        {
+                            "received": True,
+                            "event_type": event_type,
+                            "upgraded": upgraded,
+                        }
+                    )
+            return self._send_json({"received": True, "event_type": event_type})
+
+        body = raw_body.decode("utf-8", errors="ignore")
         try:
             req = json.loads(body) if body else {}
         except json.JSONDecodeError:
             return self._send_json({"error": "Invalid JSON"}, status=400)
+
+        if path == "/api/billing/checkout":
+            org_name = str(req.get("org_name", "")).strip()
+            plan = str(req.get("plan", "team")).strip().lower() or "team"
+            if not org_name:
+                return self._send_json({"error": "org_name is required"}, status=400)
+            if plan not in ("team", "enterprise"):
+                return self._send_json(
+                    {"error": "plan must be 'team' or 'enterprise'"}, status=400
+                )
+            session_spec = enterprise.create_checkout_session_spec(
+                org_name, plan, self._get_base_url()
+            )
+            return self._send_json(session_spec)
 
         if path == "/api/codec/encode":
             text = str(req.get("text", ""))

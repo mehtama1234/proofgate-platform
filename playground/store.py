@@ -386,6 +386,65 @@ def create_org_api_key(
     }
 
 
+def upgrade_org_plan(org_identifier: str, plan: str) -> dict[str, Any]:
+    """Upgrade an organization's plan and rate limit (matches by org_id or org_name)."""
+    ident = (org_identifier or "").strip()
+    if not ident:
+        raise ValueError("org_identifier is required")
+    clean_plan = (plan or "team").strip().lower()
+    if clean_plan not in PLAN_RATE_LIMITS:
+        clean_plan = "team"
+    new_rate_limit = PLAN_RATE_LIMITS[clean_plan]
+
+    with _DB_LOCK:
+        conn = _connect()
+        try:
+            row = conn.execute(
+                "SELECT id, name, plan FROM organizations WHERE id = ?",
+                (ident,),
+            ).fetchone()
+            if not row:
+                row = conn.execute(
+                    "SELECT id, name, plan FROM organizations WHERE LOWER(name) = LOWER(?) ORDER BY created_at DESC LIMIT 1",
+                    (ident,),
+                ).fetchone()
+
+            created = False
+            if row:
+                org_id = row["id"]
+                org_name = row["name"]
+                conn.execute(
+                    "UPDATE organizations SET plan = ? WHERE id = ?",
+                    (clean_plan, org_id),
+                )
+                cur = conn.execute(
+                    "UPDATE api_keys SET rate_limit_per_min = ? WHERE org_id = ?",
+                    (new_rate_limit, org_id),
+                )
+                keys_updated = cur.rowcount
+            else:
+                org_id = f"org_{secrets.token_hex(6)}"
+                org_name = ident
+                conn.execute(
+                    "INSERT INTO organizations (id, name, plan, created_at) VALUES (?, ?, ?, ?)",
+                    (org_id, org_name, clean_plan, _utc_now_iso()),
+                )
+                keys_updated = 0
+                created = True
+
+            conn.commit()
+            return {
+                "org_id": org_id,
+                "org_name": org_name,
+                "plan": clean_plan,
+                "rate_limit_per_min": new_rate_limit,
+                "keys_updated": int(keys_updated),
+                "created": created,
+            }
+        finally:
+            conn.close()
+
+
 def authenticate_key(raw_key: str) -> dict[str, Any] | None:
     """Validate a raw API key against stored SHA-256 hashes and touch last_used_at."""
     key = (raw_key or "").strip()
