@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Rattle Lab — Investor &amp; Enterprise Pitch Deck</title>
+  <title>ProofGate — Investor &amp; Enterprise Pitch Deck</title>
   <meta name="description" content="13-slide Investor and Enterprise Pitch Deck for Rattle Lab: automatic mathematical proof for AI-written software." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -187,7 +187,7 @@
       flex-direction: column;
       justify-content: space-between;
       position: relative;
-      animation: slideFade 0.24s ease-out;
+      animation: slideFade 240ms cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     .slide.active {
@@ -195,7 +195,7 @@
     }
 
     @keyframes slideFade {
-      from { opacity: 0; transform: translateY(6px); }
+      from { opacity: 0; transform: translateY(8px); }
       to { opacity: 1; transform: translateY(0); }
     }
 
@@ -796,6 +796,200 @@
       user-select: none;
     }
 
+    /* Presenter Talk Timer Pill */
+    .timer-group {
+      display: inline-flex;
+      align-items: center;
+      gap: 2px;
+      background: var(--bg-sand);
+      border: 1px solid var(--border-hairline);
+      border-radius: 999px;
+      padding: 2px 4px;
+    }
+
+    .timer-pill {
+      appearance: none;
+      border: none;
+      background: transparent;
+      color: var(--ink-espresso);
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 4px 8px;
+      border-radius: 999px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-variant-numeric: tabular-nums;
+      transition: background 0.16s ease, color 0.16s ease;
+    }
+
+    .timer-pill:hover {
+      background: var(--bg-sand-deep);
+    }
+
+    .timer-pill.running {
+      background: var(--accent-rust);
+      color: #fbf7f0;
+    }
+
+    .timer-reset {
+      appearance: none;
+      border: none;
+      background: transparent;
+      color: var(--ink-muted);
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 4px 6px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: background 0.16s ease, color 0.16s ease;
+    }
+
+    .timer-reset:hover {
+      background: var(--bg-sand-deep);
+      color: var(--ink-espresso);
+    }
+
+    /* Live Math Proof Slide Widget */
+    .live-proof-bar {
+      margin-top: 12px;
+      background: var(--bg-card);
+      border: 1.5px solid var(--accent-rust);
+      border-radius: var(--radius-md);
+      padding: 11px 15px;
+      box-shadow: var(--shadow-card);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .live-proof-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .live-proof-meta {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      min-width: 0;
+    }
+
+    .live-proof-code {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      background: var(--bg-sand);
+      border: 1px solid var(--border-hairline);
+      border-radius: 6px;
+      padding: 4px 9px;
+      color: var(--ink-espresso);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 470px;
+    }
+
+    .live-proof-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .live-btn {
+      appearance: none;
+      border: 1px solid var(--accent-rust);
+      background: var(--accent-rust);
+      color: #fbf7f0;
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 7px 13px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: background 0.16s ease, transform 0.16s ease, opacity 0.16s ease;
+      white-space: nowrap;
+    }
+
+    .live-btn:hover:not(:disabled) {
+      background: var(--accent-rust-deep);
+      transform: translateY(-1px);
+    }
+
+    .live-btn:disabled {
+      opacity: 0.55;
+      cursor: wait;
+    }
+
+    .live-btn.secondary {
+      background: var(--bg-sand);
+      color: var(--ink-espresso);
+      border-color: var(--accent-ochre);
+    }
+
+    .live-btn.secondary:hover:not(:disabled) {
+      background: var(--accent-ochre);
+      color: #fbf7f0;
+    }
+
+    .live-proof-out {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      padding-top: 8px;
+      border-top: 1px solid var(--border-hairline);
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--ink-espresso);
+    }
+
+    .live-proof-out.visible {
+      display: flex;
+    }
+
+    .live-status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 11px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    .live-status-pill.blocked {
+      background: var(--accent-rust);
+      color: #fbf7f0;
+    }
+
+    .live-status-pill.proved {
+      background: var(--accent-ochre);
+      color: #fbf7f0;
+    }
+
+    .live-status-pill.offline {
+      background: var(--bg-sand-deep);
+      color: var(--ink-walnut);
+    }
+
+    .live-proof-link {
+      color: var(--accent-rust);
+      font-weight: 600;
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
+
     /* 4x3 Slide Grid Overview Modal */
     .grid-overlay {
       position: fixed;
@@ -882,6 +1076,13 @@
       letter-spacing: 0.06em;
     }
 
+    @media (prefers-reduced-motion: reduce) {
+      .slide, .progress-fill, .controls-bar, .live-btn {
+        animation: none !important;
+        transition: none !important;
+      }
+    }
+
     /* Responsive Adjustments */
     @media (max-width: 1040px) {
       .top-nav { padding: 0 18px; }
@@ -907,7 +1108,7 @@
         -webkit-print-color-adjust: exact !important;
         print-color-adjust: exact !important;
       }
-      .progress-track, .top-nav, .controls-bar, .grid-overlay {
+      .progress-track, .top-nav, .controls-bar, .grid-overlay, .live-proof-actions {
         display: none !important;
       }
       .deck-viewport {
@@ -943,7 +1144,7 @@
   <header class="top-nav">
     <div class="brand-mark">
       <span class="brand-dot" aria-hidden="true"></span>
-      <span>Rattle Lab · Investor &amp; Enterprise Pitch</span>
+      <span>ProofGate · Investor &amp; Enterprise Pitch</span>
     </div>
     <nav class="top-links" aria-label="Workspace navigation">
       <a class="top-link" href="/academy">Academy</a>
@@ -1194,9 +1395,9 @@
         <p class="slide-subtitle">Rattle Lab translates plain-English rules into math checks, finds exact failing inputs, and guides automatic repairs until proven.</p>
       </div>
       <div class="slide-body">
-        <div class="card" style="padding:22px 24px; margin-bottom:16px;">
+        <div class="card" style="padding:16px 20px; margin-bottom:12px;">
           <div class="card-kicker">4-Step Automatic Proof &amp; Fix Loop</div>
-          <svg class="svg-box" viewBox="0 0 1120 235" role="img" aria-label="Four-step diagram: State Rules in Plain English, AI Writes Code, Math Checker Tests Every Number, Automatic Fix or Signed Proof Receipt">
+          <svg class="svg-box" viewBox="0 0 1120 225" role="img" aria-label="Four-step diagram: State Rules in Plain English, AI Writes Code, Math Checker Tests Every Number, Automatic Fix or Signed Proof Receipt">
             <defs>
               <marker id="arrowRust" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
                 <path d="M 0 1 L 10 5 L 0 9 z" fill="#9a4a22" />
@@ -1241,18 +1442,41 @@
             <text x="559" y="201" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11.5" font-weight="600" fill="#b57a2e">Bug Found → Auto-Fix Loop</text>
           </svg>
         </div>
-        <div class="grid-3">
-          <div class="card-sand">
-            <div class="card-kicker">Exact Breaking example</div>
-            <p>When code violates a rule, Rattle Lab returns the exact breaking input immediately.</p>
+        <div class="grid-3" style="gap:12px;">
+          <div class="card-sand" style="padding:12px 16px;">
+            <div class="card-kicker">Exact Breaking Example</div>
+            <p style="font-size:13.5px;">When code violates a rule, ProofGate returns the exact breaking input immediately.</p>
           </div>
-          <div class="card-sand">
+          <div class="card-sand" style="padding:12px 16px;">
             <div class="card-kicker">No Manual Math Needed</div>
-            <p>Engineers never write formal logic proofs by hand; the engine handles verification automatically.</p>
+            <p style="font-size:13.5px;">Engineers never write formal logic proofs by hand; the engine handles verification automatically.</p>
           </div>
-          <div class="card-sand">
+          <div class="card-sand" style="padding:12px 16px;">
             <div class="card-kicker ochre">Audit-Ready Evidence</div>
-            <p>Every approved release carries a signed proof receipt showing which rules were mathematically verified.</p>
+            <p style="font-size:13.5px;">Every approved release carries a signed proof receipt showing which rules were mathematically verified.</p>
+          </div>
+        </div>
+
+        <div class="live-proof-bar" id="liveProofWidget" aria-live="polite">
+          <div class="live-proof-top">
+            <div class="live-proof-meta">
+              <span class="pill">LIVE ON THIS SLIDE</span>
+              <code class="live-proof-code">def can_approve(balance, fee, limit): return (balance + fee) &lt;= limit</code>
+            </div>
+            <div class="live-proof-actions">
+              <button type="button" class="live-btn" id="btnRunLiveProof">Run Live Math Proof Right Now</button>
+              <button type="button" class="live-btn secondary" id="btnProveRepaired" style="display:none;">Prove Repaired Fix Live</button>
+            </div>
+          </div>
+          <div class="live-proof-out" id="liveProofOut">
+            <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+              <span class="live-status-pill" id="liveProofBadge"></span>
+              <span id="liveProofDetail"></span>
+            </div>
+            <div style="display:flex; align-items:center; gap:12px; flex-wrap:wrap;">
+              <span id="liveProofTiming" style="color:var(--ink-muted);"></span>
+              <a class="live-proof-link" id="liveProofLink" href="#" target="_blank" rel="noopener" style="display:none;">Open Proof Receipt →</a>
+            </div>
           </div>
         </div>
       </div>
@@ -1815,18 +2039,24 @@
     <span class="slide-counter" id="slideCounter">01 / 13</span>
     <button class="ctrl-btn" id="btnNext" title="Next Slide (→ / Space)">Next →</button>
     <span class="ctrl-divider"></span>
+    <span class="timer-group" aria-label="Elapsed talk timer">
+      <button type="button" class="timer-pill" id="btnTimerToggle" title="Start or Pause Talk Timer">▶ 00:00</button>
+      <button type="button" class="timer-reset" id="btnTimerReset" title="Reset Talk Timer">↺</button>
+    </span>
+    <span class="ctrl-divider"></span>
     <button class="ctrl-btn" id="btnGrid" title="Slide Grid Overview (G)">Grid (G)</button>
-    <button class="ctrl-btn" id="btnTheme" title="Toggle Dark Stage Mode (D)">Dark Stage (D)</button>
+    <button class="ctrl-btn" id="btnTheme" title="Toggle Dark Stage Mode (D)">Dark (D)</button>
     <button class="ctrl-btn" id="btnFull" title="Toggle Fullscreen (F)">Full (F)</button>
     <button class="ctrl-btn" id="btnPrint" title="Print / Save Landscape PDF (P)">Print (P)</button>
+    <a class="ctrl-btn" href="https://github.com/mehtama1234/proofgate-platform/releases/download/v1.0.0/ProofGate_Investor_Pitch_13_Slides.pdf" target="_blank" rel="noopener" title="Download 13-Slide Investor Pitch PDF">PDF ↓</a>
   </nav>
 
   <!-- Slide Grid Overview Modal -->
   <div class="grid-overlay" id="gridOverlay" role="dialog" aria-modal="true" aria-label="Slide overview grid">
     <div class="grid-top">
       <div>
-        <div style="font-family:var(--font-mono); font-size:12px; letter-spacing:0.12em; color:#d87a4a;">SLIDE OVERVIEW · 13 SLIDES</div>
-        <h2 style="color:#f3ede2; font-size:28px; margin-top:4px;">Rattle Lab — Investor &amp; Enterprise Pitch Deck</h2>
+        <div style="font-family:var(--font-mono); font-size:12px; letter-spacing:0.12em; color:#d87a4a;">PROOFGATE · SLIDE OVERVIEW · 13 SLIDES</div>
+        <h2 style="color:#f3ede2; font-size:28px; margin-top:4px;">ProofGate — Investor &amp; Enterprise Pitch Deck</h2>
       </div>
       <button class="ctrl-btn active" id="btnCloseGrid">Close (Esc)</button>
     </div>
@@ -1913,7 +2143,7 @@
       function toggleDarkStage() {
         const isDark = document.body.classList.toggle('dark-stage');
         btnTheme.classList.toggle('active', isDark);
-        btnTheme.textContent = isDark ? 'Cream Paper (D)' : 'Dark Stage (D)';
+        btnTheme.textContent = isDark ? 'Paper (D)' : 'Dark (D)';
       }
 
       function toggleFullscreen() {
@@ -1922,6 +2152,149 @@
         } else {
           document.exitFullscreen().catch(() => {});
         }
+      }
+
+      // Presenter Talk Timer
+      let timerSeconds = 0;
+      let timerInterval = null;
+      const btnTimerToggle = document.getElementById('btnTimerToggle');
+      const btnTimerReset = document.getElementById('btnTimerReset');
+
+      function formatClock(secs) {
+        const mins = Math.floor(secs / 60);
+        const rem = secs % 60;
+        return pad(mins) + ':' + pad(rem);
+      }
+
+      function renderTimer() {
+        const running = timerInterval !== null;
+        if (btnTimerToggle) {
+          btnTimerToggle.textContent = (running ? '❚❚ ' : '▶ ') + formatClock(timerSeconds);
+          btnTimerToggle.classList.toggle('running', running);
+        }
+      }
+
+      function toggleTimer() {
+        if (timerInterval !== null) {
+          clearInterval(timerInterval);
+          timerInterval = null;
+        } else {
+          timerInterval = setInterval(() => {
+            timerSeconds += 1;
+            renderTimer();
+          }, 1000);
+        }
+        renderTimer();
+      }
+
+      function resetTimer() {
+        if (timerInterval !== null) {
+          clearInterval(timerInterval);
+          timerInterval = null;
+        }
+        timerSeconds = 0;
+        renderTimer();
+      }
+
+      if (btnTimerToggle) btnTimerToggle.addEventListener('click', toggleTimer);
+      if (btnTimerReset) btnTimerReset.addEventListener('click', resetTimer);
+      renderTimer();
+
+      // 1-Click Live Math Proof Widget (Slide 05)
+      const BUGGY_CODE = 'def can_approve(balance, fee, limit):\n    return (balance + fee) <= limit\n';
+      const FALLBACK_REPAIR = 'def can_approve(balance, fee, limit):\n    return balance <= limit and fee <= (limit - balance)\n';
+      const PROOF_RULE = '64-bit unsigned addition must never overflow';
+      let lastRepairedCode = FALLBACK_REPAIR;
+
+      const btnRunLiveProof = document.getElementById('btnRunLiveProof');
+      const btnProveRepaired = document.getElementById('btnProveRepaired');
+      const liveProofOut = document.getElementById('liveProofOut');
+      const liveProofBadge = document.getElementById('liveProofBadge');
+      const liveProofDetail = document.getElementById('liveProofDetail');
+      const liveProofTiming = document.getElementById('liveProofTiming');
+      const liveProofLink = document.getElementById('liveProofLink');
+
+      function formatFailingExample(ex) {
+        if (!ex) return 'Counterexample returned by Z3';
+        if (typeof ex === 'string') return ex;
+        return Object.entries(ex).map(([k, v]) => k + '=' + v).join(', ');
+      }
+
+      async function runLiveSandboxCheck(codeToVerify, isRepair) {
+        if (!liveProofOut) return;
+        btnRunLiveProof.disabled = true;
+        btnProveRepaired.disabled = true;
+        liveProofOut.classList.add('visible');
+        liveProofBadge.className = 'live-status-pill offline';
+        liveProofBadge.textContent = isRepair ? 'PROVING FIX...' : 'CHECKING...';
+        liveProofDetail.textContent = 'Running Z3 64-bit equation solver via /api/sandbox/verify';
+        liveProofTiming.textContent = '';
+        liveProofLink.style.display = 'none';
+
+        if (window.location.protocol === 'file:') {
+          liveProofBadge.className = 'live-status-pill offline';
+          liveProofBadge.textContent = 'OFFLINE STATIC FILE';
+          liveProofDetail.textContent = 'Start the local ProofGate server (python playground/server.py) to execute live Z3 proofs on this slide.';
+          btnRunLiveProof.disabled = false;
+          btnProveRepaired.disabled = false;
+          return;
+        }
+
+        try {
+          const resp = await fetch('/api/sandbox/verify', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              language: 'python',
+              code: codeToVerify,
+              rule: PROOF_RULE
+            })
+          });
+          if (!resp.ok) throw new Error('HTTP ' + resp.status);
+          const data = await resp.json();
+          const status = String(data.status || '').toUpperCase();
+          const ms = data.elapsed_ms != null ? data.elapsed_ms + ' ms' : '';
+
+          if (status === 'BLOCKED') {
+            liveProofBadge.className = 'live-status-pill blocked';
+            liveProofBadge.textContent = 'BLOCKED';
+            liveProofDetail.textContent = 'Failing input: ' + formatFailingExample(data.failing_example);
+            liveProofTiming.textContent = ms ? 'Verified in ' + ms : '';
+            if (data.repaired_code) lastRepairedCode = data.repaired_code;
+            btnProveRepaired.style.display = 'inline-flex';
+          } else if (status === 'PROVED') {
+            liveProofBadge.className = 'live-status-pill proved';
+            liveProofBadge.textContent = 'PROVED';
+            liveProofDetail.textContent = 'Zero 64-bit overflows across all 18.4 quintillion inputs.';
+            liveProofTiming.textContent = ms ? 'Proved in ' + ms : '';
+          } else {
+            liveProofBadge.className = 'live-status-pill offline';
+            liveProofBadge.textContent = status || 'RESULT';
+            liveProofDetail.textContent = data.summary || data.error || 'Verification completed.';
+            liveProofTiming.textContent = ms;
+          }
+
+          if (data.share_url) {
+            liveProofLink.href = data.share_url;
+            liveProofLink.textContent = data.share_url + ' →';
+            liveProofLink.style.display = 'inline';
+          }
+        } catch (err) {
+          liveProofBadge.className = 'live-status-pill offline';
+          liveProofBadge.textContent = 'SERVER OFFLINE';
+          liveProofDetail.textContent = 'Local ProofGate server unreachable. Start playground/server.py to run live Z3 proofs from this slide.';
+          liveProofTiming.textContent = '';
+        } finally {
+          btnRunLiveProof.disabled = false;
+          btnProveRepaired.disabled = false;
+        }
+      }
+
+      if (btnRunLiveProof) {
+        btnRunLiveProof.addEventListener('click', () => runLiveSandboxCheck(BUGGY_CODE, false));
+      }
+      if (btnProveRepaired) {
+        btnProveRepaired.addEventListener('click', () => runLiveSandboxCheck(lastRepairedCode, true));
       }
 
       btnPrev.addEventListener('click', () => goTo(current - 1));
@@ -1939,6 +2312,7 @@
       document.addEventListener('keydown', (e) => {
         if (e.target && (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA')) return;
         const key = e.key;
+        if (key === ' ' && e.target && (e.target.tagName === 'BUTTON' || e.target.tagName === 'A')) return;
 
         if (key === 'Escape') {
           if (gridOverlay.classList.contains('open')) {

@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ProofGate Platform &amp; Production Solution Blueprint</title>
+  <title>ProofGate Solution Blueprint — Mathematical Software Verification | by Rattle Lab</title>
   <meta name="description" content="A zero-background, presentation-ready guide to the ProofGate platform: how all production components work together, measured verification results, and enterprise rollout boundaries." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -132,12 +132,38 @@
       letter-spacing: -0.02em;
     }
 
-    .brand-text {
+    .brand-stack {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.15;
+    }
+
+    .brand-title {
+      font-family: var(--font-display);
+      font-size: 1.02rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      color: var(--ink);
+    }
+
+    .brand-byline {
       font-family: var(--font-mono);
-      font-size: 0.76rem;
-      font-weight: 600;
-      letter-spacing: 0.08em;
+      font-size: 0.65rem;
+      font-weight: 500;
+      letter-spacing: 0.06em;
       text-transform: uppercase;
+      color: var(--muted);
+      margin-left: 0.35rem;
+    }
+
+    .brand-sub {
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      font-weight: 500;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-top: 0.1rem;
     }
 
     .nav-links {
@@ -192,6 +218,255 @@
     .btn-ghost:hover {
       border-color: var(--accent);
       color: var(--accent);
+    }
+
+    .btn-pdf {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.36rem;
+      text-decoration: none;
+      border: 1px solid var(--accent);
+      background: var(--accent);
+      color: #fbf7f0;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 0.4rem 0.75rem;
+      border-radius: 6px;
+      transition: background-color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .btn-pdf:hover {
+      background: var(--accent-hover);
+      border-color: var(--accent-hover);
+      color: #fbf7f0;
+    }
+
+    /* Interactive Team Review-Hours & ROI Calculator */
+    .roi-calc-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-top: 3px solid var(--accent);
+      border-radius: 14px;
+      padding: 1.45rem 1.55rem 1.5rem;
+      margin: 1.75rem 0 2rem;
+      box-shadow: var(--shadow);
+    }
+
+    .roi-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+      margin-bottom: 1rem;
+      padding-bottom: 0.65rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .roi-title {
+      font-family: var(--font-display);
+      font-size: 1.18rem;
+      font-weight: 600;
+      margin: 0;
+      color: var(--ink);
+    }
+
+    .roi-badge {
+      font-family: var(--font-mono);
+      font-size: 0.69rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 0.22rem 0.6rem;
+      border-radius: 999px;
+    }
+
+    .roi-sliders {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1.15rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .roi-control {
+      background: var(--sand);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 0.9rem 1rem;
+    }
+
+    .roi-label-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 0.5rem;
+      margin-bottom: 0.45rem;
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .roi-label-val {
+      color: var(--accent);
+      font-size: 0.92rem;
+    }
+
+    .roi-range {
+      width: 100%;
+      accent-color: var(--accent);
+      cursor: pointer;
+    }
+
+    .roi-bounds {
+      display: flex;
+      justify-content: space-between;
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      color: var(--muted);
+      margin-top: 0.2rem;
+    }
+
+    .roi-results {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 0.85rem;
+    }
+
+    .roi-metric {
+      background: var(--sand);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 0.9rem 1rem;
+    }
+
+    .roi-metric.is-highlight {
+      border: 3px double var(--accent);
+      background: var(--accent-soft);
+    }
+
+    .roi-metric-label {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 0.67rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 0.35rem;
+    }
+
+    .roi-metric.is-highlight .roi-metric-label {
+      color: var(--accent);
+    }
+
+    .roi-metric-val {
+      font-family: var(--font-display);
+      font-size: 1.32rem;
+      font-weight: 700;
+      line-height: 1.15;
+      color: var(--ink);
+    }
+
+    .roi-metric.is-highlight .roi-metric-val {
+      color: var(--accent);
+    }
+
+    .roi-metric-sub {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      color: var(--muted);
+      margin-top: 0.25rem;
+    }
+
+    .roi-footnote {
+      margin: 0.95rem 0 0;
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      line-height: 1.5;
+      color: var(--muted);
+    }
+
+    /* Floating Right-Edge Desktop Quick-Jump Navigator */
+    .floating-nav {
+      position: fixed;
+      right: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 800;
+      width: 146px;
+      background: rgba(251, 247, 240, 0.92);
+      backdrop-filter: blur(8px);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 0.7rem 0.65rem;
+      box-shadow: var(--shadow);
+    }
+
+    [data-theme="dark"] .floating-nav {
+      background: rgba(38, 33, 29, 0.92);
+    }
+
+    .floating-nav-title {
+      font-family: var(--font-mono);
+      font-size: 0.62rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin: 0 0 0.45rem;
+      padding: 0 0.35rem;
+    }
+
+    .floating-nav-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 0.18rem;
+    }
+
+    .floating-nav-list a {
+      display: block;
+      text-decoration: none;
+      font-family: var(--font-mono);
+      font-size: 0.67rem;
+      line-height: 1.32;
+      color: var(--muted);
+      padding: 0.26rem 0.42rem;
+      border-radius: 5px;
+      border-left: 2px solid transparent;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      transition: color 0.16s ease, background-color 0.16s ease, border-color 0.16s ease;
+    }
+
+    .floating-nav-list a:hover {
+      color: var(--ink);
+      background: var(--sand);
+    }
+
+    .floating-nav-list a.is-active {
+      color: #9a4a22;
+      border-left-color: #9a4a22;
+      background: var(--accent-soft);
+      font-weight: 600;
+    }
+
+    [data-theme="dark"] .floating-nav-list a.is-active {
+      color: var(--accent);
+      border-left-color: var(--accent);
+    }
+
+    @media (max-width: 1239px) {
+      .floating-nav {
+        display: none;
+      }
     }
 
     /* Layout shell */
@@ -263,6 +538,7 @@
     /* Main editorial column */
     .article-main {
       min-width: 0;
+      max-width: 820px;
     }
 
     /* Hero card */
@@ -908,14 +1184,16 @@
         grid-template-columns: repeat(auto-fill, minmax(185px, 1fr));
       }
 
-      .kpi-strip {
+      .kpi-strip,
+      .roi-results {
         grid-template-columns: repeat(2, minmax(0, 1fr));
       }
     }
 
     @media (max-width: 720px) {
       .tool-grid,
-      .ops-guide-grid {
+      .ops-guide-grid,
+      .roi-sliders {
         grid-template-columns: 1fr;
       }
 
@@ -959,6 +1237,7 @@
       .progress-track,
       .topbar,
       .toc-sidebar,
+      .floating-nav,
       .nav-actions {
         display: none !important;
       }
@@ -973,6 +1252,7 @@
       .exec-box,
       .ops-guide-card,
       .walkthrough-card,
+      .roi-calc-card,
       .editorial-figure,
       .svg-card,
       .tool-card,
@@ -1008,7 +1288,10 @@
     <div class="topbar-inner">
       <a class="brand" href="#top">
         <span class="brand-mark">P</span>
-        <span class="brand-text">ProofGate · Solution Blueprint</span>
+        <span class="brand-stack">
+          <span class="brand-title">ProofGate <span class="brand-byline">by Rattle Lab</span></span>
+          <span class="brand-sub">Solution Blueprint</span>
+        </span>
       </a>
       <nav class="nav-links" aria-label="Primary">
         <a href="/academy/solution" class="active-pill">Solution</a>
@@ -1020,11 +1303,26 @@
         <a href="/launch">Launch</a>
       </nav>
       <div class="nav-actions">
+        <a class="btn-pdf" href="https://github.com/mehtama1234/proofgate-platform/releases/download/v1.0.0/ProofGate_Solution_Blueprint.pdf" target="_blank" rel="noopener" download>
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          Download PDF
+        </a>
         <button type="button" class="btn-ghost" id="themeToggle" aria-label="Toggle warm dark mode">Espresso Mode</button>
-        <button type="button" class="btn-ghost" onclick="window.print()">Print / PDF</button>
+        <button type="button" class="btn-ghost" onclick="window.print()">Print</button>
       </div>
     </div>
   </header>
+
+  <nav class="floating-nav" id="floatingNav" aria-label="Quick section navigator">
+    <p class="floating-nav-title">Sections</p>
+    <ul class="floating-nav-list">
+      <li><a href="#executive-overview">1. Overview</a></li>
+      <li><a href="#workflow">2. Workflow</a></li>
+      <li><a href="#tools">3. Tool Suite</a></li>
+      <li><a href="#metrics">4. Metrics &amp; ROI</a></li>
+      <li><a href="#readiness">5. Readiness</a></li>
+    </ul>
+  </nav>
 
   <div class="page-shell" id="top">
     <aside class="toc-sidebar" aria-label="Table of contents">
@@ -1620,6 +1918,57 @@
             Wait time is plotted on a logarithmic axis so sub-millisecond cache lookups (<code>0.014 ms</code>) and full five-language automated repair (<code>1,030 ms</code>) can be read accurately on the same chart.
           </p>
         </div>
+
+        <!-- INTERACTIVE TEAM REVIEW-HOURS & ROI CALCULATOR -->
+        <div class="roi-calc-card" id="roiCalculator" aria-label="Interactive Team Review-Hours and ROI Calculator">
+          <div class="roi-head">
+            <h3 class="roi-title">Interactive Team Review-Hours &amp; ROI Calculator</h3>
+            <span class="roi-badge">Live Cost Model</span>
+          </div>
+          <div class="roi-sliders">
+            <div class="roi-control">
+              <div class="roi-label-row">
+                <label for="roiTeamSize">Engineering Team Size</label>
+                <span class="roi-label-val" id="roiTeamSizeVal">25 developers</span>
+              </div>
+              <input type="range" class="roi-range" id="roiTeamSize" min="5" max="200" step="1" value="25" />
+              <div class="roi-bounds"><span>5 devs</span><span>200 devs</span></div>
+            </div>
+            <div class="roi-control">
+              <div class="roi-label-row">
+                <label for="roiChangesPerWeek">AI-Written Code Changes / Week</label>
+                <span class="roi-label-val" id="roiChangesVal">80 / week</span>
+              </div>
+              <input type="range" class="roi-range" id="roiChangesPerWeek" min="10" max="500" step="5" value="80" />
+              <div class="roi-bounds"><span>10 / wk</span><span>500 / wk</span></div>
+            </div>
+          </div>
+          <div class="roi-results">
+            <div class="roi-metric">
+              <span class="roi-metric-label">Monthly Review Hours Saved</span>
+              <div class="roi-metric-val" id="roiHoursSaved">85.6 hrs</div>
+              <div class="roi-metric-sub">15m manual to 10s sign-off</div>
+            </div>
+            <div class="roi-metric">
+              <span class="roi-metric-label">ProofGate Team Cost</span>
+              <div class="roi-metric-val" id="roiTeamCost">$1,225 / mo</div>
+              <div class="roi-metric-sub">$49 per developer / mo</div>
+            </div>
+            <div class="roi-metric">
+              <span class="roi-metric-label">Engineering Time Value Saved</span>
+              <div class="roi-metric-val" id="roiValueSaved">$9,420 / mo</div>
+              <div class="roi-metric-sub">At $110 / hr senior rate</div>
+            </div>
+            <div class="roi-metric is-highlight" id="roiNetBox">
+              <span class="roi-metric-label">Net Monthly Value &amp; ROI</span>
+              <div class="roi-metric-val" id="roiNetValue">+$8,195 / mo</div>
+              <div class="roi-metric-sub" id="roiMultiple">7.7x monthly ROI</div>
+            </div>
+          </div>
+          <p class="roi-footnote">
+            Calculation basis: 15 minutes (900 s) manual edge-case checking reduced to 10-second plain-English rule-sheet sign-off = 14m 50s saved per change &times; 4.33 weeks/month, valued at $110/hr against $49/developer/month.
+          </p>
+        </div>
       </section>
 
       <!-- SECTION 5: HONEST PRODUCTION READINESS BOUNDARY -->
@@ -1771,9 +2120,10 @@
       window.addEventListener('scroll', updateProgress, { passive: true });
       updateProgress();
 
-      // Active TOC highlighting
+      // Active TOC & Floating Navigator highlighting
       const sections = document.querySelectorAll('section.pillar-section');
       const tocLinks = document.querySelectorAll('#tocList a');
+      const floatingLinks = document.querySelectorAll('#floatingNav a');
 
       if ('IntersectionObserver' in window) {
         const observer = new IntersectionObserver(function (entries) {
@@ -1783,6 +2133,9 @@
               tocLinks.forEach(function (link) {
                 link.classList.toggle('is-active', link.getAttribute('href') === '#' + id);
               });
+              floatingLinks.forEach(function (link) {
+                link.classList.toggle('is-active', link.getAttribute('href') === '#' + id);
+              });
             }
           });
         }, { rootMargin: '-18% 0px -70% 0px', threshold: 0 });
@@ -1790,6 +2143,48 @@
         sections.forEach(function (sec) {
           observer.observe(sec);
         });
+      }
+
+      // Interactive Team Review-Hours & ROI Calculator
+      const teamSlider = document.getElementById('roiTeamSize');
+      const changesSlider = document.getElementById('roiChangesPerWeek');
+      const teamValEl = document.getElementById('roiTeamSizeVal');
+      const changesValEl = document.getElementById('roiChangesVal');
+      const hoursSavedEl = document.getElementById('roiHoursSaved');
+      const teamCostEl = document.getElementById('roiTeamCost');
+      const valueSavedEl = document.getElementById('roiValueSaved');
+      const netValueEl = document.getElementById('roiNetValue');
+      const multipleEl = document.getElementById('roiMultiple');
+
+      function formatUSD(amount) {
+        const abs = Math.round(Math.abs(amount));
+        const formatted = '$' + abs.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+        return amount < 0 ? '-' + formatted : formatted;
+      }
+
+      function updateRoiCalculator() {
+        const teamSize = parseInt(teamSlider.value, 10) || 25;
+        const changesPerWeek = parseInt(changesSlider.value, 10) || 80;
+        const hoursPerChangeSaved = (15 * 60 - 10) / 3600;
+        const monthlyHoursSaved = changesPerWeek * 4.33 * hoursPerChangeSaved;
+        const teamCost = teamSize * 49;
+        const valueSaved = monthlyHoursSaved * 110;
+        const netValue = valueSaved - teamCost;
+        const roiMultiple = teamCost > 0 ? valueSaved / teamCost : 0;
+
+        teamValEl.textContent = teamSize + ' developers';
+        changesValEl.textContent = changesPerWeek + ' / week';
+        hoursSavedEl.textContent = monthlyHoursSaved.toFixed(1) + ' hrs';
+        teamCostEl.textContent = formatUSD(teamCost) + ' / mo';
+        valueSavedEl.textContent = formatUSD(valueSaved) + ' / mo';
+        netValueEl.textContent = (netValue >= 0 ? '+' : '') + formatUSD(netValue) + ' / mo';
+        multipleEl.textContent = roiMultiple.toFixed(1) + 'x monthly ROI';
+      }
+
+      if (teamSlider && changesSlider) {
+        teamSlider.addEventListener('input', updateRoiCalculator);
+        changesSlider.addEventListener('input', updateRoiCalculator);
+        updateRoiCalculator();
       }
     })();
   </script>

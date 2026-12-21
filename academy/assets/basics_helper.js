@@ -35,18 +35,196 @@
     }
   ];
 
+  const CMDK_ITEMS = [
+    // Live App
+    {
+      group: "Live App",
+      title: "Launch + 60-Sec Guided Demo",
+      subtitle: "Interactive walkthrough of ProofGate's math-verified release gate",
+      keywords: "home landing demo guided tour start",
+      badge: "/launch",
+      href: "/launch"
+    },
+    {
+      group: "Live App",
+      title: "Live Math Proof Sandbox",
+      subtitle: "Run real formal verification checks right in the browser",
+      keywords: "sandbox try math proof z3 verifier live",
+      badge: "#live-sandbox",
+      href: "/launch#live-sandbox"
+    },
+    {
+      group: "Live App",
+      title: "Control Center & Live Ledger",
+      subtitle: "Inspect proof receipts, release gates, and audit trail",
+      keywords: "platform dashboard control center ledger receipts audit",
+      badge: "/platform",
+      href: "/platform"
+    },
+    // Learn & Docs
+    {
+      group: "Learn & Docs",
+      title: "6-Module Signal Desk Course",
+      subtitle: "Zero-background academy on formal verification and proof gates",
+      keywords: "academy course learn modules lessons signal desk",
+      badge: "/academy",
+      href: "/academy"
+    },
+    {
+      group: "Learn & Docs",
+      title: "First-Principles Whitepaper",
+      subtitle: "Deep architectural and mathematical foundations of ProofGate",
+      keywords: "whitepaper paper theory math architecture formal",
+      badge: "/academy/whitepaper",
+      href: "/academy/whitepaper"
+    },
+    {
+      group: "Learn & Docs",
+      title: "Solution Blueprint",
+      subtitle: "Enterprise integration, CI/CD workflow, and deployment blueprint",
+      keywords: "solution blueprint enterprise integration deployment",
+      badge: "/academy/solution",
+      href: "/academy/solution"
+    },
+    // Presentations
+    {
+      group: "Presentations",
+      title: "17-Slide Conference Keynote",
+      subtitle: "Interactive full-screen keynote presentation deck",
+      keywords: "slides keynote talk conference deck presentation",
+      badge: "/academy/slides",
+      href: "/academy/slides"
+    },
+    {
+      group: "Presentations",
+      title: "13-Slide Investor Pitch Deck",
+      subtitle: "Executive market, moat, and traction deck",
+      keywords: "pitch investor deck fundraising executive",
+      badge: "/academy/pitch",
+      href: "/academy/pitch"
+    },
+    // Downloads & Community
+    {
+      group: "Downloads & Community",
+      title: "Download Keynote PDF",
+      subtitle: "ProofGate_Keynote_17_Slides.pdf (v1.0.0 release)",
+      keywords: "pdf download keynote slides print",
+      badge: "PDF",
+      href: "https://github.com/mehtama1234/proofgate-platform/releases/download/v1.0.0/ProofGate_Keynote_17_Slides.pdf",
+      external: true
+    },
+    {
+      group: "Downloads & Community",
+      title: "Download Investor Pitch PDF",
+      subtitle: "ProofGate_Investor_Pitch_13_Slides.pdf (v1.0.0 release)",
+      keywords: "pdf download pitch investor deck print",
+      badge: "PDF",
+      href: "https://github.com/mehtama1234/proofgate-platform/releases/download/v1.0.0/ProofGate_Investor_Pitch_13_Slides.pdf",
+      external: true
+    },
+    {
+      group: "Downloads & Community",
+      title: "Download Whitepaper PDF",
+      subtitle: "ProofGate_Whitepaper.pdf (v1.0.0 release)",
+      keywords: "pdf download whitepaper paper print",
+      badge: "PDF",
+      href: "https://github.com/mehtama1234/proofgate-platform/releases/download/v1.0.0/ProofGate_Whitepaper.pdf",
+      external: true
+    },
+    {
+      group: "Downloads & Community",
+      title: "Download Solution Blueprint PDF",
+      subtitle: "ProofGate_Solution_Blueprint.pdf (v1.0.0 release)",
+      keywords: "pdf download solution blueprint print",
+      badge: "PDF",
+      href: "https://github.com/mehtama1234/proofgate-platform/releases/download/v1.0.0/ProofGate_Solution_Blueprint.pdf",
+      external: true
+    },
+    {
+      group: "Downloads & Community",
+      title: "GitHub Repository",
+      subtitle: "Source code, releases, and issue tracker on GitHub",
+      keywords: "github repo source code open source community",
+      badge: "GITHUB",
+      href: "https://github.com/mehtama1234/proofgate-platform",
+      external: true
+    },
+    // Quick Actions
+    {
+      group: "Quick Actions",
+      title: "Open 6 Plain Facts Guide",
+      subtitle: "Zero-prior-knowledge primer on code, overflows, proofs, and quorums",
+      keywords: "basics facts guide glossary help new to tech",
+      badge: "ACTION",
+      action: "open-basics"
+    },
+    {
+      group: "Quick Actions",
+      title: "Toggle Warm Dark Mode",
+      subtitle: "Switch between archival cream paper and warm espresso dark mode",
+      keywords: "theme dark light mode night appearance color",
+      badge: "ACTION",
+      action: "toggle-theme"
+    }
+  ];
+
   const style = document.createElement("style");
   style.textContent = `
-    .pg-basics-fab {
+    .pg-fab-dock {
       position: fixed; right: 18px; bottom: 18px; z-index: 9990;
+      display: flex; align-items: center; gap: 7px;
+      max-width: calc(100vw - 24px);
+    }
+    .pg-basics-fab {
+      position: static;
       background: #2b2622; color: #fbf7f0; border: 1.5px solid #9a4a22;
       border-radius: 999px; padding: 9px 15px; cursor: pointer;
       font-family: 'IBM Plex Sans Condensed', 'Segoe UI', sans-serif;
       font-size: 13px; letter-spacing: 0.05em; text-transform: uppercase;
       box-shadow: 0 6px 20px rgba(43, 38, 34, 0.22);
-      display: flex; align-items: center; gap: 7px;
+      display: inline-flex; align-items: center; gap: 7px;
+      white-space: nowrap; transition: background 160ms ease, transform 160ms ease;
     }
     .pg-basics-fab:hover { background: #9a4a22; }
+    .pg-cmdk-fab {
+      background: #fbf7f0; color: #2b2622; border: 1.5px solid rgba(43, 38, 34, 0.34);
+      border-radius: 999px; padding: 9px 12px; cursor: pointer;
+      font-family: 'IBM Plex Mono', Consolas, monospace;
+      font-size: 12px; font-weight: 600; letter-spacing: 0.04em;
+      box-shadow: 0 6px 20px rgba(43, 38, 34, 0.16);
+      display: inline-flex; align-items: center; justify-content: center; gap: 4px;
+      white-space: nowrap; flex-shrink: 0;
+      transition: background 160ms ease, border-color 160ms ease, color 160ms ease;
+    }
+    .pg-cmdk-fab:hover {
+      background: #ece4d5; border-color: #9a4a22; color: #9a4a22;
+    }
+    [data-theme="dark"] .pg-cmdk-fab,
+    body.dark .pg-cmdk-fab,
+    html.dark .pg-cmdk-fab {
+      background: #26211d; color: #f3ede2; border-color: rgba(243, 237, 226, 0.28);
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.36);
+    }
+    [data-theme="dark"] .pg-cmdk-fab:hover,
+    body.dark .pg-cmdk-fab:hover,
+    html.dark .pg-cmdk-fab:hover {
+      background: #322b25; border-color: #d47949; color: #d47949;
+    }
+    @media (max-width: 640px) {
+      .pg-fab-dock {
+        right: 12px; bottom: 12px; gap: 6px;
+        max-width: calc(100vw - 24px);
+      }
+      .pg-basics-fab {
+        padding: 8px 11px !important;
+        font-size: 11.5px !important;
+        letter-spacing: 0.03em;
+      }
+      .pg-cmdk-fab {
+        padding: 8px 10px !important;
+        font-size: 11px !important;
+      }
+    }
     .pg-basics-overlay {
       position: fixed; inset: 0; z-index: 9995;
       background: rgba(28, 24, 21, 0.56);
@@ -60,14 +238,18 @@
       font-family: 'Source Serif 4', Georgia, serif;
       box-shadow: 0 18px 48px rgba(28, 24, 21, 0.35);
     }
-    [data-theme="dark"] .pg-basics-panel {
+    [data-theme="dark"] .pg-basics-panel,
+    body.dark .pg-basics-panel,
+    html.dark .pg-basics-panel {
       background: #26211d; color: #f3ede2; border-color: #c96d3b;
     }
     .pg-basics-head {
       display: flex; justify-content: space-between; align-items: baseline; gap: 12px;
       border-bottom: 1px solid rgba(43, 38, 34, 0.22); padding-bottom: 12px; margin-bottom: 16px;
     }
-    [data-theme="dark"] .pg-basics-head { border-bottom-color: rgba(243, 237, 226, 0.2); }
+    [data-theme="dark"] .pg-basics-head,
+    body.dark .pg-basics-head,
+    html.dark .pg-basics-head { border-bottom-color: rgba(243, 237, 226, 0.2); }
     .pg-basics-title {
       font-family: 'Fraunces', Georgia, serif; font-size: 22px; font-weight: 600; margin: 0;
     }
@@ -76,7 +258,9 @@
       padding: 5px 11px; border-radius: 6px; cursor: pointer;
       font-family: 'IBM Plex Mono', Consolas, monospace; font-size: 12px;
     }
-    [data-theme="dark"] .pg-basics-close { background: #322b25; color: #f3ede2; }
+    [data-theme="dark"] .pg-basics-close,
+    body.dark .pg-basics-close,
+    html.dark .pg-basics-close { background: #322b25; color: #f3ede2; }
     .pg-basics-grid {
       display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px;
     }
@@ -85,29 +269,224 @@
       background: #f3ede2; border: 1px solid rgba(43, 38, 34, 0.18);
       border-radius: 8px; padding: 13px 14px;
     }
-    [data-theme="dark"] .pg-basics-card {
+    [data-theme="dark"] .pg-basics-card,
+    body.dark .pg-basics-card,
+    html.dark .pg-basics-card {
       background: #1c1815; border-color: rgba(243, 237, 226, 0.18);
     }
     .pg-basics-num {
       font-family: 'IBM Plex Mono', Consolas, monospace; font-size: 11px;
       color: #9a4a22; font-weight: 600; letter-spacing: 0.08em;
     }
-    [data-theme="dark"] .pg-basics-num { color: #d47444; }
+    [data-theme="dark"] .pg-basics-num,
+    body.dark .pg-basics-num,
+    html.dark .pg-basics-num { color: #d47444; }
     .pg-basics-card h4 {
       font-family: 'Fraunces', Georgia, serif; font-size: 15.5px; margin: 4px 0 6px;
     }
     .pg-basics-card p { margin: 0; font-size: 14px; line-height: 1.5; opacity: 0.92; }
-    @media print { .pg-basics-fab, .pg-basics-overlay { display: none !important; } }
+
+    /* Global Ctrl+K / Cmd+K Archival Command Palette */
+    #pg-cmdk-backdrop {
+      position: fixed; inset: 0; z-index: 9998;
+      background: rgba(28, 24, 21, 0.56);
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
+      display: none; align-items: flex-start; justify-content: center;
+      padding: 10vh 16px 24px;
+      box-sizing: border-box;
+    }
+    #pg-cmdk-backdrop.open { display: flex; }
+    .pg-cmdk-dialog {
+      width: 100%; max-width: 620px; max-height: 76vh;
+      display: flex; flex-direction: column; overflow: hidden;
+      background: #fbf7f0; color: #2b2622;
+      border: 1.5px solid #9a4a22; border-radius: 12px;
+      box-shadow: 0 24px 60px rgba(28, 24, 21, 0.34), 0 2px 8px rgba(28, 24, 21, 0.14);
+      font-family: 'Source Serif 4', Georgia, serif;
+    }
+    [data-theme="dark"] .pg-cmdk-dialog,
+    body.dark .pg-cmdk-dialog,
+    html.dark .pg-cmdk-dialog {
+      background: #26211d; color: #f3ede2; border-color: #c96d3b;
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.58);
+    }
+    .pg-cmdk-search-row {
+      display: flex; align-items: center; gap: 10px;
+      padding: 14px 16px;
+      background: #f3ede2;
+      border-bottom: 1px solid rgba(43, 38, 34, 0.18);
+    }
+    [data-theme="dark"] .pg-cmdk-search-row,
+    body.dark .pg-cmdk-search-row,
+    html.dark .pg-cmdk-search-row {
+      background: #1c1815;
+      border-bottom-color: rgba(243, 237, 226, 0.16);
+    }
+    .pg-cmdk-search-icon {
+      font-family: 'IBM Plex Mono', Consolas, monospace;
+      font-size: 12px; font-weight: 600; color: #9a4a22;
+      letter-spacing: 0.04em; flex-shrink: 0;
+      padding: 3px 7px; border-radius: 5px;
+      border: 1px solid rgba(154, 74, 34, 0.35);
+      background: #fbf7f0;
+    }
+    [data-theme="dark"] .pg-cmdk-search-icon,
+    body.dark .pg-cmdk-search-icon,
+    html.dark .pg-cmdk-search-icon {
+      color: #d47949; background: #26211d; border-color: rgba(212, 121, 73, 0.4);
+    }
+    .pg-cmdk-input {
+      flex: 1; min-width: 0; border: 0; outline: none !important;
+      background: transparent; color: inherit;
+      font-family: 'Source Serif 4', Georgia, serif;
+      font-size: 16px; line-height: 1.4;
+    }
+    .pg-cmdk-input::placeholder { color: #5a5047; opacity: 0.78; }
+    [data-theme="dark"] .pg-cmdk-input::placeholder,
+    body.dark .pg-cmdk-input::placeholder,
+    html.dark .pg-cmdk-input::placeholder { color: #c2b6a8; opacity: 0.72; }
+    .pg-cmdk-esc {
+      background: #ece4d5; color: #5a5047;
+      border: 1px solid rgba(43, 38, 34, 0.22);
+      border-radius: 5px; padding: 3px 8px; cursor: pointer;
+      font-family: 'IBM Plex Mono', Consolas, monospace; font-size: 11px;
+      flex-shrink: 0;
+    }
+    [data-theme="dark"] .pg-cmdk-esc,
+    body.dark .pg-cmdk-esc,
+    html.dark .pg-cmdk-esc {
+      background: #322b25; color: #c2b6a8; border-color: rgba(243, 237, 226, 0.2);
+    }
+    .pg-cmdk-list {
+      overflow-y: auto; padding: 8px 10px 10px; flex: 1;
+    }
+    .pg-cmdk-group-label {
+      font-family: 'IBM Plex Mono', Consolas, monospace;
+      font-size: 10.5px; font-weight: 600; letter-spacing: 0.1em;
+      text-transform: uppercase; color: #9a4a22;
+      padding: 10px 10px 5px;
+    }
+    [data-theme="dark"] .pg-cmdk-group-label,
+    body.dark .pg-cmdk-group-label,
+    html.dark .pg-cmdk-group-label { color: #d47949; }
+    .pg-cmdk-item {
+      width: 100%; text-align: left; border: 0;
+      border-left: 2.5px solid transparent;
+      border-radius: 7px; padding: 9px 11px;
+      background: transparent; color: inherit; cursor: pointer;
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      transition: background 110ms ease, border-color 110ms ease;
+      box-sizing: border-box;
+    }
+    .pg-cmdk-item.active,
+    .pg-cmdk-item:hover {
+      background: #ece4d5;
+      border-left-color: #9a4a22;
+    }
+    [data-theme="dark"] .pg-cmdk-item.active,
+    [data-theme="dark"] .pg-cmdk-item:hover,
+    body.dark .pg-cmdk-item.active,
+    body.dark .pg-cmdk-item:hover,
+    html.dark .pg-cmdk-item.active,
+    html.dark .pg-cmdk-item:hover {
+      background: #322b25;
+      border-left-color: #d47949;
+    }
+    .pg-cmdk-item-main {
+      min-width: 0; display: flex; flex-direction: column; gap: 2px;
+    }
+    .pg-cmdk-item-title {
+      font-family: 'Fraunces', Georgia, serif;
+      font-size: 15px; font-weight: 600; line-height: 1.25;
+      display: flex; align-items: center; gap: 7px;
+    }
+    .pg-cmdk-here {
+      font-family: 'IBM Plex Mono', Consolas, monospace;
+      font-size: 9.5px; font-weight: 600; letter-spacing: 0.08em;
+      text-transform: uppercase; color: #fbf7f0; background: #9a4a22;
+      padding: 1px 6px; border-radius: 999px;
+    }
+    [data-theme="dark"] .pg-cmdk-here,
+    body.dark .pg-cmdk-here,
+    html.dark .pg-cmdk-here { background: #c96d3b; color: #1c1815; }
+    .pg-cmdk-item-sub {
+      font-size: 12.5px; line-height: 1.35; color: #5a5047;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+    [data-theme="dark"] .pg-cmdk-item-sub,
+    body.dark .pg-cmdk-item-sub,
+    html.dark .pg-cmdk-item-sub { color: #c2b6a8; }
+    .pg-cmdk-badge {
+      font-family: 'IBM Plex Mono', Consolas, monospace;
+      font-size: 11px; color: #5a5047;
+      background: #f3ede2; border: 1px solid rgba(43, 38, 34, 0.16);
+      border-radius: 5px; padding: 2px 7px; flex-shrink: 0;
+    }
+    [data-theme="dark"] .pg-cmdk-badge,
+    body.dark .pg-cmdk-badge,
+    html.dark .pg-cmdk-badge {
+      background: #1c1815; color: #c2b6a8; border-color: rgba(243, 237, 226, 0.18);
+    }
+    .pg-cmdk-empty {
+      padding: 28px 16px; text-align: center;
+      color: #5a5047; font-size: 14px; font-style: italic;
+    }
+    [data-theme="dark"] .pg-cmdk-empty,
+    body.dark .pg-cmdk-empty,
+    html.dark .pg-cmdk-empty { color: #c2b6a8; }
+    .pg-cmdk-foot {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      padding: 9px 16px;
+      background: #f3ede2;
+      border-top: 1px solid rgba(43, 38, 34, 0.16);
+      font-family: 'IBM Plex Mono', Consolas, monospace;
+      font-size: 11px; color: #5a5047;
+    }
+    [data-theme="dark"] .pg-cmdk-foot,
+    body.dark .pg-cmdk-foot,
+    html.dark .pg-cmdk-foot {
+      background: #1c1815; color: #c2b6a8;
+      border-top-color: rgba(243, 237, 226, 0.15);
+    }
+    .pg-cmdk-foot-keys { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+    @media (max-width: 640px) {
+      #pg-cmdk-backdrop { padding: 5vh 10px 16px; }
+      .pg-cmdk-dialog { max-height: 84vh; }
+      .pg-cmdk-item-sub { white-space: normal; }
+      .pg-cmdk-foot-brand { display: none; }
+    }
+    @media print {
+      .pg-fab-dock, .pg-basics-fab, .pg-cmdk-fab, .pg-basics-overlay, #pg-cmdk-backdrop {
+        display: none !important;
+      }
+    }
   `;
   document.head.appendChild(style);
 
+  const dock = document.createElement("div");
+  dock.className = "pg-fab-dock";
+
   const fab = document.createElement("button");
   fab.type = "button";
+  fab.id = "pg-basics-fab";
   fab.className = "pg-basics-fab";
   fab.setAttribute("aria-label", "Open 6 Plain Facts zero-background guide");
-  fab.innerHTML = `<span style="display:inline-block;width:7px;height:7px;border-radius:50%;background:#d47444;"></span><span>New to Tech? 6 Plain Facts</span>`;
+  fab.innerHTML = `<span style="display:inline-block;width:7px;height:7px;border-radius:50%;background:#d47444;flex-shrink:0;"></span><span>New to Tech? 6 Plain Facts</span>`;
+
+  const cmdkFab = document.createElement("button");
+  cmdkFab.type = "button";
+  cmdkFab.id = "pg-cmdk-fab";
+  cmdkFab.className = "pg-cmdk-fab";
+  cmdkFab.setAttribute("aria-label", "Open Command Palette (Ctrl+K or Cmd+K)");
+  cmdkFab.title = "Quick Jump & Actions (Ctrl+K / ⌘K)";
+  cmdkFab.textContent = "⌘K";
+
+  dock.appendChild(fab);
+  dock.appendChild(cmdkFab);
 
   const overlay = document.createElement("div");
+  overlay.id = "pg-basics-backdrop";
   overlay.className = "pg-basics-overlay";
   overlay.setAttribute("role", "dialog");
   overlay.setAttribute("aria-modal", "true");
@@ -132,14 +511,245 @@
     </div>
   `;
 
-  document.body.appendChild(fab);
-  document.body.appendChild(overlay);
+  const cmdkBackdrop = document.createElement("div");
+  cmdkBackdrop.id = "pg-cmdk-backdrop";
+  cmdkBackdrop.setAttribute("role", "dialog");
+  cmdkBackdrop.setAttribute("aria-modal", "true");
+  cmdkBackdrop.setAttribute("aria-label", "ProofGate Command Palette");
+  cmdkBackdrop.innerHTML = `
+    <div class="pg-cmdk-dialog">
+      <div class="pg-cmdk-search-row">
+        <span class="pg-cmdk-search-icon" aria-hidden="true">⌘K</span>
+        <input type="text" class="pg-cmdk-input" id="pg-cmdk-input" autocomplete="off" spellcheck="false" placeholder="Jump to any page, PDF, or action... (Esc to close)" aria-label="Search pages, PDFs, and actions" />
+        <button type="button" class="pg-cmdk-esc" id="pg-cmdk-close">Esc</button>
+      </div>
+      <div class="pg-cmdk-list" id="pg-cmdk-list" role="listbox"></div>
+      <div class="pg-cmdk-foot">
+        <div class="pg-cmdk-foot-keys">
+          <span>↑↓ Navigate</span>
+          <span>↵ Open</span>
+          <span>Esc Close</span>
+        </div>
+        <span class="pg-cmdk-foot-brand">PROOFGATE INDEX</span>
+      </div>
+    </div>
+  `;
 
+  document.body.appendChild(dock);
+  document.body.appendChild(overlay);
+  document.body.appendChild(cmdkBackdrop);
+
+  function openBasicsModal() { overlay.classList.add("open"); }
   function closeModal() { overlay.classList.remove("open"); }
-  fab.addEventListener("click", () => overlay.classList.add("open"));
+  fab.addEventListener("click", openBasicsModal);
   overlay.addEventListener("click", (e) => { if (e.target === overlay) closeModal(); });
   overlay.querySelector("#pgBasicsClose").addEventListener("click", closeModal);
-  window.addEventListener("keydown", (e) => { if (e.key === "Escape") closeModal(); });
+
+  // Command Palette state & helpers
+  const cmdkInput = cmdkBackdrop.querySelector("#pg-cmdk-input");
+  const cmdkList = cmdkBackdrop.querySelector("#pg-cmdk-list");
+  const cmdkCloseBtn = cmdkBackdrop.querySelector("#pg-cmdk-close");
+  let filteredItems = CMDK_ITEMS.slice();
+  let activeIndex = 0;
+  let lastFocusedEl = null;
+
+  function escapeHtml(str) {
+    return String(str)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
+  function isCurrentRoute(href) {
+    if (!href || href.startsWith("http") || href.includes("#")) return false;
+    const norm = (p) => (p || "/").replace(/\/+$/, "") || "/";
+    return norm(window.location.pathname) === norm(href);
+  }
+
+  function toggleWarmDarkMode() {
+    const existingBtn = document.querySelector(
+      "#themeToggle, #themeBtn, #theme-toggle, [data-theme-toggle], button[aria-label*='theme' i], button[title*='theme' i], button[onclick*='toggleTheme' i]"
+    );
+    if (existingBtn && existingBtn !== cmdkFab && existingBtn !== fab) {
+      existingBtn.click();
+      return;
+    }
+    const root = document.documentElement;
+    const isDark = root.getAttribute("data-theme") === "dark";
+    if (isDark) {
+      root.removeAttribute("data-theme");
+      try { localStorage.setItem("pg-theme", "light"); } catch (_) {}
+    } else {
+      root.setAttribute("data-theme", "dark");
+      try { localStorage.setItem("pg-theme", "dark"); } catch (_) {}
+    }
+  }
+
+  function runCmdkItem(item) {
+    if (!item) return;
+    closeCmdk();
+    if (item.action === "open-basics") {
+      openBasicsModal();
+      return;
+    }
+    if (item.action === "toggle-theme") {
+      toggleWarmDarkMode();
+      return;
+    }
+    if (item.external) {
+      window.open(item.href, "_blank", "noopener,noreferrer");
+      return;
+    }
+    if (item.href) {
+      window.location.href = item.href;
+    }
+  }
+
+  function renderCmdkList() {
+    if (!filteredItems.length) {
+      cmdkList.innerHTML = `<div class="pg-cmdk-empty">No matching pages, PDFs, or actions.</div>`;
+      return;
+    }
+    if (activeIndex < 0) activeIndex = 0;
+    if (activeIndex >= filteredItems.length) activeIndex = filteredItems.length - 1;
+
+    const groups = [];
+    const groupMap = new Map();
+    filteredItems.forEach((item, idx) => {
+      if (!groupMap.has(item.group)) {
+        const arr = [];
+        groupMap.set(item.group, arr);
+        groups.push({ name: item.group, entries: arr });
+      }
+      groupMap.get(item.group).push({ item, idx });
+    });
+
+    cmdkList.innerHTML = groups.map((g) => `
+      <div class="pg-cmdk-group-label">${escapeHtml(g.name)}</div>
+      ${g.entries.map(({ item, idx }) => {
+        const here = isCurrentRoute(item.href) ? `<span class="pg-cmdk-here">HERE</span>` : "";
+        return `
+          <button type="button" class="pg-cmdk-item${idx === activeIndex ? " active" : ""}" role="option" aria-selected="${idx === activeIndex ? "true" : "false"}" data-idx="${idx}">
+            <span class="pg-cmdk-item-main">
+              <span class="pg-cmdk-item-title">${escapeHtml(item.title)}${here}</span>
+              <span class="pg-cmdk-item-sub">${escapeHtml(item.subtitle)}</span>
+            </span>
+            <span class="pg-cmdk-badge">${escapeHtml(item.badge)}</span>
+          </button>
+        `;
+      }).join("")}
+    `).join("");
+
+    const activeEl = cmdkList.querySelector(".pg-cmdk-item.active");
+    if (activeEl) activeEl.scrollIntoView({ block: "nearest" });
+  }
+
+  function filterCmdk(query) {
+    const q = (query || "").trim().toLowerCase();
+    if (!q) {
+      filteredItems = CMDK_ITEMS.slice();
+    } else {
+      const terms = q.split(/\s+/);
+      filteredItems = CMDK_ITEMS.filter((item) => {
+        const hay = `${item.group} ${item.title} ${item.subtitle} ${item.keywords || ""} ${item.badge}`.toLowerCase();
+        return terms.every((t) => hay.includes(t));
+      });
+    }
+    activeIndex = 0;
+    renderCmdkList();
+  }
+
+  function openCmdk() {
+    closeModal();
+    lastFocusedEl = document.activeElement;
+    cmdkBackdrop.classList.add("open");
+    cmdkInput.value = "";
+    filterCmdk("");
+    requestAnimationFrame(() => cmdkInput.focus());
+  }
+
+  function closeCmdk() {
+    if (!cmdkBackdrop.classList.contains("open")) return;
+    cmdkBackdrop.classList.remove("open");
+    if (lastFocusedEl && typeof lastFocusedEl.focus === "function") {
+      try { lastFocusedEl.focus(); } catch (_) {}
+    }
+    lastFocusedEl = null;
+  }
+
+  cmdkFab.addEventListener("click", openCmdk);
+  cmdkCloseBtn.addEventListener("click", closeCmdk);
+  cmdkBackdrop.addEventListener("click", (e) => {
+    if (e.target === cmdkBackdrop) closeCmdk();
+  });
+
+  cmdkInput.addEventListener("input", (e) => filterCmdk(e.target.value));
+  cmdkInput.addEventListener("keydown", (e) => {
+    if (e.key === "ArrowDown") {
+      e.preventDefault();
+      if (filteredItems.length) {
+        activeIndex = (activeIndex + 1) % filteredItems.length;
+        renderCmdkList();
+      }
+    } else if (e.key === "ArrowUp") {
+      e.preventDefault();
+      if (filteredItems.length) {
+        activeIndex = (activeIndex - 1 + filteredItems.length) % filteredItems.length;
+        renderCmdkList();
+      }
+    } else if (e.key === "Enter") {
+      e.preventDefault();
+      if (filteredItems[activeIndex]) {
+        runCmdkItem(filteredItems[activeIndex]);
+      }
+    } else if (e.key === "Escape") {
+      e.preventDefault();
+      closeCmdk();
+    }
+  });
+
+  cmdkList.addEventListener("click", (e) => {
+    const btn = e.target.closest(".pg-cmdk-item");
+    if (!btn) return;
+    const idx = Number(btn.getAttribute("data-idx"));
+    if (!Number.isNaN(idx) && filteredItems[idx]) {
+      runCmdkItem(filteredItems[idx]);
+    }
+  });
+
+  cmdkList.addEventListener("mousemove", (e) => {
+    const btn = e.target.closest(".pg-cmdk-item");
+    if (!btn) return;
+    const idx = Number(btn.getAttribute("data-idx"));
+    if (!Number.isNaN(idx) && idx !== activeIndex) {
+      activeIndex = idx;
+      cmdkList.querySelectorAll(".pg-cmdk-item").forEach((el) => {
+        const isAct = Number(el.getAttribute("data-idx")) === activeIndex;
+        el.classList.toggle("active", isAct);
+        el.setAttribute("aria-selected", isAct ? "true" : "false");
+      });
+    }
+  });
+
+  window.addEventListener("keydown", (e) => {
+    if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
+      e.preventDefault();
+      if (cmdkBackdrop.classList.contains("open")) {
+        closeCmdk();
+      } else {
+        openCmdk();
+      }
+      return;
+    }
+    if (e.key === "Escape") {
+      if (cmdkBackdrop.classList.contains("open")) {
+        closeCmdk();
+      } else {
+        closeModal();
+      }
+    }
+  });
 
   // Inject shared museum-grade archival polish stylesheet if not already linked
   if (!document.querySelector('link[href*="archival_polish.css"]')) {

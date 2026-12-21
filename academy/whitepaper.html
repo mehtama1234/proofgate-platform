@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Proof Over Hope — Why AI-Written Software Needs Mathematical Proof (Late 2026)</title>
+  <title>ProofGate Whitepaper — Proof Over Hope: Why AI-Written Software Needs Mathematical Proof | by Rattle Lab</title>
   <meta name="description" content="A zero-background, first-principles guide to computers, testing limits, algebraic proof, rule sheets, translators and Anthropic's Rattle, timing leaks, multi-computer failures, and the late-2026 software proof market." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -128,12 +128,38 @@
       letter-spacing: -0.02em;
     }
 
-    .brand-text {
+    .brand-stack {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.15;
+    }
+
+    .brand-title {
+      font-family: var(--font-display);
+      font-size: 1.02rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      color: var(--ink);
+    }
+
+    .brand-byline {
       font-family: var(--font-mono);
-      font-size: 0.78rem;
-      font-weight: 600;
-      letter-spacing: 0.08em;
+      font-size: 0.65rem;
+      font-weight: 500;
+      letter-spacing: 0.06em;
       text-transform: uppercase;
+      color: var(--muted);
+      margin-left: 0.35rem;
+    }
+
+    .brand-sub {
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      font-weight: 500;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-top: 0.1rem;
     }
 
     .nav-links {
@@ -188,6 +214,306 @@
     .btn-ghost:hover {
       border-color: var(--accent);
       color: var(--accent);
+    }
+
+    .btn-pdf {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.38rem;
+      text-decoration: none;
+      border: 1px solid var(--accent);
+      background: var(--accent);
+      color: #fbf7f0;
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      font-weight: 600;
+      padding: 0.42rem 0.78rem;
+      border-radius: 6px;
+      transition: background-color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .btn-pdf:hover {
+      background: var(--accent-hover);
+      border-color: var(--accent-hover);
+      color: #fbf7f0;
+    }
+
+    /* Interactive 64-Switch Overflow Explorer */
+    .overflow-explorer {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-top: 3px solid var(--accent);
+      border-radius: 14px;
+      padding: 1.35rem 1.45rem 1.45rem;
+      margin: 1.65rem 0 2rem;
+      box-shadow: var(--shadow);
+    }
+
+    .overflow-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+      margin-bottom: 0.85rem;
+      padding-bottom: 0.6rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .overflow-title {
+      font-family: var(--font-display);
+      font-size: 1.14rem;
+      font-weight: 600;
+      margin: 0;
+      color: var(--ink);
+    }
+
+    .overflow-badge {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 0.22rem 0.6rem;
+      border-radius: 999px;
+    }
+
+    .overflow-base-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.65rem;
+      background: var(--sand);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.7rem 0.95rem;
+      margin-bottom: 1rem;
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .overflow-base-row strong {
+      color: var(--ink);
+      font-weight: 600;
+    }
+
+    .overflow-controls {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+      margin-bottom: 1.1rem;
+    }
+
+    .overflow-slider-wrap {
+      flex: 1 1 240px;
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+    }
+
+    .overflow-slider-label {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      color: var(--ink);
+      font-weight: 600;
+    }
+
+    .overflow-slider-label span {
+      color: var(--accent);
+    }
+
+    .overflow-slider {
+      width: 100%;
+      accent-color: var(--accent);
+      cursor: pointer;
+    }
+
+    .overflow-btn-group {
+      display: flex;
+      gap: 0.45rem;
+      flex-wrap: wrap;
+    }
+
+    .overflow-action-btn {
+      appearance: none;
+      border: 1px solid var(--accent);
+      background: var(--accent);
+      color: #fbf7f0;
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 0.5rem 0.85rem;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: background-color 0.18s ease;
+    }
+
+    .overflow-action-btn:hover {
+      background: var(--accent-hover);
+    }
+
+    .overflow-action-btn.secondary {
+      background: var(--sand);
+      border-color: var(--border);
+      color: var(--ink);
+    }
+
+    .overflow-action-btn.secondary:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .overflow-compare {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.9rem;
+    }
+
+    .overflow-box {
+      background: var(--sand);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 0.95rem 1.05rem;
+      transition: border-color 0.2s ease, background-color 0.2s ease;
+    }
+
+    .overflow-box.is-overflow {
+      border: 3px double var(--accent);
+      background: var(--accent-soft);
+    }
+
+    .overflow-box-kicker {
+      font-family: var(--font-mono);
+      font-size: 0.69rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 0.35rem;
+      display: block;
+    }
+
+    .overflow-box.is-overflow .overflow-box-kicker {
+      color: var(--accent);
+    }
+
+    .overflow-val {
+      font-family: var(--font-mono);
+      font-size: 1.12rem;
+      font-weight: 600;
+      color: var(--ink);
+      word-break: break-all;
+      line-height: 1.3;
+    }
+
+    .overflow-box.is-overflow .overflow-val {
+      color: var(--accent);
+      font-size: 1.32rem;
+    }
+
+    .overflow-status {
+      margin-top: 0.95rem;
+      padding: 0.72rem 0.95rem;
+      border-radius: 8px;
+      background: var(--sand);
+      border-left: 3px solid var(--border);
+      font-size: 0.88rem;
+      line-height: 1.5;
+      color: var(--muted);
+    }
+
+    .overflow-status.is-overflow {
+      background: var(--accent-soft);
+      border-left: 4px double var(--accent);
+      color: var(--ink);
+      font-weight: 500;
+    }
+
+    /* Floating Right-Edge Desktop Quick-Jump Navigator */
+    .floating-nav {
+      position: fixed;
+      right: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 800;
+      width: 148px;
+      background: rgba(251, 247, 240, 0.92);
+      backdrop-filter: blur(8px);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 0.7rem 0.65rem;
+      box-shadow: var(--shadow);
+    }
+
+    [data-theme="dark"] .floating-nav {
+      background: rgba(38, 33, 29, 0.92);
+    }
+
+    .floating-nav-title {
+      font-family: var(--font-mono);
+      font-size: 0.62rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin: 0 0 0.45rem;
+      padding: 0 0.35rem;
+    }
+
+    .floating-nav-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 0.15rem;
+    }
+
+    .floating-nav-list a {
+      display: block;
+      text-decoration: none;
+      font-family: var(--font-mono);
+      font-size: 0.67rem;
+      line-height: 1.3;
+      color: var(--muted);
+      padding: 0.25rem 0.4rem;
+      border-radius: 5px;
+      border-left: 2px solid transparent;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      transition: color 0.16s ease, background-color 0.16s ease, border-color 0.16s ease;
+    }
+
+    .floating-nav-list a:hover {
+      color: var(--ink);
+      background: var(--sand);
+    }
+
+    .floating-nav-list a.is-active {
+      color: #9a4a22;
+      border-left-color: #9a4a22;
+      background: var(--accent-soft);
+      font-weight: 600;
+    }
+
+    [data-theme="dark"] .floating-nav-list a.is-active {
+      color: var(--accent);
+      border-left-color: var(--accent);
+    }
+
+    @media (max-width: 1239px) {
+      .floating-nav {
+        display: none;
+      }
     }
 
     /* Layout shell */
@@ -819,7 +1145,8 @@
     }
 
     @media (max-width: 640px) {
-      .playbook-grid {
+      .playbook-grid,
+      .overflow-compare {
         grid-template-columns: 1fr;
       }
 
@@ -861,6 +1188,7 @@
       .progress-track,
       .topbar,
       .toc-sidebar,
+      .floating-nav,
       .nav-actions {
         display: none !important;
       }
@@ -881,6 +1209,7 @@
       .svg-card,
       .mechanism-box,
       .part-vocab-box,
+      .overflow-explorer,
       .table-wrap,
       .playbook-card {
         box-shadow: none !important;
@@ -913,20 +1242,45 @@
     <div class="topbar-inner">
       <a class="brand" href="#top">
         <span class="brand-mark">P</span>
-        <span class="brand-text">Proof Over Hope · Whitepaper</span>
+        <span class="brand-stack">
+          <span class="brand-title">ProofGate <span class="brand-byline">by Rattle Lab</span></span>
+          <span class="brand-sub">Whitepaper · Proof Over Hope</span>
+        </span>
       </a>
       <nav class="nav-links" aria-label="Primary">
         <a href="/academy">Course</a>
+        <a href="/academy/solution">Solution</a>
         <a href="/academy/slides">Conference Deck</a>
         <a href="/platform">Live Control Plane</a>
         <a href="#top" class="active-pill">Whitepaper</a>
       </nav>
       <div class="nav-actions">
+        <a class="btn-pdf" href="https://github.com/mehtama1234/proofgate-platform/releases/download/v1.0.0/ProofGate_Whitepaper.pdf" target="_blank" rel="noopener" download>
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          Download PDF
+        </a>
         <button type="button" class="btn-ghost" id="themeToggle" aria-label="Toggle warm dark mode">Espresso Mode</button>
-        <button type="button" class="btn-ghost" onclick="window.print()">Print / PDF</button>
+        <button type="button" class="btn-ghost" onclick="window.print()">Print</button>
       </div>
     </div>
   </header>
+
+  <nav class="floating-nav" id="floatingNav" aria-label="Quick section navigator">
+    <p class="floating-nav-title">Sections</p>
+    <ul class="floating-nav-list">
+      <li><a href="#executive-summary">Summary</a></li>
+      <li><a href="#section-0">0. Six Basics</a></li>
+      <li><a href="#part-1">1. Tests Fail</a></li>
+      <li><a href="#part-2">2. Algebra Proof</a></li>
+      <li><a href="#part-3">3. Rule Sheet</a></li>
+      <li><a href="#part-4">4. Rattle &amp; Chips</a></li>
+      <li><a href="#part-5">5. Timing Leaks</a></li>
+      <li><a href="#part-6">6. 5-Node Split</a></li>
+      <li><a href="#part-7">7. $800M+ Market</a></li>
+      <li><a href="#playbook">4-Layer Plan</a></li>
+      <li><a href="#reference">Reference</a></li>
+    </ul>
+  </nav>
 
   <div class="page-shell" id="top">
     <aside class="toc-sidebar" aria-label="Table of contents">
@@ -1082,6 +1436,44 @@
         <p>
           <strong>Why human review cannot fix it:</strong> A skilled engineer can carefully trace logic through a few hundred lines of code per day. When AI produces ten thousand lines of neat, well-formatted code per day, reviewers stop checking every <code>if</code> decision and begin approving proposed code changes because the text looks tidy and the sample tests pass.
         </p>
+
+        <!-- INTERACTIVE 64-SWITCH OVERFLOW EXPLORER -->
+        <div class="overflow-explorer" id="overflowExplorer" aria-label="Interactive 64-Switch Overflow Explorer">
+          <div class="overflow-head">
+            <h3 class="overflow-title">Interactive Lab · 64-Switch Overflow Explorer</h3>
+            <span class="overflow-badge">Live 64-Switch Calculator</span>
+          </div>
+          <div class="overflow-base-row">
+            <span>Starting 64-Switch Value: <strong>18,446,744,073,709,551,610</strong></span>
+            <span>64-Switch Ceiling: <strong>18,446,744,073,709,551,615</strong></span>
+          </div>
+          <div class="overflow-controls">
+            <div class="overflow-slider-wrap">
+              <label class="overflow-slider-label" for="overflowAddSlider">
+                Add Amount (0 to 20)
+                <span id="overflowAddDisplay">+0</span>
+              </label>
+              <input type="range" class="overflow-slider" id="overflowAddSlider" min="0" max="20" step="1" value="0" />
+            </div>
+            <div class="overflow-btn-group">
+              <button type="button" class="overflow-action-btn" id="testOverflowBtn">Test Overflow (+10)</button>
+              <button type="button" class="overflow-action-btn secondary" id="resetOverflowBtn">Reset (+0)</button>
+            </div>
+          </div>
+          <div class="overflow-compare">
+            <div class="overflow-box">
+              <span class="overflow-box-kicker">True Math Sum</span>
+              <div class="overflow-val" id="trueSumVal">18,446,744,073,709,551,610</div>
+            </div>
+            <div class="overflow-box" id="switchResultBox">
+              <span class="overflow-box-kicker">64-Switch Computer Result</span>
+              <div class="overflow-val" id="switchSumVal">18,446,744,073,709,551,610</div>
+            </div>
+          </div>
+          <div class="overflow-status" id="overflowStatus">
+            Within 64-switch capacity: both numbers match. Move the slider past +5 or click <strong>Test Overflow (+10)</strong> to cross the 64-switch ceiling.
+          </div>
+        </div>
 
         <div class="five-whys">
           <div class="five-whys-header">
@@ -2107,9 +2499,10 @@
       window.addEventListener('scroll', updateProgress, { passive: true });
       updateProgress();
 
-      // Active TOC highlighting
+      // Active TOC & Floating Navigator highlighting
       const sections = document.querySelectorAll('section.pillar-section');
       const tocLinks = document.querySelectorAll('#tocList a');
+      const floatingLinks = document.querySelectorAll('#floatingNav a');
 
       if ('IntersectionObserver' in window) {
         const observer = new IntersectionObserver(function (entries) {
@@ -2119,6 +2512,9 @@
               tocLinks.forEach(function (link) {
                 link.classList.toggle('is-active', link.getAttribute('href') === '#' + id);
               });
+              floatingLinks.forEach(function (link) {
+                link.classList.toggle('is-active', link.getAttribute('href') === '#' + id);
+              });
             }
           });
         }, { rootMargin: '-18% 0px -70% 0px', threshold: 0 });
@@ -2126,6 +2522,58 @@
         sections.forEach(function (sec) {
           observer.observe(sec);
         });
+      }
+
+      // Interactive 64-Switch Overflow Explorer (BigInt)
+      const baseVal = 18446744073709551610n;
+      const mask64 = (1n << 64n) - 1n;
+      const addSlider = document.getElementById('overflowAddSlider');
+      const addDisplay = document.getElementById('overflowAddDisplay');
+      const trueSumEl = document.getElementById('trueSumVal');
+      const switchSumEl = document.getElementById('switchSumVal');
+      const switchBox = document.getElementById('switchResultBox');
+      const statusEl = document.getElementById('overflowStatus');
+      const testBtn = document.getElementById('testOverflowBtn');
+      const resetBtn = document.getElementById('resetOverflowBtn');
+
+      function formatBigInt(n) {
+        return n.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+      }
+
+      function updateOverflowExplorer(addInt) {
+        const add = BigInt(addInt);
+        const trueSum = baseVal + add;
+        const computerSum = trueSum & mask64;
+        const wrapped = trueSum > mask64;
+
+        addDisplay.textContent = '+' + addInt;
+        trueSumEl.textContent = formatBigInt(trueSum);
+        switchSumEl.textContent = formatBigInt(computerSum);
+
+        switchBox.classList.toggle('is-overflow', wrapped);
+        statusEl.classList.toggle('is-overflow', wrapped);
+
+        if (wrapped) {
+          statusEl.textContent = '64-SWITCH WRAPAROUND: True math equals ' + formatBigInt(trueSum) + ', which exceeds 18,446,744,073,709,551,615. With no 65th switch, the 64-switch register resets to ' + formatBigInt(computerSum) + '.';
+        } else {
+          const roomLeft = mask64 - trueSum;
+          statusEl.textContent = 'Within 64-switch capacity: both numbers match. Remaining room before wraparound: ' + formatBigInt(roomLeft) + '.';
+        }
+      }
+
+      if (addSlider) {
+        addSlider.addEventListener('input', function () {
+          updateOverflowExplorer(parseInt(addSlider.value, 10) || 0);
+        });
+        testBtn.addEventListener('click', function () {
+          addSlider.value = '10';
+          updateOverflowExplorer(10);
+        });
+        resetBtn.addEventListener('click', function () {
+          addSlider.value = '0';
+          updateOverflowExplorer(0);
+        });
+        updateOverflowExplorer(0);
       }
     })();
   </script>
