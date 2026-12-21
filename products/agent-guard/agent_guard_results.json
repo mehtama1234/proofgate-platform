@@ -3,7 +3,7 @@
     "policy_mode": "HARDENED_PRODUCTION",
     "verdict": "SOUND",
     "invariants_proved": "4/4",
-    "duration_ms": 57.94,
+    "duration_ms": 21.42,
     "results": [
       {
         "invariant": "INV_NO_HIGH_VALUE_WITHOUT_MFA",

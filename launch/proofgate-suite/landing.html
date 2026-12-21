@@ -1198,6 +1198,34 @@
     }
 
     @media (max-width: 720px) {
+      .topbar-inner {
+        flex-wrap: wrap;
+        gap: 8px;
+        padding: 8px 0;
+      }
+      .topbar-controls {
+        gap: 6px;
+        flex-wrap: wrap;
+      }
+      .container {
+        padding: 0 16px;
+        max-width: 100vw;
+      }
+      .hero-grid > *,
+      .sandbox-grid > *,
+      .diff-columns > * {
+        min-width: 0;
+        max-width: 100%;
+      }
+      h1 {
+        font-size: 2.05rem;
+        max-width: 100%;
+        overflow-wrap: break-word;
+      }
+      .lead {
+        font-size: 1rem;
+        max-width: 100%;
+      }
       .nav-links {
         display: none;
       }

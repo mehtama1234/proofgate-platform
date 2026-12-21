@@ -167,8 +167,16 @@ tbody tr:hover {
 
 /* 8. Phone 390px safety — zero sideways overflow, >= 44px tap targets */
 @media (max-width: 640px) {
+  html,
   body {
     overflow-x: hidden;
+    max-width: 100vw;
+  }
+  pre,
+  code,
+  .code-block {
+    max-width: 100%;
+    overflow-x: auto;
   }
   button,
   .btn,
@@ -180,6 +188,13 @@ tbody tr:hover {
     display: block;
     overflow-x: auto;
     -webkit-overflow-scrolling: touch;
+  }
+  #pg-basics-fab {
+    right: 12px !important;
+    bottom: 12px !important;
+    padding: 8px 12px !important;
+    font-size: 0.7rem !important;
+    max-width: calc(100vw - 24px) !important;
   }
 }
 

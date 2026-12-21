@@ -1,7 +1,7 @@
 {
   "z3_consensus_proofs": {
     "all_passed": true,
-    "duration_ms": 41.09,
+    "duration_ms": 45.29,
     "results": [
       {
         "theorem": "THM_QUORUM_INTERSECTION",
@@ -54,6 +54,6 @@
         4
       ]
     },
-    "duration_ms": 177.23
+    "duration_ms": 154.59
   }
 }
