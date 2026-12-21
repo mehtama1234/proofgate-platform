@@ -1,0 +1,124 @@
+#![targets("x86_64-linux")]
+
+ghost {
+    from native.List use get_elem? as item_at
+    from Rattle.verified_ringbuf.crate.specs.Lib use
+        wf, model, push_spec, pop_spec, sum_list
+};
+
+/// A fixed-capacity FIFO ring buffer with machine-checked bounds,
+/// wraparound arithmetic, and logical queue preservation.
+#[derive(Drop)]
+pub struct RingBuf {
+    buf: Vec<u32>,
+    cap: usize,
+    head: usize,
+    len: usize,
+}
+
+impl RingBuf {
+    /// Allocates a new ring buffer with capacity `cap > 0`.
+    #[total]
+    pub fn new(cap: usize) -> RingBuf
+        requires { 0 < cap }
+        ensures { wf result.buf result.cap result.head result.len }
+        ensures { model result.buf result.cap result.head result.len ≡ [] }
+        ensures { result.cap ≡ cap }
+    {
+        let mut buf = Vec::new();
+        let mut i = 0;
+        'init: while i < cap {
+            buf.push(0);
+            i += 1;
+        }
+        RingBuf { buf, cap, head: 0, len: 0 }
+    }
+
+    #[total]
+    pub fn len(&self) -> usize
+        requires { wf self.now.buf self.now.cap self.now.head self.now.len }
+        ensures { result ≡ self.now.len }
+        ensures { result ≤ self.now.cap }
+    {
+        self.len
+    }
+
+    #[total]
+    pub fn capacity(&self) -> usize
+        requires { wf self.now.buf self.now.cap self.now.head self.now.len }
+        ensures { result ≡ self.now.cap }
+        ensures { 0 < result }
+    {
+        self.cap
+    }
+
+    /// Pushes `value` to the back of the FIFO queue if space remains.
+    /// Returns `true` if inserted, `false` if full (leaving state unchanged).
+    #[total]
+    pub fn push(&mut self, value: u32) -> bool
+        requires { wf self.old.buf self.old.cap self.old.head self.old.len }
+        ensures inv { wf self.new.buf self.new.cap self.new.head self.new.len }
+        ensures ok {
+            result ≡ true →
+                (self.old.len < self.old.cap) ×
+                (model self.new.buf self.new.cap self.new.head self.new.len
+                    ≡ push_spec (model self.old.buf self.old.cap self.old.head self.old.len) value)
+        }
+        ensures full {
+            result ≡ false →
+                (self.old.len ≡ self.old.cap) ×
+                (model self.new.buf self.new.cap self.new.head self.new.len
+                    ≡ model self.old.buf self.old.cap self.old.head self.old.len)
+        }
+    {
+        if self.len == self.cap {
+            return false;
+        }
+        // Safe modular tail index without overflow:
+        // Since head < cap and len < cap, if head + len >= cap then head + len - cap < cap.
+        let tail = if self.head < self.cap - self.len {
+            self.head + self.len
+        } else {
+            self.head - (self.cap - self.len)
+        };
+        self.buf[tail] = value;
+        self.len += 1;
+        true
+    }
+
+    /// Removes and returns the oldest element from the front of the queue.
+    #[total]
+    pub fn pop(&mut self) -> Option<u32>
+        requires { wf self.old.buf self.old.cap self.old.head self.old.len }
+        ensures inv { wf self.new.buf self.new.cap self.new.head self.new.len }
+        ensures spec {
+            pop_spec (model self.old.buf self.old.cap self.old.head self.old.len)
+                ≡ (result, model self.new.buf self.new.cap self.new.head self.new.len)
+        }
+    {
+        if self.len == 0 {
+            return None;
+        }
+        let val = self.buf[self.head];
+        self.head = if self.head + 1 == self.cap { 0 } else { self.head + 1 };
+        self.len -= 1;
+        Some(val)
+    }
+
+    /// Peeks at the oldest element without mutating the buffer.
+    #[total]
+    pub fn peek(&self) -> Option<u32>
+        requires { wf self.now.buf self.now.cap self.now.head self.now.len }
+        ensures empty { self.now.len ≡ 0 → result ≡ None }
+        ensures non_empty {
+            0 < self.now.len →
+                item_at (model self.now.buf self.now.cap self.now.head self.now.len) 0 ≡ result
+        }
+    {
+        if self.len == 0 {
+            None
+        } else {
+            Some(self.buf[self.head])
+        }
+    }
+}

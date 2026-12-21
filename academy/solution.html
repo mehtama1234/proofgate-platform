@@ -1,0 +1,1798 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ProofGate Platform &amp; Production Solution Blueprint</title>
+  <meta name="description" content="A zero-background, presentation-ready guide to the ProofGate platform: how all production components work together, measured verification results, and enterprise rollout boundaries." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&family=IBM+Plex+Mono:wght@400;500;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;0,8..60,600;0,8..60,700;1,8..60,400&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f3ede2;
+      --card: #fbf7f0;
+      --sand: #ece4d5;
+      --sand-deep: #dfd3bf;
+      --ink: #2b2622;
+      --muted: #5a5047;
+      --accent: #9a4a22;
+      --accent-hover: #7d3a18;
+      --accent-soft: #f2e2d5;
+      --ochre: #b57a2e;
+      --ochre-soft: #f4ead6;
+      --border: #d9cebb;
+      --code-bg: #ebe2d3;
+      --shadow: 0 12px 32px rgba(43, 38, 34, 0.06);
+      --radius: 12px;
+      --font-display: 'Fraunces', Georgia, serif;
+      --font-body: 'Source Serif 4', Georgia, serif;
+      --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+
+    [data-theme="dark"] {
+      --bg: #1c1815;
+      --card: #26211d;
+      --sand: #2f2924;
+      --sand-deep: #3b332c;
+      --ink: #efe6d8;
+      --muted: #b8a99a;
+      --accent: #d47a49;
+      --accent-hover: #e59365;
+      --accent-soft: #3a271d;
+      --ochre: #d9a052;
+      --ochre-soft: #382e20;
+      --border: #3d342d;
+      --code-bg: #322b25;
+      --shadow: 0 14px 36px rgba(0, 0, 0, 0.34);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 16px;
+    }
+
+    body {
+      margin: 0;
+      background-color: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-body);
+      line-height: 1.74;
+      -webkit-font-smoothing: antialiased;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    /* Reading progress bar */
+    .progress-track {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 3px;
+      background: transparent;
+      z-index: 1000;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--accent);
+      transition: width 0.1s linear;
+    }
+
+    /* Top editorial navigation */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 900;
+      background: rgba(243, 237, 226, 0.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      transition: background-color 0.25s ease, border-color 0.25s ease;
+    }
+
+    [data-theme="dark"] .topbar {
+      background: rgba(28, 24, 21, 0.94);
+    }
+
+    .topbar-inner {
+      max-width: 1260px;
+      margin: 0 auto;
+      padding: 0.72rem 1.4rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.85rem;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.62rem;
+      text-decoration: none;
+      color: var(--ink);
+    }
+
+    .brand-mark {
+      width: 28px;
+      height: 28px;
+      border-radius: 6px;
+      background: var(--accent);
+      color: #fbf7f0;
+      display: grid;
+      place-items: center;
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 1rem;
+      letter-spacing: -0.02em;
+    }
+
+    .brand-text {
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 0.25rem;
+      flex-wrap: wrap;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--muted);
+      font-family: var(--font-mono);
+      font-size: 0.73rem;
+      font-weight: 500;
+      padding: 0.38rem 0.68rem;
+      border-radius: 6px;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .nav-links a:hover {
+      background: var(--sand);
+      color: var(--ink);
+    }
+
+    .nav-links a.active-pill {
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+
+    .btn-ghost {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--ink);
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 500;
+      padding: 0.4rem 0.72rem;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: border-color 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .btn-ghost:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    /* Layout shell */
+    .page-shell {
+      max-width: 1260px;
+      margin: 0 auto;
+      padding: 2.4rem 1.4rem 5rem;
+      display: grid;
+      grid-template-columns: 232px minmax(0, 1fr);
+      gap: 2.8rem;
+      align-items: start;
+    }
+
+    /* Sticky Table of Contents */
+    .toc-sidebar {
+      position: sticky;
+      top: 5.2rem;
+      padding: 1.2rem 1.05rem;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+
+    .toc-label {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin: 0 0 0.8rem;
+    }
+
+    .toc-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+    }
+
+    .toc-list a {
+      display: block;
+      text-decoration: none;
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      line-height: 1.4;
+      color: var(--muted);
+      padding: 0.36rem 0.55rem;
+      border-radius: 6px;
+      border-left: 2px solid transparent;
+      transition: background-color 0.18s ease, color 0.18s ease, border-color 0.18s ease;
+    }
+
+    .toc-list a:hover {
+      background: var(--sand);
+      color: var(--ink);
+    }
+
+    .toc-list a.is-active {
+      background: var(--accent-soft);
+      color: var(--accent);
+      border-left-color: var(--accent);
+      font-weight: 600;
+    }
+
+    /* Main editorial column */
+    .article-main {
+      min-width: 0;
+    }
+
+    /* Hero card */
+    .hero-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 2.4rem 2.5rem 2.1rem;
+      box-shadow: var(--shadow);
+      margin-bottom: 2.5rem;
+    }
+
+    .kicker {
+      display: inline-block;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 0.28rem 0.7rem;
+      border-radius: 999px;
+      margin-bottom: 1rem;
+    }
+
+    h1 {
+      font-family: var(--font-display);
+      font-size: clamp(2rem, 3.4vw, 2.85rem);
+      line-height: 1.12;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      margin: 0 0 1rem;
+      color: var(--ink);
+    }
+
+    .hero-subtitle {
+      font-size: 1.15rem;
+      line-height: 1.62;
+      color: var(--muted);
+      margin: 0 0 1.5rem;
+      max-width: 68ch;
+    }
+
+    .meta-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.65rem 1.4rem;
+      padding-top: 1.15rem;
+      border-top: 1px solid var(--border);
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: var(--muted);
+    }
+
+    .meta-strip strong {
+      color: var(--ink);
+      font-weight: 600;
+    }
+
+    /* Metric strip inside hero */
+    .kpi-strip {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 0.85rem;
+      margin-top: 1.45rem;
+    }
+
+    .kpi-box {
+      background: var(--sand);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 0.9rem 1rem;
+    }
+
+    .kpi-value {
+      font-family: var(--font-display);
+      font-size: 1.48rem;
+      font-weight: 700;
+      line-height: 1.1;
+      color: var(--accent);
+      margin-bottom: 0.22rem;
+    }
+
+    .kpi-label {
+      font-family: var(--font-mono);
+      font-size: 0.69rem;
+      line-height: 1.35;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    /* Sections */
+    .pillar-section {
+      margin-bottom: 3.4rem;
+      scroll-margin-top: 5rem;
+    }
+
+    .pillar-tag {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin: 0 0 0.45rem;
+    }
+
+    h2 {
+      font-family: var(--font-display);
+      font-size: clamp(1.55rem, 2.4vw, 2.05rem);
+      line-height: 1.18;
+      font-weight: 600;
+      letter-spacing: -0.015em;
+      margin: 0 0 0.65rem;
+      color: var(--ink);
+    }
+
+    .section-lead {
+      font-size: 1.04rem;
+      color: var(--muted);
+      margin: 0 0 1.4rem;
+      max-width: 72ch;
+    }
+
+    p {
+      margin: 0 0 1.05rem;
+      font-size: 1.03rem;
+    }
+
+    code {
+      font-family: var(--font-mono);
+      font-size: 0.86em;
+      background: var(--code-bg);
+      padding: 0.12rem 0.36rem;
+      border-radius: 5px;
+      color: var(--ink);
+    }
+
+    /* 4-Sentence Executive Callout */
+    .exec-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--accent);
+      border-radius: 12px;
+      padding: 1.6rem 1.75rem;
+      box-shadow: var(--shadow);
+      margin: 1.25rem 0 1.9rem;
+    }
+
+    .exec-box p {
+      font-size: 1.1rem;
+      line-height: 1.72;
+      margin: 0;
+      color: var(--ink);
+    }
+
+    /* First-Time Reader's Guide Card */
+    .ops-guide-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-top: 3px solid var(--accent);
+      border-radius: 14px;
+      padding: 1.35rem 1.45rem 1.45rem;
+      margin: 1.5rem 0 2rem;
+      box-shadow: var(--shadow);
+    }
+
+    .ops-guide-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+      margin-bottom: 1rem;
+      padding-bottom: 0.65rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .ops-guide-title {
+      font-family: var(--font-display);
+      font-size: 1.16rem;
+      font-weight: 600;
+      margin: 0;
+      color: var(--ink);
+    }
+
+    .ops-guide-tag {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 0.22rem 0.6rem;
+      border-radius: 999px;
+    }
+
+    .ops-guide-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.85rem;
+    }
+
+    .ops-guide-item {
+      background: var(--sand);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 0.85rem 0.95rem;
+    }
+
+    .ops-guide-term {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 0.77rem;
+      font-weight: 600;
+      color: var(--accent);
+      margin-bottom: 0.28rem;
+    }
+
+    .ops-guide-def {
+      margin: 0;
+      font-size: 0.9rem;
+      line-height: 1.54;
+      color: var(--ink);
+    }
+
+    /* Step-by-Step $500 Walkthrough Card */
+    .walkthrough-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--ochre);
+      border-radius: 14px;
+      padding: 1.45rem 1.55rem 1.5rem;
+      margin: 1.75rem 0 2rem;
+      box-shadow: var(--shadow);
+    }
+
+    .walkthrough-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+      margin-bottom: 0.85rem;
+      padding-bottom: 0.65rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .walkthrough-title {
+      font-family: var(--font-display);
+      font-size: 1.18rem;
+      font-weight: 600;
+      margin: 0;
+      color: var(--ink);
+    }
+
+    .walkthrough-tag {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--ochre);
+      background: var(--ochre-soft);
+      padding: 0.22rem 0.6rem;
+      border-radius: 999px;
+    }
+
+    .walkthrough-setup {
+      background: var(--sand);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 0.8rem 1rem;
+      margin: 0 0 1rem;
+      font-size: 0.94rem;
+      line-height: 1.58;
+      color: var(--ink);
+    }
+
+    .walkthrough-steps {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 0.7rem;
+    }
+
+    .walkthrough-step {
+      display: grid;
+      grid-template-columns: 78px minmax(0, 1fr);
+      gap: 0.85rem;
+      align-items: start;
+      background: var(--sand);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 0.8rem 0.95rem;
+    }
+
+    .walkthrough-badge {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--accent);
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      text-align: center;
+      padding: 0.28rem 0.35rem;
+      margin-top: 0.12rem;
+    }
+
+    .walkthrough-body strong {
+      display: block;
+      font-size: 0.96rem;
+      color: var(--ink);
+      margin-bottom: 0.16rem;
+    }
+
+    .walkthrough-body span {
+      display: block;
+      font-size: 0.91rem;
+      line-height: 1.56;
+      color: var(--muted);
+    }
+
+    /* Figures */
+    .editorial-figure {
+      margin: 1.75rem 0 2rem;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+    }
+
+    .editorial-figure img {
+      display: block;
+      width: 100%;
+      height: auto;
+      background: var(--sand);
+    }
+
+    .editorial-figure figcaption {
+      padding: 0.9rem 1.25rem;
+      font-size: 0.88rem;
+      line-height: 1.55;
+      color: var(--muted);
+      border-top: 1px solid var(--border);
+    }
+
+    .editorial-figure figcaption strong {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+      margin-right: 0.45rem;
+    }
+
+    /* SVG Diagram Card */
+    .svg-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1.4rem 1.5rem 1.25rem;
+      margin: 1.5rem 0 2rem;
+      box-shadow: var(--shadow);
+    }
+
+    .svg-card-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 0.75rem;
+      margin-bottom: 1rem;
+      padding-bottom: 0.65rem;
+      border-bottom: 1px solid var(--border);
+      flex-wrap: wrap;
+    }
+
+    .svg-card-title {
+      font-family: var(--font-display);
+      font-size: 1.14rem;
+      font-weight: 600;
+      color: var(--ink);
+      margin: 0;
+    }
+
+    .svg-card-tag {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+
+    .svg-wrap {
+      width: 100%;
+      overflow-x: auto;
+    }
+
+    .svg-wrap svg {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    .svg-caption {
+      margin: 0.9rem 0 0;
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+
+    /* Production Tool Grid */
+    .tool-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1.15rem;
+      margin: 1.5rem 0 2rem;
+    }
+
+    .tool-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      padding: 1.35rem 1.4rem;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+    }
+
+    .tool-head {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.8rem;
+    }
+
+    .tool-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 9px;
+      background: var(--accent-soft);
+      border: 1px solid var(--border);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      color: var(--accent);
+    }
+
+    .tool-meta {
+      min-width: 0;
+    }
+
+    .tool-num {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--accent);
+      display: block;
+      margin-bottom: 0.15rem;
+    }
+
+    .tool-name {
+      font-family: var(--font-display);
+      font-size: 1.1rem;
+      font-weight: 600;
+      line-height: 1.24;
+      color: var(--ink);
+      margin: 0;
+    }
+
+    .tool-row {
+      font-size: 0.93rem;
+      line-height: 1.58;
+      color: var(--muted);
+      margin: 0;
+    }
+
+    .tool-row strong {
+      color: var(--ink);
+      font-weight: 600;
+    }
+
+    .tool-result {
+      margin-top: auto;
+      padding: 0.62rem 0.8rem;
+      background: var(--sand);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      line-height: 1.45;
+      color: var(--ink);
+    }
+
+    .tool-result span {
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    /* Tables */
+    .table-wrap {
+      overflow-x: auto;
+      margin: 1.45rem 0 1.9rem;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      box-shadow: var(--shadow);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.93rem;
+      text-align: left;
+    }
+
+    thead th {
+      background: var(--sand);
+      font-family: var(--font-mono);
+      font-size: 0.71rem;
+      font-weight: 600;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      color: var(--muted);
+      padding: 0.85rem 1rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    tbody td {
+      padding: 0.85rem 1rem;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+      color: var(--ink);
+      line-height: 1.56;
+    }
+
+    tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    tbody td:first-child {
+      font-weight: 600;
+      min-width: 155px;
+    }
+
+    .status-pill {
+      display: inline-block;
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 0.18rem 0.5rem;
+      border-radius: 999px;
+      margin-bottom: 0.35rem;
+    }
+
+    .pill-ready {
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    .pill-enterprise {
+      background: var(--ochre-soft);
+      color: var(--ochre);
+    }
+
+    /* Scope callout */
+    .scope-box {
+      background: var(--accent-soft);
+      border-left: 3px solid var(--accent);
+      border-radius: 0 10px 10px 0;
+      padding: 1rem 1.25rem;
+      font-size: 0.96rem;
+      line-height: 1.6;
+      color: var(--ink);
+      margin-top: 1.4rem;
+    }
+
+    .scope-box strong {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-right: 0.45rem;
+    }
+
+    /* Footer */
+    .editorial-footer {
+      margin-top: 3rem;
+      padding-top: 1.35rem;
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      color: var(--muted);
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 0.85rem;
+      flex-wrap: wrap;
+    }
+
+    .footer-links a {
+      color: var(--muted);
+      text-decoration: none;
+    }
+
+    .footer-links a:hover {
+      color: var(--accent);
+    }
+
+    /* Responsive */
+    @media (max-width: 980px) {
+      .page-shell {
+        grid-template-columns: 1fr;
+        gap: 1.75rem;
+      }
+
+      .toc-sidebar {
+        position: static;
+      }
+
+      .toc-list {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(185px, 1fr));
+      }
+
+      .kpi-strip {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 720px) {
+      .tool-grid,
+      .ops-guide-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .walkthrough-step {
+        grid-template-columns: 1fr;
+        gap: 0.35rem;
+      }
+
+      .walkthrough-badge {
+        width: fit-content;
+      }
+
+      .hero-card {
+        padding: 1.65rem 1.35rem 1.45rem;
+      }
+    }
+
+    /* Print / PDF Styles */
+    @media print {
+      :root, [data-theme="dark"] {
+        --bg: #ffffff;
+        --card: #fbf7f0;
+        --sand: #f3ede2;
+        --ink: #2b2622;
+        --muted: #5a5047;
+        --accent: #9a4a22;
+        --accent-soft: #f2e2d5;
+        --ochre: #b57a2e;
+        --ochre-soft: #f4ead6;
+        --border: #d9cebb;
+        --shadow: none;
+      }
+
+      body {
+        background: #ffffff !important;
+        color: #2b2622 !important;
+        font-size: 10.5pt;
+        line-height: 1.54;
+      }
+
+      .progress-track,
+      .topbar,
+      .toc-sidebar,
+      .nav-actions {
+        display: none !important;
+      }
+
+      .page-shell {
+        display: block;
+        max-width: 100%;
+        padding: 0;
+      }
+
+      .hero-card,
+      .exec-box,
+      .ops-guide-card,
+      .walkthrough-card,
+      .editorial-figure,
+      .svg-card,
+      .tool-card,
+      .table-wrap,
+      .scope-box {
+        box-shadow: none !important;
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+
+      h2, h3 {
+        break-after: avoid;
+        page-break-after: avoid;
+      }
+
+      a {
+        color: #2b2622 !important;
+        text-decoration: none;
+      }
+
+      @page {
+        margin: 0.65in;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="progress-track" aria-hidden="true">
+    <div class="progress-fill" id="progressFill"></div>
+  </div>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="#top">
+        <span class="brand-mark">P</span>
+        <span class="brand-text">ProofGate · Solution Blueprint</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="/academy/solution" class="active-pill">Solution</a>
+        <a href="/academy">Academy</a>
+        <a href="/academy/whitepaper">Whitepaper</a>
+        <a href="/academy/slides">Slides</a>
+        <a href="/academy/pitch">Pitch</a>
+        <a href="/platform">Platform</a>
+        <a href="/launch">Launch</a>
+      </nav>
+      <div class="nav-actions">
+        <button type="button" class="btn-ghost" id="themeToggle" aria-label="Toggle warm dark mode">Espresso Mode</button>
+        <button type="button" class="btn-ghost" onclick="window.print()">Print / PDF</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="page-shell" id="top">
+    <aside class="toc-sidebar" aria-label="Table of contents">
+      <p class="toc-label">Blueprint Sections</p>
+      <ul class="toc-list" id="tocList">
+        <li><a href="#executive-overview">1. Executive Overview</a></li>
+        <li><a href="#workflow">2. Production Workflow</a></li>
+        <li><a href="#tools">3. Production Tool Suite</a></li>
+        <li><a href="#metrics">4. Measured Performance</a></li>
+        <li><a href="#readiness">5. Production Readiness</a></li>
+      </ul>
+    </aside>
+
+    <main class="article-main">
+      <!-- HERO -->
+      <article class="hero-card">
+        <span class="kicker">Platform &amp; Production Solution Blueprint · Dec 2026</span>
+        <h1>ProofGate: Mathematical Software Verification From Code Edit to Live Customer Software</h1>
+        <p class="hero-subtitle">
+          A zero-background explanation of what ProofGate builds and runs today, how every component connects in production software, what is already measured and verified, and what enterprise teams add for full company rollout.
+        </p>
+        <div class="meta-strip">
+          <span><strong>Background Required:</strong> Zero Coding or Math</span>
+          <span><strong>Languages:</strong> TypeScript · Python · Rust · Go · Solidity</span>
+          <span><strong>Verified Suites:</strong> 10 / 10 Passing</span>
+        </div>
+        <div class="kpi-strip">
+          <div class="kpi-box">
+            <div class="kpi-value">1.03 s</div>
+            <div class="kpi-label">5-Language Auto-Repair</div>
+          </div>
+          <div class="kpi-box">
+            <div class="kpi-value">0.014 ms</div>
+            <div class="kpi-label">Saved Proof Lookup</div>
+          </div>
+          <div class="kpi-box">
+            <div class="kpi-value">50,000</div>
+            <div class="kpi-label">Crash Events · 0 Failures</div>
+          </div>
+          <div class="kpi-box">
+            <div class="kpi-value">10 / 10</div>
+            <div class="kpi-label">Test Suites Passing</div>
+          </div>
+        </div>
+      </article>
+
+      <!-- SECTION 1: PLAIN-ENGLISH EXECUTIVE OVERVIEW -->
+      <section class="pillar-section" id="executive-overview">
+        <p class="pillar-tag">Section 01 · Zero Background</p>
+        <h2>Plain-English Executive Overview</h2>
+        <p class="section-lead">What problem ProofGate solves, stated in four short sentences with no technical prerequisites.</p>
+
+        <div class="exec-box">
+          <p>
+            Today, AI tools write software code much faster than human teams can read every line. Normal checks only try a few dozen hand-picked example numbers, leaving trillions of untested cases where money, permissions, or user data can break. ProofGate uses algebra to check every possible input against short written rules before any new code goes live. If a rule can fail, ProofGate finds the exact breaking numbers, rewrites the broken line automatically, re-proves it, and creates a locked file receipt (a unique fingerprint calculated from every character in the file, so changing even one comma breaks the match) for a 10-second human sign-off.
+          </p>
+        </div>
+
+        <section class="ops-guide-card" aria-label="First-Time Reader's Guide: Everyday Meanings of Operational Terms">
+          <div class="ops-guide-head">
+            <h3 class="ops-guide-title">First-Time Reader's Guide: Everyday Meanings of Operational Terms</h3>
+            <span class="ops-guide-tag">Zero Tech Background</span>
+          </div>
+          <div class="ops-guide-grid">
+            <div class="ops-guide-item">
+              <span class="ops-guide-term">Live customer software ("production" / "deploy")</span>
+              <p class="ops-guide-def"><strong>Production</strong> is the live version of software currently serving real customers. To <strong>deploy</strong> means copying an approved update onto those live computers.</p>
+            </div>
+            <div class="ops-guide-item">
+              <span class="ops-guide-term">Shared code folder ("GitHub" / "branch" / "merge")</span>
+              <p class="ops-guide-def"><strong>GitHub</strong> is the shared online folder holding a company's software files. A <strong>branch</strong> is a separate draft copy for safe editing, and <strong>merge</strong> combines an approved draft back into the main live copy.</p>
+            </div>
+            <div class="ops-guide-item">
+              <span class="ops-guide-term">Computer file database ("SQLite" / "database")</span>
+              <p class="ops-guide-def">A <strong>database</strong> is organized software that saves and retrieves records. <strong>SQLite</strong> is a self-contained database stored in one regular file on disk to record permanent check history.</p>
+            </div>
+            <div class="ops-guide-item">
+              <span class="ops-guide-term">Automatic blocker ("firewall")</span>
+              <p class="ops-guide-def">Software that sits in front of live actions (such as AI payment requests) and automatically stops any request that exceeds a dollar limit or breaks a permission rule.</p>
+            </div>
+            <div class="ops-guide-item">
+              <span class="ops-guide-term">Tamper-evident math receipt ("cryptographic")</span>
+              <p class="ops-guide-def"><strong>Cryptographic</strong> means using a one-way math formula that turns any file into a unique 64-character fingerprint and digital signature—changing even one letter breaks the match immediately.</p>
+            </div>
+            <div class="ops-guide-item">
+              <span class="ops-guide-term">Holding account ("escrow")</span>
+              <p class="ops-guide-def">An <strong>escrow</strong> account temporarily holds a buyer's money locked until the exact delivery rule is met, preventing either side from losing funds mid-transaction.</p>
+            </div>
+            <div class="ops-guide-item">
+              <span class="ops-guide-term">Group of computers ("cluster" / "server" / "seed")</span>
+              <p class="ops-guide-def">A <strong>server</strong> is a computer running software continuously; a <strong>cluster</strong> is a linked group of servers (such as 5 bank computers); a <strong>seed</strong> is the 1 starting number that replays 50,000 simulated crashes identically.</p>
+            </div>
+            <div class="ops-guide-item">
+              <span class="ops-guide-term">Languages &amp; time ("TypeScript, Python, Rust, Go, Solidity" / "millisecond")</span>
+              <p class="ops-guide-def">The 5 text formats companies use for web apps (TypeScript), general tools (Python), memory-safe systems (Rust), network servers (Go), and digital money contracts (Solidity). <strong>1 millisecond (ms)</strong> is 1/1,000 of a second.</p>
+            </div>
+          </div>
+        </section>
+
+        <div class="table-wrap" style="margin-top:18px;">
+          <table>
+            <thead>
+              <tr><th>Four Everyday Basics Used on This Page</th><th>Plain Meaning (No Coding Background Needed)</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>Programming languages</strong> (TypeScript, Python, Rust, Go, Solidity)</td><td>The 5 text formats companies already use to write web apps, servers, payment systems, and digital contracts.</td></tr>
+              <tr><td><strong>Before code goes live</strong></td><td>New code edits wait in a holding queue; ProofGate checks them before they ever touch real customers.</td></tr>
+              <tr><td><strong>Breaking example</strong></td><td>The exact input numbers (such as a $0 balance with a $1 withdrawal) that cause a rule to fail.</td></tr>
+              <tr><td><strong>File fingerprint</strong></td><td>A unique 64-character number computed from every character in a file; if anyone edits 1 letter later, the number changes completely.</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <figure class="editorial-figure">
+          <img src="assets/hero_25d_bridge.png" alt="Isometric illustration comparing sparse sample checks against full mathematical proof across all inputs." />
+          <figcaption>
+            <strong>Figure 1</strong> Sparse sample checks inspect only a few isolated values, whereas ProofGate verifies the mathematical rule across all valid inputs simultaneously.
+          </figcaption>
+        </figure>
+      </section>
+
+      <!-- SECTION 2: END-TO-END PRODUCTION WORKFLOW -->
+      <section class="pillar-section" id="workflow">
+        <p class="pillar-tag">Section 02 · Architecture</p>
+        <h2>End-to-End Production Workflow</h2>
+        <p class="section-lead">Every proposed change passes through six sequential verification stages before it can modify production systems or customer funds.</p>
+
+        <div class="svg-card">
+          <div class="svg-card-head">
+            <h3 class="svg-card-title">Six-Stage ProofGate Verification Pipeline</h3>
+            <span class="svg-card-tag">Inline Architecture Diagram</span>
+          </div>
+          <div class="svg-wrap">
+            <svg viewBox="0 0 920 390" role="img" aria-label="Six-step ProofGate production workflow from proposed code change to live AI action firewall and multi-computer crash check" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <marker id="arrowRust" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+                  <path d="M 0 1 L 10 5 L 0 9 z" fill="#9a4a22" />
+                </marker>
+              </defs>
+
+              <!-- Background panel -->
+              <rect x="4" y="4" width="912" height="382" rx="14" fill="#ece4d5" stroke="#d9cebb" stroke-width="1.5" />
+
+              <!-- Row 1 Labels -->
+              <text x="28" y="34" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="600" fill="#9a4a22" letter-spacing="1.2">BEFORE NEW CODE GOES LIVE: CHECK &amp; AUTO-REPAIR</text>
+
+              <!-- Step 1 -->
+              <rect x="28" y="48" width="256" height="118" rx="10" fill="#fbf7f0" stroke="#9a4a22" stroke-width="1.6" />
+              <rect x="42" y="60" width="54" height="20" rx="10" fill="#f2e2d5" />
+              <text x="69" y="74" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10.5" font-weight="600" fill="#9a4a22">STEP 1</text>
+              <text x="42" y="102" font-family="Fraunces, Georgia, serif" font-size="15.5" font-weight="600" fill="#2b2622">Proposed Code Change</text>
+              <text x="42" y="124" font-family="IBM Plex Mono, monospace" font-size="11" fill="#5a5047">TypeScript · Python · Rust</text>
+              <text x="42" y="142" font-family="IBM Plex Mono, monospace" font-size="11" fill="#5a5047">Go · Solidity + Rule Sheet</text>
+
+              <!-- Arrow 1 -> 2 -->
+              <line x1="284" y1="107" x2="324" y2="107" stroke="#9a4a22" stroke-width="2" marker-end="url(#arrowRust)" />
+
+              <!-- Step 2 -->
+              <rect x="332" y="48" width="256" height="118" rx="10" fill="#fbf7f0" stroke="#d9cebb" stroke-width="1.6" />
+              <rect x="346" y="60" width="54" height="20" rx="10" fill="#f2e2d5" />
+              <text x="373" y="74" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10.5" font-weight="600" fill="#9a4a22">STEP 2</text>
+              <text x="346" y="102" font-family="Fraunces, Georgia, serif" font-size="15.5" font-weight="600" fill="#2b2622">Shortcut &amp; Math Check</text>
+              <text x="346" y="124" font-family="IBM Plex Mono, monospace" font-size="11" fill="#5a5047">Blocks deleted/fake checks</text>
+              <text x="346" y="142" font-family="IBM Plex Mono, monospace" font-size="11" fill="#5a5047">Proves all numeric inputs</text>
+
+              <!-- Arrow 2 -> 3 -->
+              <line x1="588" y1="107" x2="628" y2="107" stroke="#9a4a22" stroke-width="2" marker-end="url(#arrowRust)" />
+
+              <!-- Step 3 -->
+              <rect x="636" y="48" width="256" height="118" rx="10" fill="#fbf7f0" stroke="#d9cebb" stroke-width="1.6" />
+              <rect x="650" y="60" width="54" height="20" rx="10" fill="#f2e2d5" />
+              <text x="677" y="74" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10.5" font-weight="600" fill="#9a4a22">STEP 3</text>
+              <text x="650" y="102" font-family="Fraunces, Georgia, serif" font-size="15.5" font-weight="600" fill="#2b2622">Auto-Repair &amp; Re-Proof</text>
+              <text x="650" y="124" font-family="IBM Plex Mono, monospace" font-size="11" fill="#5a5047">Uses exact failing input</text>
+              <text x="650" y="142" font-family="IBM Plex Mono, monospace" font-size="11" fill="#9a4a22" font-weight="600">Measured: 1.03 s (5 langs)</text>
+
+              <!-- Connector Row 1 -> Row 2 -->
+              <path d="M 764 166 L 764 198 L 156 198 L 156 226" fill="none" stroke="#9a4a22" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#arrowRust)" />
+              <rect x="366" y="186" width="188" height="22" rx="11" fill="#fbf7f0" stroke="#d9cebb" stroke-width="1" />
+              <text x="460" y="201" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10" font-weight="600" fill="#5a5047">ZERO BREAKING CASES</text>
+
+              <!-- Row 2 Labels -->
+              <text x="28" y="220" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="600" fill="#9a4a22" letter-spacing="1.2">HUMAN SIGN-OFF, RELEASE RECEIPT &amp; LIVE PROTECTION</text>
+
+              <!-- Step 4 -->
+              <rect x="28" y="234" width="256" height="122" rx="10" fill="#fbf7f0" stroke="#d9cebb" stroke-width="1.6" />
+              <rect x="42" y="246" width="54" height="20" rx="10" fill="#f4ead6" />
+              <text x="69" y="260" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10.5" font-weight="600" fill="#b57a2e">STEP 4</text>
+              <text x="42" y="287" font-family="Fraunces, Georgia, serif" font-size="15.5" font-weight="600" fill="#2b2622">10-Second Human Sign-Off</text>
+              <text x="42" y="309" font-family="IBM Plex Mono, monospace" font-size="11" fill="#5a5047">Plain-English proved rules</text>
+              <text x="42" y="327" font-family="IBM Plex Mono, monospace" font-size="11" fill="#5a5047">No raw code line reading</text>
+
+              <!-- Arrow 4 -> 5 -->
+              <line x1="284" y1="295" x2="324" y2="295" stroke="#9a4a22" stroke-width="2" marker-end="url(#arrowRust)" />
+
+              <!-- Step 5 -->
+              <rect x="332" y="234" width="256" height="122" rx="10" fill="#fbf7f0" stroke="#d9cebb" stroke-width="1.6" />
+              <rect x="346" y="246" width="54" height="20" rx="10" fill="#f4ead6" />
+              <text x="373" y="260" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10.5" font-weight="600" fill="#b57a2e">STEP 5</text>
+              <text x="346" y="287" font-family="Fraunces, Georgia, serif" font-size="15.5" font-weight="600" fill="#2b2622">Receipt &amp; Chip Audit</text>
+              <text x="346" y="309" font-family="IBM Plex Mono, monospace" font-size="11" fill="#5a5047">13 files fingerprinted</text>
+              <text x="346" y="327" font-family="IBM Plex Mono, monospace" font-size="11" fill="#9a4a22" font-weight="600">5,000 chip runs · 117 ms</text>
+
+              <!-- Arrow 5 -> 6 -->
+              <line x1="588" y1="295" x2="628" y2="295" stroke="#9a4a22" stroke-width="2" marker-end="url(#arrowRust)" />
+
+              <!-- Step 6 -->
+              <rect x="636" y="234" width="256" height="122" rx="10" fill="#fbf7f0" stroke="#9a4a22" stroke-width="1.6" />
+              <rect x="650" y="246" width="54" height="20" rx="10" fill="#f2e2d5" />
+              <text x="677" y="260" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10.5" font-weight="600" fill="#9a4a22">STEP 6</text>
+              <text x="650" y="287" font-family="Fraunces, Georgia, serif" font-size="15.5" font-weight="600" fill="#2b2622">Live Firewall &amp; Crash Check</text>
+              <text x="650" y="309" font-family="IBM Plex Mono, monospace" font-size="11" fill="#5a5047">Live AI spending limits</text>
+              <text x="650" y="327" font-family="IBM Plex Mono, monospace" font-size="11" fill="#9a4a22" font-weight="600">50,000 events · 0 failures</text>
+            </svg>
+          </div>
+          <p class="svg-caption">
+            Each step hands checked results to the next. If Step 2 finds a breaking input, Step 3 fixes the code and repeats Step 2 until zero breaking inputs exist.
+          </p>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Stage</th>
+                <th>What Enters</th>
+                <th>What ProofGate Performs</th>
+                <th>Verified Output</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>1. Proposed Code Change</td>
+                <td>TypeScript, Python, Rust, Go, or Solidity files + rule sheet.</td>
+                <td>Records exact file fingerprints and pairs each function with its written rules.</td>
+                <td>Repeatable check job.</td>
+              </tr>
+              <tr>
+                <td>2. Shortcut &amp; Math Check</td>
+                <td>Verification job and rule statements.</td>
+                <td>Rejects deleted assertions or skipped checks, then tests all valid numeric inputs algebraically.</td>
+                <td>Math pass or exact failing input values.</td>
+              </tr>
+              <tr>
+                <td>3. Auto-Repair &amp; Re-Proof</td>
+                <td>Failing input values and broken file.</td>
+                <td>Patches the code using the exact breaking example and repeats Step 2 automatically.</td>
+                <td>Repaired code with zero failing inputs (<code>1.03 s</code>).</td>
+              </tr>
+              <tr>
+                <td>4. 10-Second Human Sign-Off</td>
+                <td>Proved plain-English rule summary.</td>
+                <td>Shows the exact guaranteed behavior so reviewers confirm intent without reading raw code.</td>
+                <td>Human approval tied to exact rule text.</td>
+              </tr>
+              <tr>
+                <td>5. Receipt &amp; Chip Audit</td>
+                <td>Approved files and compiled machine instructions.</td>
+                <td>Hashes and signs release files and verifies fixed-time execution for secret data.</td>
+                <td><code>13</code> signed files + timing pass (<code>117 ms</code>).</td>
+              </tr>
+              <tr>
+                <td>6. Live Firewall &amp; Crash Check</td>
+                <td>Live AI actions and multi-server cluster code.</td>
+                <td>Enforces live spending limits and replays <code>50,000</code> simulated crash and network events.</td>
+                <td>Blocked policy violations + <code>0</code>-failure report (<code>257 ms</code>).</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <section class="walkthrough-card" aria-label="Step-by-Step Walkthrough With Real Numbers: One $500 Transfer">
+          <div class="walkthrough-head">
+            <h3 class="walkthrough-title">Step-by-Step Walkthrough With Real Numbers: One $500 Transfer</h3>
+            <span class="walkthrough-tag">Concrete 6-Stage Trace</span>
+          </div>
+          <p class="walkthrough-setup">
+            <strong>Scenario:</strong> A payment company updates its money-transfer function (<code>transfer.py</code>). Alice starts with <strong>$1,000</strong> and Bob starts with <strong>$400</strong> (combined total = <strong>$1,400</strong>). A customer requests a <strong>$500</strong> transfer from Alice to Bob. The 4-line rule sheet requires: <code>amount &gt; 0</code>, <code>alice_before &gt;= amount</code>, <code>alice_after &gt;= 0</code>, and <code>alice_after + bob_after = $1,400</code>.
+          </p>
+          <ol class="walkthrough-steps">
+            <li class="walkthrough-step">
+              <span class="walkthrough-badge">Stage 1</span>
+              <div class="walkthrough-body">
+                <strong>Proposed Code Change on a Draft Branch</strong>
+                <span>An AI coding tool edits <code>transfer.py</code> on a draft branch in the shared GitHub code folder. ProofGate computes the file's 64-character fingerprint and links the function directly to the 4-line transfer rule sheet.</span>
+              </div>
+            </li>
+            <li class="walkthrough-step">
+              <span class="walkthrough-badge">Stage 2</span>
+              <div class="walkthrough-body">
+                <strong>Shortcut &amp; Math Check Catches a Negative-Amount Bug</strong>
+                <span>ProofGate confirms no safety checks were deleted, then checks all 18.4 quintillion 64-switch numbers with algebra. It catches a real bug: the AI forgot to check <code>amount &gt; 0</code>, and prints the exact breaking numbers (<code>alice = $1,000</code>, <code>amount = -$500</code>, which would add $500 to Alice and subtract $500 from Bob).</span>
+              </div>
+            </li>
+            <li class="walkthrough-step">
+              <span class="walkthrough-badge">Stage 3</span>
+              <div class="walkthrough-body">
+                <strong>Automatic Repair &amp; Re-Proof (1.03 Seconds)</strong>
+                <span>ProofGate feeds that exact <code>-$500</code> breaking example into the repair engine, adds <code>if amount &lt;= 0: reject</code>, and re-runs the math proof. Zero breaking numbers remain. For a valid <strong>$500</strong> transfer, Alice moves from <strong>$1,000 to $500</strong>, Bob moves from <strong>$400 to $900</strong>, and the combined total stays <strong>$1,400</strong>.</span>
+              </div>
+            </li>
+            <li class="walkthrough-step">
+              <span class="walkthrough-badge">Stage 4</span>
+              <div class="walkthrough-body">
+                <strong>10-Second Plain-English Human Sign-Off</strong>
+                <span>Instead of reading 200 lines of raw Python text, a reviewer reads the 4 proved plain-English statements (<code>no negative transfers</code>, <code>no overdraft</code>, <code>total money stays $1,400</code>, <code>0 breaking inputs</code>) and approves the change in 10 seconds.</span>
+              </div>
+            </li>
+            <li class="walkthrough-step">
+              <span class="walkthrough-badge">Stage 5</span>
+              <div class="walkthrough-body">
+                <strong>Signed File Receipt &amp; Fixed-Time Chip Audit (117 Milliseconds)</strong>
+                <span>ProofGate hashes and cryptographically signs all <strong>13</strong> release files so nobody can swap in an unchecked file before deploy, and audits <strong>5,000</strong> chip runs in <strong>117 ms</strong> to verify that secret account tokens never change execution time.</span>
+              </div>
+            </li>
+            <li class="walkthrough-step">
+              <span class="walkthrough-badge">Stage 6</span>
+              <div class="walkthrough-body">
+                <strong>Live Spending Firewall &amp; 5-Server Crash Check (257 Milliseconds)</strong>
+                <span>Before the change merges into live customer software, the crash simulator replays <strong>50,000</strong> power losses and cable cuts across a 5-server cluster in <strong>257 ms</strong> (<strong>0</strong> balance mismatches). Once live, the automatic spending firewall enforces a <strong>$500</strong> per-transfer AI cap—blocking a rogue <strong>$5,000</strong> transfer automatically and writing every check to the SQLite audit file.</span>
+              </div>
+            </li>
+          </ol>
+        </section>
+      </section>
+
+      <!-- SECTION 3: ALL PRODUCTION TOOLS EXPLAINED SIMPLY -->
+      <section class="pillar-section" id="tools">
+        <figure class="editorial-figure">
+          <img src="assets/rulesheet_25d_ledger.png" alt="Isometric architectural model of a bound ivory rule ledger connected to a mechanical calibration loop reshaping blocks until they fit a precision gauge." />
+          <figcaption>
+            <strong>Figure 2</strong> Automatic code repair in production: when a proposed change breaks a written rule, the tool patches the code and re-checks the proof automatically before a human reviews it.
+          </figcaption>
+        </figure>
+        <p class="pillar-tag">Section 03 · Platform Modules</p>
+        <h2>The Nine Core Production Tools &amp; Live GitHub Bot</h2>
+        <p class="section-lead">Each module closes one specific failure mode in AI-written software, explained from first principles with measured results from our verified runs.</p>
+
+        <div class="tool-grid">
+          <!-- 01 -->
+          <article class="tool-card">
+            <div class="tool-head">
+              <div class="tool-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 4v5c0 5-3.5 8-7 9-3.5-1-7-4-7-9V7l7-4z"/><path d="M9 12l2 2 4-4"/></svg>
+              </div>
+              <div class="tool-meta">
+                <span class="tool-num">Tool 01 · Core Engine</span>
+                <h3 class="tool-name">Code Change Gate (ProofGate)</h3>
+              </div>
+            </div>
+            <p class="tool-row"><strong>What it checks:</strong> Inspects TypeScript, Python, Rust, Go, and Solidity edits for both mathematical rule violations and dishonest shortcuts such as deleted assertions or hard-coded pass values.</p>
+            <p class="tool-row"><strong>Why it matters:</strong> Automated coding tools optimize for passing whatever check runs. Blocking fake shortcuts ensures the proof applies to the real program logic.</p>
+            <div class="tool-result"><span>Measured:</span> Blocks shortcut tampering and verifies 5 languages before merge.</div>
+          </article>
+
+          <!-- 02 -->
+          <article class="tool-card">
+            <div class="tool-head">
+              <div class="tool-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 0 1 15-6.7L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-15 6.7L3 16"/><path d="M3 21v-5h5"/></svg>
+              </div>
+              <div class="tool-meta">
+                <span class="tool-num">Tool 02 · Core Engine</span>
+                <h3 class="tool-name">Automatic Multi-Language Repair (Copilot)</h3>
+              </div>
+            </div>
+            <p class="tool-row"><strong>What it checks:</strong> Receives the exact failing input found by the math checker, edits the faulty function across Python or any supported language, and repeats the proof automatically.</p>
+            <p class="tool-row"><strong>Why it matters:</strong> Manually chasing subtle numeric edge cases slows releases. Feeding exact breaking examples directly into repair removes guesswork.</p>
+            <div class="tool-result"><span>Measured:</span> 1.03 s end-to-end auto-repair and re-proof across 5 languages.</div>
+          </article>
+
+          <!-- 03 -->
+          <article class="tool-card">
+            <div class="tool-head">
+              <div class="tool-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+              </div>
+              <div class="tool-meta">
+                <span class="tool-num">Tool 03 · Core Engine</span>
+                <h3 class="tool-name">Pre-Proved Building Blocks</h3>
+              </div>
+            </div>
+            <p class="tool-row"><strong>What it checks:</strong> Provides ready-made <code>Escrow</code>, <code>Message Packager</code>, and <code>Safe Queue</code> components whose balance conservation, size limits, and ordering rules are already proved.</p>
+            <p class="tool-row"><strong>Why it matters:</strong> Most critical outages occur in payment accounting, packet encoding, and work queues. Reusing pre-proved modules prevents recurring arithmetic and boundary errors.</p>
+            <div class="tool-result"><span>Measured:</span> 10 / 10 verification test suites passing with 0 breaking examples.</div>
+          </article>
+
+          <!-- 04 -->
+          <article class="tool-card">
+            <div class="tool-head">
+              <div class="tool-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+              </div>
+              <div class="tool-meta">
+                <span class="tool-num">Tool 04 · Core Engine</span>
+                <h3 class="tool-name">Fixed-Time Chip Auditor</h3>
+              </div>
+            </div>
+            <p class="tool-row"><strong>What it checks:</strong> Inspects compiled machine instructions to confirm that secret keys, passwords, and tokens never alter execution timing or branch decisions.</p>
+            <p class="tool-row"><strong>Why it matters:</strong> Even when output values are correct, measurable timing differences allow attackers to reconstruct secret keys bit by bit.</p>
+            <div class="tool-result"><span>Measured:</span> 117 ms to execute and audit 5,000 machine runs.</div>
+          </article>
+
+          <!-- 05 -->
+          <article class="tool-card">
+            <div class="tool-head">
+              <div class="tool-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.66 3.58 3 8 3s8-1.34 8-3V5"/><path d="M4 12c0 1.66 3.58 3 8 3s8-1.34 8-3"/></svg>
+              </div>
+              <div class="tool-meta">
+                <span class="tool-num">Tool 05 · Core Engine</span>
+                <h3 class="tool-name">Saved Proof Server</h3>
+              </div>
+            </div>
+            <p class="tool-row"><strong>What it checks:</strong> Stores completed proof records keyed by the exact cryptographic fingerprint of source files and rules, returning instant confirmation on repeat checks.</p>
+            <p class="tool-row"><strong>Why it matters:</strong> Real code folders modify only a few files per change. Re-using verified proofs for untouched files keeps checks fast enough for everyday work.</p>
+            <div class="tool-result"><span>Measured:</span> 0.014 ms average lookup wait time on repeat hits.</div>
+          </article>
+
+          <!-- 06 -->
+          <article class="tool-card">
+            <div class="tool-head">
+              <div class="tool-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/><circle cx="12" cy="16" r="1"/></svg>
+              </div>
+              <div class="tool-meta">
+                <span class="tool-num">Tool 06 · Core Engine</span>
+                <h3 class="tool-name">Live AI Spending Firewall (AgentGuard)</h3>
+              </div>
+            </div>
+            <p class="tool-row"><strong>What it checks:</strong> Evaluates every live action requested by an AI assistant (payments, record writes, external calls) against strict numeric spending caps and permission policies before execution.</p>
+            <p class="tool-row"><strong>Why it matters:</strong> Pre-release proof verifies code logic, but live running policy enforcement is required to cap financial loss when an AI agent makes a live decision.</p>
+            <div class="tool-result"><span>Measured:</span> Deterministically blocks out-of-policy actions before execution.</div>
+          </article>
+
+          <!-- 07 -->
+          <article class="tool-card">
+            <div class="tool-head">
+              <div class="tool-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><path d="M9 15l2 2 4-4"/></svg>
+              </div>
+              <div class="tool-meta">
+                <span class="tool-num">Tool 07 · Core Engine</span>
+                <h3 class="tool-name">Signed Release Receipts</h3>
+              </div>
+            </div>
+            <p class="tool-row"><strong>What it checks:</strong> Computes cryptographic fingerprints for every verified file in a release and binds them into a signed manifest that reveals any later file swap.</p>
+            <p class="tool-row"><strong>Why it matters:</strong> Verification loses its guarantee if files change between check and deployment. Signed receipts tie deployed bytes directly to passed proofs.</p>
+            <div class="tool-result"><span>Measured:</span> 13 production files fingerprinted and cryptographically signed per bundle.</div>
+          </article>
+
+          <!-- 08 -->
+          <article class="tool-card">
+            <div class="tool-head">
+              <div class="tool-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+              </div>
+              <div class="tool-meta">
+                <span class="tool-num">Tool 08 · Core Engine</span>
+                <h3 class="tool-name">Direct AI Editor Bridge</h3>
+              </div>
+            </div>
+            <p class="tool-row"><strong>What it checks:</strong> Exposes ProofGate verification, repair, receipt, and spending-rule tools directly inside AI coding editors during live drafting.</p>
+            <p class="tool-row"><strong>Why it matters:</strong> Catching a math or rule failure while the code is still being written prevents broken drafts from ever reaching human reviewers.</p>
+            <div class="tool-result"><span>Measured:</span> 6 live verification tools connected inside the editor session.</div>
+          </article>
+
+          <!-- 09 -->
+          <article class="tool-card">
+            <div class="tool-head">
+              <div class="tool-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="8" height="6" rx="1"/><rect x="14" y="3" width="8" height="6" rx="1"/><rect x="8" y="15" width="8" height="6" rx="1"/><path d="M6 9v3h12V9"/><path d="M12 12v3"/></svg>
+              </div>
+              <div class="tool-meta">
+                <span class="tool-num">Tool 09 · Core Engine</span>
+                <h3 class="tool-name">Multi-Computer Crash Simulator</h3>
+              </div>
+            </div>
+            <p class="tool-row"><strong>What it checks:</strong> Runs cooperating server processes on a controlled clock, disk, and network driven by one random seed, injecting restarts, dropped packets, and message delays.</p>
+            <p class="tool-row"><strong>Why it matters:</strong> Multi-server corruption often appears only during power outages or network splits. One starting seed allows any failure to replay identically.</p>
+            <div class="tool-result"><span>Measured:</span> 50,000 simulated crash events in 257 ms · 0 failures.</div>
+          </article>
+
+          <!-- 10 -->
+          <article class="tool-card">
+            <div class="tool-head">
+              <div class="tool-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="2.5"/><circle cx="18" cy="6" r="2.5"/><circle cx="6" cy="18" r="2.5"/><path d="M6 8.5v7"/><path d="M18 8.5c0 4-3 5-12 5"/></svg>
+              </div>
+              <div class="tool-meta">
+                <span class="tool-num">Live Delivery · Code folder Bot</span>
+                <h3 class="tool-name">Live GitHub Automatic alert Bot</h3>
+              </div>
+            </div>
+            <p class="tool-row"><strong>What it checks:</strong> Receives code folder change notifications over HTTP, verifies cryptographic automatic alert signatures, triggers ProofGate checks, and writes every decision to SQLite.</p>
+            <p class="tool-row"><strong>Why it matters:</strong> Security checks must run automatically on every code folder change and reject forged automatic alert traffic while maintaining a durable audit trail.</p>
+            <div class="tool-result"><span>Measured:</span> HTTP 401 forgery rejection verified + SQLite audit history persisted.</div>
+          </article>
+        </div>
+      </section>
+
+      <!-- SECTION 4: MEASURED PERFORMANCE & COVERAGE CHART -->
+      <section class="pillar-section" id="metrics">
+        <figure class="editorial-figure">
+          <img src="assets/cluster_25d_five_nodes.png" alt="Isometric architectural model of five server pavilions where three form a connected majority triangle and two are isolated across a severed cable." />
+          <figcaption>
+            <strong>Figure 3</strong> Multi-computer safety and repeatable crash testing: verifying 3-of-5 voting rules and replaying 50,000 simulated network faults from one starting number.
+          </figcaption>
+        </figure>
+        <p class="pillar-tag">Section 04 · Verified Benchmarks</p>
+        <h2>Measured Performance &amp; Coverage Chart</h2>
+        <p class="section-lead">All figures below are direct measurements from executed runs in our verified codebase. Sub-second checks allow mathematical proof to run inside normal development cycles without slowing engineering teams.</p>
+
+        <div class="svg-card">
+          <div class="svg-card-head">
+            <h3 class="svg-card-title">Executed Wait time &amp; Test Suite Coverage</h3>
+            <span class="svg-card-tag">Real Measured Runs</span>
+          </div>
+          <div class="svg-wrap">
+            <svg viewBox="0 0 920 350" role="img" aria-label="Bar chart of measured ProofGate execution times and 10 out of 10 passing test suites" xmlns="http://www.w3.org/2000/svg">
+              <!-- Outer panel -->
+              <rect x="4" y="4" width="912" height="342" rx="14" fill="#ece4d5" stroke="#d9cebb" stroke-width="1.5" />
+
+              <!-- Left Panel: Execution Wait time (Log-scaled for honest visibility across 5 orders of magnitude) -->
+              <rect x="22" y="22" width="596" height="306" rx="10" fill="#fbf7f0" stroke="#d9cebb" stroke-width="1.2" />
+              <text x="42" y="50" font-family="Fraunces, Georgia, serif" font-size="16" font-weight="600" fill="#2b2622">Execution Wait time (Lower Is Faster)</text>
+              <text x="42" y="68" font-family="IBM Plex Mono, monospace" font-size="10.5" fill="#5a5047">Logarithmic scale · 0.01 ms to 1,500 ms</text>
+
+              <!-- Vertical grid lines (log10 scale: x = 230 + (log10(ms) + 2) / 5.2 * 340) -->
+              <!-- 0.01 ms -> x=230; 0.1 ms -> 295; 1 ms -> 361; 10 ms -> 426; 100 ms -> 491; 1000 ms -> 557 -->
+              <line x1="230" y1="84" x2="230" y2="286" stroke="#d9cebb" stroke-width="1" />
+              <line x1="295" y1="84" x2="295" y2="286" stroke="#e5dbc9" stroke-width="1" stroke-dasharray="3 3" />
+              <line x1="361" y1="84" x2="361" y2="286" stroke="#e5dbc9" stroke-width="1" stroke-dasharray="3 3" />
+              <line x1="426" y1="84" x2="426" y2="286" stroke="#e5dbc9" stroke-width="1" stroke-dasharray="3 3" />
+              <line x1="491" y1="84" x2="491" y2="286" stroke="#e5dbc9" stroke-width="1" stroke-dasharray="3 3" />
+              <line x1="557" y1="84" x2="557" y2="286" stroke="#e5dbc9" stroke-width="1" stroke-dasharray="3 3" />
+
+              <!-- X-axis labels -->
+              <text x="230" y="305" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10" fill="#5a5047">0.01ms</text>
+              <text x="295" y="305" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10" fill="#5a5047">0.1ms</text>
+              <text x="361" y="305" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10" fill="#5a5047">1ms</text>
+              <text x="426" y="305" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10" fill="#5a5047">10ms</text>
+              <text x="491" y="305" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10" fill="#5a5047">100ms</text>
+              <text x="557" y="305" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10" fill="#5a5047">1,000ms</text>
+
+              <!-- Bar 1: Saved Proof Lookup = 0.014 ms -> log10 = -1.854 -> width = 10px (min readable 16px) -->
+              <text x="42" y="109" font-family="IBM Plex Mono, monospace" font-size="11.5" font-weight="600" fill="#2b2622">Saved Proof Lookup</text>
+              <text x="42" y="124" font-family="IBM Plex Mono, monospace" font-size="10" fill="#5a5047">Repeat fingerprint hit</text>
+              <rect x="230" y="95" width="18" height="28" rx="5" fill="#9a4a22" />
+              <text x="256" y="113" font-family="IBM Plex Mono, monospace" font-size="11.5" font-weight="600" fill="#9a4a22">0.014 ms</text>
+
+              <!-- Bar 2: Fixed-Time Chip Audit = 117 ms -> log10 = 2.068 -> x = 230 + 4.068/5.2*340 = 496 -> w=266 -->
+              <text x="42" y="160" font-family="IBM Plex Mono, monospace" font-size="11.5" font-weight="600" fill="#2b2622">Chip Timing Audit</text>
+              <text x="42" y="175" font-family="IBM Plex Mono, monospace" font-size="10" fill="#5a5047">5,000 machine runs</text>
+              <rect x="230" y="146" width="266" height="28" rx="5" fill="#b57a2e" />
+              <text x="504" y="164" font-family="IBM Plex Mono, monospace" font-size="11.5" font-weight="600" fill="#2b2622">117 ms</text>
+
+              <!-- Bar 3: Crash Simulator = 257 ms -> log10 = 2.41 -> x = 230 + 4.41/5.2*340 = 518 -> w=288 -->
+              <text x="42" y="211" font-family="IBM Plex Mono, monospace" font-size="11.5" font-weight="600" fill="#2b2622">Crash Simulator</text>
+              <text x="42" y="226" font-family="IBM Plex Mono, monospace" font-size="10" fill="#5a5047">50,000 events · 0 fails</text>
+              <rect x="230" y="197" width="288" height="28" rx="5" fill="#9a4a22" />
+              <text x="526" y="215" font-family="IBM Plex Mono, monospace" font-size="11.5" font-weight="600" fill="#2b2622">257 ms</text>
+
+              <!-- Bar 4: 5-Language Auto-Repair = 1030 ms -> log10 = 3.013 -> x = 230 + 5.013/5.2*340 = 558 -> w=328 -->
+              <text x="42" y="262" font-family="IBM Plex Mono, monospace" font-size="11.5" font-weight="600" fill="#2b2622">5-Lang Auto-Repair</text>
+              <text x="42" y="277" font-family="IBM Plex Mono, monospace" font-size="10" fill="#5a5047">Repair + full re-proof</text>
+              <rect x="230" y="248" width="328" height="28" rx="5" fill="#5a5047" />
+              <text x="566" y="266" font-family="IBM Plex Mono, monospace" font-size="11.5" font-weight="600" fill="#2b2622">1.03 s</text>
+
+              <!-- Right Panel: Coverage & Integrity Scorecard -->
+              <rect x="634" y="22" width="264" height="306" rx="10" fill="#fbf7f0" stroke="#d9cebb" stroke-width="1.2" />
+              <text x="654" y="50" font-family="Fraunces, Georgia, serif" font-size="16" font-weight="600" fill="#2b2622">Verification Coverage</text>
+              <text x="654" y="68" font-family="IBM Plex Mono, monospace" font-size="10.5" fill="#5a5047">End-to-end suite results</text>
+
+              <!-- Big 10/10 Ring/Meter -->
+              <circle cx="766" cy="148" r="52" fill="none" stroke="#ece4d5" stroke-width="11" />
+              <circle cx="766" cy="148" r="52" fill="none" stroke="#9a4a22" stroke-width="11" stroke-dasharray="326.7" stroke-dashoffset="0" />
+              <text x="766" y="146" text-anchor="middle" font-family="Fraunces, Georgia, serif" font-size="28" font-weight="700" fill="#2b2622">10/10</text>
+              <text x="766" y="166" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10" font-weight="600" fill="#9a4a22">SUITES PASSING</text>
+
+              <!-- Secondary verified counts -->
+              <rect x="654" y="220" width="224" height="30" rx="6" fill="#ece4d5" />
+              <text x="666" y="239" font-family="IBM Plex Mono, monospace" font-size="11" fill="#2b2622"><tspan font-weight="600" fill="#9a4a22">13</tspan> Release files fingerprinted &amp; signed</text>
+
+              <rect x="654" y="256" width="224" height="30" rx="6" fill="#ece4d5" />
+              <text x="666" y="275" font-family="IBM Plex Mono, monospace" font-size="11" fill="#2b2622"><tspan font-weight="600" fill="#9a4a22">6</tspan> Direct AI editor tools live</text>
+
+              <rect x="654" y="292" width="224" height="26" rx="6" fill="#f2e2d5" />
+              <text x="666" y="309" font-family="IBM Plex Mono, monospace" font-size="10.5" font-weight="600" fill="#9a4a22">HTTP 401 automatic alert forgery block</text>
+            </svg>
+          </div>
+          <p class="svg-caption">
+            Wait time is plotted on a logarithmic axis so sub-millisecond cache lookups (<code>0.014 ms</code>) and full five-language automated repair (<code>1,030 ms</code>) can be read accurately on the same chart.
+          </p>
+        </div>
+      </section>
+
+      <!-- SECTION 5: HONEST PRODUCTION READINESS BOUNDARY -->
+      <section class="pillar-section" id="readiness">
+        <p class="pillar-tag">Section 05 · Deployment Boundary</p>
+        <h2>Honest Production Readiness Boundary</h2>
+        <p class="section-lead">Clear separation between what runs and passes end-to-end in the platform today versus the enterprise infrastructure connected during full company rollout.</p>
+
+        <figure class="editorial-figure">
+          <img src="assets/landscape_25d_city.png" alt="Isometric illustration showing automated verification tools inspecting and reinforcing existing production software systems." />
+          <figcaption>
+            <strong>Figure 2</strong> Enterprise rollout connects ProofGate's verified local engines to existing company code folders, cloud key management, and hosted code folder permissions.
+          </figcaption>
+        </figure>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Capability Area</th>
+                <th>What Runs &amp; Passes End-to-End Today</th>
+                <th>What Enterprises Add for Full Production Rollout</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Multi-Language Proof &amp; Auto-Repair</td>
+                <td>
+                  <span class="status-pill pill-ready">Verified Today</span><br />
+                  Runs across TypeScript, Python, Rust, Go, and Solidity; <code>1.03 s</code> 5-language auto-repair pass and <code>10/10</code> passing test suites.
+                </td>
+                <td>
+                  <span class="status-pill pill-enterprise">Enterprise Rollout</span><br />
+                  Connect existing company code folders and author organization-specific rule sheets for internal services.
+                </td>
+              </tr>
+              <tr>
+                <td>Signed Release Receipts</td>
+                <td>
+                  <span class="status-pill pill-ready">Verified Today</span><br />
+                  Hashes and cryptographically signs <code>13</code> release files locally and verifies receipt integrity end-to-end.
+                </td>
+                <td>
+                  <span class="status-pill pill-enterprise">Enterprise Rollout</span><br />
+                  Plug in production cloud key storage (AWS KMS, Google Cloud KMS, or hardware security modules) with automated key rotation.
+                </td>
+              </tr>
+              <tr>
+                <td>GitHub Automatic alert Bot &amp; Audit Trail</td>
+                <td>
+                  <span class="status-pill pill-ready">Verified Today</span><br />
+                  Live automatic alert receiver rejects forged payloads with HTTP <code>401</code> and writes complete check history to SQLite.
+                </td>
+                <td>
+                  <span class="status-pill pill-enterprise">Enterprise Rollout</span><br />
+                  Host the GitHub App with production OAuth installation, TLS ingress, and branch-protection status checks.
+                </td>
+              </tr>
+              <tr>
+                <td>Saved Proof Server</td>
+                <td>
+                  <span class="status-pill pill-ready">Verified Today</span><br />
+                  Returns repeat proof hits in <code>0.014 ms</code> keyed by exact source and rule fingerprints.
+                </td>
+                <td>
+                  <span class="status-pill pill-enterprise">Enterprise Rollout</span><br />
+                  Back with a shared enterprise database or object store so all developer machines and build runners share cached proofs.
+                </td>
+              </tr>
+              <tr>
+                <td>Live AI Spending Firewall (AgentGuard)</td>
+                <td>
+                  <span class="status-pill pill-ready">Verified Today</span><br />
+                  Enforces numeric spending limits, frequency caps, and permission rules deterministically before external tool execution.
+                </td>
+                <td>
+                  <span class="status-pill pill-enterprise">Enterprise Rollout</span><br />
+                  Connect to company identity providers (SSO), role-based sign-off chains, and production payment or database gateways.
+                </td>
+              </tr>
+              <tr>
+                <td>Chip Timing Audit &amp; Crash Simulator</td>
+                <td>
+                  <span class="status-pill pill-ready">Verified Today</span><br />
+                  Audits <code>5,000</code> machine runs in <code>117 ms</code> and executes <code>50,000</code> multi-computer crash events in <code>257 ms</code> with <code>0</code> failures.
+                </td>
+                <td>
+                  <span class="status-pill pill-enterprise">Enterprise Rollout</span><br />
+                  Schedule continuous verification on dedicated cloud compute runners targeting production compiled programs and multi-region server topologies.
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="scope-box">
+          <strong>Scope Statement</strong>
+          ProofGate proves that software obeys the explicit mathematical rules supplied to it, enforces live running spending policies, and signs verified files. It does not replace human decisions on business requirements, and enterprise teams supply their own production cloud key storage, hosted GitHub App OAuth, and code folder connections during rollout.
+        </div>
+      </section>
+
+      <footer class="editorial-footer">
+        <span>ProofGate Platform &amp; Production Solution Blueprint · Dec 2026</span>
+        <div class="footer-links">
+          <a href="/academy/solution">Solution</a>
+          <a href="/academy">Academy</a>
+          <a href="/academy/whitepaper">Whitepaper</a>
+          <a href="/academy/slides">Slides</a>
+          <a href="/academy/pitch">Pitch</a>
+          <a href="/platform">Platform</a>
+          <a href="/launch">Launch</a>
+        </div>
+      </footer>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      const root = document.documentElement;
+      const toggleBtn = document.getElementById('themeToggle');
+      const savedTheme = localStorage.getItem('proofgate-solution-theme');
+
+      function applyTheme(theme) {
+        if (theme === 'dark') {
+          root.setAttribute('data-theme', 'dark');
+          toggleBtn.textContent = 'Cream Mode';
+        } else {
+          root.removeAttribute('data-theme');
+          toggleBtn.textContent = 'Espresso Mode';
+        }
+      }
+
+      applyTheme(savedTheme || 'light');
+
+      toggleBtn.addEventListener('click', function () {
+        const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+        localStorage.setItem('proofgate-solution-theme', next);
+        applyTheme(next);
+      });
+
+      // Reading progress bar
+      const progressFill = document.getElementById('progressFill');
+      function updateProgress() {
+        const scrollTop = window.scrollY || document.documentElement.scrollTop;
+        const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+        const pct = docHeight > 0 ? Math.min(100, Math.max(0, (scrollTop / docHeight) * 100)) : 0;
+        progressFill.style.width = pct + '%';
+      }
+      window.addEventListener('scroll', updateProgress, { passive: true });
+      updateProgress();
+
+      // Active TOC highlighting
+      const sections = document.querySelectorAll('section.pillar-section');
+      const tocLinks = document.querySelectorAll('#tocList a');
+
+      if ('IntersectionObserver' in window) {
+        const observer = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              const id = entry.target.getAttribute('id');
+              tocLinks.forEach(function (link) {
+                link.classList.toggle('is-active', link.getAttribute('href') === '#' + id);
+              });
+            }
+          });
+        }, { rootMargin: '-18% 0px -70% 0px', threshold: 0 });
+
+        sections.forEach(function (sec) {
+          observer.observe(sec);
+        });
+      }
+    })();
+  </script>
+<script src="/academy/assets/basics_helper.js"></script>
+</body>
+</html>

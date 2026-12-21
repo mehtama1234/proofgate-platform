@@ -1,0 +1,39 @@
+-- Formal Specification for verified_ringbuf (AnTT)
+-- Everything here is pure mathematical specification; it cannot import proofs/.
+
+from Prim.Native.Nat use suc, zero
+from RattleGenerated.Prelude use
+    Bool, List, None, Option, Some, [], cond, eqb, false, length, ltb, refl, true,
+    ℕ, ⊤, ◌%◌, ◌++◌, ◌+◌, ◌-◌, ◌<◌, ◌∷◌, ◌≡◌, ◌≤◌
+from native.List use get_or
+
+-- Structural well-formedness invariant of the ring buffer
+abbrev pub wf : List ℕ → ℕ → ℕ → ℕ → Type 0
+wf buf cap head len =
+    (0 < cap) × (length buf ≡ cap) × (head < cap) × (len ≤ cap)
+
+-- Overflow-free modular wraparound index
+abbrev pub wrap_idx : ℕ → ℕ → ℕ → ℕ
+wrap_idx cap head offset = (head + offset) % cap
+
+-- Logical FIFO queue model extracted from the circular array
+abbrev pub model_at : List ℕ → ℕ → ℕ → ℕ → List ℕ
+model_at _ _ _ zero = []
+model_at buf cap head (suc k) =
+    get_or 0 buf (head % cap) ∷ model_at buf cap ((head + 1) % cap) k
+
+abbrev pub model : List ℕ → ℕ → ℕ → ℕ → List ℕ
+model buf cap head len = model_at buf cap head len
+
+-- Reference FIFO queue operations
+abbrev pub push_spec : List ℕ → ℕ → List ℕ
+push_spec q v = q ++ [ v ]
+
+abbrev pub pop_spec : List ℕ → Option ℕ × List ℕ
+pop_spec [] = (None, [])
+pop_spec (x ∷ xs) = (Some x, xs)
+
+-- Sum of all elements in the logical queue
+abbrev pub sum_list : List ℕ → ℕ
+sum_list [] = 0
+sum_list (x ∷ xs) = x + sum_list xs

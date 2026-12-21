@@ -1,0 +1,10 @@
+-- Loop invariants for verified_ringbuf
+from RattleGenerated.Prelude use ThisTarget
+
+mod invariants ⦃this : ThisTarget⦄ where
+  from Prim.Native.Nat use suc, zero
+  from RattleGenerated.Prelude use length, ◌+◌, ◌<◌, ◌≡◌, ◌≤◌
+
+  -- Initialization loop in RingBuf::new maintains length buf == i <= cap
+  pub new-init : (cap i len_buf : ℕ) → Type 0
+  new-init cap i len_buf = (i ≤ cap) × (len_buf ≡ i)

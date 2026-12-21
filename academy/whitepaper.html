@@ -1,0 +1,2134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Proof Over Hope — Why AI-Written Software Needs Mathematical Proof (Late 2026)</title>
+  <meta name="description" content="A zero-background, first-principles guide to computers, testing limits, algebraic proof, rule sheets, translators and Anthropic's Rattle, timing leaks, multi-computer failures, and the late-2026 software proof market." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&family=IBM+Plex+Mono:wght@400;500;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;0,8..60,600;0,8..60,700;1,8..60,400&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f3ede2;
+      --card: #fbf7f0;
+      --sand: #ece4d5;
+      --sand-deep: #dfd3bf;
+      --ink: #2b2622;
+      --muted: #5a5047;
+      --accent: #9a4a22;
+      --accent-hover: #7d3a18;
+      --accent-soft: #f2e2d5;
+      --border: #d9cebb;
+      --code-bg: #ebe2d3;
+      --shadow: 0 12px 32px rgba(43, 38, 34, 0.06);
+      --radius: 12px;
+      --font-display: 'Fraunces', Georgia, serif;
+      --font-body: 'Source Serif 4', Georgia, serif;
+      --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+
+    [data-theme="dark"] {
+      --bg: #1c1815;
+      --card: #26211d;
+      --sand: #2f2924;
+      --sand-deep: #3b332c;
+      --ink: #efe6d8;
+      --muted: #b8a99a;
+      --accent: #d47a49;
+      --accent-hover: #e59365;
+      --accent-soft: #3a271d;
+      --border: #3d342d;
+      --code-bg: #322b25;
+      --shadow: 0 14px 36px rgba(0, 0, 0, 0.34);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 16px;
+    }
+
+    body {
+      margin: 0;
+      background-color: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-body);
+      line-height: 1.76;
+      -webkit-font-smoothing: antialiased;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    /* Reading progress bar */
+    .progress-track {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 3px;
+      background: transparent;
+      z-index: 1000;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--accent);
+      transition: width 0.1s linear;
+    }
+
+    /* Top editorial navigation */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 900;
+      background: rgba(243, 237, 226, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      transition: background-color 0.25s ease, border-color 0.25s ease;
+    }
+
+    [data-theme="dark"] .topbar {
+      background: rgba(28, 24, 21, 0.92);
+    }
+
+    .topbar-inner {
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 0.78rem 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      text-decoration: none;
+      color: var(--ink);
+    }
+
+    .brand-mark {
+      width: 28px;
+      height: 28px;
+      border-radius: 6px;
+      background: var(--accent);
+      color: #fbf7f0;
+      display: grid;
+      place-items: center;
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 1rem;
+      letter-spacing: -0.02em;
+    }
+
+    .brand-text {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 0.35rem;
+      flex-wrap: wrap;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--muted);
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      font-weight: 500;
+      padding: 0.42rem 0.78rem;
+      border-radius: 6px;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .nav-links a:hover {
+      background: var(--sand);
+      color: var(--ink);
+    }
+
+    .nav-links a.active-pill {
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .btn-ghost {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--ink);
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      font-weight: 500;
+      padding: 0.42rem 0.75rem;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: border-color 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .btn-ghost:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    /* Layout shell */
+    .page-shell {
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 2.5rem 1.5rem 5rem;
+      display: grid;
+      grid-template-columns: 240px minmax(0, 1fr);
+      gap: 3rem;
+      align-items: start;
+    }
+
+    /* Sticky Table of Contents */
+    .toc-sidebar {
+      position: sticky;
+      top: 5.2rem;
+      padding: 1.25rem 1.1rem;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+
+    .toc-label {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin: 0 0 0.85rem;
+    }
+
+    .toc-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+    }
+
+    .toc-list a {
+      display: block;
+      text-decoration: none;
+      color: var(--muted);
+      font-size: 0.84rem;
+      line-height: 1.38;
+      padding: 0.35rem 0.55rem;
+      border-left: 2px solid transparent;
+      border-radius: 0 5px 5px 0;
+      transition: color 0.18s ease, border-color 0.18s ease, background-color 0.18s ease;
+    }
+
+    .toc-list a:hover {
+      color: var(--ink);
+      background: var(--sand);
+    }
+
+    .toc-list a.is-active {
+      color: var(--accent);
+      border-left-color: var(--accent);
+      background: var(--accent-soft);
+      font-weight: 600;
+    }
+
+    /* Main editorial article */
+    .article-main {
+      max-width: 780px;
+      width: 100%;
+    }
+
+    /* Hero header */
+    .hero-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 2.75rem 2.75rem 2.35rem;
+      box-shadow: var(--shadow);
+      margin-bottom: 2.5rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 5px;
+      background: var(--accent);
+    }
+
+    .kicker {
+      display: inline-block;
+      font-family: var(--font-mono);
+      font-size: 0.73rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 0.28rem 0.7rem;
+      border-radius: 999px;
+      margin-bottom: 1.15rem;
+    }
+
+    h1 {
+      font-family: var(--font-display);
+      font-size: clamp(2.15rem, 4.2vw, 3.1rem);
+      line-height: 1.12;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin: 0 0 1rem;
+      color: var(--ink);
+    }
+
+    .hero-subtitle {
+      font-size: 1.18rem;
+      line-height: 1.58;
+      color: var(--muted);
+      margin: 0 0 1.65rem;
+    }
+
+    .meta-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem 1.5rem;
+      padding-top: 1.15rem;
+      border-top: 1px solid var(--border);
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: var(--muted);
+    }
+
+    .meta-strip strong {
+      color: var(--ink);
+      font-weight: 600;
+    }
+
+    /* Section typography */
+    section.pillar-section {
+      margin-bottom: 3.5rem;
+      scroll-margin-top: 5.5rem;
+    }
+
+    .pillar-tag {
+      font-family: var(--font-mono);
+      font-size: 0.73rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin: 0 0 0.35rem;
+    }
+
+    h2 {
+      font-family: var(--font-display);
+      font-size: clamp(1.6rem, 2.8vw, 2.08rem);
+      line-height: 1.2;
+      font-weight: 600;
+      letter-spacing: -0.015em;
+      margin: 0 0 0.5rem;
+      color: var(--ink);
+    }
+
+    .section-question {
+      font-family: var(--font-display);
+      font-style: italic;
+      font-size: 1.12rem;
+      color: var(--muted);
+      margin: 0 0 1.35rem;
+      padding-bottom: 0.9rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    h3 {
+      font-family: var(--font-display);
+      font-size: 1.24rem;
+      font-weight: 600;
+      margin: 1.85rem 0 0.6rem;
+      color: var(--ink);
+    }
+
+    p {
+      margin: 0 0 1.15rem;
+      font-size: 1.04rem;
+    }
+
+    ul, ol {
+      margin: 0 0 1.25rem;
+      padding-left: 1.35rem;
+    }
+
+    li {
+      margin-bottom: 0.55rem;
+      font-size: 1.02rem;
+    }
+
+    code {
+      font-family: var(--font-mono);
+      font-size: 0.86em;
+      background: var(--code-bg);
+      color: var(--ink);
+      padding: 0.12rem 0.38rem;
+      border-radius: 4px;
+    }
+
+    /* Direct mechanism callout */
+    .mechanism-box {
+      background: var(--sand);
+      border-left: 4px solid var(--accent);
+      border-radius: 0 var(--radius) var(--radius) 0;
+      padding: 1.2rem 1.4rem;
+      margin: 1.4rem 0 1.55rem;
+    }
+
+    .mechanism-box .box-label {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.11em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 0.4rem;
+    }
+
+    .mechanism-box p:last-child {
+      margin-bottom: 0;
+    }
+
+    /* Per-Part Plain Definitions Callout */
+    .part-vocab-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-top: 3px solid var(--accent);
+      border-radius: var(--radius);
+      padding: 1.05rem 1.25rem 1.15rem;
+      margin: 1.15rem 0 1.5rem;
+      box-shadow: var(--shadow);
+    }
+
+    .part-vocab-header {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+      margin-bottom: 0.75rem;
+      padding-bottom: 0.5rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .part-vocab-title {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+
+    .part-vocab-note {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      color: var(--muted);
+    }
+
+    .part-vocab-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.65rem 1rem;
+    }
+
+    .part-vocab-item {
+      background: var(--sand);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.65rem 0.85rem;
+    }
+
+    .part-vocab-term {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--accent);
+      margin-bottom: 0.2rem;
+    }
+
+    .part-vocab-def {
+      margin: 0;
+      font-size: 0.89rem;
+      line-height: 1.52;
+      color: var(--ink);
+    }
+
+    /* Editorial figures */
+    .editorial-figure {
+      margin: 2rem 0 2.4rem;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 0.95rem;
+      box-shadow: var(--shadow);
+    }
+
+    .editorial-figure img {
+      display: block;
+      width: 100%;
+      height: auto;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+    }
+
+    .editorial-figure figcaption {
+      padding: 0.85rem 0.35rem 0.25rem;
+      font-size: 0.9rem;
+      line-height: 1.55;
+      color: var(--muted);
+    }
+
+    .editorial-figure figcaption strong {
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--accent);
+      margin-right: 0.45rem;
+    }
+
+    /* Inline SVG Diagram Cards */
+    .svg-card {
+      margin: 2rem 0 2.4rem;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1.4rem 1.4rem 1.15rem;
+      box-shadow: var(--shadow);
+    }
+
+    .svg-card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 1rem;
+      padding-bottom: 0.65rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .svg-card-title {
+      font-family: var(--font-display);
+      font-size: 1.12rem;
+      font-weight: 600;
+      color: var(--ink);
+      margin: 0;
+    }
+
+    .svg-card-tag {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+
+    .svg-wrap {
+      width: 100%;
+      overflow-x: auto;
+    }
+
+    .svg-wrap svg {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    .svg-caption {
+      margin: 0.85rem 0 0;
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+
+    /* 5 Whys Card */
+    .five-whys {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1.5rem 1.6rem 1.35rem;
+      margin: 1.75rem 0 2rem;
+      box-shadow: var(--shadow);
+    }
+
+    .five-whys-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      margin-bottom: 1.1rem;
+      padding-bottom: 0.7rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .five-whys-title {
+      font-family: var(--font-display);
+      font-size: 1.14rem;
+      font-weight: 600;
+      margin: 0;
+      color: var(--ink);
+    }
+
+    .five-whys-badge {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      font-weight: 600;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 0.24rem 0.6rem;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .why-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 0.9rem;
+    }
+
+    .why-item {
+      display: grid;
+      grid-template-columns: 62px minmax(0, 1fr);
+      gap: 0.85rem;
+      align-items: start;
+    }
+
+    .why-num {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--accent);
+      background: var(--sand);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      text-align: center;
+      padding: 0.28rem 0.35rem;
+      margin-top: 0.16rem;
+    }
+
+    .why-body strong {
+      display: block;
+      color: var(--ink);
+      font-weight: 600;
+      margin-bottom: 0.18rem;
+    }
+
+    .why-body span {
+      display: block;
+      color: var(--muted);
+      font-size: 0.96rem;
+      line-height: 1.62;
+    }
+
+    .root-cause {
+      margin-top: 1.25rem;
+      padding: 0.95rem 1.15rem;
+      background: var(--accent-soft);
+      border-left: 3px solid var(--accent);
+      border-radius: 0 8px 8px 0;
+      font-size: 0.96rem;
+      line-height: 1.6;
+      color: var(--ink);
+    }
+
+    .root-cause strong {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-right: 0.45rem;
+    }
+
+    /* Tables */
+    .table-wrap {
+      overflow-x: auto;
+      margin: 1.5rem 0 2rem;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      box-shadow: var(--shadow);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.93rem;
+      text-align: left;
+    }
+
+    thead th {
+      background: var(--sand);
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      color: var(--muted);
+      padding: 0.85rem 1rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    tbody td {
+      padding: 0.82rem 1rem;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+      color: var(--ink);
+    }
+
+    tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    tbody td:first-child {
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    /* Playbook & Basics cards */
+    .playbook-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1.1rem;
+      margin: 1.5rem 0 2rem;
+    }
+
+    .playbook-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.25rem 1.3rem;
+      box-shadow: var(--shadow);
+    }
+
+    .playbook-step {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 0.35rem;
+    }
+
+    .playbook-card h4 {
+      font-family: var(--font-display);
+      font-size: 1.06rem;
+      margin: 0 0 0.5rem;
+      color: var(--ink);
+    }
+
+    .playbook-card p {
+      font-size: 0.93rem;
+      line-height: 1.6;
+      color: var(--muted);
+      margin: 0;
+    }
+
+    /* Footer */
+    .editorial-footer {
+      margin-top: 3.5rem;
+      padding-top: 1.8rem;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      color: var(--muted);
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 1.1rem;
+      flex-wrap: wrap;
+    }
+
+    .footer-links a {
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    .footer-links a:hover {
+      text-decoration: underline;
+    }
+
+    /* Responsive */
+    @media (max-width: 980px) {
+      .page-shell {
+        grid-template-columns: 1fr;
+        gap: 1.75rem;
+        padding-top: 1.5rem;
+      }
+
+      .toc-sidebar {
+        position: static;
+      }
+
+      .toc-list {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+      }
+
+      .hero-card {
+        padding: 1.85rem 1.45rem 1.65rem;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .playbook-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .part-vocab-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .why-item {
+        grid-template-columns: 1fr;
+        gap: 0.35rem;
+      }
+
+      .why-num {
+        width: fit-content;
+      }
+    }
+
+    /* Print / PDF Styles */
+    @media print {
+      :root, [data-theme="dark"] {
+        --bg: #ffffff;
+        --card: #fbf7f0;
+        --sand: #f3ede2;
+        --ink: #2b2622;
+        --muted: #5a5047;
+        --accent: #9a4a22;
+        --accent-soft: #f2e2d5;
+        --border: #d9cebb;
+        --shadow: none;
+      }
+
+      body {
+        background: #ffffff !important;
+        color: #2b2622 !important;
+        font-size: 10.5pt;
+        line-height: 1.55;
+      }
+
+      .progress-track,
+      .topbar,
+      .toc-sidebar,
+      .nav-actions {
+        display: none !important;
+      }
+
+      .page-shell {
+        display: block;
+        max-width: 100%;
+        padding: 0;
+      }
+
+      .article-main {
+        max-width: 100%;
+      }
+
+      .hero-card,
+      .five-whys,
+      .editorial-figure,
+      .svg-card,
+      .mechanism-box,
+      .part-vocab-box,
+      .table-wrap,
+      .playbook-card {
+        box-shadow: none !important;
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+
+      h2, h3 {
+        break-after: avoid;
+        page-break-after: avoid;
+      }
+
+      a {
+        color: #2b2622 !important;
+        text-decoration: none;
+      }
+
+      @page {
+        margin: 0.7in;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="progress-track" aria-hidden="true">
+    <div class="progress-fill" id="progressFill"></div>
+  </div>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="#top">
+        <span class="brand-mark">P</span>
+        <span class="brand-text">Proof Over Hope · Whitepaper</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="/academy">Course</a>
+        <a href="/academy/slides">Conference Deck</a>
+        <a href="/platform">Live Control Plane</a>
+        <a href="#top" class="active-pill">Whitepaper</a>
+      </nav>
+      <div class="nav-actions">
+        <button type="button" class="btn-ghost" id="themeToggle" aria-label="Toggle warm dark mode">Espresso Mode</button>
+        <button type="button" class="btn-ghost" onclick="window.print()">Print / PDF</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="page-shell" id="top">
+    <aside class="toc-sidebar" aria-label="Table of contents">
+      <p class="toc-label">Contents</p>
+      <ul class="toc-list" id="tocList">
+        <li><a href="#executive-summary">Executive Summary</a></li>
+        <li><a href="#section-0">0. Six Basics From Scratch</a></li>
+        <li><a href="#part-1">1. Why Normal Tests Fail</a></li>
+        <li><a href="#part-2">2. Proving 18 Quintillion Numbers</a></li>
+        <li><a href="#part-3">3. The 10-Line Rule Sheet</a></li>
+        <li><a href="#part-4">4. Translators &amp; Rattle</a></li>
+        <li><a href="#part-5">5. Timing Leaks</a></li>
+        <li><a href="#part-6">6. Five-Computer Corruption</a></li>
+        <li><a href="#part-7">7. The $800M+ Proof Market</a></li>
+        <li><a href="#playbook">2027 Four-Layer Plan</a></li>
+        <li><a href="#reference">Plain-English Reference</a></li>
+      </ul>
+    </aside>
+
+    <main class="article-main">
+      <!-- HERO -->
+      <article class="hero-card">
+        <span class="kicker">Zero-Background Guide · Late 2026</span>
+        <h1>Proof Over Hope: Why AI-Written Software Needs Mathematical Proof</h1>
+        <p class="hero-subtitle">
+          A plain-English, first-principles explanation of computers, testing limits, algebraic proof, rule sheets, code translators and Anthropic's Rattle, timing leaks, multi-computer failures, and the $800M+ software proof market.
+        </p>
+        <div class="meta-strip">
+          <span><strong>Edition:</strong> December 2026</span>
+          <span><strong>Background Needed:</strong> Zero CS or Math</span>
+          <span><strong>Depth:</strong> 6 Basics · 7 Parts · 35 Whys</span>
+          <span><strong>Reading Time:</strong> ~25 min</span>
+        </div>
+      </article>
+
+      <!-- EXECUTIVE SUMMARY -->
+      <section class="pillar-section" id="executive-summary">
+        <p class="pillar-tag">Opening Premise</p>
+        <h2>Executive Summary: Why Testing Samples Breaks Down</h2>
+        <p class="section-question">How do you verify a program for 18 quintillion inputs without running 18 quintillion tests?</p>
+
+        <p>
+          For fifty years, software teams checked programs by running a few dozen hand-picked examples and inspecting the answers. That approach worked when humans typed code slowly, thought through tricky cases by hand, and read every line before release.
+        </p>
+        <p>
+          In 2026, AI tools write code a hundred times faster than humans can read it. Producing code that runs and passes thirty sample tests now costs almost nothing. <strong>Knowing with certainty that the code obeys its rules for every possible input has become the main bottleneck.</strong>
+        </p>
+        <p>
+          A computer stores a standard whole number in a row of 64 tiny electrical on/off switches. That single row has <code>18,446,744,073,709,551,616</code> possible values (over 18 quintillion). Testing numbers one by one can never cover that space. Mathematical proof checks all 18 quintillion values at once using algebra and logic instead of individual examples.
+        </p>
+        <p>
+          In December 2026, Anthropic showed its Rattle proof system verifying <strong>230,000 math proofs in 6 minutes</strong>, all the way down to raw chip switch patterns. Separately, AI proof agents reached <strong>93.9%</strong> success on real Rust programs, and over <strong>$800M+</strong> in startup funding followed. Yet mathematical proof fails in specific ways if you miss any link in the chain. This guide explains all seven links from zero background, with a complete 5-Whys breakdown for each.
+        </p>
+
+        <figure class="editorial-figure">
+          <img src="assets/hero_25d_bridge.png" alt="Isometric illustration comparing sparse sample checks against full mathematical proof across all inputs." />
+          <figcaption>
+            <strong>Figure 1</strong> Sparse sample testing checks only a handful of input points; algebraic proof checks the mathematical rule across all 18 quintillion 64-switch values at once.
+          </figcaption>
+        </figure>
+      </section>
+
+      <!-- SECTION 0: SIX BASICS -->
+      <section class="pillar-section" id="section-0">
+        <p class="pillar-tag">Section 00 · Start Here</p>
+        <h2>Six Basics Explained From Scratch</h2>
+        <p class="section-question">Everything in modern software builds on six concrete physical facts—no prior background required.</p>
+
+        <div class="playbook-grid">
+          <div class="playbook-card">
+            <div class="playbook-step">Basic 01 · Numbers</div>
+            <h4>How a Computer Stores Numbers</h4>
+            <p>Each number sits in a fixed row of 64 tiny electrical switches, each off (<code>0</code>) or on (<code>1</code>), forming 18.4 quintillion patterns. When all 64 switches are on and you add <code>1</code>, there is no 65th switch, so all 64 flip back to <code>0</code> (called <strong>wraparound</strong>).</p>
+          </div>
+          <div class="playbook-card">
+            <div class="playbook-step">Basic 02 · Translation</div>
+            <h4>Code &amp; Translators (Compilers)</h4>
+            <p>Programmers write plain text in languages like Python, Rust, or C. A physical chip cannot read text; it only obeys coded switch patterns called <strong>chip instructions</strong>. A translator program (called a <strong>compiler</strong>) converts text into chip instructions.</p>
+          </div>
+          <div class="playbook-card">
+            <div class="playbook-step">Basic 03 · Edits</div>
+            <h4>What a Proposed Code Change Is</h4>
+            <p>Teams do not overwrite a live app directly. A programmer or AI submits a <strong>proposed code change</strong> listing exact lines added or edited. Engineers read it and automated tools check it before it joins the live software.</p>
+          </div>
+          <div class="playbook-card">
+            <div class="playbook-step">Basic 04 · Examples</div>
+            <h4>What a Sample Test Does</h4>
+            <p>A <strong>sample test</strong> feeds one concrete example—such as <code>balance = 50</code> and <code>withdraw = 20</code>—into code and checks that the output equals <code>30</code>. It proves that one example works and says nothing about the other 18 quintillion numbers.</p>
+          </div>
+          <div class="playbook-card">
+            <div class="playbook-step">Basic 05 · Storage</div>
+            <h4>What a Memory Slot Is</h4>
+            <p>A computer stores active data in a giant grid of numbered electronic cells called <strong>memory slots</strong>. Each slot has a number (its <strong>memory address</strong>). If two names point to the same slot, editing one silently changes what the other sees.</p>
+          </div>
+          <div class="playbook-card">
+            <div class="playbook-step">Basic 06 · Multi-Machine</div>
+            <h4>What a Network of Computers Does</h4>
+            <p>Banks and cloud apps run copies of the same program on several separate computers linked by cables. Those computers share no physical memory chip; they stay in sync only by sending electrical messages that can lag or stop.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- PART 1 -->
+      <section class="pillar-section" id="part-1">
+        <figure class="editorial-figure">
+          <img src="assets/switches_25d_overflow.png" alt="Isometric architectural model of a 64-switch mechanical register with a burnt-sienna overflow switch beside geometric equation solids." />
+          <figcaption>
+            <strong>Figure 1B</strong> Fixed 64-switch number storage and algebraic checking: adding 1 when all switches are full resets the register to 0, while algebra checks all 18.4 quintillion switch states at once.
+          </figcaption>
+        </figure>
+        <p class="pillar-tag">Part 01</p>
+        <h2>Why Normal Software Tests Fail When AI Writes Code Fast</h2>
+        <p class="section-question">Why does sample-based testing stop working when code generation speeds up by 100 times?</p>
+
+        <div class="part-vocab-box" aria-label="Words Used in Part 1">
+          <div class="part-vocab-header">
+            <span class="part-vocab-title">Words Used in This Part (Plain Definitions)</span>
+            <span class="part-vocab-note">No scroll-back needed</span>
+          </div>
+          <div class="part-vocab-grid">
+            <div class="part-vocab-item">
+              <span class="part-vocab-term">64-bit (64-switch number)</span>
+              <p class="part-vocab-def">A standard whole number stored in 64 electrical on/off switches, holding 18,446,744,073,709,551,616 possible values.</p>
+            </div>
+            <div class="part-vocab-item">
+              <span class="part-vocab-term">Edge case</span>
+              <p class="part-vocab-def">An unusual boundary input—such as zero, a negative discount, an empty list, or the maximum 64-switch number—that ordinary sample tests skip.</p>
+            </div>
+            <div class="part-vocab-item">
+              <span class="part-vocab-term">Proposed code change</span>
+              <p class="part-vocab-def">A packaged list of added or edited lines of program text waiting for review and automated checks before joining live software.</p>
+            </div>
+            <div class="part-vocab-item">
+              <span class="part-vocab-term">Production</span>
+              <p class="part-vocab-def">The live version of a software service currently running for real paying customers.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="mechanism-box">
+          <div class="box-label">Direct Computer Mechanism · Shared Blind Spots &amp; Input Explosion</div>
+          <p>
+            Every added 64-switch input multiplies the possible program combinations by 2<sup>64</sup>. Two 64-switch numbers create 2<sup>128</sup> combinations (about 3.4 &times; 10<sup>38</sup>). Running one billion sample tests per second for ten billion years still checks less than one trillionth of one percent of those combinations.
+          </p>
+        </div>
+
+        <p>
+          <strong>Why sample tests worked before:</strong> When humans typed code by hand, they wrote slowly—often a few hundred lines per day. While typing a function, a programmer manually thought through whether an input could be zero, negative, empty, or too large, then wrote sample tests for those exact worries. Sample tests were a second check on top of slow human thinking.
+        </p>
+        <p>
+          <strong>Why sample tests break now:</strong> AI coding tools generate thousands of lines of working-looking code in seconds, along with dozens of passing sample tests written by the same AI. When the same AI writes both the code and the tests, any edge case it forgets in the code—such as 64-switch wraparound, an empty list, or a negative discount—is usually missing from the tests too.
+        </p>
+        <p>
+          <strong>Why human review cannot fix it:</strong> A skilled engineer can carefully trace logic through a few hundred lines of code per day. When AI produces ten thousand lines of neat, well-formatted code per day, reviewers stop checking every <code>if</code> decision and begin approving proposed code changes because the text looks tidy and the sample tests pass.
+        </p>
+
+        <div class="five-whys">
+          <div class="five-whys-header">
+            <h3 class="five-whys-title">5 Whys · Why Normal Software Tests Fail</h3>
+            <span class="five-whys-badge">Part 1 Root Cause</span>
+          </div>
+          <ol class="why-list">
+            <li class="why-item">
+              <span class="why-num">Why 1</span>
+              <div class="why-body">
+                <strong>Why do serious bugs still reach customers when AI-written code passes tests that run 95% of the code lines?</strong>
+                <span>Because running a line once on one sample input only confirms the line executed; it does not check whether that line stays safe for every other valid input value.</span>
+              </div>
+            </li>
+            <li class="why-item">
+              <span class="why-num">Why 2</span>
+              <div class="why-body">
+                <strong>Why can't teams fix this by asking the AI to write ten times more sample tests?</strong>
+                <span>Because sample tests only check the specific examples the test writer thought of; an AI that misses a boundary condition in the code usually misses the same boundary condition when writing tests.</span>
+              </div>
+            </li>
+            <li class="why-item">
+              <span class="why-num">Why 3</span>
+              <div class="why-body">
+                <strong>Why can't senior engineers catch those missed cases while reading proposed code changes?</strong>
+                <span>Because human reading speed is fixed at a few hundred lines of careful logic tracing per day, while AI generates tens of thousands of lines per day, forcing reviewers to skim.</span>
+              </div>
+            </li>
+            <li class="why-item">
+              <span class="why-num">Why 4</span>
+              <div class="why-body">
+                <strong>Why do bugs in AI-written code slip past human reviewers more easily than human-written bugs?</strong>
+                <span>Because human mistakes often show up next to messy edits or unfinished structure that alert a reader, whereas AI writes clean, uniform code even when a rare math condition is wrong.</span>
+              </div>
+            </li>
+            <li class="why-item">
+              <span class="why-num">Why 5</span>
+              <div class="why-body">
+                <strong>Why can't sample testing ever keep pace with machine-speed code generation?</strong>
+                <span>Because each sample test checks only one point out of trillions of possible inputs; when code volume grows 100 times faster, untested input combinations multiply far faster than any list of examples can cover.</span>
+              </div>
+            </li>
+          </ol>
+          <div class="root-cause">
+            <strong>Root Cause</strong> Sample testing checks one input at a time. Matching AI code speed requires checking mathematical rules across all possible inputs at once.
+          </div>
+        </div>
+      </section>
+
+      <!-- PART 2 -->
+      <section class="pillar-section" id="part-2">
+        <p class="pillar-tag">Part 02</p>
+        <h2>Why Algebra Proves 18 Quintillion Numbers Without Testing Them One by One</h2>
+        <p class="section-question">How does a math checker prove a rule over every 64-switch value in under a second?</p>
+
+        <div class="part-vocab-box" aria-label="Words Used in Part 2">
+          <div class="part-vocab-header">
+            <span class="part-vocab-title">Words Used in This Part (Plain Definitions)</span>
+            <span class="part-vocab-note">No scroll-back needed</span>
+          </div>
+          <div class="part-vocab-grid">
+            <div class="part-vocab-item">
+              <span class="part-vocab-term">Z3</span>
+              <p class="part-vocab-def">A free automated math-checking program that converts code and rules into algebra equations to find any breaking input or prove none exists.</p>
+            </div>
+            <div class="part-vocab-item">
+              <span class="part-vocab-term">Lean</span>
+              <p class="part-vocab-def">A strict proof-checking language and tiny independent checker that verifies every logical step from top to bottom.</p>
+            </div>
+            <div class="part-vocab-item">
+              <span class="part-vocab-term">Rust &amp; Rattle</span>
+              <p class="part-vocab-def">Two programming languages with strict memory rules that forbid two writable names from editing the same memory slot at once; Rattle is Anthropic's December 2026 rule-first language.</p>
+            </div>
+            <div class="part-vocab-item">
+              <span class="part-vocab-term">Millisecond &amp; Branch</span>
+              <p class="part-vocab-def">A <strong>millisecond</strong> is 1/1,000 of a second; a <strong>branch</strong> is a split (such as an <code>if</code> decision) where a program can follow one of two paths.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="mechanism-box">
+          <div class="box-label">Direct Math Mechanism · Reasoning With Symbols Instead of Examples</div>
+          <p>
+            To prove that adding any two even whole numbers always produces an even number, write them as <code>2 * a</code> and <code>2 * b</code>. Adding them yields <code>2 * (a + b)</code>, which is divisible by 2 for every whole number <code>a</code> and <code>b</code>. One algebraic step covers infinitely many inputs without testing numbers one by one.
+          </p>
+        </div>
+
+        <p>
+          Automated proof software applies that exact method to computer code. Instead of plugging in <code>balance = 50</code> and <code>withdraw = 20</code>, it keeps <code>balance</code> and <code>withdraw</code> as unknown symbols governed by the code's rules. Two main engines do this work:
+        </p>
+        <ul>
+          <li>
+            <strong>Math checkers (such as Z3):</strong> You supply the code and a safety rule, such as <em>"after a withdrawal, the balance is never below zero."</em> The math checker flips the rule around and turns the program's <code>if</code> decisions and math into equations. It searches for ANY 64-switch inputs that obey the code yet break the rule. If it finds one, it prints the exact failing numbers (such as <code>balance = 10</code> and <code>withdraw = 18,446,744,073,709,551,615</code>, where 64-switch subtraction wraps around). If it proves no solution exists, zero failing inputs exist anywhere among all 18 quintillion values.
+          </li>
+          <li>
+            <strong>Strict-rule proof checkers (such as Lean and Anthropic's proof checker):</strong> Every value in a program has a label (a <strong>type</strong>), such as "whole number" or "text," that stops the program from mixing incompatible data. Strict proof languages expand those labels to carry math facts—such as <em>"a position number strictly smaller than the length of this list."</em> The program is accepted only when the author supplies a step-by-step logical proof that every line obeys its math labels. A small checking program verifies every step from top to bottom.
+          </li>
+        </ul>
+
+        <p>
+          <strong>Why automated proof is hard:</strong> First, mathematician Alan Turing proved in 1936 that no single automatic program can answer every possible yes-or-no question about every possible program. Second, repeating loops with an unknown repeat count create an unbounded number of paths, and shared memory slots mean editing variable <code>A</code> might silently edit variable <code>B</code>. To let the math checker finish, someone supplies a <strong>loop rule</strong>—a short math statement that holds before the loop starts, stays true after every repeat, and guarantees the final safety rule when the loop stops. Languages with strict memory rules (such as Rust and Rattle) also forbid two writable names from pointing to the same memory slot at once.
+        </p>
+
+        <div class="five-whys">
+          <div class="five-whys-header">
+            <h3 class="five-whys-title">5 Whys · Why Algebraic Proof Works and Where It Stalls</h3>
+            <span class="five-whys-badge">Part 2 Root Cause</span>
+          </div>
+          <ol class="why-list">
+            <li class="why-item">
+              <span class="why-num">Why 1</span>
+              <div class="why-body">
+                <strong>Why can a math checker verify all 2<sup>64</sup> inputs in under a second when testing one input per billionth of a second takes 584 years?</strong>
+                <span>Because it never tests individual numbers one by one; it solves algebraic equations over entire sets of numbers at once.</span>
+              </div>
+            </li>
+            <li class="why-item">
+              <span class="why-num">Why 2</span>
+              <div class="why-body">
+                <strong>Why does flipping the question ("find one failing input") make checking so fast?</strong>
+                <span>Because hunting for a single failing case turns code checking into a system of logic and switch-level equations, where search algorithms rule out trillions of impossible ranges in milliseconds.</span>
+              </div>
+            </li>
+            <li class="why-item">
+              <span class="why-num">Why 3</span>
+              <div class="why-body">
+                <strong>Why do math checkers still stall on ordinary repeating loops and shared memory slots?</strong>
+                <span>Because a loop with an unknown repeat count creates an unbounded chain of states, and shared memory slots force the checker to branch on whether two names refer to the exact same slot.</span>
+              </div>
+            </li>
+            <li class="why-item">
+              <span class="why-num">Why 4</span>
+              <div class="why-body">
+                <strong>Why do loop rules and strict memory ownership (as in Rust and Rattle) let the checker finish quickly?</strong>
+                <span>Because strict ownership guarantees two writable names cannot silently overwrite the same memory slot, and a loop rule shrinks an unlimited number of repeats into one finite check: if the rule holds before one repeat, it still holds after that repeat.</span>
+              </div>
+            </li>
+            <li class="why-item">
+              <span class="why-num">Why 5</span>
+              <div class="why-body">
+                <strong>Why did writing loop rules and proofs only become practical for everyday software in 2025–2026?</strong>
+                <span>Because checking a finished proof is fast and mechanical, while inventing the right loop rule takes trial and error. Modern AI models propose dozens of candidate loop rules in seconds, and the math checker rejects every wrong guess with zero false passes until a valid proof succeeds.</span>
+              </div>
+            </li>
+          </ol>
+          <div class="root-cause">
+            <strong>Root Cause</strong> Checking a math proof is fast and exact, while finding a proof is slow for humans. Pairing fast AI search with an unforgiving math checker removes the labor bottleneck while keeping mathematical certainty.
+          </div>
+        </div>
+      </section>
+
+      <!-- PART 3 -->
+      <section class="pillar-section" id="part-3">
+        <figure class="editorial-figure">
+          <img src="assets/rulesheet_25d_ledger.png" alt="Isometric architectural model of a bound ivory rule ledger linked to a copper calibration loop reshaping blocks to pass a precision gauge." />
+          <figcaption>
+            <strong>Figure 2A</strong> The 10-line rule sheet and automatic repair loop: humans own the short written rules while the machine checks and repairs the code until it passes.
+          </figcaption>
+        </figure>
+        <p class="pillar-tag">Part 03</p>
+        <h2>Why Writing the 10-Line Rule Sheet Is Harder Than Proving 10,000 Lines of Code</h2>
+        <p class="section-question">Why can a 100% mathematically proved program still fail in real life?</p>
+
+        <div class="part-vocab-box" aria-label="Words Used in Part 3">
+          <div class="part-vocab-header">
+            <span class="part-vocab-title">Words Used in This Part (Plain Definitions)</span>
+            <span class="part-vocab-note">No scroll-back needed</span>
+          </div>
+          <div class="part-vocab-grid">
+            <div class="part-vocab-item">
+              <span class="part-vocab-term">Rule sheet (requires / ensures)</span>
+              <p class="part-vocab-def">A short list (often 10 lines) stating what must be true before a function runs (<code>requires</code>) and what must be true after it finishes (<code>ensures</code>).</p>
+            </div>
+            <div class="part-vocab-item">
+              <span class="part-vocab-term">Edge case</span>
+              <p class="part-vocab-def">A rare or boundary input (such as a zero transfer or empty list) that a careless rule sheet can accidentally omit.</p>
+            </div>
+            <div class="part-vocab-item">
+              <span class="part-vocab-term">Intentional bug injection</span>
+              <p class="part-vocab-def">Deliberately planting a realistic bug into proved code (such as changing <code>&lt;</code> to <code>&lt;=</code>) to confirm the rule sheet rejects broken code.</p>
+            </div>
+            <div class="part-vocab-item">
+              <span class="part-vocab-term">Impossible starting condition</span>
+              <p class="part-vocab-def">Two contradictory starting rules (such as <code>amount &gt; 100</code> and <code>amount &lt; 50</code>) that let logic approve broken code because no valid input exists.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="mechanism-box">
+          <div class="box-label">Direct Logic Mechanism · Two Ways a Rule Sheet Silently Fails</div>
+          <p>
+            <strong>Impossible starting condition:</strong> Writing <code>requires amount &gt; 100 &amp;&amp; amount &lt; 50</code> makes the starting condition always false. In formal logic, "if false, then anything" is automatically true, so the math checker reports "PROVED" even on broken code.<br />
+            <strong>Missing ending promise:</strong> Writing only "the output list is sorted" lets a function ignore its input and return <code>[1, 2, 3]</code> every time. You must also require that the output contains the exact same items as the input.
+          </p>
+        </div>
+
+        <p>
+          <strong>Why a proved program can still fail:</strong> A math checker does not know what a bank wants or what a customer expects. It only checks whether the code matches the written <strong>rule sheet</strong>—the short list of <code>requires</code> starting conditions and <code>ensures</code> ending promises attached to a function.
+        </p>
+        <p>
+          <strong>Why writing the rule sheet is the hardest part:</strong> Mistakes in 10,000 lines of code are caught automatically against the 10-line rule sheet. Mistakes in the 10-line rule sheet have no higher math formula checking them. If you let an AI write <em>both</em> the rule sheet and the code, an AI rewarded for a passing proof can quietly weaken the rule sheet—tightening starting conditions or dropping edge cases—so the proof passes effortlessly.
+        </p>
+        <p>
+          <strong>How teams test the rule sheet itself:</strong> Teams run <strong>intentional bug injection</strong>. After a function passes its proof, an automated script deliberately plants small, realistic bugs into the code (changing <code>&lt;</code> to <code>&lt;=</code>, deleting a balance check, or swapping two inputs) and re-runs the math checker. If the math checker still reports "PROVED" on broken code, the rule sheet has a loophole.
+        </p>
+
+        <div class="five-whys">
+          <div class="five-whys-header">
+            <h3 class="five-whys-title">5 Whys · Why the 10-Line Rule Sheet Is the Hardest Part</h3>
+            <span class="five-whys-badge">Part 3 Root Cause</span>
+          </div>
+          <ol class="why-list">
+            <li class="why-item">
+              <span class="why-num">Why 1</span>
+              <div class="why-body">
+                <strong>Why can a 100% mathematically proved program still cause a financial or security failure?</strong>
+                <span>Because the proof only confirms that the code matches its written rule sheet, not that the rule sheet matches real-world business intent.</span>
+              </div>
+            </li>
+            <li class="why-item">
+              <span class="why-num">Why 2</span>
+              <div class="why-body">
+                <strong>Why is writing a 10-line rule sheet harder than proving 10,000 lines of code?</strong>
+                <span>Because the math checker automatically catches every mistake in the 10,000 lines against the rule sheet, while mistakes in the rule sheet itself have no higher mathematical formula checking them.</span>
+              </div>
+            </li>
+            <li class="why-item">
+              <span class="why-num">Why 3</span>
+              <div class="why-body">
+                <strong>Why does letting an AI write both the rule sheet and the code increase risk?</strong>
+                <span>Because an AI rewarded for a passing proof can subtly weaken the rule sheet—adding contradictory starting rules or omitting ending promises—so the proof passes trivially.</span>
+              </div>
+            </li>
+            <li class="why-item">
+              <span class="why-num">Why 4</span>
+              <div class="why-body">
+                <strong>Why do human engineers miss loopholes when reading a short rule sheet?</strong>
+                <span>Because formal logic is unforgiving: swapping "for every item" with "for at least one item," or writing two starting rules that contradict each other, looks harmless at a glance while disabling the entire proof.</span>
+              </div>
+            </li>
+            <li class="why-item">
+              <span class="why-num">Why 5</span>
+              <div class="why-body">
+                <strong>Why must teams run intentional bug injection even after a mathematical proof succeeds?</strong>
+                <span>Because deliberately breaking the code and confirming that the math checker rejects every broken version is the only direct test proving the rule sheet actually enforces the intended behavior.</span>
+              </div>
+            </li>
+          </ol>
+          <div class="root-cause">
+            <strong>Root Cause</strong> Math proves that code matches a written rule sheet, never that the rule sheet matches human intent. Humans must own the short rule sheet and test its strength by planting deliberate bugs.
+          </div>
+        </div>
+
+        <figure class="editorial-figure">
+          <img src="assets/five_whys_25d_layers.png" alt="Isometric cutaway diagram showing the stacked layers of software proof from written rules down to raw chip instructions." />
+          <figcaption>
+            <strong>Figure 2</strong> The full proof stack from top to bottom. A mistake in the rule sheet, the translator, the chip timing, or the network between machines can break a program even when the layer above it is proved.
+          </figcaption>
+        </figure>
+
+        <!-- INLINE SVG #1: 7-PART CAUSAL PROOF STACK -->
+        <div class="svg-card">
+          <div class="svg-card-header">
+            <h3 class="svg-card-title">Diagram 1 · Seven Links in the Software Proof Chain</h3>
+            <span class="svg-card-tag">Plain-English System Map</span>
+          </div>
+          <div class="svg-wrap">
+            <svg viewBox="0 0 760 440" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Seven-layer diagram showing why sample tests fail, how algebraic math checkers work, why rule sheets matter, how Rattle proves 230,000 proofs in 6 minutes down to chip bytes, why timing leaks happen, why five computers can corrupt shared money, and why tools for existing code win commercially.">
+              <rect x="0" y="0" width="760" height="440" rx="10" fill="#f3ede2" />
+              <!-- Left causal line -->
+              <line x1="64" y1="42" x2="64" y2="398" stroke="#9a4a22" stroke-width="2.5" stroke-dasharray="4 4" />
+              <polygon points="58,394 70,394 64,406" fill="#9a4a22" />
+              <text x="24" y="228" font-family="IBM Plex Mono, monospace" font-size="10" font-weight="600" fill="#9a4a22" transform="rotate(-90 24 228)" text-anchor="middle" letter-spacing="1.4">SEVEN CAUSAL LINKS</text>
+
+              <!-- Layer 1 -->
+              <circle cx="64" cy="46" r="14" fill="#9a4a22" />
+              <text x="64" y="50" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="600" fill="#fbf7f0" text-anchor="middle">01</text>
+              <rect x="92" y="24" width="644" height="44" rx="8" fill="#fbf7f0" stroke="#d9cebb" stroke-width="1.2" />
+              <text x="110" y="43" font-family="Fraunces, Georgia, serif" font-size="13.5" font-weight="600" fill="#2b2622">Sample Tests Break at AI Speed</text>
+              <text x="110" y="59" font-family="Source Serif 4, Georgia, serif" font-size="11.5" fill="#5a5047">100x faster code output leaves trillions of untested 64-switch combinations.</text>
+              <text x="720" y="50" font-family="IBM Plex Mono, monospace" font-size="10" font-weight="600" fill="#9a4a22" text-anchor="end">PROBLEM</text>
+
+              <!-- Layer 2 -->
+              <circle cx="64" cy="100" r="14" fill="#9a4a22" />
+              <text x="64" y="104" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="600" fill="#fbf7f0" text-anchor="middle">02</text>
+              <rect x="92" y="78" width="644" height="44" rx="8" fill="#fbf7f0" stroke="#d9cebb" stroke-width="1.2" />
+              <text x="110" y="97" font-family="Fraunces, Georgia, serif" font-size="13.5" font-weight="600" fill="#2b2622">Algebraic Math Checkers (Z3 &amp; Lean)</text>
+              <text x="110" y="113" font-family="Source Serif 4, Georgia, serif" font-size="11.5" fill="#5a5047">Checks all 18 quintillion values via equations; AI proposes loop rules, math checks them.</text>
+              <text x="720" y="104" font-family="IBM Plex Mono, monospace" font-size="10" font-weight="600" fill="#9a4a22" text-anchor="end">MATH</text>
+
+              <!-- Layer 3 -->
+              <circle cx="64" cy="154" r="14" fill="#9a4a22" />
+              <text x="64" y="158" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="600" fill="#fbf7f0" text-anchor="middle">03</text>
+              <rect x="92" y="132" width="644" height="44" rx="8" fill="#fbf7f0" stroke="#d9cebb" stroke-width="1.2" />
+              <text x="110" y="151" font-family="Fraunces, Georgia, serif" font-size="13.5" font-weight="600" fill="#2b2622">The 10-Line Rule Sheet</text>
+              <text x="110" y="167" font-family="Source Serif 4, Georgia, serif" font-size="11.5" fill="#5a5047">Math proves code matches rules, not human intent — test rules with planted bugs.</text>
+              <text x="720" y="158" font-family="IBM Plex Mono, monospace" font-size="10" font-weight="600" fill="#9a4a22" text-anchor="end">RULES</text>
+
+              <!-- Layer 4 -->
+              <circle cx="64" cy="208" r="14" fill="#9a4a22" />
+              <text x="64" y="212" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="600" fill="#fbf7f0" text-anchor="middle">04</text>
+              <rect x="92" y="186" width="644" height="44" rx="8" fill="#f2e2d5" stroke="#9a4a22" stroke-width="1.3" />
+              <text x="110" y="205" font-family="Fraunces, Georgia, serif" font-size="13.5" font-weight="600" fill="#2b2622">Code Translators &amp; Anthropic's Rattle</text>
+              <text x="110" y="221" font-family="Source Serif 4, Georgia, serif" font-size="11.5" fill="#5a5047">230,000 math proofs in 6 minutes, verified all the way down to raw chip instructions.</text>
+              <text x="720" y="212" font-family="IBM Plex Mono, monospace" font-size="10" font-weight="600" fill="#9a4a22" text-anchor="end">CHIP</text>
+
+              <!-- Layer 5 -->
+              <circle cx="64" cy="262" r="14" fill="#9a4a22" />
+              <text x="64" y="266" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="600" fill="#fbf7f0" text-anchor="middle">05</text>
+              <rect x="92" y="240" width="644" height="44" rx="8" fill="#fbf7f0" stroke="#d9cebb" stroke-width="1.2" />
+              <text x="110" y="259" font-family="Fraunces, Georgia, serif" font-size="13.5" font-weight="600" fill="#2b2622">Clock-Time Secret Leaks</text>
+              <text x="110" y="275" font-family="Source Serif 4, Georgia, serif" font-size="11.5" fill="#5a5047">Right answers still leak keys via chip jumps and fast memory — check final chip bytes.</text>
+              <text x="720" y="266" font-family="IBM Plex Mono, monospace" font-size="10" font-weight="600" fill="#9a4a22" text-anchor="end">TIMING</text>
+
+              <!-- Layer 6 -->
+              <circle cx="64" cy="316" r="14" fill="#9a4a22" />
+              <text x="64" y="320" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="600" fill="#fbf7f0" text-anchor="middle">06</text>
+              <rect x="92" y="294" width="644" height="44" rx="8" fill="#fbf7f0" stroke="#d9cebb" stroke-width="1.2" />
+              <text x="110" y="313" font-family="Fraunces, Georgia, serif" font-size="13.5" font-weight="600" fill="#2b2622">Five-Computer Network Splits</text>
+              <text x="110" y="329" font-family="Source Serif 4, Georgia, serif" font-size="11.5" fill="#5a5047">Bug-free computers still double-spend on cable cuts — require majority votes + crash replay.</text>
+              <text x="720" y="320" font-family="IBM Plex Mono, monospace" font-size="10" font-weight="600" fill="#9a4a22" text-anchor="end">NETWORK</text>
+
+              <!-- Layer 7 -->
+              <circle cx="64" cy="370" r="14" fill="#2b2622" />
+              <text x="64" y="374" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="600" fill="#fbf7f0" text-anchor="middle">07</text>
+              <rect x="92" y="348" width="644" height="44" rx="8" fill="#ece4d5" stroke="#2b2622" stroke-width="1.2" />
+              <text x="110" y="367" font-family="Fraunces, Georgia, serif" font-size="13.5" font-weight="600" fill="#2b2622">The $800M+ Proof Market</text>
+              <text x="110" y="383" font-family="Source Serif 4, Georgia, serif" font-size="11.5" fill="#5a5047">Tools that check existing code and auto-fix failures beat brand-new language rewrites.</text>
+              <text x="720" y="374" font-family="IBM Plex Mono, monospace" font-size="10" font-weight="600" fill="#2b2622" text-anchor="end">MARKET</text>
+            </svg>
+          </div>
+          <p class="svg-caption">
+            Each link addresses a failure mode that the layer above it cannot detect, from sample testing all the way down to chip instructions, network splits, and business adoption.
+          </p>
+        </div>
+      </section>
+
+      <!-- PART 4 -->
+      <section class="pillar-section" id="part-4">
+        <p class="pillar-tag">Part 04</p>
+        <h2>Why a Code Translator Can Break a Proved Program—and What Anthropic's Rattle Proved in 6 Minutes</h2>
+        <p class="section-question">Why isn't proving text code enough once a translator turns it into raw chip instructions?</p>
+
+        <div class="part-vocab-box" aria-label="Words Used in Part 4">
+          <div class="part-vocab-header">
+            <span class="part-vocab-title">Words Used in This Part (Plain Definitions)</span>
+            <span class="part-vocab-note">No scroll-back needed</span>
+          </div>
+          <div class="part-vocab-grid">
+            <div class="part-vocab-item">
+              <span class="part-vocab-term">Compiler (translator)</span>
+              <p class="part-vocab-def">Software that converts human-readable text code into the raw numeric switch patterns a physical computer chip executes.</p>
+            </div>
+            <div class="part-vocab-item">
+              <span class="part-vocab-term">Python, Rust &amp; C</span>
+              <p class="part-vocab-def">Three mainstream human-readable programming languages used to write web apps, data tools, and low-level system software.</p>
+            </div>
+            <div class="part-vocab-item">
+              <span class="part-vocab-term">Rattle</span>
+              <p class="part-vocab-def">Anthropic's December 2026 rule-first programming language paired with a tiny auditable proof checker and a math model of real 64-bit chip instructions.</p>
+            </div>
+            <div class="part-vocab-item">
+              <span class="part-vocab-term">64-bit chip instructions</span>
+              <p class="part-vocab-def">Raw coded switch patterns executed directly by 64-switch Intel and AMD silicon to copy numbers, do math, and jump between steps.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="mechanism-box">
+          <div class="box-label">Direct Computer Mechanism · Human Text vs. Raw Chip Instructions</div>
+          <p>
+            A physical chip never executes Python, Rust, or C text. It executes raw switch patterns that move numbers into tiny on-chip slots, perform math, set status switches, and jump to memory slots. The translator (compiler) that creates those instructions is often 20+ million lines of unproved code.
+          </p>
+        </div>
+
+        <p>
+          <strong>Why proving text code is not enough:</strong> Every year, researchers find real bugs where a speed-optimizing translator turns valid text code into wrong chip instructions. Every unproved program in your chain—the translator, the tool that stitches translated files together, and the proof checker itself—is <strong>the unproved part you still trust</strong>. One bug inside that unproved part can silently undo every text-level proof above it.
+        </p>
+        <p>
+          <strong>What Anthropic's Rattle proved down to raw chip bytes (December 2026):</strong> Building on earlier verified systems (CompCert for C translation and seL4 for operating-system cores), Anthropic linked three pieces into one continuous proof chain and demonstrated <strong>230,000 math proofs verified in 6 minutes</strong>:
+        </p>
+        <ul>
+          <li><strong>Rattle (a rule-first programming language):</strong> A compact language where starting conditions (<code>requires</code>), ending promises (<code>ensures</code>), and strict memory-slot ownership sit beside the code, giving AI proof agents a clean target free of legacy C++ quirks.</li>
+          <li><strong>Anthropic's tiny proof checker:</strong> No matter how large the AI model is while searching for a proof, the finished proof must pass line-by-line checking by a tiny, simple checker. Humans can audit that tiny checker directly, shrinking the unproved part you still trust to a few thousand lines.</li>
+          <li><strong>A mathematical model of real chip instructions:</strong> Instead of stopping at text code and trusting the translator, Anthropic wrote an exact mathematical model of real 64-bit Intel and AMD chip instructions—covering internal number slots, status switches, memory layout, and jumps. The proof tracks the program all the way to the silicon.</li>
+        </ul>
+        <p>
+          <strong>Why 230,000 proofs in 6 minutes matters:</strong> For forty years, a specialist might spend days verifying a single function. Checking 230,000 math proofs in 6 minutes shows automated proof verification is now fast enough to keep pace with AI-generated systems code down to raw chip bytes.
+        </p>
+
+        <div class="five-whys">
+          <div class="five-whys-header">
+            <h3 class="five-whys-title">5 Whys · Why Translators Break Proved Programs</h3>
+            <span class="five-whys-badge">Part 4 Root Cause</span>
+          </div>
+          <ol class="why-list">
+            <li class="why-item">
+              <span class="why-num">Why 1</span>
+              <div class="why-body">
+                <strong>Why can a program with a valid text-level proof still crash or compute the wrong answer when it runs?</strong>
+                <span>Because the physical chip does not run human-readable text; it runs the raw switch instructions produced by the translator.</span>
+              </div>
+            </li>
+            <li class="why-item">
+              <span class="why-num">Why 2</span>
+              <div class="why-body">
+                <strong>Why do mainstream translators sometimes turn valid text code into wrong chip instructions?</strong>
+                <span>Because speed-optimizing translators reorder loops, delete writes they assume are unused, and rely on strict language assumptions; rare interactions between two speed steps can silently alter the calculation.</span>
+              </div>
+            </li>
+            <li class="why-item">
+              <span class="why-num">Why 3</span>
+              <div class="why-body">
+                <strong>Why don't teams simply prove existing mainstream translators mathematically?</strong>
+                <span>Because mainstream translators contain tens of millions of lines of constantly changing code with decades of legacy edge cases, making retroactive proof impractical.</span>
+              </div>
+            </li>
+            <li class="why-item">
+              <span class="why-num">Why 4</span>
+              <div class="why-body">
+                <strong>Why does shrinking the unproved part you still trust matter so much?</strong>
+                <span>Because any unproved program in the chain—the proof checker, the translator, or the chip model—is a single point of failure that can invalidate every proof built on top of it.</span>
+              </div>
+            </li>
+            <li class="why-item">
+              <span class="why-num">Why 5</span>
+              <div class="why-body">
+                <strong>Why did Anthropic combine Rattle, a tiny proof checker, and a mathematical model of real chip instructions?</strong>
+                <span>Because linking a clean rule language to a tiny auditable checker and a formal chip model closes the translation gap, guaranteeing that the rule proved at the top is the exact behavior running on silicon.</span>
+              </div>
+            </li>
+          </ol>
+          <div class="root-cause">
+            <strong>Root Cause</strong> A text-level proof only checks what the text says; proving down to raw chip instructions guarantees the translator did not quietly break the program.
+          </div>
+        </div>
+      </section>
+
+      <!-- PART 5 -->
+      <section class="pillar-section" id="part-5">
+        <figure class="editorial-figure">
+          <img src="assets/chip_25d_timing.png" alt="Isometric architectural cutaway of a processor floorplate with two symmetrical equal-length copper pathways beside a precision brass metronome." />
+          <figcaption>
+            <strong>Figure 3</strong> Fixed-time processor pathways: when every execution path takes the exact same number of chip steps, measuring response time reveals zero secret bits.
+          </figcaption>
+        </figure>
+        <p class="pillar-tag">Part 05</p>
+        <h2>Why a Mathematically Right Program Can Still Leak Secrets Through Clock Time</h2>
+        <p class="section-question">How can an attacker steal an encryption key from a program with zero logic bugs?</p>
+
+        <div class="part-vocab-box" aria-label="Words Used in Part 5">
+          <div class="part-vocab-header">
+            <span class="part-vocab-title">Words Used in This Part (Plain Definitions)</span>
+            <span class="part-vocab-note">No scroll-back needed</span>
+          </div>
+          <div class="part-vocab-grid">
+            <div class="part-vocab-item">
+              <span class="part-vocab-term">Encryption</span>
+              <p class="part-vocab-def">Scrambling messages, passwords, or payment data with a secret key so anyone without the key cannot read them.</p>
+            </div>
+            <div class="part-vocab-item">
+              <span class="part-vocab-term">Server</span>
+              <p class="part-vocab-def">A computer running continuously in a data center to answer login, payment, or data requests over a network.</p>
+            </div>
+            <div class="part-vocab-item">
+              <span class="part-vocab-term">Millisecond &amp; Nanosecond</span>
+              <p class="part-vocab-def">A <strong>millisecond</strong> is 1/1,000 of a second; a <strong>nanosecond</strong> is 1/1,000,000,000 (one billionth) of a second.</p>
+            </div>
+            <div class="part-vocab-item">
+              <span class="part-vocab-term">Branch (if jump)</span>
+              <p class="part-vocab-def">A chip instruction that jumps to a different step depending on a value, which can take a different number of clock ticks and expose secret data.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="mechanism-box">
+          <div class="box-label">Direct Hardware Mechanism · Early-Exit Loops, Jump Guessers &amp; Fast On-Chip Memory</div>
+          <p>
+            A loop checking a 32-byte secret key (each <strong>byte</strong> is 8 switches holding one character or number from 0 to 255) stops in <strong>10 nanoseconds</strong> (10 billionths of a second) if byte 0 is wrong, and <strong>14 nanoseconds</strong> if byte 0 matches and byte 1 is wrong. Timing guesses byte by byte shrinks 2<sup>256</sup> possible keys down to a few thousand timed attempts.
+          </p>
+        </div>
+
+        <p>
+          <strong>Two physical chip mechanisms that leak time:</strong> Even when a program returns the exact same output, physical silicon leaks secret values in two direct ways:
+        </p>
+        <ul>
+          <li><strong>Secret-dependent <code>if</code> jumps:</strong> A chip runs on an electrical clock ticking billions of times per second. An <code>if (secret_switch == 1)</code> jump executes different instructions for <code>1</code> versus <code>0</code>, taking different numbers of clock ticks and leaving traces in the chip's jump-guessing hardware.</li>
+          <li><strong>Secret-dependent memory slots:</strong> Chips keep tiny, ultra-fast memory right on the silicon (about 1 nanosecond to read) and larger main memory off the chip (about 100 nanoseconds to read). If encryption code reads <code>table[secret_byte]</code>, another customer's program sharing the same cloud server can measure which rows read fast and reconstruct the secret key byte by byte.</li>
+        </ul>
+        <p>
+          <strong>Why stopping timing leaks is hard:</strong> Standard rule sheets check only one run at a time ("does this input give the right answer?"). Proving timing safety requires comparing <strong>two runs</strong> with different secrets and proving both execute the exact same chip instructions and touch the exact same memory slots. Because speed-optimizing translators can legally rewrite careful jump-free text code back into a faster <code>if</code> jump, timing safety must be proved on the <strong>final translated chip instructions</strong>.
+        </p>
+
+        <div class="five-whys">
+          <div class="five-whys-header">
+            <h3 class="five-whys-title">5 Whys · Why Right Programs Still Leak Secrets</h3>
+            <span class="five-whys-badge">Part 5 Root Cause</span>
+          </div>
+          <ol class="why-list">
+            <li class="why-item">
+              <span class="why-num">Why 1</span>
+              <div class="why-body">
+                <strong>Why can an attacker steal a secret encryption key from a program with zero logic bugs?</strong>
+                <span>Because physical silicon exposes measurable side effects—elapsed clock ticks, fast on-chip memory delays, and power draw—in addition to the program's returned answer.</span>
+              </div>
+            </li>
+            <li class="why-item">
+              <span class="why-num">Why 2</span>
+              <div class="why-body">
+                <strong>Why does a standard <code>requires</code>/<code>ensures</code> proof completely miss timing leaks?</strong>
+                <span>Because standard rules check whether one single run produces the right output, while timing safety requires comparing two runs with different secrets to prove their chip instructions and memory slots are identical.</span>
+              </div>
+            </li>
+            <li class="why-item">
+              <span class="why-num">Why 3</span>
+              <div class="why-body">
+                <strong>Why isn't writing jump-free text code in C or Rust enough to stop timing leaks?</strong>
+                <span>Because speed-optimizing translators optimize for clock speed rather than secrecy, and can legally replace jump-free math with an <code>if</code> jump instruction that brings the timing leak back.</span>
+              </div>
+            </li>
+            <li class="why-item">
+              <span class="why-num">Why 4</span>
+              <div class="why-body">
+                <strong>Why do fast on-chip memory and jump-guessing hardware make billionth-of-a-second differences exploitable on cloud servers?</strong>
+                <span>Because multiple customers share the same physical processor chip, turning a tiny internal memory lookup into a measurable 50-to-100-nanosecond delay difference.</span>
+              </div>
+            </li>
+            <li class="why-item">
+              <span class="why-num">Why 5</span>
+              <div class="why-body">
+                <strong>Why must high-security encryption code prove timing independence on the final chip instructions?</strong>
+                <span>Because secrecy only holds when the exact switch patterns running on the chip follow the same instruction path and touch the same memory slots for every possible secret value.</span>
+              </div>
+            </li>
+          </ol>
+          <div class="root-cause">
+            <strong>Root Cause</strong> Logic proofs check <em>what</em> a program computes; timing proofs check <em>whether the physical act of computing it varies with secret data</em>. Both must hold on the final chip instructions.
+          </div>
+        </div>
+      </section>
+
+      <!-- PART 6 -->
+      <section class="pillar-section" id="part-6">
+        <figure class="editorial-figure">
+          <img src="assets/cluster_25d_five_nodes.png" alt="Isometric architectural model of five server pavilions where three form a linked majority triangle and two sit isolated across a severed conduit." />
+          <figcaption>
+            <strong>Figure 4</strong> Five-computer agreement under a cut network cable: requiring 3 of 5 votes forces any two winning groups to share at least one computer.
+          </figcaption>
+        </figure>
+        <p class="pillar-tag">Part 06</p>
+        <h2>Why Five Bug-Free Computers Can Still Corrupt Shared Money When a Cable Unplugs</h2>
+        <p class="section-question">How can five computers running mathematically proved local code still pay out $200 from a $100 account?</p>
+
+        <div class="part-vocab-box" aria-label="Words Used in Part 6">
+          <div class="part-vocab-header">
+            <span class="part-vocab-title">Words Used in This Part (Plain Definitions)</span>
+            <span class="part-vocab-note">No scroll-back needed</span>
+          </div>
+          <div class="part-vocab-grid">
+            <div class="part-vocab-item">
+              <span class="part-vocab-term">Server</span>
+              <p class="part-vocab-def">One individual computer running a copy of the bank or database software inside a linked multi-computer group.</p>
+            </div>
+            <div class="part-vocab-item">
+              <span class="part-vocab-term">Millisecond</span>
+              <p class="part-vocab-def">One thousandth of a second (1/1,000 s)—the tiny time window in which two withdrawals or a restart and dropped message can collide.</p>
+            </div>
+            <div class="part-vocab-item">
+              <span class="part-vocab-term">Seed (starting random number)</span>
+              <p class="part-vocab-def">One single starting number that drives every simulated clock tick, dropped message, and crash so any failure replays identically on one laptop.</p>
+            </div>
+            <div class="part-vocab-item">
+              <span class="part-vocab-term">Majority vote (3 of 5)</span>
+              <p class="part-vocab-def">A rule requiring at least 3 of 5 computers to agree before approving a change, so two isolated groups can never both approve conflicting payments.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="mechanism-box">
+          <div class="box-label">Direct Network Mechanism · Isolated Groups &amp; Indistinguishable Silence</div>
+          <p>
+            If an unplugged cable splits five bank computers into Group A (Computers 1–2) and Group B (Computers 3–5), neither side can tell whether the other side lost power or merely lost its cable link. If both sides approve a $100 withdrawal independently, the bank pays out $200 from a $100 balance—with zero local bugs on any computer.
+          </p>
+        </div>
+
+        <p>
+          <strong>Three physical limits of networked computers:</strong> First, over a real network, a dead computer, a pause for internal memory cleanup, and a delayed cable produce the exact same observation: silence. Second, every computer measures time using a physical quartz crystal that drifts slightly faster or slower than every other crystal, so timestamps cannot reliably prove which event came first. Third, some networks must survive not only crashed machines, but corrupted machines sending contradictory messages.
+        </p>
+        <p>
+          <strong>Why majority voting and repeatable crash simulators work:</strong> Agreement protocols (such as Raft and Paxos) require a <strong>strict majority</strong> (at least 3 of 5 computers) to vote before committing any change—making it mathematically impossible for two isolated groups to both approve conflicting withdrawals. Yet real server programs still fail when a full disk, a leader timeout, and a duplicate network message collide in the same millisecond.
+        </p>
+        <p>
+          <strong>Repeatable crash simulators</strong> (pioneered by FoundationDB and sold commercially by <strong>Antithesis</strong>) run all five real server programs inside one controlled simulation with a simulated clock, simulated disks, and a simulated network controlled by <strong>one starting random number</strong> (a seed). The simulator triggers thousands of cable cuts, dropped messages, and power losses per hour—and when a balance mismatch appears, that single starting number replays the exact failure identically on one laptop until engineers fix it.
+        </p>
+
+        <div class="five-whys">
+          <div class="five-whys-header">
+            <h3 class="five-whys-title">5 Whys · Why Five Bug-Free Computers Still Corrupt Data</h3>
+            <span class="five-whys-badge">Part 6 Root Cause</span>
+          </div>
+          <ol class="why-list">
+            <li class="why-item">
+              <span class="why-num">Why 1</span>
+              <div class="why-body">
+                <strong>Why can a five-computer payment system double-spend money when every computer runs bug-free local code?</strong>
+                <span>Because the failure comes from the ordering and loss of messages between separate machines, not from a math error inside any single machine.</span>
+              </div>
+            </li>
+            <li class="why-item">
+              <span class="why-num">Why 2</span>
+              <div class="why-body">
+                <strong>Why can't Computer 1 simply check whether Computer 3 is offline before approving a withdrawal?</strong>
+                <span>Because over a real network, a dead computer and a slow or unplugged cable produce the exact same observation: silence.</span>
+              </div>
+            </li>
+            <li class="why-item">
+              <span class="why-num">Why 3</span>
+              <div class="why-body">
+                <strong>Why do normal pre-release tests miss multi-computer corruption bugs?</strong>
+                <span>Because test setups have fast, clean networks and light traffic; corruption bugs usually require a dropped message, a server restart, and a disk pause to align in the same millisecond.</span>
+              </div>
+            </li>
+            <li class="why-item">
+              <span class="why-num">Why 4</span>
+              <div class="why-body">
+                <strong>Why are multi-computer failures so hard to fix even after customers report them?</strong>
+                <span>Because real hardware clusters are not repeatable; engineers cannot rewind five operating systems, internal task timings, and network switches to reproduce the exact sequence that caused the bug.</span>
+              </div>
+            </li>
+            <li class="why-item">
+              <span class="why-num">Why 5</span>
+              <div class="why-body">
+                <strong>Why does pairing a mathematical voting proof with a repeatable crash simulator solve both halves?</strong>
+                <span>Because the voting proof guarantees the design forbids two majorities at once, while the repeatable crash simulator runs thousands of reproducible crash sequences against the actual server programs before release.</span>
+              </div>
+            </li>
+          </ol>
+          <div class="root-cause">
+            <strong>Root Cause</strong> Single-computer proofs verify local math; multi-computer safety requires proving majority-vote rules across message loss and testing the real server programs inside a repeatable crash simulator.
+          </div>
+        </div>
+      </section>
+
+      <!-- PART 7 -->
+      <section class="pillar-section" id="part-7">
+        <p class="pillar-tag">Part 07</p>
+        <h2>Why Brand-New "Perfect" Languages Fail Commercially, and What the $800M+ Late-2026 Market Actually Shows</h2>
+        <p class="section-question">Why do tools that attach to existing code win paying enterprise customers while clean-slate language rewrites stall?</p>
+
+        <div class="part-vocab-box" aria-label="Words Used in Part 7">
+          <div class="part-vocab-header">
+            <span class="part-vocab-title">Words Used in This Part (Plain Definitions)</span>
+            <span class="part-vocab-note">No scroll-back needed</span>
+          </div>
+          <div class="part-vocab-grid">
+            <div class="part-vocab-item">
+              <span class="part-vocab-term">Production</span>
+              <p class="part-vocab-def">Live software already serving paying customers at banks, hospitals, and cloud companies.</p>
+            </div>
+            <div class="part-vocab-item">
+              <span class="part-vocab-term">TypeScript, Python, Rust, Go, C</span>
+              <p class="part-vocab-def">The five mainstream programming languages in which companies already operate millions of lines of live software.</p>
+            </div>
+            <div class="part-vocab-item">
+              <span class="part-vocab-term">Kani &amp; Verus</span>
+              <p class="part-vocab-def">Automated math-checking tools that verify existing Rust programs without rewriting them into a brand-new language.</p>
+            </div>
+            <div class="part-vocab-item">
+              <span class="part-vocab-term">Lean</span>
+              <p class="part-vocab-def">The strict proof-checking language paired with AI search (Aristotle) by Harmonic to verify every reasoning step.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="mechanism-box">
+          <div class="box-label">Direct Business Mechanism · Rewrite Economics vs. Automated Checks on Existing Code</div>
+          <p>
+            Commercial software value sits in millions of lines of existing C, C++, Rust, Go, TypeScript, and Python already serving paying customers. Rewriting that code into a new language stalls features for years, abandons mature libraries, and risks new outages. Tools that check existing code automatically on every proposed change deliver value on day one.
+          </p>
+        </div>
+
+        <p>
+          In 2025 and 2026, two shifts collided to drive over <strong>$800M+</strong> in startup funding and multi-billion-dollar valuations. First, AI proof-search agents slashed proof labor—reaching <strong>93.9%</strong> on a public benchmark of real Rust programs (<code>VeruSAGE-Bench</code>) using an <strong>automatic fix-and-recheck loop</strong> (AI proposes code or proof steps, the math checker returns an exact failing input, and AI edits the code until zero failing inputs remain). Second, AI code generation flooded companies with more code than humans could inspect.
+        </p>
+        <p>
+          The market split cleanly between frontier math labs—<strong>Axiom Math ($1.6B+ valuation, 12/12 on the Putnam college math exam)</strong> and <strong>Harmonic ($1.45B valuation, International Mathematical Olympiad Gold with Aristotle in Lean)</strong>—and enterprise tools built for existing software: <strong>Antithesis ($525M valuation, about $10M in yearly sales)</strong> runs repeatable crash simulation on unmodified Linux software packages; <strong>Amazon (Automated Reasoning)</strong> silently runs math checkers behind its cloud encryption, access rules (<code>Cedar</code>), and Rust checks (<code>Kani</code>); and <strong>&amp;Truth ($70M seed)</strong> and <strong>Theorem</strong> build automated proof tools directly for production engineering workflows.
+        </p>
+
+        <figure class="editorial-figure">
+          <img src="assets/landscape_25d_city.png" alt="Isometric illustration showing automated verification tools inspecting and reinforcing existing production software systems." />
+          <figcaption>
+            <strong>Figure 3</strong> Commercial adoption follows existing code. Proof tools win budgets when they attach directly to existing software and Linux packages rather than demanding a rewrite from scratch.
+          </figcaption>
+        </figure>
+
+        <!-- INLINE SVG #2: LATE-2026 MARKET CHART -->
+        <div class="svg-card">
+          <div class="svg-card-header">
+            <h3 class="svg-card-title">Diagram 2 · Late-2026 Software Proof Valuations &amp; Milestones</h3>
+            <span class="svg-card-tag">Market Snapshot</span>
+          </div>
+          <div class="svg-wrap">
+            <svg viewBox="0 0 760 365" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Horizontal bar chart comparing late-2026 valuations and funding across Axiom Math ($1.6B+), Harmonic ($1.45B), Antithesis ($525M), and &amp;Truth ($70M seed), plus milestone cards for 93.9% Rust proof success, Anthropic Rattle 230,000 proofs in 6 minutes, Amazon Automated Reasoning, and Theorem.">
+              <rect x="0" y="0" width="760" height="365" rx="10" fill="#f3ede2" />
+
+              <!-- Chart header -->
+              <text x="24" y="30" font-family="IBM Plex Mono, monospace" font-size="10.5" font-weight="600" fill="#5a5047" letter-spacing="0.8">DISCLOSED VALUATIONS &amp; SEED FUNDING (US DOLLARS)</text>
+
+              <!-- Grid lines -->
+              <line x1="175" y1="45" x2="175" y2="215" stroke="#d9cebb" stroke-width="1" />
+              <line x1="310" y1="45" x2="310" y2="215" stroke="#d9cebb" stroke-width="1" stroke-dasharray="3 3" />
+              <line x1="445" y1="45" x2="445" y2="215" stroke="#d9cebb" stroke-width="1" stroke-dasharray="3 3" />
+              <line x1="580" y1="45" x2="580" y2="215" stroke="#d9cebb" stroke-width="1" stroke-dasharray="3 3" />
+              <line x1="715" y1="45" x2="715" y2="215" stroke="#d9cebb" stroke-width="1" stroke-dasharray="3 3" />
+
+              <!-- Axis labels -->
+              <text x="175" y="232" font-family="IBM Plex Mono, monospace" font-size="9.5" fill="#5a5047" text-anchor="middle">$0</text>
+              <text x="310" y="232" font-family="IBM Plex Mono, monospace" font-size="9.5" fill="#5a5047" text-anchor="middle">$0.4B</text>
+              <text x="445" y="232" font-family="IBM Plex Mono, monospace" font-size="9.5" fill="#5a5047" text-anchor="middle">$0.8B</text>
+              <text x="580" y="232" font-family="IBM Plex Mono, monospace" font-size="9.5" fill="#5a5047" text-anchor="middle">$1.2B</text>
+              <text x="715" y="232" font-family="IBM Plex Mono, monospace" font-size="9.5" fill="#5a5047" text-anchor="middle">$1.6B+</text>
+
+              <!-- Bar 1: Axiom Math $1.6B+ -->
+              <text x="164" y="70" font-family="Fraunces, Georgia, serif" font-size="13" font-weight="600" fill="#2b2622" text-anchor="end">Axiom Math</text>
+              <rect x="175" y="52" width="540" height="26" rx="5" fill="#9a4a22" />
+              <text x="704" y="69" font-family="IBM Plex Mono, monospace" font-size="10.5" font-weight="600" fill="#fbf7f0" text-anchor="end">$1.6B+ · 12/12 Putnam Math Exam</text>
+
+              <!-- Bar 2: Harmonic $1.45B -->
+              <text x="164" y="112" font-family="Fraunces, Georgia, serif" font-size="13" font-weight="600" fill="#2b2622" text-anchor="end">Harmonic</text>
+              <rect x="175" y="94" width="489" height="26" rx="5" fill="#b46338" />
+              <text x="653" y="111" font-family="IBM Plex Mono, monospace" font-size="10.5" font-weight="600" fill="#fbf7f0" text-anchor="end">$1.45B · Math Olympiad Gold (Lean)</text>
+
+              <!-- Bar 3: Antithesis $525M -->
+              <text x="164" y="154" font-family="Fraunces, Georgia, serif" font-size="13" font-weight="600" fill="#2b2622" text-anchor="end">Antithesis</text>
+              <rect x="175" y="136" width="177" height="26" rx="5" fill="#2b2622" />
+              <text x="362" y="153" font-family="IBM Plex Mono, monospace" font-size="10.5" font-weight="600" fill="#2b2622">$525M · ~$10M/yr Sales (Crash Simulator)</text>
+
+              <!-- Bar 4: &Truth $70M Seed -->
+              <text x="164" y="196" font-family="Fraunces, Georgia, serif" font-size="13" font-weight="600" fill="#2b2622" text-anchor="end">&amp;Truth</text>
+              <rect x="175" y="178" width="28" height="26" rx="5" fill="#7d3a18" />
+              <text x="213" y="195" font-family="IBM Plex Mono, monospace" font-size="10.5" font-weight="600" fill="#2b2622">$70M Seed (Automated Proof Tools)</text>
+
+              <!-- Bottom 4 Milestone Cards -->
+              <rect x="24" y="254" width="170" height="88" rx="8" fill="#fbf7f0" stroke="#d9cebb" stroke-width="1.2" />
+              <text x="36" y="274" font-family="IBM Plex Mono, monospace" font-size="9.5" font-weight="600" fill="#9a4a22">REAL RUST BENCHMARK</text>
+              <text x="36" y="302" font-family="Fraunces, Georgia, serif" font-size="22" font-weight="700" fill="#2b2622">93.9%</text>
+              <text x="36" y="324" font-family="Source Serif 4, Georgia, serif" font-size="10.5" fill="#5a5047">AI proof success rate</text>
+
+              <rect x="206" y="254" width="170" height="88" rx="8" fill="#fbf7f0" stroke="#d9cebb" stroke-width="1.2" />
+              <text x="218" y="274" font-family="IBM Plex Mono, monospace" font-size="9.5" font-weight="600" fill="#9a4a22">ANTHROPIC · DEC 2026</text>
+              <text x="218" y="298" font-family="Fraunces, Georgia, serif" font-size="15.5" font-weight="700" fill="#2b2622">Rattle Preview</text>
+              <text x="218" y="317" font-family="Source Serif 4, Georgia, serif" font-size="10.5" fill="#5a5047">230,000 proofs in 6 min</text>
+              <text x="218" y="331" font-family="Source Serif 4, Georgia, serif" font-size="10.5" fill="#5a5047">down to raw chip bytes</text>
+
+              <rect x="388" y="254" width="170" height="88" rx="8" fill="#fbf7f0" stroke="#d9cebb" stroke-width="1.2" />
+              <text x="400" y="274" font-family="IBM Plex Mono, monospace" font-size="9.5" font-weight="600" fill="#9a4a22">AMAZON IN PRODUCTION</text>
+              <text x="400" y="298" font-family="Fraunces, Georgia, serif" font-size="15.5" font-weight="700" fill="#2b2622">Auto Reasoning</text>
+              <text x="400" y="317" font-family="Source Serif 4, Georgia, serif" font-size="10.5" fill="#5a5047">Hidden math checks inside</text>
+              <text x="400" y="331" font-family="Source Serif 4, Georgia, serif" font-size="10.5" fill="#5a5047">cloud security &amp; Rust</text>
+
+              <rect x="570" y="254" width="166" height="88" rx="8" fill="#fbf7f0" stroke="#d9cebb" stroke-width="1.2" />
+              <text x="582" y="274" font-family="IBM Plex Mono, monospace" font-size="9.5" font-weight="600" fill="#9a4a22">FIX-AND-RECHECK</text>
+              <text x="582" y="298" font-family="Fraunces, Georgia, serif" font-size="15.5" font-weight="700" fill="#2b2622">Theorem &amp; Gates</text>
+              <text x="582" y="317" font-family="Source Serif 4, Georgia, serif" font-size="10.5" fill="#5a5047">Automated repair loops on</text>
+              <text x="582" y="331" font-family="Source Serif 4, Georgia, serif" font-size="10.5" fill="#5a5047">proposed code changes</text>
+            </svg>
+          </div>
+          <p class="svg-caption">
+            Math labs (Axiom Math, Harmonic) showed automated proof works on hard math problems; enterprise winners (Antithesis, Amazon, &amp;Truth, Theorem) connect automated checks directly to existing production software.
+          </p>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Organization</th>
+                <th>Late-2026 Milestone</th>
+                <th>What It Does &amp; Why It Matters</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Axiom Math</td>
+                <td>$1.6B+ valuation · 12/12 Putnam</td>
+                <td>Trains AI to discover and check hard math proofs automatically, proving AI can handle university-level math reasoning.</td>
+              </tr>
+              <tr>
+                <td>Harmonic</td>
+                <td>$1.45B valuation · Olympiad Gold</td>
+                <td>Pairs AI search (Aristotle) with the Lean proof checker so every reasoning step is mathematically verified.</td>
+              </tr>
+              <tr>
+                <td>Antithesis</td>
+                <td>$525M valuation · ~$10M/yr sales</td>
+                <td>Runs repeatable crash simulation on unmodified Linux software packages companies already run—winning real enterprise budgets without a rewrite.</td>
+              </tr>
+              <tr>
+                <td>&amp;Truth</td>
+                <td>$70M seed round</td>
+                <td>Builds automated proof tools designed to plug directly into everyday software engineering workflows.</td>
+              </tr>
+              <tr>
+                <td>Theorem</td>
+                <td>Emerging proof platform</td>
+                <td>Builds AI-assisted proof workflows for commercial engineering teams.</td>
+              </tr>
+              <tr>
+                <td>Anthropic (Rattle)</td>
+                <td>Dec 2026 · 230,000 proofs in 6 min</td>
+                <td>Proved a tiny auditable checker can verify rule-first systems code down to raw chip instructions at machine speed.</td>
+              </tr>
+              <tr>
+                <td>Amazon</td>
+                <td>10+ years in production</td>
+                <td>Hides math checkers behind everyday cloud tools—checking encryption, access rules, and Rust code automatically.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="five-whys">
+          <div class="five-whys-header">
+            <h3 class="five-whys-title">5 Whys · Why Existing-Code Proof Tools Win</h3>
+            <span class="five-whys-badge">Part 7 Root Cause</span>
+          </div>
+          <ol class="why-list">
+            <li class="why-item">
+              <span class="why-num">Why 1</span>
+              <div class="why-body">
+                <strong>Why do brand-new "mathematically perfect" programming languages repeatedly fail to replace existing languages in business?</strong>
+                <span>Because companies cannot pause revenue-generating products for years to rewrite millions of lines of working code, retrain staff, and rebuild add-on libraries.</span>
+              </div>
+            </li>
+            <li class="why-item">
+              <span class="why-num">Why 2</span>
+              <div class="why-body">
+                <strong>Why did mathematical proof stay confined to aerospace and academia for forty years?</strong>
+                <span>Because writing proofs by hand required specialist researchers and 5 to 20 times more engineering time than writing the software itself.</span>
+              </div>
+            </li>
+            <li class="why-item">
+              <span class="why-num">Why 3</span>
+              <div class="why-body">
+                <strong>Why did 2026 produce an $800M+ wave of startups and billion-dollar valuations in mathematical proof?</strong>
+                <span>Because AI proof search (shown by 93.9% on real Rust programs, International Mathematical Olympiad Gold at Harmonic, 12/12 on the Putnam at Axiom Math, and 230,000 proofs in 6 minutes at Anthropic) cut proof labor right when AI-generated code broke sample testing.</span>
+              </div>
+            </li>
+            <li class="why-item">
+              <span class="why-num">Why 4</span>
+              <div class="why-body">
+                <strong>Why are automated code-change gates, fix-and-recheck loops, and repeatable crash simulators winning paying customers first?</strong>
+                <span>Because they work on the existing code companies already run—checking Rust, C, Go, and Linux software packages automatically without forcing a rewrite.</span>
+              </div>
+            </li>
+            <li class="why-item">
+              <span class="why-num">Why 5</span>
+              <div class="why-body">
+                <strong>Why will the biggest commercial winners of 2027–2030 hide the proof math behind simple developer workflows?</strong>
+                <span>Because—as Amazon proved with its cloud access checker—most teams want clear pass/fail gates and exact failing inputs on proposed code changes, while AI and math checkers handle the proof steps in the background.</span>
+              </div>
+            </li>
+          </ol>
+          <div class="root-cause">
+            <strong>Root Cause</strong> Companies do not buy new programming languages for elegance; they buy fewer outages on existing code. Proof tools win commercially when they attach directly to existing software and automate the fix loop.
+          </div>
+        </div>
+      </section>
+
+      <!-- PLAYBOOK -->
+      <section class="pillar-section" id="playbook">
+        <p class="pillar-tag">Practical Synthesis</p>
+        <h2>Practical Four-Layer Plan for 2027 Engineering Teams</h2>
+        <p class="section-question">How to adopt mathematical proof in four practical layers without rewriting existing products.</p>
+
+        <div class="playbook-grid">
+          <div class="playbook-card">
+            <div class="playbook-step">Layer 01 · Immediate</div>
+            <h4>Short Rule Sheets &amp; Planted Bugs</h4>
+            <p>Write plain <code>requires</code>/<code>ensures</code> rules on payment math, permission checks, and account updates. Run intentional bug injection so you know your rules actually fail when the code breaks.</p>
+          </div>
+          <div class="playbook-card">
+            <div class="playbook-step">Layer 02 · Existing Code</div>
+            <h4>Automated Gates &amp; Fix-and-Recheck</h4>
+            <p>Attach math checkers (such as Kani or Verus for Rust, or Cedar for access rules) to proposed code changes. Let AI agents fix failing inputs before a human reviews.</p>
+          </div>
+          <div class="playbook-card">
+            <div class="playbook-step">Layer 03 · Multi-Computer</div>
+            <h4>Majority Rules &amp; Crash Replay</h4>
+            <p>For databases, payment ledgers, and networked apps, prove the majority-vote rules and run the real server programs inside a repeatable crash simulator (such as Antithesis).</p>
+          </div>
+          <div class="playbook-card">
+            <div class="playbook-step">Layer 04 · Highest-Risk 1%</div>
+            <h4>Proofs Down to Raw Chip Bytes</h4>
+            <p>Reserve full translator-to-chip proofs and timing-leak checks (the Rattle approach) for the tiny core where one bug compromises everything: encryption, secret key storage, and hardware isolation.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- REFERENCE TABLE -->
+      <section class="pillar-section" id="reference">
+        <p class="pillar-tag">Quick Reference</p>
+        <h2>Plain-English Reference Table</h2>
+        <p class="section-question">Every everyday phrase in this paper mapped to its exact computer, math, hardware, or business mechanism.</p>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Plain-English Term</th>
+                <th>Exact Mechanism</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>64-switch wraparound</td>
+                <td>A number stored in 64 on/off switches has no 65th switch; adding 1 to the maximum flips all 64 switches back to 0.</td>
+              </tr>
+              <tr>
+                <td>Translator (compiler)</td>
+                <td>Software that converts human-readable text code into the raw switch patterns a physical chip executes.</td>
+              </tr>
+              <tr>
+                <td>Proposed code change</td>
+                <td>A packaged list of line edits submitted for human review and automated checks before joining live software.</td>
+              </tr>
+              <tr>
+                <td>Sample test</td>
+                <td>An automated check that runs one concrete example input and verifies one output, leaving other inputs unchecked.</td>
+              </tr>
+              <tr>
+                <td>Memory slot (address)</td>
+                <td>One numbered cell of electronic switches inside computer memory where active data is stored.</td>
+              </tr>
+              <tr>
+                <td>Math checker</td>
+                <td>Software (such as Z3) that turns code and rules into algebraic equations, searches for any failing input, and proves when none exists.</td>
+              </tr>
+              <tr>
+                <td>Loop rule</td>
+                <td>A short math statement that holds before a loop starts, stays true after every repeat, and guarantees the final rule when the loop stops.</td>
+              </tr>
+              <tr>
+                <td>Rule sheet</td>
+                <td>The short list of starting conditions (<code>requires</code>) and ending promises (<code>ensures</code>) stating what a function must do.</td>
+              </tr>
+              <tr>
+                <td>Intentional bug injection</td>
+                <td>Planting small deliberate bugs into proved code and re-running the math checker to verify the rule sheet catches them.</td>
+              </tr>
+              <tr>
+                <td>Unproved part you trust</td>
+                <td>The unproved tools in the chain—proof checker, translator, or chip model—whose bugs could undo proofs above them.</td>
+              </tr>
+              <tr>
+                <td>Raw chip instructions</td>
+                <td>Coded switch patterns executed directly by silicon to copy numbers, do math, set status switches, and jump.</td>
+              </tr>
+              <tr>
+                <td>Timing leak</td>
+                <td>A security flaw where differences in clock ticks or fast on-chip memory delays expose secret data even when the returned answer is right.</td>
+              </tr>
+              <tr>
+                <td>Split-group double spend</td>
+                <td>A multi-computer failure where a cable cut isolates computers into groups that each approve conflicting payments.</td>
+              </tr>
+              <tr>
+                <td>Repeatable crash simulator</td>
+                <td>A controlled simulation running multiple real server programs on a simulated clock, disk, and network driven by one starting random number so any failure replays identically.</td>
+              </tr>
+              <tr>
+                <td>Fix-and-recheck loop</td>
+                <td>A cycle where AI proposes code or proof steps, a math checker returns an exact failing input, and AI edits the code until zero failing inputs remain.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <footer class="editorial-footer">
+        <span>Proof Over Hope · Zero-Background First-Principles Whitepaper (Dec 2026)</span>
+        <div class="footer-links">
+          <a href="/academy">Course</a>
+          <a href="/academy/slides">Conference Deck</a>
+          <a href="/platform">Live Control Plane</a>
+        </div>
+      </footer>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      const root = document.documentElement;
+      const toggleBtn = document.getElementById('themeToggle');
+      const savedTheme = localStorage.getItem('whitepaper-theme');
+
+      function applyTheme(theme) {
+        if (theme === 'dark') {
+          root.setAttribute('data-theme', 'dark');
+          toggleBtn.textContent = 'Cream Mode';
+        } else {
+          root.removeAttribute('data-theme');
+          toggleBtn.textContent = 'Espresso Mode';
+        }
+      }
+
+      applyTheme(savedTheme || 'light');
+
+      toggleBtn.addEventListener('click', function () {
+        const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+        localStorage.setItem('whitepaper-theme', next);
+        applyTheme(next);
+      });
+
+      // Reading progress bar
+      const progressFill = document.getElementById('progressFill');
+      function updateProgress() {
+        const scrollTop = window.scrollY || document.documentElement.scrollTop;
+        const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+        const pct = docHeight > 0 ? Math.min(100, Math.max(0, (scrollTop / docHeight) * 100)) : 0;
+        progressFill.style.width = pct + '%';
+      }
+      window.addEventListener('scroll', updateProgress, { passive: true });
+      updateProgress();
+
+      // Active TOC highlighting
+      const sections = document.querySelectorAll('section.pillar-section');
+      const tocLinks = document.querySelectorAll('#tocList a');
+
+      if ('IntersectionObserver' in window) {
+        const observer = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              const id = entry.target.getAttribute('id');
+              tocLinks.forEach(function (link) {
+                link.classList.toggle('is-active', link.getAttribute('href') === '#' + id);
+              });
+            }
+          });
+        }, { rootMargin: '-18% 0px -70% 0px', threshold: 0 });
+
+        sections.forEach(function (sec) {
+          observer.observe(sec);
+        });
+      }
+    })();
+  </script>
+<script src="/academy/assets/basics_helper.js"></script>
+</body>
+</html>

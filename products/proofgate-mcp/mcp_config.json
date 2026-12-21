@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "proofgate": {
+      "command": "python",
+      "args": [
+        "C:/Users/mehta/.gemini/antigravity/scratch/rattle-lab/products/proofgate-mcp/proofgate_mcp_server.py"
+      ],
+      "description": "ProofGate + CEGIS + AgentGuard Formal Verification MCP Server (TypeScript, Python, Rust, Rattle O3 ELF64, AI Action Firewall, DSSE Attestation)"
+    }
+  }
+}

@@ -1,0 +1,21 @@
+-- Core AnTT proofs for verified_escrow
+from Prim.Native.Nat use ℕ, ◌+◌, ◌-◌, ◌<◌, ◌≡◌, ◌≤◌
+from Rattle.verified_escrow.crate.specs.Escrow use U64_MAX, total_value_raw
+
+-- Theorem 1: Funding strictly conserves total value across all u64 balances
+pub fund_conserves : (buyer seller amount : ℕ) → amount ≤ buyer →
+    total_value_raw (buyer - amount) seller amount ≡ total_value_raw buyer seller 0
+unfolding total_value_raw
+fund_conserves buyer seller amount h = omega
+
+-- Theorem 2: Release strictly conserves total value
+pub release_conserves : (buyer seller locked : ℕ) →
+    total_value_raw buyer (seller + locked) 0 ≡ total_value_raw buyer seller locked
+unfolding total_value_raw
+release_conserves buyer seller locked = omega
+
+-- Theorem 3: Refund strictly conserves total value
+pub refund_conserves : (buyer seller locked : ℕ) →
+    total_value_raw (buyer + locked) seller 0 ≡ total_value_raw buyer seller locked
+unfolding total_value_raw
+refund_conserves buyer seller locked = omega

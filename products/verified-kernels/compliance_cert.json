@@ -1,0 +1,104 @@
+{
+  "certificate_schema": "verified-kernels.compliance.v1",
+  "sdk_name": "Verified Micro-Kernels SDK",
+  "sdk_version": "1.0.0",
+  "status": "CERTIFIED",
+  "issued_at_utc": "2026-12-20T19:27:24.669294+00:00",
+  "environment": {
+    "python_version": "3.12.10",
+    "z3_version": "5.5.0",
+    "platform": "Windows-11-10.0.26300-SP0"
+  },
+  "summary": {
+    "kernels_verified": 3,
+    "z3_theorems_proved": 11,
+    "property_transitions_verified": 6000,
+    "all_invariants_held": true
+  },
+  "z3_proofs": {
+    "DoubleEntryEscrow": [
+      {
+        "theorem": "escrow_fund_conservation_and_bounds",
+        "status": "PROVED",
+        "solver_result": "unsat"
+      },
+      {
+        "theorem": "escrow_release_conservation_and_bounds",
+        "status": "PROVED",
+        "solver_result": "unsat"
+      },
+      {
+        "theorem": "escrow_refund_conservation_and_bounds",
+        "status": "PROVED",
+        "solver_result": "unsat"
+      },
+      {
+        "theorem": "escrow_monotonic_and_terminal_states",
+        "status": "PROVED",
+        "solver_result": "unsat"
+      },
+      {
+        "theorem": "escrow_buyer_premature_refund_impossible",
+        "status": "PROVED",
+        "solver_result": "unsat"
+      },
+      {
+        "theorem": "escrow_outsider_refund_impossible",
+        "status": "PROVED",
+        "solver_result": "unsat"
+      }
+    ],
+    "VerifiedFrameCodec": [
+      {
+        "theorem": "codec_frame_size_no_u32_overflow",
+        "status": "PROVED",
+        "solver_result": "unsat"
+      },
+      {
+        "theorem": "codec_length_partition_complete_and_disjoint",
+        "status": "PROVED",
+        "solver_result": "unsat"
+      }
+    ],
+    "BoundedRingBuffer": [
+      {
+        "theorem": "ringbuf_push_inductive_invariant",
+        "status": "PROVED",
+        "solver_result": "unsat"
+      },
+      {
+        "theorem": "ringbuf_pop_inductive_invariant",
+        "status": "PROVED",
+        "solver_result": "unsat"
+      },
+      {
+        "theorem": "ringbuf_push_never_overwrites_unread_slot",
+        "status": "PROVED",
+        "solver_result": "unsat"
+      }
+    ]
+  },
+  "property_testing": {
+    "DoubleEntryEscrow": {
+      "transitions": 2000,
+      "valid_transitions": 90,
+      "rejected_adversarial_ops": 1910
+    },
+    "VerifiedFrameCodec": {
+      "transitions": 2000,
+      "valid_roundtrips": 2000,
+      "adversarial_checks_passed": 2000
+    },
+    "BoundedRingBuffer": {
+      "transitions": 2000,
+      "valid_transitions": 1540,
+      "boundary_rejections": 460
+    }
+  },
+  "source_sha256_manifest": {
+    "verified_kernels/__init__.py": "ee4a3949af8a8f2db2f7d0d5655bcd614b25a4f9cd053c7a49ea519ce04fba2e",
+    "verified_kernels/codec.py": "e53cdd882386365c60c805743bca581a3ca1032760d32660891feeaad571eedf",
+    "verified_kernels/escrow.py": "7bc85e3cfaedc4fac4f64403c84d1f6987ba4896eb23661de92f253450924075",
+    "verified_kernels/ringbuf.py": "44c2122c8063689b6565e7336272cbf11a9cb2a6f8738abb0ed122553ab95d50"
+  }
+}

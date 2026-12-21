@@ -1,0 +1,39 @@
+{
+  "schema": "proofgate-pr-receipt/v3",
+  "generated_at_utc": "2026-12-20T19:08:40.848438+00:00",
+  "repo": "demo-fintech-app",
+  "transition": "BLOCKED -> REPAIRED_AND_CERTIFIED",
+  "languages_verified": [
+    "TypeScript (Z3 53-bit SafeInt)",
+    "Python (Z3 64-bit u64)",
+    "Rust (Z3 64-bit u64)",
+    "Go (Z3 64-bit uint64)",
+    "Solidity (Z3 256-bit uint256)"
+  ],
+  "before": {
+    "ts_functions_failed": 3,
+    "py_functions_failed": 2,
+    "rs_functions_failed": 2,
+    "go_functions_failed": 2,
+    "sol_functions_failed": 2,
+    "ai_cheats_found": 4
+  },
+  "after": {
+    "ts_functions_proved": "3/3",
+    "py_functions_proved": "2/2",
+    "rs_functions_proved": "2/2",
+    "go_functions_proved": "2/2",
+    "sol_functions_proved": "2/2",
+    "total_proved": "11/11",
+    "ai_cheats_remaining": 0
+  },
+  "repaired_file_sha256": {
+    "repaired/src/settlement.ts": "35d667791465353da54f5408a0139ade784eebca5d456bb899ce3eb9efc46d65",
+    "repaired/services/risk_engine.py": "ed97f34a3bc6f2b83656edef3b5a1b457f3096f0c28e747a1972be7c0f91097a",
+    "repaired/crates/vault.rs": "3b61df06deee11ab056589466b5f0a20595d6b400bb1adb5feed6ecfefa4b0cf",
+    "repaired/pkg/treasury.go": "410e92ca9a3cb198958689ccc212a1a67344f6ad8081878b46168da973c5aa81",
+    "repaired/contracts/EscrowVault.sol": "f15f2136f69b627ada7ee26465af2779bf7c087e7c00b1fec5662b4c222ea4bd"
+  },
+  "duration_ms": 1026.86,
+  "receipt_sha256": "759c9bedb9629f799782401c5d7313e9b64a4f3652b329d60f31a9c2ac0a2220"
+}

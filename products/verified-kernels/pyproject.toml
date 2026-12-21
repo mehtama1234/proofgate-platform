@@ -1,0 +1,32 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "verified-kernels"
+version = "1.0.0"
+description = "Drop-In Mathematically Verified Micro-Kernels SDK (DoubleEntryEscrow, VerifiedFrameCodec, BoundedRingBuffer)"
+requires-python = ">=3.10"
+license = {text = "MIT"}
+authors = [
+    {name = "Rattle Lab"}
+]
+keywords = ["formal-verification", "z3", "escrow", "codec", "ring-buffer", "micro-kernels"]
+classifiers = [
+    "Development Status :: 5 - Production/Stable",
+    "Intended Audience :: Developers",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Software Development :: Libraries",
+    "Topic :: Security",
+]
+dependencies = []
+
+[project.optional-dependencies]
+verify = ["z3-solver>=4.12.0"]
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["verified_kernels*"]

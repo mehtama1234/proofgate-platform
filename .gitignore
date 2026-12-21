@@ -1,0 +1,35 @@
+# Upstream anthropics/rattle research clone (59k files; cloned separately)
+rattle/
+
+# Python caches, virtual environments & packaging artifacts
+__pycache__/
+*.py[cod]
+build/
+*.egg-info/
+*.egg-info/
+.pytest_cache/
+dist/
+.venv/
+venv/
+
+# SQLite audit databases & test databases
+*.db
+*.db-journal
+*.db-wal
+*.db-shm
+*.sqlite
+*.sqlite3
+
+# Private keys, signing keys & local environment secrets
+*.pem
+*.key
+**/signing_key.json
+.env
+.env.*
+
+# Temporary files, logs & OS metadata
+*.log
+*.tmp
+*.bak
+.DS_Store
+Thumbs.db

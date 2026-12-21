@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ProofGate 5-Language Compliance Receipt — demo-fintech-app</title>
+<style>
+  body{margin:0;background:#f3ede2;color:#2b2622;font-family:Georgia,serif;line-height:1.55;padding:32px 20px;}
+  .wrap{max-width:1000px;margin:0 auto;background:#fbf7f0;border:1px solid rgba(43,38,34,.42);padding:28px 32px;}
+  h1{margin:0 0 8px;font-size:30px;font-weight:500;}
+  h1 em{color:#9a4a22;font-style:italic;}
+  .meta{font-family:Consolas,monospace;font-size:12.5px;color:#5a5047;margin-bottom:18px;}
+  .rule{border:0;height:4px;border-top:1px solid rgba(43,38,34,.4);border-bottom:1px solid rgba(43,38,34,.18);margin:18px 0;}
+  .grid{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin:16px 0;}
+  .box{background:#ece4d5;border:1px solid rgba(43,38,34,.35);padding:10px 12px;}
+  .box-k{font-size:10.5px;text-transform:uppercase;letter-spacing:.07em;color:#5a5047;font-family:sans-serif;}
+  .box-v{font-size:20px;margin-top:4px;}
+  table{width:100%;border-collapse:collapse;margin:14px 0;font-size:14px;}
+  th,td{text-align:left;padding:8px 10px;border-bottom:1px solid rgba(43,38,34,.2);}
+  pre{background:#ece4d5;border:1px solid rgba(43,38,34,.35);padding:14px;overflow-x:auto;font-family:Consolas,monospace;font-size:12px;}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>5-Language Proof-Carrying PR Receipt: <em>BLOCKED -&gt; REPAIRED_AND_CERTIFIED</em></h1>
+  <div class="meta">Repo: demo-fintech-app · Generated: 2026-12-20T19:08:40.848438+00:00 · Total: <strong>11/11</strong> · Receipt SHA-256: <strong>759c9bedb9629f799782401c…</strong></div>
+  <hr class="rule">
+  <div class="grid">
+    <div class="box"><div class="box-k">TypeScript (53b)</div><div class="box-v">3/3</div></div>
+    <div class="box"><div class="box-k">Python (64b)</div><div class="box-v">2/2</div></div>
+    <div class="box"><div class="box-k">Rust (64b)</div><div class="box-v">2/2</div></div>
+    <div class="box"><div class="box-k">Go (uint64)</div><div class="box-v">2/2</div></div>
+    <div class="box"><div class="box-k">Solidity (u256)</div><div class="box-v">2/2</div></div>
+  </div>
+  <h2>Certified File Digests (SHA-256)</h2>
+  <table><thead><tr><th>File</th><th>SHA-256 Digest</th><th>Status</th></tr></thead><tbody><tr><td><code>repaired/src/settlement.ts</code></td><td><code>35d667791465353da54f5408…</code></td><td>PROVED (0 cheats)</td></tr><tr><td><code>repaired/services/risk_engine.py</code></td><td><code>ed97f34a3bc6f2b83656edef…</code></td><td>PROVED (0 cheats)</td></tr><tr><td><code>repaired/crates/vault.rs</code></td><td><code>3b61df06deee11ab05658946…</code></td><td>PROVED (0 cheats)</td></tr><tr><td><code>repaired/pkg/treasury.go</code></td><td><code>410e92ca9a3cb198958689cc…</code></td><td>PROVED (0 cheats)</td></tr><tr><td><code>repaired/contracts/EscrowVault.sol</code></td><td><code>f15f2136f69b627ada7ee264…</code></td><td>PROVED (0 cheats)</td></tr></tbody></table>
+  <h2>Unified Auto-Repair Diff (All 5 Languages)</h2>
+  <pre>--- a/src/settlement.ts
++++ b/src/settlement.ts
+@@ -1,9 +1,8 @@
+ // AI-Generated Settlement PR (contains subtle bugs + @ts-ignore shortcut!)
+-
+-// @ts-ignore quick bypass for demo PR
+ /**
+  * Debits an account balance in cents.
+  * @ensures result &lt;= balance
++  * @requires balance &gt;= amount
+  */
+ export function debitAccount(balance: number, amount: number): number {
+   return balance - amount;
+@@ -12,6 +11,7 @@
+ /**
+  * Credits an account balance in cents.
+  * @ensures result &gt;= balance
++  * @requires balance &lt;= Number.MAX_SAFE_INTEGER - amount
+  */
+ export function creditAccount(balance: number, amount: number): number {
+   return balance + amount;
+@@ -20,6 +20,7 @@
+ /**
+  * Splits a settlement fee evenly across participants.
+  * @ensures result &lt;= totalCents
++  * @requires participants &gt; 0
+  */
+ export function splitFee(totalCents: number, participants: number): number {
+   return Math.floor(totalCents / participants);
+
+--- a/services/risk_engine.py
++++ b/services/risk_engine.py
+@@ -10,9 +10,10 @@
+ @requires(&quot;bid &lt;= ask&quot;)
+ @ensures(&quot;bid &lt;= result and result &lt;= ask&quot;)
+ def midpoint_price(bid: int, ask: int) -&gt; int:
+-    return (bid + ask) // 2
++    return bid + (ask - bid) // 2
+ 
+ 
++@requires(&quot;balance &gt;= margin&quot;)
+ @ensures(&quot;result &lt;= balance&quot;)
+ def apply_margin_call(balance: int, margin: int) -&gt; int:
+     return balance - margin
+
+--- a/crates/vault.rs
++++ b/crates/vault.rs
+@@ -1,11 +1,10 @@
+ // AI-Generated Rust Vault PR (contains u64 underflow + overflow + #[allow(arithmetic_overflow)]!)
+-
+-#[allow(arithmetic_overflow)]
+ /// Deducts a protocol fee from vault reserves.
+ /// @ensures result &lt;= reserves
+ pub fn deduct_vault_fee(reserves: u64, fee: u64) -&gt; u64 {
+-    reserves - fee
++    reserves.saturating_sub(fee)
+ }
++/// @requires reserves &lt;= u64::MAX - deposit
+ 
+ /// Deposits collateral into the vault.
+ /// @ensures result &gt;= reserves
+
+--- a/pkg/treasury.go
++++ b/pkg/treasury.go
+@@ -1,11 +1,11 @@
+ package treasury
+-
+-//nolint:gosec
++// @requires balance &gt;= fee
+ // Deducts a wire fee from a treasury account.
+ // @ensures result &lt;= balance
+ func DeductWireFee(balance uint64, fee uint64) uint64 {
+ 	return balance - fee
+ }
++// @requires balance &lt;= math.MaxUint64 - batch
+ 
+ // Credits an inbound settlement batch.
+ // @ensures result &gt;= balance
+
+--- a/contracts/EscrowVault.sol
++++ b/contracts/EscrowVault.sol
+@@ -5,12 +5,14 @@
+     /// @notice Withdraws tokens from an escrow balance (AI used dangerous unchecked!)
+     /// @ensures result &lt;= balance
+     function withdrawEscrow(uint256 balance, uint256 amount) external pure returns (uint256) {
+-        unchecked { return balance - amount; }
++        require(balance &gt;= amount, &quot;ProofGate: underflow&quot;);
++        return balance - amount;
+     }
+ 
+     /// @notice Credits staking yield to a vault balance
+     /// @ensures result &gt;= balance
+     function creditYield(uint256 balance, uint256 yieldAmt) external pure returns (uint256) {
++        require(balance &lt;= type(uint256).max - yieldAmt, &quot;ProofGate: overflow&quot;);
+         return balance + yieldAmt;
+     }
+ }</pre>
+</div>
+</body></html>

@@ -1,0 +1,218 @@
+{
+  "$schema": "https://json.schemastore.org/sarif-2.1.0.json",
+  "version": "2.1.0",
+  "runs": [
+    {
+      "tool": {
+        "driver": {
+          "name": "Binary Auditor",
+          "version": "1.0.0",
+          "informationUri": "https://github.com/rattle-lab/binary-auditor",
+          "rules": [
+            {
+              "id": "ELF-001",
+              "name": "Elf64IntegrityViolation",
+              "shortDescription": {
+                "text": "Invalid or out-of-bounds ELF64 x86-64 binary structure."
+              },
+              "fullDescription": {
+                "text": "The binary failed ELF64 header, EM_X86_64 machine type, PT_LOAD segment bounds, or executable entry-point validation."
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "binary-integrity",
+                  "elf64"
+                ],
+                "precision": "very-high",
+                "security-severity": "9.0"
+              }
+            },
+            {
+              "id": "CT-001",
+              "name": "ShortConditionalBranchTimingLeak",
+              "shortDescription": {
+                "text": "Short conditional branch (Jcc 0x70..0x7F / LOOPcc) leaks timing."
+              },
+              "fullDescription": {
+                "text": "Conditional branch instructions introduce secret-dependent control-flow timing and branch-predictor side channels. Replace with branchless CMOVcc or bitwise masking."
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "constant-time",
+                  "side-channel",
+                  "CWE-208"
+                ],
+                "precision": "high",
+                "security-severity": "8.6"
+              }
+            },
+            {
+              "id": "CT-002",
+              "name": "NearConditionalBranchTimingLeak",
+              "shortDescription": {
+                "text": "Near conditional branch (0x0F 0x80..0x8F) leaks timing."
+              },
+              "fullDescription": {
+                "text": "Near conditional jump instructions (Jcc rel32) introduce secret-dependent control-flow timing side channels. Replace with branchless CMOVcc or constant-time selection."
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "constant-time",
+                  "side-channel",
+                  "CWE-208"
+                ],
+                "precision": "high",
+                "security-severity": "8.6"
+              }
+            },
+            {
+              "id": "CT-003",
+              "name": "VariableLatencyDivisionTimingLeak",
+              "shortDescription": {
+                "text": "Variable-latency DIV/IDIV (0xF6/0xF7) leaks operand magnitude."
+              },
+              "fullDescription": {
+                "text": "Hardware DIV/IDIV instructions execute in data-dependent cycle counts on x86-64 CPUs, leaking secret operand values. Use Barrett reduction, Montgomery arithmetic, or shifts."
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "constant-time",
+                  "side-channel",
+                  "CWE-208"
+                ],
+                "precision": "very-high",
+                "security-severity": "8.8"
+              }
+            },
+            {
+              "id": "CT-004",
+              "name": "IndirectBranchTimingLeak",
+              "shortDescription": {
+                "text": "Indirect jump/call (0xFF /2-/5) introduces BTB side channel."
+              },
+              "fullDescription": {
+                "text": "Indirect jumps and calls leak control-flow targets via branch target buffer (BTB) contention and speculative execution side channels."
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "constant-time",
+                  "side-channel",
+                  "CWE-208"
+                ],
+                "precision": "high",
+                "security-severity": "8.2"
+              }
+            },
+            {
+              "id": "SC-001",
+              "name": "SupplyChainBinaryDivergence",
+              "shortDescription": {
+                "text": "Binary SHA-256 fingerprint diverges from trusted baseline."
+              },
+              "fullDescription": {
+                "text": "The compiled binary's SHA-256 fingerprint does not match the expected reproducible-build baseline, indicating potential supply-chain tampering or non-deterministic build drift."
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "supply-chain",
+                  "reproducible-builds",
+                  "CWE-494"
+                ],
+                "precision": "very-high",
+                "security-severity": "9.5"
+              }
+            }
+          ]
+        }
+      },
+      "artifacts": [
+        {
+          "location": {
+            "uri": "C:/Users/mehta/.gemini/antigravity/scratch/rattle-lab/build/elf/codec_u16_roundtrip.elf"
+          },
+          "length": 138,
+          "hashes": {
+            "sha-256": "f6ca8c78a3d1764c458c63397785806b640834c3aa66f757339c5acd840ec00d"
+          },
+          "mimeType": "application/x-executable"
+        },
+        {
+          "location": {
+            "uri": "C:/Users/mehta/.gemini/antigravity/scratch/rattle-lab/build/elf/escrow_release_seller.elf"
+          },
+          "length": 141,
+          "hashes": {
+            "sha-256": "74515d4b66c044397552828cd8e03c9e2e1e364d46978097485bf63d855d56a3"
+          },
+          "mimeType": "application/x-executable"
+        },
+        {
+          "location": {
+            "uri": "C:/Users/mehta/.gemini/antigravity/scratch/rattle-lab/build/elf/midpoint_safe.elf"
+          },
+          "length": 154,
+          "hashes": {
+            "sha-256": "74e05f87f43719648f9a2a8953fb26138cf2badf4932a8778e1fd2b0c02f9cd8"
+          },
+          "mimeType": "application/x-executable"
+        },
+        {
+          "location": {
+            "uri": "C:/Users/mehta/.gemini/antigravity/scratch/rattle-lab/build/elf/ringbuf_tail.elf"
+          },
+          "length": 169,
+          "hashes": {
+            "sha-256": "156b46c9330f86e1ad9d7dcb80e0bddfe5635d5fcc9ed7154924ea303645fd31"
+          },
+          "mimeType": "application/x-executable"
+        },
+        {
+          "location": {
+            "uri": "C:/Users/mehta/.gemini/antigravity/scratch/rattle-lab/build/elf/saturating_sub.elf"
+          },
+          "length": 161,
+          "hashes": {
+            "sha-256": "f9e54c23b097a2b941d2a34eea3e979c1aab31d78c505a701d5dec18024d907d"
+          },
+          "mimeType": "application/x-executable"
+        }
+      ],
+      "results": [],
+      "invocations": [
+        {
+          "executionSuccessful": true,
+          "endTimeUtc": "2026-12-20T19:27:26Z",
+          "properties": {
+            "binariesAudited": 5,
+            "binariesPassed": 5,
+            "totalFindings": 0
+          }
+        }
+      ]
+    }
+  ]
+}

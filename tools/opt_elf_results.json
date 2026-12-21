@@ -1,0 +1,280 @@
+[
+  {
+    "function": "midpoint_safe",
+    "o0_bytes": 23,
+    "o3_bytes": 20,
+    "bytes_saved": 3,
+    "reduction_pct": 13.0,
+    "passes_applied": [
+      "fuse mov r10,rdi + sub r11,r10 -> sub r11,rdi"
+    ],
+    "translation_validation": "PROVED (O3 \u2261 O0 \u2261 MIR \u2200 2^64)",
+    "verified": true,
+    "o3_machine_hex": "49 89 f3 49 29 fb 48 89 f8 4d 89 da 49 c1 ea 01 4c 01 d0 c3",
+    "o3_disassembly": [
+      {
+        "offset": "0x00",
+        "hex": "49 89 f3",
+        "insn": "mov r11, rsi"
+      },
+      {
+        "offset": "0x03",
+        "hex": "49 29 fb",
+        "insn": "sub r11, rdi"
+      },
+      {
+        "offset": "0x06",
+        "hex": "48 89 f8",
+        "insn": "mov rax, rdi"
+      },
+      {
+        "offset": "0x09",
+        "hex": "4d 89 da",
+        "insn": "mov r10, r11"
+      },
+      {
+        "offset": "0x0c",
+        "hex": "49 c1 ea 01",
+        "insn": "shr r10, 1"
+      },
+      {
+        "offset": "0x10",
+        "hex": "4c 01 d0",
+        "insn": "add rax, r10"
+      },
+      {
+        "offset": "0x13",
+        "hex": "c3",
+        "insn": "ret"
+      }
+    ],
+    "elf64": {
+      "total_bytes": 154,
+      "magic": "7f 45 4c 46",
+      "machine": "EM_X86_64 (0x3E)",
+      "entry_vaddr": "0x400078",
+      "sha256": "74e05f87f43719648f9a2a8953fb26138cf2badf4932a8778e1fd2b0c02f9cd8",
+      "file": "C:\\Users\\mehta\\.gemini\\antigravity\\scratch\\rattle-lab\\build\\elf\\midpoint_safe.elf"
+    },
+    "duration_ms": 1113.64
+  },
+  {
+    "function": "saturating_sub",
+    "o0_bytes": 33,
+    "o3_bytes": 27,
+    "bytes_saved": 6,
+    "reduction_pct": 18.2,
+    "passes_applied": [
+      "fuse mov r10,rsi + sub rax,r10 -> sub rax,rsi",
+      "fuse mov r9,rsi + cmp r10,r9 -> cmp r10,rsi"
+    ],
+    "translation_validation": "PROVED (O3 \u2261 O0 \u2261 MIR \u2200 2^64)",
+    "verified": true,
+    "o3_machine_hex": "48 89 f8 48 29 f0 49 bb 00 00 00 00 00 00 00 00 49 89 fa 49 39 f2 49 0f 42 c3 c3",
+    "o3_disassembly": [
+      {
+        "offset": "0x00",
+        "hex": "48 89 f8",
+        "insn": "mov rax, rdi"
+      },
+      {
+        "offset": "0x03",
+        "hex": "48 29 f0",
+        "insn": "sub rax, rsi"
+      },
+      {
+        "offset": "0x06",
+        "hex": "49 bb 00 00 00 00 00 00 00 00",
+        "insn": "mov r11, 0x0"
+      },
+      {
+        "offset": "0x10",
+        "hex": "49 89 fa",
+        "insn": "mov r10, rdi"
+      },
+      {
+        "offset": "0x13",
+        "hex": "49 39 f2",
+        "insn": "cmp r10, rsi"
+      },
+      {
+        "offset": "0x16",
+        "hex": "49 0f 42 c3",
+        "insn": "cmovb rax, r11"
+      },
+      {
+        "offset": "0x1a",
+        "hex": "c3",
+        "insn": "ret"
+      }
+    ],
+    "elf64": {
+      "total_bytes": 161,
+      "magic": "7f 45 4c 46",
+      "machine": "EM_X86_64 (0x3E)",
+      "entry_vaddr": "0x400078",
+      "sha256": "f9e54c23b097a2b941d2a34eea3e979c1aab31d78c505a701d5dec18024d907d",
+      "file": "C:\\Users\\mehta\\.gemini\\antigravity\\scratch\\rattle-lab\\build\\elf\\saturating_sub.elf"
+    },
+    "duration_ms": 272.06
+  },
+  {
+    "function": "escrow_release_seller",
+    "o0_bytes": 10,
+    "o3_bytes": 7,
+    "bytes_saved": 3,
+    "reduction_pct": 30.0,
+    "passes_applied": [
+      "fuse mov r11,rdx + add rax,r11 -> add rax,rdx"
+    ],
+    "translation_validation": "PROVED (O3 \u2261 O0 \u2261 MIR \u2200 2^64)",
+    "verified": true,
+    "o3_machine_hex": "48 89 f0 48 01 d0 c3",
+    "o3_disassembly": [
+      {
+        "offset": "0x00",
+        "hex": "48 89 f0",
+        "insn": "mov rax, rsi"
+      },
+      {
+        "offset": "0x03",
+        "hex": "48 01 d0",
+        "insn": "add rax, rdx"
+      },
+      {
+        "offset": "0x06",
+        "hex": "c3",
+        "insn": "ret"
+      }
+    ],
+    "elf64": {
+      "total_bytes": 141,
+      "magic": "7f 45 4c 46",
+      "machine": "EM_X86_64 (0x3E)",
+      "entry_vaddr": "0x400078",
+      "sha256": "74515d4b66c044397552828cd8e03c9e2e1e364d46978097485bf63d855d56a3",
+      "file": "C:\\Users\\mehta\\.gemini\\antigravity\\scratch\\rattle-lab\\build\\elf\\escrow_release_seller.elf"
+    },
+    "duration_ms": 196.2
+  },
+  {
+    "function": "codec_u16_roundtrip",
+    "o0_bytes": 50,
+    "o3_bytes": 4,
+    "bytes_saved": 46,
+    "reduction_pct": 92.0,
+    "passes_applied": [
+      "contract-guided identity collapse: result \u2261 n under requires -> mov rax, rdi; ret"
+    ],
+    "translation_validation": "PROVED (O3 \u2261 O0 \u2261 MIR \u2200 2^64)",
+    "verified": true,
+    "o3_machine_hex": "48 89 f8 c3",
+    "o3_disassembly": [
+      {
+        "offset": "0x00",
+        "hex": "48 89 f8",
+        "insn": "mov rax, rdi"
+      },
+      {
+        "offset": "0x03",
+        "hex": "c3",
+        "insn": "ret"
+      }
+    ],
+    "elf64": {
+      "total_bytes": 138,
+      "magic": "7f 45 4c 46",
+      "machine": "EM_X86_64 (0x3E)",
+      "entry_vaddr": "0x400078",
+      "sha256": "f6ca8c78a3d1764c458c63397785806b640834c3aa66f757339c5acd840ec00d",
+      "file": "C:\\Users\\mehta\\.gemini\\antigravity\\scratch\\rattle-lab\\build\\elf\\codec_u16_roundtrip.elf"
+    },
+    "duration_ms": 48.64
+  },
+  {
+    "function": "ringbuf_tail",
+    "o0_bytes": 44,
+    "o3_bytes": 35,
+    "bytes_saved": 9,
+    "reduction_pct": 20.5,
+    "passes_applied": [
+      "fuse mov r10,rdx + add rax,r10 -> add rax,rdx",
+      "fuse mov r9,rdx + sub r10,r9 -> sub r10,rdx",
+      "fuse mov r8,rdx + sub r9,r8 -> sub r9,rdx"
+    ],
+    "translation_validation": "PROVED (O3 \u2261 O0 \u2261 MIR \u2200 2^64)",
+    "verified": true,
+    "o3_machine_hex": "48 89 f0 48 01 d0 49 89 f3 49 89 fa 49 29 d2 4d 29 d3 49 89 f2 49 89 f9 49 29 d1 4d 39 ca 49 0f 43 c3 c3",
+    "o3_disassembly": [
+      {
+        "offset": "0x00",
+        "hex": "48 89 f0",
+        "insn": "mov rax, rsi"
+      },
+      {
+        "offset": "0x03",
+        "hex": "48 01 d0",
+        "insn": "add rax, rdx"
+      },
+      {
+        "offset": "0x06",
+        "hex": "49 89 f3",
+        "insn": "mov r11, rsi"
+      },
+      {
+        "offset": "0x09",
+        "hex": "49 89 fa",
+        "insn": "mov r10, rdi"
+      },
+      {
+        "offset": "0x0c",
+        "hex": "49 29 d2",
+        "insn": "sub r10, rdx"
+      },
+      {
+        "offset": "0x0f",
+        "hex": "4d 29 d3",
+        "insn": "sub r11, r10"
+      },
+      {
+        "offset": "0x12",
+        "hex": "49 89 f2",
+        "insn": "mov r10, rsi"
+      },
+      {
+        "offset": "0x15",
+        "hex": "49 89 f9",
+        "insn": "mov r9, rdi"
+      },
+      {
+        "offset": "0x18",
+        "hex": "49 29 d1",
+        "insn": "sub r9, rdx"
+      },
+      {
+        "offset": "0x1b",
+        "hex": "4d 39 ca",
+        "insn": "cmp r10, r9"
+      },
+      {
+        "offset": "0x1e",
+        "hex": "49 0f 43 c3",
+        "insn": "cmovae rax, r11"
+      },
+      {
+        "offset": "0x22",
+        "hex": "c3",
+        "insn": "ret"
+      }
+    ],
+    "elf64": {
+      "total_bytes": 169,
+      "magic": "7f 45 4c 46",
+      "machine": "EM_X86_64 (0x3E)",
+      "entry_vaddr": "0x400078",
+      "sha256": "156b46c9330f86e1ad9d7dcb80e0bddfe5635d5fcc9ed7154924ea303645fd31",
+      "file": "C:\\Users\\mehta\\.gemini\\antigravity\\scratch\\rattle-lab\\build\\elf\\ringbuf_tail.elf"
+    },
+    "duration_ms": 10920.47
+  }
+]

@@ -1,0 +1,33 @@
+-- Standalone AnTT proof module for verified_ringbuf
+-- Run with: antt check src
+from Prim.Native.Nat use suc, zero, ℕ, ◌+◌, ◌-◌, ◌<◌, ◌≤◌
+from std.List use List, [], ◌++◌, ◌∷◌, length
+from std.Path use ap, refl, ◌≡◌
+
+-- Overflow-free tail index bounds:
+-- Given cap > 0, head < cap, len < cap:
+--   branch 1 (head < cap - len): head + len < cap
+--   branch 2 (cap - len <= head): head - (cap - len) < cap
+pub tail_branch_1 : (cap head len : ℕ) → 0 < cap → head < cap → len < cap → head < cap - len → head + len < cap
+tail_branch_1 cap head len hcap hhead hlen hlt = omega
+
+pub tail_branch_2 : (cap head len : ℕ) → 0 < cap → head < cap → len < cap → cap - len ≤ head → head - (cap - len) < cap
+tail_branch_2 cap head len hcap hhead hlen hge = omega
+
+-- Queue sum specification and conservation theorem under push
+pub sum_list : List ℕ → ℕ
+sum_list [] = 0
+sum_list (x ∷ xs) = x + sum_list xs
+
+pub push_spec : List ℕ → ℕ → List ℕ
+push_spec q v = q ++ (v ∷ [])
+
+pub sum_push : (q : List ℕ) (v : ℕ) → sum_list (push_spec q v) ≡ sum_list q + v
+unfolding sum_list push_spec
+sum_push [] v = omega
+sum_push (x ∷ xs) v = omega (sum_push xs v)
+
+pub length_push : (q : List ℕ) (v : ℕ) → length (push_spec q v) ≡ suc (length q)
+unfolding push_spec length
+length_push [] v = refl
+length_push (x ∷ xs) v = ap suc (length_push xs v)

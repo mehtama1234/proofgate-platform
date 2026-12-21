@@ -1,0 +1,131 @@
+[
+  {
+    "status": "REPAIRED_AND_PROVED",
+    "function": "midpoint_overflow_bug",
+    "iterations": 1,
+    "repair_strategy": "Body rewrite: overflow-free midpoint `(lo + hi) / 2` -> `let diff = hi - lo; lo + (diff >> 1)`",
+    "repaired_code": "#[total]\n            pub fn midpoint_overflow_bug(lo: u64, hi: u64) -> u64\n                requires { lo <= hi }\n                ensures bounds { lo <= result && result <= hi }\n            {\n                let diff = hi - lo; lo + (diff >> 1)\n            }",
+    "trace": [
+      {
+        "iteration": 0,
+        "verdict": "REFUTED",
+        "failing_obligation": "MIR_ADD_OVERFLOW",
+        "counterexample": {
+          "lo": "2097155",
+          "hi": "18446744073709551615",
+          "result": "1048577"
+        }
+      },
+      {
+        "iteration": 1,
+        "strategy": "Body rewrite: overflow-free midpoint `(lo + hi) / 2` -> `let diff = hi - lo; lo + (diff >> 1)`",
+        "verdict": "PROVED",
+        "obligations": "4/4"
+      }
+    ],
+    "o3_elf": {
+      "o0_bytes": 23,
+      "o3_bytes": 20,
+      "reduction_pct": 13.0,
+      "translation_validation": "PROVED (O3 \u2261 O0 \u2261 MIR \u2200 2^64)",
+      "elf64_bytes": 154,
+      "elf64_sha256": "74e05f87f43719648f9a2a8953fb26138cf2badf4932a8778e1fd2b0c02f9cd8"
+    },
+    "duration_ms": 1285.15
+  },
+  {
+    "status": "REPAIRED_AND_PROVED",
+    "function": "unguarded_sub_bug",
+    "iterations": 1,
+    "repair_strategy": "Body rewrite: saturating subtraction `a - b` -> `if a >= b { a - b } else { 0 }`",
+    "repaired_code": "#[total]\n            pub fn unguarded_sub_bug(a: u64, b: u64) -> u64\n                ensures non_increasing { result <= a }\n            {\n                if a >= b { a - b } else { 0 }\n            }",
+    "trace": [
+      {
+        "iteration": 0,
+        "verdict": "REFUTED",
+        "failing_obligation": "MIR_SUB_UNDERFLOW",
+        "counterexample": {
+          "a": "0",
+          "b": "1",
+          "result": "18446744073709551615"
+        }
+      },
+      {
+        "iteration": 1,
+        "strategy": "Body rewrite: saturating subtraction `a - b` -> `if a >= b { a - b } else { 0 }`",
+        "verdict": "PROVED",
+        "obligations": "2/2"
+      }
+    ],
+    "o3_elf": {
+      "o0_bytes": 33,
+      "o3_bytes": 27,
+      "reduction_pct": 18.2,
+      "translation_validation": "PROVED (O3 \u2261 O0 \u2261 MIR \u2200 2^64)",
+      "elf64_bytes": 161,
+      "elf64_sha256": "f9e54c23b097a2b941d2a34eea3e979c1aab31d78c505a701d5dec18024d907d"
+    },
+    "duration_ms": 247.31
+  },
+  {
+    "status": "REPAIRED_AND_PROVED",
+    "function": "div_by_zero_bug",
+    "iterations": 1,
+    "repair_strategy": "Precondition synthesis: add non-zero divisor guard `requires { count > 0 }`",
+    "repaired_code": "#[total]\n            pub fn div_by_zero_bug(total: u64, count: u64) -> u64\n                requires { count > 0 }\n    ensures bound { result <= total }\n            {\n                total / count\n            }",
+    "trace": [
+      {
+        "iteration": 0,
+        "verdict": "REFUTED",
+        "failing_obligation": "MIR_DIV_BY_ZERO",
+        "counterexample": {
+          "total": "0",
+          "count": "0",
+          "result": "18446744073709551615"
+        }
+      },
+      {
+        "iteration": 1,
+        "strategy": "Precondition synthesis: add non-zero divisor guard `requires { count > 0 }`",
+        "verdict": "PROVED",
+        "obligations": "2/2"
+      }
+    ],
+    "o3_elf": null,
+    "duration_ms": 1521.16
+  },
+  {
+    "status": "REPAIRED_AND_PROVED",
+    "function": "unguarded_add_bug",
+    "iterations": 1,
+    "repair_strategy": "Precondition synthesis: add `requires { a <= 18446744073709551615 - b }`",
+    "repaired_code": "#[total]\n            pub fn unguarded_add_bug(a: u64, b: u64) -> u64\n                requires { a <= 18446744073709551615 - b }\n    ensures monotonic { result >= a }\n            {\n                a + b\n            }",
+    "trace": [
+      {
+        "iteration": 0,
+        "verdict": "REFUTED",
+        "failing_obligation": "MIR_ADD_OVERFLOW",
+        "counterexample": {
+          "a": "1",
+          "b": "18446744073709551615",
+          "result": "0"
+        }
+      },
+      {
+        "iteration": 1,
+        "strategy": "Precondition synthesis: add `requires { a <= 18446744073709551615 - b }`",
+        "verdict": "PROVED",
+        "obligations": "2/2"
+      }
+    ],
+    "o3_elf": {
+      "o0_bytes": 10,
+      "o3_bytes": 7,
+      "reduction_pct": 30.0,
+      "translation_validation": "PROVED (O3 \u2261 O0 \u2261 MIR \u2200 2^64)",
+      "elf64_bytes": 141,
+      "elf64_sha256": "033e5158578fb33440b7d4e5bb1e5f1d966e7b60543318da43a767f6287a396b"
+    },
+    "duration_ms": 324.2
+  }
+]

@@ -1,0 +1,212 @@
+/* ProofGate Archival Visual Polish Layer — Museum-Grade Ink-and-Paper Craft
+   Strict coffee-and-cream palette (#f3ede2, #fbf7f0, #ece4d5, #2b2622, #5a5047, #9a4a22).
+   ZERO green anywhere. Respects warm dark mode, 390px mobile, print, and prefers-reduced-motion. */
+
+:root {
+  --pg-paper: #f3ede2;
+  --pg-card: #fbf7f0;
+  --pg-sand: #ece4d5;
+  --pg-ink: #2b2622;
+  --pg-muted: #5a5047;
+  --pg-rust: #9a4a22;
+  --pg-rule: rgba(43, 38, 34, 0.14);
+  --pg-rule-strong: rgba(43, 38, 34, 0.28);
+  --pg-shadow-sm: 0 1px 2px rgba(43, 38, 34, 0.05), 0 4px 12px rgba(43, 38, 34, 0.04);
+  --pg-shadow-md: 0 2px 6px rgba(43, 38, 34, 0.06), 0 12px 28px rgba(43, 38, 34, 0.07);
+}
+
+[data-theme="dark"],
+body.dark,
+html.dark {
+  --pg-paper: #1c1815;
+  --pg-card: #26211d;
+  --pg-sand: #322b25;
+  --pg-ink: #f3ede2;
+  --pg-muted: #c2b6a8;
+  --pg-rust: #d47949;
+  --pg-rule: rgba(243, 237, 226, 0.14);
+  --pg-rule-strong: rgba(243, 237, 226, 0.28);
+  --pg-shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.28);
+  --pg-shadow-md: 0 8px 28px rgba(0, 0, 0, 0.42);
+}
+
+/* 1. Whisper-quiet archival reading progress bar (top hairline) */
+#pg-read-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 2.5px;
+  width: 0%;
+  background: var(--pg-rust);
+  z-index: 9999;
+  pointer-events: none;
+  transition: width 120ms linear;
+}
+
+/* 2. Fine archival paper grain & crisp typographic rendering */
+body {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  background-image:
+    radial-gradient(rgba(43, 38, 34, 0.028) 1px, transparent 0),
+    radial-gradient(rgba(154, 74, 34, 0.018) 1px, transparent 0);
+  background-size: 28px 28px, 44px 44px;
+  background-position: 0 0, 14px 14px;
+}
+
+/* 3. Editorial double-hairline section dividers */
+hr,
+.editorial-rule {
+  border: 0 !important;
+  height: 5px !important;
+  background:
+    linear-gradient(var(--pg-rule-strong), var(--pg-rule-strong)) top / 100% 1px no-repeat,
+    linear-gradient(var(--pg-rule), var(--pg-rule)) bottom / 100% 1px no-repeat !important;
+  margin-top: 2rem;
+  margin-bottom: 2rem;
+}
+
+/* 4. Elevated warm-ink cards, figures, and callouts */
+.card,
+.kpi-card,
+.start-here-glossary,
+.concrete-example-box,
+.part-vocab-box,
+.ops-guide-card,
+.walkthrough-card,
+.tier-card,
+.product-card,
+figure {
+  transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1),
+              box-shadow 220ms cubic-bezier(0.22, 1, 0.36, 1),
+              border-color 220ms ease;
+}
+
+.card:hover,
+.kpi-card:hover,
+.tier-card:hover,
+.product-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--pg-shadow-md);
+  border-color: var(--pg-rule-strong);
+}
+
+/* Museum-frame bespoke 2.5D architectural illustrations */
+figure img,
+.hero-art img,
+.module-art img,
+.slide-art img,
+img[src*="25d_"] {
+  border-radius: 10px;
+  border: 1px solid var(--pg-rule);
+  box-shadow: var(--pg-shadow-md);
+  background: var(--pg-card);
+}
+
+/* 5. Crisp focus rings & >= 44px mobile tap targets */
+a:focus-visible,
+button:focus-visible,
+summary:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible {
+  outline: 2px solid var(--pg-rust);
+  outline-offset: 2px;
+}
+
+/* 6. Editorial verification seal badge (ink-and-rust, zero green) */
+.pg-seal {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-family: "IBM Plex Mono", ui-monospace, monospace;
+  font-size: 0.72rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 0.28rem 0.65rem;
+  border: 1.5px solid var(--pg-ink);
+  border-radius: 999px;
+  background: var(--pg-card);
+  color: var(--pg-ink);
+  box-shadow: inset 0 0 0 2px var(--pg-paper);
+}
+
+.pg-seal::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--pg-rust);
+  flex-shrink: 0;
+}
+
+/* 7. Table archival polish */
+table {
+  border-collapse: separate;
+  border-spacing: 0;
+  border-radius: 10px;
+  overflow: hidden;
+  border: 1px solid var(--pg-rule);
+  box-shadow: var(--pg-shadow-sm);
+}
+
+thead th {
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  font-size: 0.78rem;
+}
+
+tbody tr {
+  transition: background-color 140ms ease;
+}
+
+tbody tr:hover {
+  background-color: rgba(154, 74, 34, 0.045);
+}
+
+/* 8. Phone 390px safety — zero sideways overflow, >= 44px tap targets */
+@media (max-width: 640px) {
+  body {
+    overflow-x: hidden;
+  }
+  button,
+  .btn,
+  .nav-btn,
+  .tab-btn {
+    min-height: 44px;
+  }
+  table {
+    display: block;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+}
+
+/* 9. Respect reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* 10. Clean executive print parity */
+@media print {
+  #pg-read-progress,
+  #pg-basics-fab,
+  #pg-basics-backdrop {
+    display: none !important;
+  }
+  body {
+    background-image: none !important;
+    background: #ffffff !important;
+    color: #1f1b18 !important;
+  }
+  .card,
+  figure img {
+    box-shadow: none !important;
+    break-inside: avoid;
+  }
+}

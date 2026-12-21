@@ -1,0 +1,78 @@
+{
+  "$schema": "https://cegis-copilot.dev/schemas/agent-hook.v1.json",
+  "name": "cegis-copilot-proof-hook",
+  "version": "1.0.0",
+  "description": "Drop-in IDE and coding-agent hook manifest that runs CEGIS Copilot on Python file saves and pre-commit checks, auto-repairing Z3 proof failures and emitting a 10-second Plain-English Rule Sheet for human sign-off.",
+  "entrypoint": "python products/cegis-copilot/cegis_copilot.py",
+  "exit_codes": {
+    "0": "All contracted functions universally proved in Z3 (or auto-repaired & proved).",
+    "1": "One or more proof obligations could not be automatically discharged; block commit and surface Z3 counterexample.",
+    "2": "Invalid input or missing target file."
+  },
+  "claude_code": {
+    "hooks": {
+      "PostToolUse": [
+        {
+          "matcher": "Edit|Write",
+          "filter": "**/*.py",
+          "hooks": [
+            {
+              "type": "command",
+              "command": "python products/cegis-copilot/cegis_copilot.py \"$CLAUDE_FILE_PATH\" --fix --rule-sheet",
+              "timeout_ms": 15000,
+              "on_failure": "block_and_report"
+            }
+          ]
+        }
+      ],
+      "PreToolUse": [
+        {
+          "matcher": "Bash(git commit*)",
+          "hooks": [
+            {
+              "type": "command",
+              "command": "python -c \"import subprocess, sys; files=[f for f in subprocess.check_output(['git','diff','--cached','--name-only']).decode().splitlines() if f.endswith('.py')]; sys.exit(max((subprocess.call(['python','products/cegis-copilot/cegis_copilot.py',f,'--rule-sheet']) for f in files), default=0))\"",
+              "timeout_ms": 30000,
+              "on_failure": "block_commit"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "cursor": {
+    "version": 1,
+    "hooks": {
+      "afterFileEdit": [
+        {
+          "glob": "**/*.py",
+          "command": "python products/cegis-copilot/cegis_copilot.py \"${file}\" --fix --json",
+          "showRuleSheetInPanel": true
+        }
+      ],
+      "beforeShellExecution": [
+        {
+          "matcher": "^git\\s+commit",
+          "command": "python products/cegis-copilot/cegis_copilot.py \"${changed_py_files}\" --rule-sheet",
+          "blockOnNonZeroExit": true
+        }
+      ]
+    }
+  },
+  "antigravity": {
+    "hooks": {
+      "on_file_save": {
+        "include": ["**/*.py"],
+        "command": "python products/cegis-copilot/cegis_copilot.py \"${FILE_PATH}\" --fix --rule-sheet",
+        "auto_apply_verified_patch": true,
+        "surface_rule_sheet": true
+      },
+      "pre_commit": {
+        "include": ["**/*.py"],
+        "command": "python products/cegis-copilot/cegis_copilot.py \"${STAGED_FILE}\" --rule-sheet",
+        "require_universal_proof": true,
+        "require_human_rule_sheet_signoff": true
+      }
+    }
+  }
+}

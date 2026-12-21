@@ -1,0 +1,43 @@
+{
+  "binaries_validated": 5,
+  "total_concrete_executions": 5000,
+  "total_mismatches": 0,
+  "duration_ms": 117.1,
+  "results": [
+    {
+      "binary": "midpoint_safe.elf",
+      "elf_bytes": 154,
+      "vectors_tested": 1000,
+      "mismatches": 0,
+      "status": "100% BIT-EXACT"
+    },
+    {
+      "binary": "saturating_sub.elf",
+      "elf_bytes": 161,
+      "vectors_tested": 1000,
+      "mismatches": 0,
+      "status": "100% BIT-EXACT"
+    },
+    {
+      "binary": "escrow_release_seller.elf",
+      "elf_bytes": 141,
+      "vectors_tested": 1000,
+      "mismatches": 0,
+      "status": "100% BIT-EXACT"
+    },
+    {
+      "binary": "codec_u16_roundtrip.elf",
+      "elf_bytes": 138,
+      "vectors_tested": 1000,
+      "mismatches": 0,
+      "status": "100% BIT-EXACT"
+    },
+    {
+      "binary": "ringbuf_tail.elf",
+      "elf_bytes": 169,
+      "vectors_tested": 1000,
+      "mismatches": 0,
+      "status": "100% BIT-EXACT"
+    }
+  ]
+}

@@ -1,0 +1,59 @@
+{
+  "z3_consensus_proofs": {
+    "all_passed": true,
+    "duration_ms": 41.09,
+    "results": [
+      {
+        "theorem": "THM_QUORUM_INTERSECTION",
+        "claim": "\u2200 N \u2208 [1, 1000]. any two strict majorities (> N/2) share \u2265 1 node",
+        "proved": true,
+        "smt": "UNSAT (PROVED)",
+        "counterexample": null
+      },
+      {
+        "theorem": "THM_ELECTION_SAFETY_5NODE",
+        "claim": "In a 5-node cluster where each node casts \u2264 1 vote/term, two leaders CANNOT both win (\u22653 votes)",
+        "proved": true,
+        "smt": "UNSAT (PROVED)",
+        "counterexample": null
+      },
+      {
+        "theorem": "THM_DISTRIBUTED_CONSERVATION",
+        "claim": "Every quorum-committed transfer preserves total ledger supply with zero negative balances",
+        "proved": true,
+        "smt": "UNSAT (PROVED)",
+        "counterexample": null
+      },
+      {
+        "theorem": "MUT_SPLIT_BRAIN_EVEN_QUORUM",
+        "claim": "Mutation: weakening 4-node quorum to \u22652 (N/2) permits split-brain dual leaders",
+        "proved": true,
+        "smt": "SAT (SPLIT-BRAIN COUNTEREXAMPLE SYNTHESIZED)",
+        "counterexample": {
+          "node_0": "candB",
+          "node_1": "candB",
+          "node_2": "candA",
+          "node_3": "candA"
+        }
+      }
+    ]
+  },
+  "deterministic_simulation_testing": {
+    "seeds_tested": 500,
+    "total_chaos_events": 50000,
+    "total_committed_transfers": 2898,
+    "clean_protocol_violations": 0,
+    "deterministic_replay_verified": true,
+    "replay_seed_42_sha256": "e3ec2b5ec5834a1c",
+    "split_brain_bug_caught": {
+      "seed": 1,
+      "tick": 56,
+      "violation": "ELECTION_SAFETY_SPLIT_BRAIN",
+      "leaders": [
+        1,
+        4
+      ]
+    },
+    "duration_ms": 177.23
+  }
+}

@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light" data-mode="plain">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ProofGate Platform — Unified 8-Tool Control Center</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,400&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Condensed:wght@500;600&family=Source+Serif+4:wght@400;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f3ede2;
+      --card: #fbf7f0;
+      --sand: #ece4d5;
+      --ink: #2b2622;
+      --muted: #5a5047;
+      --accent: #9a4a22;
+      --rule: rgba(43, 38, 34, 0.18);
+      --rule-strong: rgba(43, 38, 34, 0.42);
+      --font-display: 'Fraunces', Georgia, serif;
+      --font-body: 'Source Serif 4', Georgia, serif;
+      --font-ui: 'IBM Plex Sans Condensed', 'Segoe UI', sans-serif;
+      --font-mono: 'IBM Plex Mono', Consolas, monospace;
+    }
+    [data-theme="dark"] {
+      --bg: #1c1815;
+      --card: #26211d;
+      --sand: #322b25;
+      --ink: #f3ede2;
+      --muted: #bfb4a6;
+      --accent: #c96d3b;
+      --rule: rgba(243, 237, 226, 0.16);
+      --rule-strong: rgba(243, 237, 226, 0.42);
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--font-body); font-size: 15.5px; line-height: 1.55; }
+    .topbar {
+      position: sticky; top: 0; z-index: 40; min-height: 48px; background: var(--card);
+      border-bottom: 1px solid var(--rule-strong); display: flex; align-items: center;
+      justify-content: space-between; padding: 8px 20px; gap: 12px; flex-wrap: wrap;
+    }
+    .brand { font-family: var(--font-display); font-weight: 600; font-size: 17px; white-space: nowrap; }
+    .nav { display: flex; gap: 10px; flex-wrap: wrap; font-family: var(--font-ui); font-size: 12px; text-transform: uppercase; letter-spacing: 0.05em; }
+    .nav a { color: var(--muted); text-decoration: none; }
+    .nav a:hover, .nav a.active { color: var(--accent); font-weight: 600; }
+    .controls { display: flex; gap: 8px; }
+    .pill {
+      appearance: none; border: 1px solid var(--rule-strong); background: var(--sand); color: var(--ink);
+      font-family: var(--font-ui); font-size: 12px; text-transform: uppercase; letter-spacing: 0.05em;
+      padding: 5px 10px; cursor: pointer;
+    }
+    .wrap { max-width: 1180px; margin: 0 auto; padding: 24px 22px 64px; }
+    h1 { font-family: var(--font-display); font-weight: 500; font-size: clamp(28px, 3.2vw, 40px); margin: 4px 0 10px; line-height: 1.12; }
+    h1 em { color: var(--accent); font-style: italic; font-weight: 400; }
+    h2 { font-family: var(--font-display); font-weight: 500; font-size: 20px; margin: 0 0 8px; }
+    h3 { font-family: var(--font-ui); font-size: 12px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); margin: 0 0 6px; }
+    .double-rule { border: 0; height: 4px; border-top: 1px solid var(--rule-strong); border-bottom: 1px solid var(--rule); margin: 22px 0; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+    .card { background: var(--card); border: 1px solid var(--rule-strong); padding: 16px 18px; display: flex; flex-direction: column; justify-content: space-between; }
+    .kpi { font-family: var(--font-display); font-size: 28px; line-height: 1.1; margin: 4px 0; }
+    .mono { font-family: var(--font-mono); font-size: 12px; color: var(--muted); }
+    .tag {
+      display: inline-block; font-family: var(--font-ui); font-size: 11px; text-transform: uppercase;
+      letter-spacing: 0.07em; padding: 2px 8px; border: 1px solid var(--rule-strong); background: var(--sand);
+    }
+    .btn {
+      appearance: none; border: 1px solid var(--ink); background: var(--card); color: var(--ink);
+      font-family: var(--font-ui); font-size: 12.5px; text-transform: uppercase; letter-spacing: 0.06em;
+      padding: 8px 12px; cursor: pointer; margin-top: 12px;
+    }
+    .btn:hover { background: var(--sand); }
+    .btn-accent { border-color: var(--accent); background: var(--accent); color: #fbf7f0; }
+    .console {
+      margin-top: 18px; background: var(--sand); border: 1px solid var(--rule-strong);
+      padding: 16px; font-family: var(--font-mono); font-size: 12.5px; white-space: pre-wrap;
+      max-height: 360px; overflow: auto;
+    }
+    .start-banner {
+      margin-top: 16px;
+      background: var(--card);
+      border: 1px solid var(--rule-strong);
+      border-left: 4px solid var(--accent);
+      padding: 18px 20px;
+    }
+    .start-banner-title {
+      font-family: var(--font-ui);
+      font-size: 12px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+      margin: 0 0 8px;
+    }
+    .start-banner p {
+      margin: 0 0 12px;
+      font-size: 15px;
+      line-height: 1.55;
+      color: var(--ink);
+    }
+    .start-paths {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+      margin-top: 10px;
+    }
+    .path-link {
+      display: block;
+      background: var(--sand);
+      border: 1px solid var(--rule-strong);
+      padding: 10px 12px;
+      text-decoration: none;
+      color: var(--ink);
+    }
+    .path-link:hover {
+      border-color: var(--accent);
+    }
+    .path-role {
+      display: block;
+      font-family: var(--font-ui);
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: var(--accent);
+      margin-bottom: 3px;
+    }
+    .path-dest {
+      display: block;
+      font-family: var(--font-display);
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+    .path-note {
+      display: block;
+      font-size: 13px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+    .card-sub {
+      font-size: 13.5px;
+      color: var(--muted);
+      margin: 0 0 8px;
+      line-height: 1.45;
+    }
+    .kpi-note {
+      font-size: 13px;
+      color: var(--muted);
+      margin-top: 6px;
+      line-height: 1.4;
+    }
+    [data-mode="plain"] .tech-only { display: none; }
+    [data-mode="tech"] .plain-only { display: none; }
+    @media (max-width: 900px) { .grid-4, .grid-3, .start-paths { grid-template-columns: 1fr; } .nav { display: none; } }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">ProofGate Control Center</div>
+    <nav class="nav">
+      <a href="/platform" class="active">Control Center</a>
+      <a href="/academy/solution">Solution</a>
+      <a href="/academy">Academy</a>
+      <a href="/academy/whitepaper">Whitepaper</a>
+      <a href="/academy/slides">Slides</a>
+      <a href="/academy/pitch">Pitch</a>
+      <a href="/launch">Product Page</a>
+      <a href="/compliance">Compliance Receipt</a>
+    </nav>
+    <div class="controls">
+      <button class="pill" id="modeBtn">Plain words</button>
+      <button class="pill" id="themeBtn">Dark</button>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <h3>3-Stage Proof &amp; Trust Layer · Live System Status</h3>
+    <h1>
+      <span class="plain-only">One control center for <em>mathematically proved software</em></span>
+      <span class="tech-only">8-Tool Exact Mathematical Proof, <em>Auto-Fix Loop</em> &amp; Repeatable Crash Simulator</span>
+    </h1>
+
+    <section class="start-banner" aria-label="Start Here — No Coding Background Needed">
+      <div class="start-banner-title">Start Here — No Coding Background Needed</div>
+      <p>
+        This hub is a live control panel that runs ProofGate's mathematical software checks on real code and prints the pass/fail results directly from the local computer (server) running this page.
+        The checks cover code written in five common programming languages (TypeScript for web apps, Python for data and logic, Rust and Go for fast system programs, and Solidity for blockchain contracts), verify every possible 64-bit number (numbers stored in 64 binary on/off switches, or 53 switches in TypeScript) so arithmetic cannot silently wrap around, and stress-test 5-computer clusters (groups of 5 separate server computers coordinating shared records over a network) against crashes.
+        Pick the starting link below that matches your goal:
+      </p>
+      <div class="start-paths">
+        <a class="path-link" href="/academy">
+          <span class="path-role">Complete Beginner</span>
+          <span class="path-dest">Academy Course &rarr;</span>
+          <span class="path-note">Step-by-step lessons explaining how math proofs catch AI bugs from scratch.</span>
+        </a>
+        <a class="path-link" href="/academy/pitch">
+          <span class="path-role">Executive / Investor</span>
+          <span class="path-dest">Pitch Deck &rarr;</span>
+          <span class="path-note">Business risk, market sizing, pricing, and how teams adopt ProofGate.</span>
+        </a>
+        <a class="path-link" href="/academy/solution">
+          <span class="path-role">Technical Evaluator</span>
+          <span class="path-dest">Solution Blueprint &amp; Live Lab &rarr;</span>
+          <span class="path-note">Full architecture reference, or scroll down to run the live checks below.</span>
+        </a>
+      </div>
+    </section>
+
+    <div class="grid-4" style="margin-top:16px;">
+      <div class="card">
+        <h3>Stage 1 · Code Change Autopilot</h3>
+        <div class="kpi" id="kpiPr">7/7 Proved</div>
+        <div class="mono">TypeScript (53-bit) + Python (64-bit) + Rust (64-bit)</div>
+        <div class="kpi-note plain-only">Checks all 7 payment functions across three programming languages for number-limit wrap-around bugs.</div>
+      </div>
+      <div class="card">
+        <h3>Stage 2 · Machine Programs &amp; Core Blocks</h3>
+        <div class="kpi" id="kpiElf">5/5 Fixed-Time</div>
+        <div class="mono">Security Reports + 11 Proved Core Rules</div>
+        <div class="kpi-note plain-only">Confirms 5 compiled programs run in identical time so passwords cannot leak through speed differences.</div>
+      </div>
+      <div class="card">
+        <h3>Stage 3 · AI Agents &amp; Multi-Computer Rules</h3>
+        <div class="kpi" id="kpiDst">50,000 Events</div>
+        <div class="mono">4/4 Spending Rules + 0 Split-Cluster Bugs</div>
+        <div class="kpi-note plain-only">Simulates 50,000 crashes across a 5-computer group (cluster) with zero conflicting leaders.</div>
+      </div>
+      <div class="card">
+        <h3>Signed File Receipt</h3>
+        <div class="kpi" id="kpiAtt">11 Files Checked</div>
+        <div class="mono">Tamper-Proof Digital Fingerprint Signed</div>
+        <div class="kpi-note plain-only">Verifies a unique mathematical fingerprint for all 11 release files so any unauthorized edit is caught.</div>
+      </div>
+    </div>
+
+    <hr class="double-rule" />
+
+    <div class="grid-3" id="live-lab">
+      <!-- Stage 1 -->
+      <div class="card">
+        <div>
+          <span class="tag">Stage 1 · Everyday Code Changes</span>
+          <h2 style="margin-top:8px;">ProofGate + Auto-Fix Loop</h2>
+          <p class="card-sub plain-only">Plain-English summary: catches math wrap-around errors and AI shortcuts in three programming languages, then repairs the code automatically.</p>
+          <p class="plain-only">Blocks buggy AI proposed code changes across TypeScript (web code, 53-bit numbers), Python (back-office code, 64-bit numbers), and Rust (fast system code, 64-bit numbers), fixes them automatically, and prints a 10-second sign-off sheet.</p>
+          <p class="tech-only">Runs 53-bit and 64-bit math checker proofs plus automatic code repair on <code>demo-fintech-app</code>, removing <code>@ts-ignore</code> and <code>#[allow]</code> bypasses.</p>
+        </div>
+        <button class="btn btn-accent" data-run="autopilot">Run 3-Language Autopilot Live</button>
+      </div>
+
+      <!-- Stage 2 -->
+      <div class="card">
+        <div>
+          <span class="tag">Stage 2 · Security &amp; Compiled Programs</span>
+          <h2 style="margin-top:8px;">Fixed-Time Chip Check &amp; Signed File Receipts</h2>
+          <p class="card-sub plain-only">Plain-English summary: inspects the final machine-ready software files so secret keys cannot leak through timing clues and files cannot be swapped.</p>
+          <p class="plain-only">Proves compiled machine programs do not leak secrets through timing and checks tamper-proof digital fingerprints across all 11 release files.</p>
+          <p class="tech-only">Checks 5 compiled machine programs for zero secret-dependent jumps or slow division instructions, proves identical execution timing, and verifies signed file receipts.</p>
+        </div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button class="btn" data-run="attest">Verify Signed File Receipt</button>
+          <button class="btn" data-run="consttime">Run Fixed-Time Chip Check</button>
+        </div>
+      </div>
+
+      <!-- Stage 3 -->
+      <div class="card">
+        <div>
+          <span class="tag">Stage 3 · AI Controls &amp; Multi-Computer Safety</span>
+          <h2 style="margin-top:8px;">AgentGuard + ConsensusGuard</h2>
+          <p class="card-sub plain-only">Plain-English summary: enforces hard dollar caps on autonomous AI agents and tests 5-computer networks (clusters) under 50,000 simulated crashes.</p>
+          <p class="plain-only">Proves AI agent spending rules have zero loopholes and stress-tests groups of 5 coordinating computers (server clusters) across 50,000 simulated crashes and network drops.</p>
+          <p class="tech-only">Runs math checker policy proofs plus a 1,000-action tamper-evident log (<code>AgentGuard</code>), and cluster agreement proofs plus 50,000 repeatable crash simulator events.</p>
+        </div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button class="btn" data-run="agent_guard">Run AgentGuard</button>
+          <button class="btn" data-run="consensus">Run 50k Crash Simulator</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="console" id="liveOut">Click any live button above to run real math checker proofs, auto-fix loop repairs, signed file receipt checks, or 50,000-event repeatable crash simulations directly on the local server (the computer running this app)...</div>
+  </main>
+
+  <script>
+    const modeBtn = document.getElementById('modeBtn');
+    modeBtn.addEventListener('click', () => {
+      const next = document.documentElement.dataset.mode === 'plain' ? 'tech' : 'plain';
+      document.documentElement.dataset.mode = next;
+      modeBtn.textContent = next === 'plain' ? 'Plain words' : 'Code details';
+    });
+    const themeBtn = document.getElementById('themeBtn');
+    themeBtn.addEventListener('click', () => {
+      const next = document.documentElement.dataset.theme === 'light' ? 'dark' : 'light';
+      document.documentElement.dataset.theme = next;
+      themeBtn.textContent = next === 'light' ? 'Dark' : 'Paper';
+    });
+
+    async function loadSummary() {
+      try {
+        const res = await fetch('/api/platform/summary');
+        const d = await res.json();
+        if (d.autopilot && d.autopilot.after) document.getElementById('kpiPr').textContent = d.autopilot.after.total_proved + ' Proved';
+        if (d.consttime) document.getElementById('kpiElf').textContent = d.consttime.elf64_binaries_ct_proved + ' Fixed-Time';
+        if (d.consensus && d.consensus.deterministic_simulation_testing) {
+          document.getElementById('kpiDst').textContent = d.consensus.deterministic_simulation_testing.total_chaos_events.toLocaleString() + ' Events';
+        }
+        if (d.attestation) document.getElementById('kpiAtt').textContent = d.attestation.subjects_checked + ' Files Checked';
+      } catch (e) {}
+    }
+    loadSummary();
+
+    document.querySelectorAll('[data-run]').forEach(btn => {
+      btn.addEventListener('click', async () => {
+        const target = btn.dataset.run;
+        const out = document.getElementById('liveOut');
+        out.textContent = `Running live server check: ${target}...`;
+        try {
+          const res = await fetch('/api/platform/run-product', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ target })
+          });
+          const data = await res.json();
+          out.textContent = JSON.stringify(data, null, 2);
+          loadSummary();
+        } catch (err) {
+          out.textContent = 'Error: ' + String(err);
+        }
+      });
+    });
+  </script>
+<script src="/academy/assets/basics_helper.js"></script>
+</body>
+</html>

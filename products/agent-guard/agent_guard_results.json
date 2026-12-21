@@ -1,0 +1,51 @@
+{
+  "hardened_policy": {
+    "policy_mode": "HARDENED_PRODUCTION",
+    "verdict": "SOUND",
+    "invariants_proved": "4/4",
+    "duration_ms": 57.94,
+    "results": [
+      {
+        "invariant": "INV_NO_HIGH_VALUE_WITHOUT_MFA",
+        "status": "PROVED (0 BYPASSES)",
+        "proved": true,
+        "exploit": null
+      },
+      {
+        "invariant": "INV_NEVER_SANCTIONED",
+        "status": "PROVED (0 BYPASSES)",
+        "proved": true,
+        "exploit": null
+      },
+      {
+        "invariant": "INV_DAILY_LIMIT_RESPECTED",
+        "status": "PROVED (0 BYPASSES)",
+        "proved": true,
+        "exploit": null
+      },
+      {
+        "invariant": "INV_ASSISTANT_CANNOT_TRANSFER",
+        "status": "PROVED (0 BYPASSES)",
+        "proved": true,
+        "exploit": null
+      }
+    ]
+  },
+  "loophole_policy_caught": {
+    "verdict": "UNSAFE_LOOPHOLE",
+    "exploit": {
+      "role": "admin_bot",
+      "amount": "1",
+      "daily_spent": "0",
+      "daily_limit": "1",
+      "mfa_verified": "True",
+      "is_sanctioned": "True"
+    }
+  },
+  "runtime_firewall": {
+    "actions_evaluated": 1000,
+    "allowed": 364,
+    "denied": 636,
+    "hash_chain_tamper_caught": true
+  }
+}

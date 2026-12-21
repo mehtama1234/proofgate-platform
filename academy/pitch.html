@@ -1,0 +1,1999 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rattle Lab — Investor &amp; Enterprise Pitch Deck</title>
+  <meta name="description" content="13-slide Investor and Enterprise Pitch Deck for Rattle Lab: automatic mathematical proof for AI-written software." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,400;1,9..144,500&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-paper: #f3ede2;
+      --bg-card: #fbf7f0;
+      --bg-sand: #ece4d5;
+      --bg-sand-deep: #e2d7c4;
+      --ink-espresso: #2b2622;
+      --ink-walnut: #5a5047;
+      --ink-muted: #7b6f64;
+      --accent-rust: #9a4a22;
+      --accent-rust-deep: #7a3818;
+      --accent-rust-soft: rgba(154, 74, 34, 0.10);
+      --accent-rust-mid: rgba(154, 74, 34, 0.22);
+      --accent-ochre: #b57a2e;
+      --accent-ochre-soft: rgba(181, 122, 46, 0.14);
+      --border-hairline: rgba(43, 38, 34, 0.14);
+      --border-strong: rgba(43, 38, 34, 0.26);
+      --shadow-card: 0 10px 28px rgba(43, 38, 34, 0.06), 0 2px 6px rgba(43, 38, 34, 0.04);
+      --shadow-elevated: 0 18px 46px rgba(43, 38, 34, 0.14);
+      --font-display: 'Fraunces', Georgia, 'Times New Roman', serif;
+      --font-sans: 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      --radius-lg: 16px;
+      --radius-md: 11px;
+      --radius-sm: 7px;
+    }
+
+    body.dark-stage {
+      --bg-paper: #1c1815;
+      --bg-card: #26211d;
+      --bg-sand: #312a24;
+      --bg-sand-deep: #3d342d;
+      --ink-espresso: #f3ede2;
+      --ink-walnut: #cfc4b4;
+      --ink-muted: #a39686;
+      --accent-rust: #d87a4a;
+      --accent-rust-deep: #eb9466;
+      --accent-rust-soft: rgba(216, 122, 74, 0.16);
+      --accent-rust-mid: rgba(216, 122, 74, 0.30);
+      --accent-ochre: #d9a052;
+      --accent-ochre-soft: rgba(217, 160, 82, 0.18);
+      --border-hairline: rgba(243, 237, 226, 0.14);
+      --border-strong: rgba(243, 237, 226, 0.28);
+      --shadow-card: 0 12px 32px rgba(0, 0, 0, 0.34), 0 2px 6px rgba(0, 0, 0, 0.22);
+      --shadow-elevated: 0 24px 60px rgba(0, 0, 0, 0.56);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      background: var(--bg-paper);
+      color: var(--ink-espresso);
+      font-family: var(--font-sans);
+      -webkit-font-smoothing: antialiased;
+      overflow: hidden;
+      transition: background 0.24s ease, color 0.24s ease;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    /* Top Rust Progress Bar */
+    .progress-track {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: var(--bg-sand);
+      z-index: 140;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 7.692%;
+      background: var(--accent-rust);
+      transition: width 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* Top Archival Navigation Strip */
+    .top-nav {
+      position: fixed;
+      top: 3px;
+      left: 0;
+      right: 0;
+      height: 44px;
+      padding: 0 36px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--border-hairline);
+      background: var(--bg-paper);
+      z-index: 120;
+      transition: background 0.24s ease, border-color 0.24s ease;
+    }
+
+    .brand-mark {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--ink-espresso);
+    }
+
+    .brand-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--accent-rust);
+      display: inline-block;
+    }
+
+    .top-links {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .top-link {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      font-weight: 500;
+      color: var(--ink-walnut);
+      padding: 5px 10px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      transition: background 0.16s ease, color 0.16s ease, border-color 0.16s ease;
+    }
+
+    .top-link:hover {
+      background: var(--bg-sand);
+      color: var(--ink-espresso);
+      border-color: var(--border-hairline);
+    }
+
+    .top-link.primary-link {
+      color: var(--accent-rust);
+      border-color: var(--accent-rust-mid);
+      background: var(--accent-rust-soft);
+      font-weight: 600;
+    }
+
+    .top-link.primary-link:hover {
+      background: var(--accent-rust);
+      color: #fbf7f0;
+    }
+
+    /* Deck Viewport */
+    .deck-viewport {
+      position: relative;
+      width: 100vw;
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 62px 44px 76px;
+    }
+
+    .slide {
+      display: none;
+      width: 100%;
+      max-width: 1280px;
+      height: 100%;
+      max-height: 740px;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      animation: slideFade 0.24s ease-out;
+    }
+
+    .slide.active {
+      display: flex;
+    }
+
+    @keyframes slideFade {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Slide Header */
+    .slide-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 10px;
+      flex-shrink: 0;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent-rust);
+    }
+
+    .eyebrow::before {
+      content: "";
+      width: 18px;
+      height: 2px;
+      background: var(--accent-rust);
+      display: inline-block;
+    }
+
+    .slide-tag {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--ink-muted);
+      letter-spacing: 0.08em;
+    }
+
+    h1, h2, h3, h4 {
+      margin: 0;
+      font-family: var(--font-display);
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      color: var(--ink-espresso);
+    }
+
+    .slide-title {
+      font-size: clamp(28px, 3.1vw, 44px);
+      line-height: 1.09;
+      margin-bottom: 6px;
+    }
+
+    .slide-title em {
+      font-style: italic;
+      color: var(--accent-rust);
+      font-weight: 500;
+    }
+
+    .slide-subtitle {
+      font-size: clamp(15.5px, 1.3vw, 19px);
+      line-height: 1.42;
+      color: var(--ink-walnut);
+      max-width: 900px;
+      margin: 0;
+    }
+
+    .slide-body {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      min-height: 0;
+      margin-top: 14px;
+    }
+
+    .slide-foot {
+      margin-top: 14px;
+      padding-top: 11px;
+      border-top: 1px solid var(--border-hairline);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      font-size: 13.5px;
+      color: var(--ink-muted);
+      flex-shrink: 0;
+    }
+
+    .foot-takeaway {
+      color: var(--ink-espresso);
+      font-weight: 500;
+    }
+
+    .foot-takeaway strong {
+      color: var(--accent-rust);
+      font-weight: 600;
+    }
+
+    /* Editorial Cards & Grids */
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-lg);
+      padding: 20px 22px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .card-sand {
+      background: var(--bg-sand);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-lg);
+      padding: 18px 22px;
+    }
+
+    .card-accent {
+      background: var(--bg-card);
+      border: 1.5px solid var(--accent-rust);
+      border-radius: var(--radius-lg);
+      padding: 20px 22px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 22px;
+      align-items: stretch;
+    }
+
+    .grid-2-wide {
+      display: grid;
+      grid-template-columns: 1.22fr 0.78fr;
+      gap: 22px;
+      align-items: stretch;
+    }
+
+    .grid-2-right {
+      display: grid;
+      grid-template-columns: 0.88fr 1.12fr;
+      gap: 22px;
+      align-items: stretch;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+      align-items: stretch;
+    }
+
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+      align-items: stretch;
+    }
+
+    /* Pills & Labels */
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 5px 11px;
+      border-radius: 999px;
+      background: var(--accent-rust-soft);
+      color: var(--accent-rust);
+      border: 1px solid var(--accent-rust-mid);
+    }
+
+    .pill-ochre {
+      background: var(--accent-ochre-soft);
+      color: var(--accent-ochre);
+      border-color: rgba(181, 122, 46, 0.32);
+    }
+
+    .pill-muted {
+      background: var(--bg-sand);
+      color: var(--ink-walnut);
+      border-color: var(--border-hairline);
+    }
+
+    /* Typography Helpers */
+    .hero-title {
+      font-size: clamp(38px, 4.4vw, 60px);
+      line-height: 1.05;
+      margin: 14px 0 14px;
+    }
+
+    .hero-lead {
+      font-size: clamp(17px, 1.55vw, 21px);
+      line-height: 1.46;
+      color: var(--ink-walnut);
+      margin: 0 0 22px;
+      max-width: 540px;
+    }
+
+    .metric-big {
+      font-family: var(--font-mono);
+      font-size: clamp(28px, 2.8vw, 40px);
+      font-weight: 600;
+      color: var(--accent-rust);
+      line-height: 1.08;
+      letter-spacing: -0.02em;
+    }
+
+    .metric-ochre {
+      color: var(--accent-ochre);
+    }
+
+    .metric-label {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+      margin-top: 6px;
+    }
+
+    .card-kicker {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--accent-rust);
+      margin-bottom: 8px;
+    }
+
+    .card-kicker.ochre {
+      color: var(--accent-ochre);
+    }
+
+    .card h3 {
+      font-size: 21px;
+      line-height: 1.2;
+      margin-bottom: 10px;
+    }
+
+    .card p, .card-sand p, .card-accent p {
+      margin: 0;
+      font-size: 15px;
+      line-height: 1.5;
+      color: var(--ink-walnut);
+    }
+
+    /* Scannable Executive Bullets */
+    .bullet-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+    }
+
+    .bullet-list li {
+      position: relative;
+      padding-left: 20px;
+      font-size: 15.5px;
+      line-height: 1.45;
+      color: var(--ink-espresso);
+    }
+
+    .bullet-list li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 9px;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--accent-rust);
+    }
+
+    .bullet-list.ochre li::before {
+      background: var(--accent-ochre);
+    }
+
+    .bullet-list li strong {
+      color: var(--ink-espresso);
+      font-weight: 600;
+    }
+
+    /* Bespoke 2.5D Art Frame */
+    .art-frame {
+      background: var(--bg-card);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-lg);
+      padding: 12px;
+      box-shadow: var(--shadow-card);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .art-frame img {
+      width: 100%;
+      height: 100%;
+      max-height: 410px;
+      object-fit: cover;
+      border-radius: 10px;
+      display: block;
+    }
+
+    .art-caption {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--ink-muted);
+      margin-top: 9px;
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    /* Comparison Table */
+    .data-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+    }
+
+    .data-table th {
+      text-align: left;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+      padding: 9px 10px;
+      border-bottom: 1.5px solid var(--border-strong);
+    }
+
+    .data-table td {
+      padding: 10px 10px;
+      border-bottom: 1px solid var(--border-hairline);
+      color: var(--ink-walnut);
+      vertical-align: top;
+      line-height: 1.38;
+    }
+
+    .data-table td:first-child {
+      font-weight: 600;
+      color: var(--ink-espresso);
+    }
+
+    .data-table td.highlight-col {
+      color: var(--accent-rust);
+      font-weight: 600;
+      background: var(--accent-rust-soft);
+    }
+
+    .data-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    /* Stat Strip */
+    .stat-strip {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-top: 16px;
+    }
+
+    .stat-mini {
+      background: var(--bg-sand);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-md);
+      padding: 12px 14px;
+    }
+
+    .stat-mini .val {
+      font-family: var(--font-mono);
+      font-size: 20px;
+      font-weight: 600;
+      color: var(--accent-rust);
+    }
+
+    .stat-mini .lbl {
+      font-size: 12.5px;
+      color: var(--ink-walnut);
+      margin-top: 3px;
+    }
+
+    /* Worked 3-Step Real-Dollar Callout */
+    .worked-steps {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .worked-step {
+      display: grid;
+      grid-template-columns: 58px 1fr;
+      gap: 10px;
+      align-items: baseline;
+      font-size: 13.5px;
+      line-height: 1.4;
+      color: var(--ink-walnut);
+    }
+
+    .worked-step strong {
+      color: var(--ink-espresso);
+    }
+
+    .worked-tag {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--accent-rust);
+      background: var(--accent-rust-soft);
+      border-radius: 5px;
+      padding: 2px 6px;
+      text-align: center;
+    }
+
+    .code-inline {
+      font-family: var(--font-mono);
+      font-size: 0.88em;
+      background: var(--bg-sand);
+      padding: 1px 6px;
+      border-radius: 5px;
+      color: var(--ink-espresso);
+    }
+
+    /* SVG Box */
+    .svg-box {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    /* Step Badge */
+    .step-row {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .step-item {
+      display: grid;
+      grid-template-columns: 44px 1fr;
+      gap: 14px;
+      align-items: start;
+      background: var(--bg-card);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+    }
+
+    .step-num {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: var(--accent-rust-soft);
+      border: 1px solid var(--accent-rust-mid);
+      color: var(--accent-rust);
+      font-family: var(--font-mono);
+      font-size: 14px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .step-item h4 {
+      font-size: 17px;
+      margin-bottom: 4px;
+    }
+
+    .step-item p {
+      margin: 0;
+      font-size: 14px;
+      color: var(--ink-walnut);
+      line-height: 1.42;
+    }
+
+    /* Closing Statement */
+    .closing-statement {
+      font-family: var(--font-display);
+      font-size: clamp(22px, 2.2vw, 31px);
+      line-height: 1.3;
+      color: var(--ink-espresso);
+      border-left: 4px solid var(--accent-rust);
+      padding: 6px 0 6px 22px;
+      margin: 6px 0 20px;
+      max-width: 920px;
+    }
+
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 18px;
+    }
+
+    .cta-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 11px 18px;
+      border-radius: 999px;
+      border: 1px solid var(--accent-rust);
+      background: var(--accent-rust);
+      color: #fbf7f0;
+      transition: transform 0.15s ease, background 0.15s ease;
+    }
+
+    .cta-btn:hover {
+      background: var(--accent-rust-deep);
+      transform: translateY(-1px);
+    }
+
+    .cta-btn.secondary {
+      background: var(--bg-card);
+      color: var(--ink-espresso);
+      border-color: var(--border-strong);
+    }
+
+    .cta-btn.secondary:hover {
+      background: var(--bg-sand);
+    }
+
+    /* Bottom Floating Presentation Controls */
+    .controls-bar {
+      position: fixed;
+      bottom: 16px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-strong);
+      border-radius: 999px;
+      padding: 6px 12px;
+      box-shadow: var(--shadow-elevated);
+      z-index: 130;
+      transition: background 0.24s ease;
+    }
+
+    .ctrl-btn {
+      appearance: none;
+      border: none;
+      background: transparent;
+      color: var(--ink-espresso);
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 7px 11px;
+      border-radius: 999px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: background 0.16s ease, color 0.16s ease;
+    }
+
+    .ctrl-btn:hover {
+      background: var(--bg-sand);
+    }
+
+    .ctrl-btn.active {
+      background: var(--accent-rust);
+      color: #fbf7f0;
+    }
+
+    .ctrl-divider {
+      width: 1px;
+      height: 18px;
+      background: var(--border-hairline);
+      margin: 0 2px;
+    }
+
+    .slide-counter {
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--ink-walnut);
+      min-width: 62px;
+      text-align: center;
+      user-select: none;
+    }
+
+    /* 4x3 Slide Grid Overview Modal */
+    .grid-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(28, 24, 21, 0.90);
+      backdrop-filter: blur(8px);
+      z-index: 200;
+      display: none;
+      flex-direction: column;
+      padding: 28px 40px;
+      overflow-y: auto;
+    }
+
+    .grid-overlay.open {
+      display: flex;
+    }
+
+    .grid-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      color: #f3ede2;
+      margin-bottom: 22px;
+      max-width: 1280px;
+      width: 100%;
+      margin-inline: auto;
+    }
+
+    .grid-cards {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+      max-width: 1280px;
+      width: 100%;
+      margin-inline: auto;
+    }
+
+    .thumb-card {
+      background: var(--bg-card);
+      color: var(--ink-espresso);
+      border: 2px solid transparent;
+      border-radius: var(--radius-md);
+      padding: 16px;
+      cursor: pointer;
+      text-align: left;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 132px;
+      transition: transform 0.15s ease, border-color 0.15s ease;
+    }
+
+    .thumb-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--accent-rust);
+    }
+
+    .thumb-card.current {
+      border-color: var(--accent-rust);
+      background: var(--bg-sand);
+    }
+
+    .thumb-num {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--accent-rust);
+    }
+
+    .thumb-title {
+      font-family: var(--font-display);
+      font-size: 17px;
+      font-weight: 600;
+      line-height: 1.24;
+      margin-top: 8px;
+    }
+
+    .thumb-cat {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--ink-muted);
+      margin-top: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    /* Responsive Adjustments */
+    @media (max-width: 1040px) {
+      .top-nav { padding: 0 18px; }
+      .deck-viewport { padding: 58px 18px 74px; }
+      .grid-2, .grid-2-wide, .grid-2-right, .grid-3, .grid-4 { grid-template-columns: 1fr; }
+      .grid-cards { grid-template-columns: repeat(2, 1fr); }
+      html, body { overflow-y: auto; }
+      .slide { max-height: none; height: auto; }
+    }
+
+    /* Print / PDF Export: 1 Landscape Slide Per Page */
+    @media print {
+      @page {
+        size: 13.333in 7.5in;
+        margin: 0;
+      }
+      html, body {
+        width: auto;
+        height: auto;
+        overflow: visible !important;
+        background: #f3ede2 !important;
+        color: #2b2622 !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+      .progress-track, .top-nav, .controls-bar, .grid-overlay {
+        display: none !important;
+      }
+      .deck-viewport {
+        display: block !important;
+        padding: 0 !important;
+        width: auto !important;
+        height: auto !important;
+      }
+      .slide {
+        display: flex !important;
+        width: 13.333in !important;
+        height: 7.5in !important;
+        max-width: none !important;
+        max-height: none !important;
+        padding: 0.45in 0.6in !important;
+        page-break-after: always;
+        break-after: page;
+        background: #f3ede2 !important;
+        animation: none !important;
+      }
+      .slide:last-child {
+        page-break-after: auto;
+        break-after: auto;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="progress-track" aria-hidden="true">
+    <div class="progress-fill" id="progressFill"></div>
+  </div>
+
+  <header class="top-nav">
+    <div class="brand-mark">
+      <span class="brand-dot" aria-hidden="true"></span>
+      <span>Rattle Lab · Investor &amp; Enterprise Pitch</span>
+    </div>
+    <nav class="top-links" aria-label="Workspace navigation">
+      <a class="top-link" href="/academy">Academy</a>
+      <a class="top-link" href="/academy/whitepaper">Whitepaper</a>
+      <a class="top-link" href="/academy/slides">Keynote Deck</a>
+      <a class="top-link primary-link" href="/platform">Live Platform</a>
+    </nav>
+  </header>
+
+  <main class="deck-viewport" id="deckViewport">
+
+    <!-- ==================== SLIDE 01: COVER ==================== -->
+    <section class="slide active" data-title="Rattle Lab: Mathematical Proof for AI Software" data-section="01 · Vision">
+      <div class="slide-top">
+        <span class="eyebrow">Investor &amp; Enterprise Pitch Deck</span>
+        <span class="slide-tag">01 / 13</span>
+      </div>
+      <div class="slide-body">
+        <div class="grid-2-wide" style="align-items:center;">
+          <div>
+            <span class="pill">Automatic Software Verification · Late 2026</span>
+            <h1 class="hero-title">Mathematical Proof for <em>AI-Written</em> Software</h1>
+            <p class="hero-lead">Rattle Lab checks every possible input automatically before software ships, turning plain-English business rules into signed proof receipts.</p>
+            <div class="stat-strip">
+              <div class="stat-mini">
+                <div class="val">5</div>
+                <div class="lbl">Production languages checked</div>
+              </div>
+              <div class="stat-mini">
+                <div class="val">1.03s</div>
+                <div class="lbl">11 of 11 proofs verified</div>
+              </div>
+              <div class="stat-mini">
+                <div class="val">$800M+</div>
+                <div class="lbl">Late-2026 category funding</div>
+              </div>
+            </div>
+          </div>
+          <div class="art-frame">
+            <img src="assets/hero_25d_bridge.png" alt="Architectural illustration showing fast AI software creation connected to automatic mathematical proof checking" />
+            <div class="art-caption">
+              <span>RATTLE LAB PLATFORM</span>
+              <span>WRITE FAST · PROVE EVERYTHING</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="slide-foot">
+        <span class="foot-takeaway"><strong>Core Thesis:</strong> Writing software is now cheap and fast; proving it obeys every rule is the new limit.</span>
+        <span>Press → or Space to advance · G for Slide Grid · D for Dark Stage</span>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 02: ZERO-TECH PRIMER ==================== -->
+    <section class="slide" data-title="Zero-Tech Primer: 6 Terms in Plain English" data-section="02 · Plain Primer">
+      <div class="slide-top">
+        <span class="eyebrow">Zero-Tech Primer</span>
+        <span class="slide-tag">02 / 13</span>
+      </div>
+      <div>
+        <h2 class="slide-title">Zero-Tech Primer: <em>6 Terms</em> in Plain English</h2>
+        <p class="slide-subtitle">For investors and executives—every technical word used in this deck means one direct business or computer mechanism.</p>
+      </div>
+      <div class="slide-body">
+        <div class="grid-3">
+          <div class="card">
+            <div class="card-kicker">01 · Live Software</div>
+            <h3>"Production" &amp; "Deploy"</h3>
+            <p><strong>Production</strong> is the live software customers and bank accounts actually use. To <strong>deploy</strong> means to publish an updated version to those live computers.</p>
+          </div>
+          <div class="card">
+            <div class="card-kicker ochre">02 · Code Change</div>
+            <h3>"Commit" &amp; "Merge"</h3>
+            <p>A <strong>commit</strong> is a saved bundle of software edits. To <strong>merge</strong> means to approve that bundle and add it into the company's main software record.</p>
+          </div>
+          <div class="card">
+            <div class="card-kicker">03 · Programming Languages</div>
+            <h3>Python, TS, Rust, Go, Solidity</h3>
+            <p>The five mainstream written instruction languages used to build websites (TypeScript), data services (Python), fast system servers (Rust, Go), and digital-asset vaults (Solidity).</p>
+          </div>
+          <div class="card">
+            <div class="card-kicker ochre">04 · Number Reset</div>
+            <h3>"Wrap-Around" &amp; "Edge Case"</h3>
+            <p>Computers store numbers in fixed 64-switch boxes; exceeding that ceiling causes a <strong>wrap-around</strong> (resetting to 0 or a tiny number)—a rare <strong>edge case</strong> sample tests miss.</p>
+          </div>
+          <div class="card">
+            <div class="card-kicker">05 · Account Record</div>
+            <h3>"Ledger"</h3>
+            <p>The software accounting database that tracks who owns how much money and records every deposit, fee, and balance transfer.</p>
+          </div>
+          <div class="card-accent">
+            <div class="card-kicker">06 · Tamper-Evident Receipt</div>
+            <h3>"Cryptographic Receipt"</h3>
+            <p>A unique 64-character mathematical fingerprint signed onto a software release. If even one letter or digit changes later, the signature breaks immediately.</p>
+          </div>
+        </div>
+      </div>
+      <div class="slide-foot">
+        <span class="foot-takeaway"><strong>Also noted:</strong> <strong>Rattle</strong> is Anthropic's 2026 research language for proved code; <strong>Rattle Lab</strong> brings that math checking to the 5 languages companies already run.</span>
+        <span>02 · Plain Primer</span>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 03: THE PROBLEM ==================== -->
+    <section class="slide" data-title="AI Output Grew Tenfold. Human Review Did Not." data-section="03 · The Problem">
+      <div class="slide-top">
+        <span class="eyebrow">The Problem</span>
+        <span class="slide-tag">03 / 13</span>
+      </div>
+      <div>
+        <h2 class="slide-title">AI Code Output Grew <em>Tenfold</em>. Human Review Did Not.</h2>
+        <p class="slide-subtitle">Engineering teams now generate ten times more code per week, while careful human review remains capped at 200 lines per hour.</p>
+      </div>
+      <div class="slide-body">
+        <div class="grid-2-wide">
+          <div class="card" style="display:flex; flex-direction:column; justify-content:space-between;">
+            <div class="card-kicker">Measured Output vs. Human Reading Limit</div>
+            <svg class="svg-box" viewBox="0 0 640 315" role="img" aria-label="Chart comparing rapidly rising AI-written code volume against flat human review capacity">
+              <defs>
+                <linearGradient id="gapGrad" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#9a4a22" stop-opacity="0.28" />
+                  <stop offset="100%" stop-color="#b57a2e" stop-opacity="0.06" />
+                </linearGradient>
+              </defs>
+              <!-- Gridlines -->
+              <line x1="68" y1="40" x2="608" y2="40" stroke="currentColor" stroke-opacity="0.12" stroke-dasharray="4 4" />
+              <line x1="68" y1="102" x2="608" y2="102" stroke="currentColor" stroke-opacity="0.12" stroke-dasharray="4 4" />
+              <line x1="68" y1="164" x2="608" y2="164" stroke="currentColor" stroke-opacity="0.12" stroke-dasharray="4 4" />
+              <line x1="68" y1="226" x2="608" y2="226" stroke="currentColor" stroke-opacity="0.12" stroke-dasharray="4 4" />
+              <!-- Axes -->
+              <line x1="68" y1="30" x2="68" y2="262" stroke="currentColor" stroke-opacity="0.35" stroke-width="1.5" />
+              <line x1="68" y1="262" x2="608" y2="262" stroke="currentColor" stroke-opacity="0.35" stroke-width="1.5" />
+              <!-- Y-axis Labels -->
+              <text x="58" y="44" text-anchor="end" font-family="IBM Plex Mono, monospace" font-size="11" fill="currentColor" opacity="0.65">10x</text>
+              <text x="58" y="106" text-anchor="end" font-family="IBM Plex Mono, monospace" font-size="11" fill="currentColor" opacity="0.65">7.5x</text>
+              <text x="58" y="168" text-anchor="end" font-family="IBM Plex Mono, monospace" font-size="11" fill="currentColor" opacity="0.65">5x</text>
+              <text x="58" y="230" text-anchor="end" font-family="IBM Plex Mono, monospace" font-size="11" fill="currentColor" opacity="0.65">2x</text>
+              <text x="58" y="266" text-anchor="end" font-family="IBM Plex Mono, monospace" font-size="11" fill="currentColor" opacity="0.65">1x</text>
+              <!-- X-axis Labels -->
+              <text x="86" y="284" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11" fill="currentColor" opacity="0.7">2023</text>
+              <text x="256" y="284" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11" fill="currentColor" opacity="0.7">2024</text>
+              <text x="426" y="284" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11" fill="currentColor" opacity="0.7">2025</text>
+              <text x="586" y="284" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11" fill="#9a4a22" font-weight="600">2026</text>
+              <!-- Shaded Unchecked Code Risk Area -->
+              <path d="M 86 244 C 190 232, 310 175, 426 112 C 490 77, 540 54, 586 44 L 586 242 L 86 242 Z" fill="url(#gapGrad)" />
+              <!-- AI Code Volume Curve -->
+              <path d="M 86 244 C 190 232, 310 175, 426 112 C 490 77, 540 54, 586 44" fill="none" stroke="#9a4a22" stroke-width="3.5" stroke-linecap="round" />
+              <circle cx="586" cy="44" r="5.5" fill="#9a4a22" />
+              <!-- Human Review Limit Flat Line -->
+              <line x1="86" y1="242" x2="586" y2="242" stroke="#b57a2e" stroke-width="3" stroke-dasharray="7 5" />
+              <circle cx="586" cy="242" r="5" fill="#b57a2e" />
+              <!-- Direct Annotations -->
+              <text x="428" y="64" font-family="IBM Plex Sans, sans-serif" font-size="13" font-weight="600" fill="#9a4a22">AI-Written Code Volume (10x)</text>
+              <text x="355" y="168" font-family="Fraunces, serif" font-size="16" font-weight="600" fill="#9a4a22">Unchecked Code Gap</text>
+              <text x="355" y="187" font-family="IBM Plex Sans, sans-serif" font-size="12" fill="currentColor" opacity="0.75">Growing faster than teams can inspect</text>
+              <text x="348" y="232" font-family="IBM Plex Sans, sans-serif" font-size="12.5" font-weight="600" fill="#b57a2e">Human Careful Reading Limit (200 lines / hour)</text>
+              <!-- Footer Note -->
+              <text x="68" y="306" font-family="IBM Plex Mono, monospace" font-size="10.5" fill="currentColor" opacity="0.58">Source: Workplace code-inspection studies &amp; enterprise AI coding adoption benchmarks</text>
+            </svg>
+          </div>
+          <div class="card-sand" style="display:flex; flex-direction:column; justify-content:space-between;">
+            <div>
+              <div class="card-kicker ochre">Executive Reality</div>
+              <h3 style="margin-bottom:14px;">Human review breaks past 400 lines</h3>
+              <ul class="bullet-list">
+                <li><strong>200 lines per hour</strong> is the steady rate for accurate human code review.</li>
+                <li><strong>Error detection drops sharply</strong> once a single update exceeds 400 lines.</li>
+                <li><strong>AI assistants produce thousands of lines</strong> in minutes with confident, plausible style.</li>
+                <li><strong>Hiring more reviewers fails</strong> because software volume grows faster than headcount.</li>
+              </ul>
+            </div>
+            <div style="margin-top:16px; padding-top:14px; border-top:1px solid var(--border-hairline);">
+              <div class="metric-big">85%+</div>
+              <div class="metric-label">Share of new enterprise code outpacing manual review</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="slide-foot">
+        <span class="foot-takeaway"><strong>Takeaway:</strong> You cannot check machine-speed software by asking humans to read faster.</span>
+        <span>03 · The Problem</span>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 04: WHY TESTING FAILS ==================== -->
+    <section class="slide" data-title="Why Example Testing Misses Fatal Bugs" data-section="04 · Root Cause">
+      <div class="slide-top">
+        <span class="eyebrow">Root Cause</span>
+        <span class="slide-tag">04 / 13</span>
+      </div>
+      <div>
+        <h2 class="slide-title">A Million Example Tests Still Miss <em>One Fatal Input</em></h2>
+        <p class="slide-subtitle">Conventional testing checks a handful of sample cases, leaving trillions of real customer inputs completely unchecked.</p>
+      </div>
+      <div class="slide-body">
+        <div class="grid-2">
+          <div class="art-frame">
+            <img src="assets/five_whys_25d_layers.png" alt="Layered architectural diagram illustrating why surface tests miss deep software logic failures" />
+            <div class="art-caption">
+              <span>ROOT CAUSE LAYERS</span>
+              <span>SAMPLE TESTS VS. COMPLETE PROOF</span>
+            </div>
+          </div>
+          <div style="display:flex; flex-direction:column; gap:14px; justify-content:center;">
+            <div class="card">
+              <div class="card-kicker">Why Traditional Checks Fail</div>
+              <ul class="bullet-list">
+                <li><strong>Sample tests only prove those samples</strong> worked, never every possible input.</li>
+                <li><strong>Computer numbers have fixed ceilings</strong> and silently wrap back to zero when exceeded.</li>
+                <li><strong>AI writes tests that share its mistakes</strong>, passing broken code into production.</li>
+                <li><strong>One missed edge case costs millions</strong> in frozen funds, outages, or breaches.</li>
+              </ul>
+            </div>
+            <div class="card-accent">
+              <div class="card-kicker">Worked 3-Step Real-Dollar Example (Caught &amp; Repaired by ProofGate)</div>
+              <div class="worked-steps">
+                <div class="worked-step">
+                  <span class="worked-tag">Step 1</span>
+                  <div><strong>Passes sample tests:</strong> A transfer check tests <code class="code-inline">balance + fee &lt;= limit</code>. Sample runs with <strong>$500 + $5</strong> and <strong>$10,000 + $25</strong> both pass.</div>
+                </div>
+                <div class="worked-step">
+                  <span class="worked-tag">Step 2</span>
+                  <div><strong>Hidden failure caught:</strong> Near the 64-switch cent ceiling (<strong>$184,467,440,737,095,516.15</strong>), adding a <strong>$10.00</strong> fee wraps the total around to <strong>$0.09</strong>, silently passing <code class="code-inline">&lt;= limit</code>.</div>
+                </div>
+                <div class="worked-step">
+                  <span class="worked-tag">Step 3</span>
+                  <div><strong>Auto-repaired &amp; proved:</strong> ProofGate prints that exact cent value, rewrites the check to <code class="code-inline">fee &lt;= limit - balance</code>, and proves zero wrap-arounds across all 18.4 quintillion inputs.</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="slide-foot">
+        <span class="foot-takeaway"><strong>Takeaway:</strong> Checking examples finds some mistakes; mathematical proof rules out entire classes of failures.</span>
+        <span>04 · Root Cause</span>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 05: THE SOLUTION ==================== -->
+    <section class="slide" data-title="Automatic Mathematical Proof Before Code Ships" data-section="05 · Solution">
+      <div class="slide-top">
+        <span class="eyebrow">The Solution</span>
+        <span class="slide-tag">05 / 13</span>
+      </div>
+      <div>
+        <h2 class="slide-title">Automatic <em>Proof &amp; Fix Loop</em> Before Code Ever Ships</h2>
+        <p class="slide-subtitle">Rattle Lab translates plain-English rules into math checks, finds exact failing inputs, and guides automatic repairs until proven.</p>
+      </div>
+      <div class="slide-body">
+        <div class="card" style="padding:22px 24px; margin-bottom:16px;">
+          <div class="card-kicker">4-Step Automatic Proof &amp; Fix Loop</div>
+          <svg class="svg-box" viewBox="0 0 1120 235" role="img" aria-label="Four-step diagram: State Rules in Plain English, AI Writes Code, Math Checker Tests Every Number, Automatic Fix or Signed Proof Receipt">
+            <defs>
+              <marker id="arrowRust" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#9a4a22" />
+              </marker>
+              <marker id="arrowOchre" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#b57a2e" />
+              </marker>
+            </defs>
+            <!-- Step 1 -->
+            <rect x="14" y="24" width="232" height="122" rx="14" fill="var(--bg-sand)" stroke="#9a4a22" stroke-opacity="0.38" stroke-width="1.5" />
+            <text x="34" y="52" font-family="IBM Plex Mono, monospace" font-size="11.5" font-weight="600" fill="#9a4a22">STEP 01</text>
+            <text x="34" y="78" font-family="Fraunces, serif" font-size="19" font-weight="600" fill="currentColor">State Rules Clearly</text>
+            <text x="34" y="102" font-family="IBM Plex Sans, sans-serif" font-size="13" fill="currentColor" opacity="0.78">Write plain-English limits:</text>
+            <text x="34" y="121" font-family="IBM Plex Sans, sans-serif" font-size="13" fill="currentColor" opacity="0.78">never overdraw, never lose funds.</text>
+            <!-- Arrow 1->2 -->
+            <line x1="248" y1="85" x2="294" y2="85" stroke="#9a4a22" stroke-width="2.5" marker-end="url(#arrowRust)" />
+            <!-- Step 2 -->
+            <rect x="300" y="24" width="232" height="122" rx="14" fill="var(--bg-sand)" stroke="#9a4a22" stroke-opacity="0.38" stroke-width="1.5" />
+            <text x="320" y="52" font-family="IBM Plex Mono, monospace" font-size="11.5" font-weight="600" fill="#9a4a22">STEP 02</text>
+            <text x="320" y="78" font-family="Fraunces, serif" font-size="19" font-weight="600" fill="currentColor">AI Writes Code</text>
+            <text x="320" y="102" font-family="IBM Plex Sans, sans-serif" font-size="13" fill="currentColor" opacity="0.78">Engineers or AI tools draft</text>
+            <text x="320" y="121" font-family="IBM Plex Sans, sans-serif" font-size="13" fill="currentColor" opacity="0.78">working software at full speed.</text>
+            <!-- Arrow 2->3 -->
+            <line x1="534" y1="85" x2="580" y2="85" stroke="#9a4a22" stroke-width="2.5" marker-end="url(#arrowRust)" />
+            <!-- Step 3 -->
+            <rect x="586" y="24" width="232" height="122" rx="14" fill="var(--bg-card)" stroke="#9a4a22" stroke-width="2.2" />
+            <text x="606" y="52" font-family="IBM Plex Mono, monospace" font-size="11.5" font-weight="600" fill="#9a4a22">STEP 03 · RATTLE ENGINE</text>
+            <text x="606" y="78" font-family="Fraunces, serif" font-size="19" font-weight="600" fill="currentColor">Check Every Number</text>
+            <text x="606" y="102" font-family="IBM Plex Sans, sans-serif" font-size="13" fill="currentColor" opacity="0.78">Math solver checks all possible</text>
+            <text x="606" y="121" font-family="IBM Plex Sans, sans-serif" font-size="13" fill="currentColor" opacity="0.78">inputs at once in under a second.</text>
+            <!-- Arrow 3->4 -->
+            <line x1="820" y1="85" x2="866" y2="85" stroke="#9a4a22" stroke-width="2.5" marker-end="url(#arrowRust)" />
+            <!-- Step 4 -->
+            <rect x="872" y="24" width="234" height="122" rx="14" fill="var(--bg-sand)" stroke="#b57a2e" stroke-width="2" />
+            <text x="892" y="52" font-family="IBM Plex Mono, monospace" font-size="11.5" font-weight="600" fill="#b57a2e">STEP 04 · VERIFIED</text>
+            <text x="892" y="78" font-family="Fraunces, serif" font-size="19" font-weight="600" fill="currentColor">Signed Proof Receipt</text>
+            <text x="892" y="102" font-family="IBM Plex Sans, sans-serif" font-size="13" fill="currentColor" opacity="0.78">Code ships with a tamper-evident</text>
+            <text x="892" y="121" font-family="IBM Plex Sans, sans-serif" font-size="13" fill="currentColor" opacity="0.78">record for auditors and leaders.</text>
+            <!-- Feedback Loop from Step 3 back to Step 2 -->
+            <path d="M 702 148 L 702 198 L 416 198 L 416 152" fill="none" stroke="#b57a2e" stroke-width="2.4" stroke-dasharray="6 4" marker-end="url(#arrowOchre)" />
+            <rect x="466" y="182" width="186" height="30" rx="15" fill="var(--bg-card)" stroke="#b57a2e" stroke-width="1.4" />
+            <text x="559" y="201" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11.5" font-weight="600" fill="#b57a2e">Bug Found → Auto-Fix Loop</text>
+          </svg>
+        </div>
+        <div class="grid-3">
+          <div class="card-sand">
+            <div class="card-kicker">Exact Breaking example</div>
+            <p>When code violates a rule, Rattle Lab returns the exact breaking input immediately.</p>
+          </div>
+          <div class="card-sand">
+            <div class="card-kicker">No Manual Math Needed</div>
+            <p>Engineers never write formal logic proofs by hand; the engine handles verification automatically.</p>
+          </div>
+          <div class="card-sand">
+            <div class="card-kicker ochre">Audit-Ready Evidence</div>
+            <p>Every approved release carries a signed proof receipt showing which rules were mathematically verified.</p>
+          </div>
+        </div>
+      </div>
+      <div class="slide-foot">
+        <span class="foot-takeaway"><strong>Takeaway:</strong> Software cannot ship until the math checker confirms zero rule violations across all inputs.</span>
+        <span>05 · Solution</span>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 06: PRODUCT ARCHITECTURE ==================== -->
+    <section class="slide" data-title="Plain-English Rules In. Signed Proof Receipts Out." data-section="06 · Product">
+      <div class="slide-top">
+        <span class="eyebrow">Product Platform</span>
+        <span class="slide-tag">06 / 13</span>
+      </div>
+      <div>
+        <h2 class="slide-title">Plain-English Rules In. <em>Signed Receipts</em> Out.</h2>
+        <p class="slide-subtitle">Three integrated layers give engineering leaders and risk officers full visibility without slowing down shipping.</p>
+      </div>
+      <div class="slide-body">
+        <div class="grid-3">
+          <div class="card" style="display:flex; flex-direction:column; justify-content:space-between;">
+            <div>
+              <span class="pill">Layer 01</span>
+              <h3 style="margin-top:14px;">Rule Studio</h3>
+              <p style="margin-bottom:14px;">Turn business policies into exact, reusable software checks in minutes.</p>
+              <ul class="bullet-list">
+                <li>Write limits in clear, structured everyday statements.</li>
+                <li>Pre-built templates for payments, access control, and quotas.</li>
+                <li>Shared across product, security, and engineering teams.</li>
+              </ul>
+            </div>
+            <div style="margin-top:16px; padding-top:12px; border-top:1px solid var(--border-hairline); font-family:var(--font-mono); font-size:11.5px; color:var(--accent-rust);">
+              ZERO SPECIALIST TRAINING REQUIRED
+            </div>
+          </div>
+
+          <div class="card-accent" style="display:flex; flex-direction:column; justify-content:space-between;">
+            <div>
+              <span class="pill">Layer 02 · Core Engine</span>
+              <h3 style="margin-top:14px;">Multi-Language Prover</h3>
+              <p style="margin-bottom:14px;">Runs automatically on every proposed code change before merge.</p>
+              <ul class="bullet-list">
+                <li>Checks TypeScript, Python, Rust, Go, and Solidity natively.</li>
+                <li>Tests all numeric ranges, branches, and state transitions.</li>
+                <li>Returns exact failing values so AI repairs code instantly.</li>
+              </ul>
+            </div>
+            <div style="margin-top:16px; padding-top:12px; border-top:1px solid var(--border-hairline); font-family:var(--font-mono); font-size:11.5px; color:var(--accent-rust);">
+              SUB-SECOND FEEDBACK PER MODULE
+            </div>
+          </div>
+
+          <div class="card" style="display:flex; flex-direction:column; justify-content:space-between;">
+            <div>
+              <span class="pill pill-ochre">Layer 03</span>
+              <h3 style="margin-top:14px;">Compliance Proof Vault</h3>
+              <p style="margin-bottom:14px;">Permanent, tamper-evident verification records for every production release.</p>
+              <ul class="bullet-list ochre">
+                <li>Cryptographically signed receipt linked to each exact release.</li>
+                <li>One-click evidence packets for internal and external auditors.</li>
+                <li>Real-time dashboard tracking rule coverage across every team.</li>
+              </ul>
+            </div>
+            <div style="margin-top:16px; padding-top:12px; border-top:1px solid var(--border-hairline); font-family:var(--font-mono); font-size:11.5px; color:var(--accent-ochre);">
+              AUDIT-READY ON DAY ONE
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="slide-foot">
+        <span class="foot-takeaway"><strong>Takeaway:</strong> One unified platform serves developers at commit time and risk officers at audit time.</span>
+        <span>06 · Product</span>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 07: LIVE PROOF TRACTION ==================== -->
+    <section class="slide" data-title="Five Languages Verified: 11 of 11 in 1.03 Seconds" data-section="07 · Working Proof">
+      <div class="slide-top">
+        <span class="eyebrow">Working Engine · Live Benchmark</span>
+        <span class="slide-tag">07 / 13</span>
+      </div>
+      <div>
+        <h2 class="slide-title">Five Production Languages. <em>11 of 11 Proven</em> in 1.03s.</h2>
+        <p class="slide-subtitle">This is not a slide deck concept: the Rattle Lab engine already verifies live modules across five enterprise languages.</p>
+      </div>
+      <div class="slide-body">
+        <div class="grid-2-wide">
+          <div class="card">
+            <div class="card-kicker">5-Language Proof Coverage &amp; Speed (Measured Suite)</div>
+            <svg class="svg-box" viewBox="0 0 650 308" role="img" aria-label="Horizontal bar chart showing 11 of 11 proofs verified in 1.03 seconds across TypeScript, Python, Rust, Go, and Solidity">
+              <!-- Column Headers -->
+              <text x="16" y="24" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="600" fill="currentColor" opacity="0.6">LANGUAGE</text>
+              <text x="152" y="24" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="600" fill="currentColor" opacity="0.6">VERIFICATION TIME (FASTER = SHORTER)</text>
+              <text x="634" y="24" text-anchor="end" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="600" fill="currentColor" opacity="0.6">PROOFS PASSED</text>
+              <line x1="16" y1="34" x2="634" y2="34" stroke="currentColor" stroke-opacity="0.16" />
+
+              <!-- Row 1: TypeScript -->
+              <text x="16" y="70" font-family="Fraunces, serif" font-size="17" font-weight="600" fill="currentColor">TypeScript</text>
+              <rect x="152" y="51" width="350" height="26" rx="6" fill="var(--bg-sand)" />
+              <rect x="152" y="51" width="188" height="26" rx="6" fill="#9a4a22" />
+              <text x="350" y="69" font-family="IBM Plex Mono, monospace" font-size="12" font-weight="600" fill="#9a4a22">0.21s</text>
+              <text x="634" y="69" text-anchor="end" font-family="IBM Plex Mono, monospace" font-size="12.5" font-weight="600" fill="currentColor">2 / 2 Proven</text>
+
+              <!-- Row 2: Python -->
+              <text x="16" y="122" font-family="Fraunces, serif" font-size="17" font-weight="600" fill="currentColor">Python</text>
+              <rect x="152" y="103" width="350" height="26" rx="6" fill="var(--bg-sand)" />
+              <rect x="152" y="103" width="170" height="26" rx="6" fill="#9a4a22" fill-opacity="0.88" />
+              <text x="332" y="121" font-family="IBM Plex Mono, monospace" font-size="12" font-weight="600" fill="#9a4a22">0.19s</text>
+              <text x="634" y="121" text-anchor="end" font-family="IBM Plex Mono, monospace" font-size="12.5" font-weight="600" fill="currentColor">2 / 2 Proven</text>
+
+              <!-- Row 3: Rust -->
+              <text x="16" y="174" font-family="Fraunces, serif" font-size="17" font-weight="600" fill="currentColor">Rust</text>
+              <rect x="152" y="155" width="350" height="26" rx="6" fill="var(--bg-sand)" />
+              <rect x="152" y="155" width="214" height="26" rx="6" fill="#9a4a22" fill-opacity="0.78" />
+              <text x="376" y="173" font-family="IBM Plex Mono, monospace" font-size="12" font-weight="600" fill="#9a4a22">0.24s</text>
+              <text x="634" y="173" text-anchor="end" font-family="IBM Plex Mono, monospace" font-size="12.5" font-weight="600" fill="currentColor">3 / 3 Proven</text>
+
+              <!-- Row 4: Go -->
+              <text x="16" y="226" font-family="Fraunces, serif" font-size="17" font-weight="600" fill="currentColor">Go</text>
+              <rect x="152" y="207" width="350" height="26" rx="6" fill="var(--bg-sand)" />
+              <rect x="152" y="207" width="160" height="26" rx="6" fill="#b57a2e" />
+              <text x="322" y="225" font-family="IBM Plex Mono, monospace" font-size="12" font-weight="600" fill="#b57a2e">0.18s</text>
+              <text x="634" y="225" text-anchor="end" font-family="IBM Plex Mono, monospace" font-size="12.5" font-weight="600" fill="currentColor">2 / 2 Proven</text>
+
+              <!-- Row 5: Solidity -->
+              <text x="16" y="278" font-family="Fraunces, serif" font-size="17" font-weight="600" fill="currentColor">Solidity</text>
+              <rect x="152" y="259" width="350" height="26" rx="6" fill="var(--bg-sand)" />
+              <rect x="152" y="259" width="188" height="26" rx="6" fill="#b57a2e" fill-opacity="0.86" />
+              <text x="350" y="277" font-family="IBM Plex Mono, monospace" font-size="12" font-weight="600" fill="#b57a2e">0.21s</text>
+              <text x="634" y="277" text-anchor="end" font-family="IBM Plex Mono, monospace" font-size="12.5" font-weight="600" fill="currentColor">2 / 2 Proven</text>
+            </svg>
+          </div>
+          <div style="display:flex; flex-direction:column; gap:14px; justify-content:space-between;">
+            <div class="card-accent">
+              <div class="card-kicker">Full Suite Summary</div>
+              <div class="metric-big">11 / 11</div>
+              <div class="metric-label">Modules proven in 1.03 seconds total</div>
+              <p style="margin-top:10px;">Fast enough to run on every single save and code review without delaying engineers.</p>
+            </div>
+            <div class="card-sand">
+              <div class="card-kicker ochre">Verified Right Now</div>
+              <ul class="bullet-list">
+                <li><strong>Zero false passes</strong> on intentionally flawed payment and vault code.</li>
+                <li><strong>One unified engine</strong> across web, backend, systems, and custody code.</li>
+                <li><strong>Live interactive demo</strong> available today at the Rattle Lab Platform.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="slide-foot">
+        <span class="foot-takeaway"><strong>Takeaway:</strong> Multi-language proof runs in 1.03 seconds—fast enough for daily enterprise workflows.</span>
+        <span>07 · Working Proof</span>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 08: ENTERPRISE USE CASES ==================== -->
+    <section class="slide" data-title="High-Stakes Teams That Cannot Afford One Bug" data-section="08 · Enterprise Buyers">
+      <div class="slide-top">
+        <span class="eyebrow">Target Enterprise Buyers</span>
+        <span class="slide-tag">08 / 13</span>
+      </div>
+      <div>
+        <h2 class="slide-title">Built for Teams Where <em>One Silent Bug</em> Costs Millions</h2>
+        <p class="slide-subtitle">Four regulated industries already face acute risk from AI-accelerated software releases and strict audit mandates.</p>
+      </div>
+      <div class="slide-body">
+        <div class="grid-4">
+          <div class="card">
+            <div class="card-kicker">01 · Banking &amp; Payments</div>
+            <h3>Ledger &amp; Settlement Integrity</h3>
+            <ul class="bullet-list" style="margin-top:10px;">
+              <li>Prove account balances never wrap around or go negative.</li>
+              <li>Guarantee fee, tax, and currency rounding never loses cents.</li>
+              <li>Deliver signed proof receipts for financial regulators.</li>
+            </ul>
+          </div>
+
+          <div class="card">
+            <div class="card-kicker ochre">02 · Cloud &amp; Infrastructure</div>
+            <h3>Access Control &amp; Isolation</h3>
+            <ul class="bullet-list ochre" style="margin-top:10px;">
+              <li>Prove tenant data stays strictly separated across every code path.</li>
+              <li>Verify permission rules reject unauthorized requests automatically.</li>
+              <li>Eliminate billing metering and quota bypass errors.</li>
+            </ul>
+          </div>
+
+          <div class="card">
+            <div class="card-kicker ochre">03 · Digital Asset Custody</div>
+            <h3>Treasury &amp; Vault Protection</h3>
+            <ul class="bullet-list ochre" style="margin-top:10px;">
+              <li>Prove withdrawal limits hold under every sequence of calls.</li>
+              <li>Verify multi-approval rules before moving institutional funds.</li>
+              <li>Catch subtle Solidity math errors before permanent deployment.</li>
+            </ul>
+          </div>
+
+          <div class="card">
+            <div class="card-kicker">04 · Healthcare &amp; Safety</div>
+            <h3>Dosing &amp; Claims Accuracy</h3>
+            <ul class="bullet-list" style="margin-top:10px;">
+              <li>Prove clinical calculation bounds hold for every patient input.</li>
+              <li>Verify claims pricing rules match published policy tables.</li>
+              <li>Maintain permanent verification records for compliance audits.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="slide-foot">
+        <span class="foot-takeaway"><strong>Takeaway:</strong> Immediate willingness to pay exists wherever software errors trigger direct financial or regulatory loss.</span>
+        <span>08 · Enterprise Buyers</span>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 09: MARKET TIMING & VALUATIONS ==================== -->
+    <section class="slide" data-title="Over $800M Invested in Software Proof in Late 2026" data-section="09 · Market Wave">
+      <div class="slide-top">
+        <span class="eyebrow">Market Validation · Late 2026</span>
+        <span class="slide-tag">09 / 13</span>
+      </div>
+      <div>
+        <h2 class="slide-title">Over <em>$800M Invested</em> in Mathematical Proof in Late 2026</h2>
+        <p class="slide-subtitle">Institutional capital has moved rapidly into mathematical software verification, establishing multi-billion-dollar category valuations.</p>
+      </div>
+      <div class="slide-body">
+        <div class="grid-2-wide">
+          <div class="card">
+            <div class="card-kicker">Late-2026 Category Valuations ($ Billions / Millions)</div>
+            <svg class="svg-box" viewBox="0 0 650 315" role="img" aria-label="Bar chart of late-2026 valuations: Axiom Math $1.6B+, Harmonic $1.45B, Tessl $750M, Antithesis $525M, and &Truth $70M Seed">
+              <!-- Vertical Gridlines -->
+              <line x1="158" y1="30" x2="158" y2="268" stroke="currentColor" stroke-opacity="0.30" stroke-width="1.5" />
+              <line x1="278" y1="30" x2="278" y2="268" stroke="currentColor" stroke-opacity="0.12" stroke-dasharray="4 4" />
+              <line x1="398" y1="30" x2="398" y2="268" stroke="currentColor" stroke-opacity="0.12" stroke-dasharray="4 4" />
+              <line x1="518" y1="30" x2="518" y2="268" stroke="currentColor" stroke-opacity="0.12" stroke-dasharray="4 4" />
+              <line x1="620" y1="30" x2="620" y2="268" stroke="currentColor" stroke-opacity="0.12" stroke-dasharray="4 4" />
+
+              <!-- Scale Labels -->
+              <text x="158" y="286" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10.5" fill="currentColor" opacity="0.6">$0</text>
+              <text x="278" y="286" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10.5" fill="currentColor" opacity="0.6">$500M</text>
+              <text x="398" y="286" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10.5" fill="currentColor" opacity="0.6">$1.0B</text>
+              <text x="518" y="286" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10.5" fill="currentColor" opacity="0.6">$1.5B</text>
+
+              <!-- Bar 1: Axiom Math $1.6B+ (384px) -->
+              <text x="148" y="64" text-anchor="end" font-family="Fraunces, serif" font-size="16" font-weight="600" fill="currentColor">Axiom Math</text>
+              <rect x="158" y="44" width="384" height="30" rx="6" fill="#9a4a22" />
+              <text x="552" y="64" font-family="IBM Plex Mono, monospace" font-size="13" font-weight="600" fill="#9a4a22">$1.6B+</text>
+
+              <!-- Bar 2: Harmonic $1.45B (348px) -->
+              <text x="148" y="112" text-anchor="end" font-family="Fraunces, serif" font-size="16" font-weight="600" fill="currentColor">Harmonic</text>
+              <rect x="158" y="92" width="348" height="30" rx="6" fill="#9a4a22" fill-opacity="0.84" />
+              <text x="516" y="112" font-family="IBM Plex Mono, monospace" font-size="13" font-weight="600" fill="#9a4a22">$1.45B</text>
+
+              <!-- Bar 3: Tessl $750M (180px) -->
+              <text x="148" y="160" text-anchor="end" font-family="Fraunces, serif" font-size="16" font-weight="600" fill="currentColor">Tessl</text>
+              <rect x="158" y="140" width="180" height="30" rx="6" fill="#b57a2e" />
+              <text x="348" y="160" font-family="IBM Plex Mono, monospace" font-size="13" font-weight="600" fill="#b57a2e">$750M</text>
+
+              <!-- Bar 4: Antithesis $525M (126px) -->
+              <text x="148" y="208" text-anchor="end" font-family="Fraunces, serif" font-size="16" font-weight="600" fill="currentColor">Antithesis</text>
+              <rect x="158" y="188" width="126" height="30" rx="6" fill="#b57a2e" fill-opacity="0.82" />
+              <text x="294" y="208" font-family="IBM Plex Mono, monospace" font-size="13" font-weight="600" fill="#b57a2e">$525M</text>
+
+              <!-- Bar 5: &Truth $70M Seed (28px visual min) -->
+              <text x="148" y="254" text-anchor="end" font-family="Fraunces, serif" font-size="16" font-weight="600" fill="currentColor">&amp;Truth</text>
+              <rect x="158" y="234" width="28" height="30" rx="6" fill="#5a5047" />
+              <text x="196" y="254" font-family="IBM Plex Mono, monospace" font-size="13" font-weight="600" fill="currentColor">$70M Seed</text>
+
+              <text x="158" y="308" font-family="IBM Plex Mono, monospace" font-size="10.5" fill="currentColor" opacity="0.58">Reported late-2026 valuations and Seed (early-stage startup) financing across verification leaders</text>
+            </svg>
+          </div>
+          <div style="display:flex; flex-direction:column; gap:14px; justify-content:space-between;">
+            <div class="card-accent">
+              <div class="card-kicker">Why Now</div>
+              <div class="metric-big">$800M+</div>
+              <div class="metric-label">Fresh late-2026 category capital</div>
+              <p style="margin-top:10px;">Investors recognize that AI coding tools created an urgent, permanent market for automatic software proof.</p>
+            </div>
+            <div class="card-sand">
+              <div class="card-kicker ochre">Open Market Gap</div>
+              <ul class="bullet-list">
+                <li><strong>Research leaders focus on pure math</strong> rather than daily enterprise codebases.</li>
+                <li><strong>Simulation tools still sample</strong> instead of proving all numeric inputs.</li>
+                <li><strong>Rattle Lab owns the enterprise layer</strong> across five everyday languages.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="slide-foot">
+        <span class="foot-takeaway"><strong>Takeaway:</strong> The category is already proven with multi-billion-dollar valuations, and enterprise multi-language proof is wide open.</span>
+        <span>09 · Market Wave</span>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 10: COMPETITIVE ADVANTAGE ==================== -->
+    <section class="slide" data-title="Built for Production Teams, Not Academic Specialists" data-section="10 · Differentiation">
+      <div class="slide-top">
+        <span class="eyebrow">Competitive Position</span>
+        <span class="slide-tag">10 / 13</span>
+      </div>
+      <div>
+        <h2 class="slide-title">Built for <em>Production Teams</em>, Not Academic Specialists</h2>
+        <p class="slide-subtitle">Rattle Lab combines complete mathematical certainty with everyday developer speed across five mainstream languages.</p>
+      </div>
+      <div class="slide-body">
+        <div class="grid-2-right">
+          <div class="art-frame">
+            <img src="assets/landscape_25d_city.png" alt="Architectural illustration of the software verification landscape showing enterprise systems connected to verification" />
+            <div class="art-caption">
+              <span>MARKET LANDSCAPE</span>
+              <span>EVERYDAY ENTERPRISE PROOF</span>
+            </div>
+          </div>
+          <div class="card" style="display:flex; flex-direction:column; justify-content:center;">
+            <div class="card-kicker">Side-by-Side Comparison</div>
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Capability</th>
+                  <th>Example Testing</th>
+                  <th>Academic Provers</th>
+                  <th>Rattle Lab</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Checks all inputs</td>
+                  <td>No (samples only)</td>
+                  <td>Yes</td>
+                  <td class="highlight-col">Yes (complete math)</td>
+                </tr>
+                <tr>
+                  <td>Time per check</td>
+                  <td>Minutes</td>
+                  <td>Hours to weeks</td>
+                  <td class="highlight-col">Under 1 second</td>
+                </tr>
+                <tr>
+                  <td>Specialist needed</td>
+                  <td>No</td>
+                  <td>Yes (research team)</td>
+                  <td class="highlight-col">No (plain English)</td>
+                </tr>
+                <tr>
+                  <td>Mainstream languages</td>
+                  <td>Yes</td>
+                  <td>Rarely</td>
+                  <td class="highlight-col">5 languages native</td>
+                </tr>
+                <tr>
+                  <td>Auto-fix guidance</td>
+                  <td>Vague failure log</td>
+                  <td>Manual rewrite</td>
+                  <td class="highlight-col">Exact breaking input</td>
+                </tr>
+                <tr>
+                  <td>Signed audit receipt</td>
+                  <td>No</td>
+                  <td>Manual export</td>
+                  <td class="highlight-col">Automatic per release</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+      <div class="slide-foot">
+        <span class="foot-takeaway"><strong>Takeaway:</strong> Competitors force a trade-off between speed and certainty; Rattle Lab delivers both in one second.</span>
+        <span>10 · Differentiation</span>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 11: BUSINESS MODEL & EXPANSION ==================== -->
+    <section class="slide" data-title="Three-Horizon Growth and Pricing Expansion" data-section="11 · Business Model">
+      <div class="slide-top">
+        <span class="eyebrow">Business Model &amp; Growth</span>
+        <span class="slide-tag">11 / 13</span>
+      </div>
+      <div>
+        <h2 class="slide-title">Land With Fast Checks. Expand Into <em>Enterprise Compliance</em>.</h2>
+        <p class="slide-subtitle">Usage begins inside one engineering team and expands naturally into company-wide release governance and audit vaults.</p>
+      </div>
+      <div class="slide-body">
+        <div class="card" style="padding:20px 24px; margin-bottom:16px;">
+          <div class="card-kicker">3-Horizon Growth &amp; Pricing Expansion</div>
+          <svg class="svg-box" viewBox="0 0 1100 245" role="img" aria-label="Three-horizon growth chart showing expansion from Team Proof Checks to Enterprise Audit Vault and Autonomous Fleet Assurance">
+            <!-- Baseline -->
+            <line x1="36" y1="220" x2="1064" y2="220" stroke="currentColor" stroke-opacity="0.25" stroke-width="1.5" />
+
+            <!-- Horizon 1 -->
+            <rect x="52" y="138" width="290" height="82" rx="10" fill="var(--bg-sand)" stroke="#b57a2e" stroke-width="1.8" />
+            <text x="72" y="164" font-family="IBM Plex Mono, monospace" font-size="11.5" font-weight="600" fill="#b57a2e">HORIZON 1 · LAND</text>
+            <text x="72" y="188" font-family="Fraunces, serif" font-size="19" font-weight="600" fill="currentColor">Team Proof Checks</text>
+            <text x="72" y="208" font-family="IBM Plex Mono, monospace" font-size="12" fill="currentColor" opacity="0.75">$25K – $60K / year per team</text>
+
+            <!-- Arrow 1->2 -->
+            <path d="M 346 172 L 386 142" fill="none" stroke="#9a4a22" stroke-width="2.2" stroke-dasharray="5 4" />
+
+            <!-- Horizon 2 -->
+            <rect x="394" y="84" width="304" height="136" rx="10" fill="var(--bg-card)" stroke="#9a4a22" stroke-width="2" />
+            <text x="414" y="112" font-family="IBM Plex Mono, monospace" font-size="11.5" font-weight="600" fill="#9a4a22">HORIZON 2 · EXPAND</text>
+            <text x="414" y="138" font-family="Fraunces, serif" font-size="20" font-weight="600" fill="currentColor">Enterprise Audit Vault</text>
+            <text x="414" y="164" font-family="IBM Plex Sans, sans-serif" font-size="13.5" fill="currentColor" opacity="0.82">Signed receipts, policy templates,</text>
+            <text x="414" y="182" font-family="IBM Plex Sans, sans-serif" font-size="13.5" fill="currentColor" opacity="0.82">and organization-wide release gates.</text>
+            <text x="414" y="206" font-family="IBM Plex Mono, monospace" font-size="12.5" font-weight="600" fill="#9a4a22">$150K – $400K / year</text>
+
+            <!-- Arrow 2->3 -->
+            <path d="M 702 124 L 742 88" fill="none" stroke="#9a4a22" stroke-width="2.2" stroke-dasharray="5 4" />
+
+            <!-- Horizon 3 -->
+            <rect x="750" y="26" width="304" height="194" rx="10" fill="#9a4a22" />
+            <text x="770" y="56" font-family="IBM Plex Mono, monospace" font-size="11.5" font-weight="600" fill="#f3ede2" opacity="0.88">HORIZON 3 · STANDARD</text>
+            <text x="770" y="84" font-family="Fraunces, serif" font-size="21" font-weight="600" fill="#fbf7f0">Fleet Assurance</text>
+            <text x="770" y="114" font-family="IBM Plex Sans, sans-serif" font-size="13.5" fill="#fbf7f0" opacity="0.92">Continuous mathematical checking</text>
+            <text x="770" y="133" font-family="IBM Plex Sans, sans-serif" font-size="13.5" fill="#fbf7f0" opacity="0.92">for every autonomous AI coding agent</text>
+            <text x="770" y="152" font-family="IBM Plex Sans, sans-serif" font-size="13.5" fill="#fbf7f0" opacity="0.92">and insurer-backed release coverage.</text>
+            <text x="770" y="198" font-family="IBM Plex Mono, monospace" font-size="13.5" font-weight="600" fill="#fbf7f0">$500K – $1.5M+ / year</text>
+          </svg>
+        </div>
+        <div class="grid-3">
+          <div class="card-sand">
+            <div class="card-kicker">Predictable Annual Pricing</div>
+            <p>Tiered by verified code folders and active compliance seats, keeping customer budgets simple.</p>
+          </div>
+          <div class="card-sand">
+            <div class="card-kicker ochre">Natural Net Expansion</div>
+            <p>Each new AI coding workflow increases proof volume and deepens compliance lock-in.</p>
+          </div>
+          <div class="card-sand">
+            <div class="card-kicker">High Gross Margins</div>
+            <p>Sub-second local and cloud math solving keeps compute costs under five percent of revenue.</p>
+          </div>
+        </div>
+      </div>
+      <div class="slide-foot">
+        <span class="foot-takeaway"><strong>Takeaway:</strong> Fast team adoption expands predictably into multi-hundred-thousand-dollar enterprise governance contracts.</span>
+        <span>11 · Business Model</span>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 12: ENTERPRISE ROLLOUT ==================== -->
+    <section class="slide" data-title="Zero-Delay Rollout in One Afternoon" data-section="12 · Rollout">
+      <div class="slide-top">
+        <span class="eyebrow">Enterprise Deployment</span>
+        <span class="slide-tag">12 / 13</span>
+      </div>
+      <div>
+        <h2 class="slide-title">Zero-Delay Setup in <em>One Afternoon</em></h2>
+        <p class="slide-subtitle">Teams keep their existing editors, languages, and release workflows while adding mathematical proof step by step.</p>
+      </div>
+      <div class="slide-body">
+        <div class="grid-2">
+          <div class="step-row">
+            <div class="step-item">
+              <div class="step-num">D1</div>
+              <div>
+                <h4>Day 1 · Connect Existing Code</h4>
+                <p>Install Rattle Lab inside the company's private cloud or laptop environment. Zero source code leaves customer control.</p>
+              </div>
+            </div>
+            <div class="step-item">
+              <div class="step-num">W1</div>
+              <div>
+                <h4>Week 1 · Prove Critical Money &amp; Access Paths</h4>
+                <p>Apply pre-built plain-English rule packs to billing, transfers, and user permissions. Catch hidden edge cases immediately.</p>
+              </div>
+            </div>
+            <div class="step-item">
+              <div class="step-num">Q1</div>
+              <div>
+                <h4>Quarter 1 · Organization-Wide Proof Gate</h4>
+                <p>Require signed proof receipts on every high-risk release and hand automated verification packets directly to auditors.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="card" style="display:flex; flex-direction:column; justify-content:space-between;">
+            <div>
+              <div class="card-kicker ochre">Security &amp; Procurement Ready</div>
+              <h3 style="margin-bottom:14px;">Built for Strict Enterprise Controls</h3>
+              <ul class="bullet-list">
+                <li><strong>Private deployment option</strong> runs fully inside customer infrastructure.</li>
+                <li><strong>Zero model training</strong> on proprietary source code or business rules.</li>
+                <li><strong>Exact repeatable results</strong> produce identical proof outcomes on every run.</li>
+                <li><strong>Works alongside existing tests</strong> without rewriting legacy software.</li>
+              </ul>
+            </div>
+            <div class="stat-strip" style="grid-template-columns:1fr 1fr;">
+              <div class="stat-mini">
+                <div class="val">&lt; 2 hrs</div>
+                <div class="lbl">First live proof running</div>
+              </div>
+              <div class="stat-mini">
+                <div class="val">0 lines</div>
+                <div class="lbl">Legacy code rewritten</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="slide-foot">
+        <span class="foot-takeaway"><strong>Takeaway:</strong> Enterprises see proven bugs caught in week one without interrupting shipping schedules.</span>
+        <span>12 · Rollout</span>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 13: THE ASK & NEXT STEPS ==================== -->
+    <section class="slide" data-title="Partner With Rattle Lab" data-section="13 · Next Steps">
+      <div class="slide-top">
+        <span class="eyebrow">Next Steps · Partnership</span>
+        <span class="slide-tag">13 / 13</span>
+      </div>
+      <div>
+        <h2 class="slide-title">Make Every AI Release <em>Provably Safe</em></h2>
+      </div>
+      <div class="slide-body">
+        <blockquote class="closing-statement">
+          AI made writing software ten times faster. Rattle Lab makes proving that software automatic, fast, and auditable across every team.
+        </blockquote>
+        <div class="grid-2">
+          <div class="card-accent">
+            <div class="card-kicker">For Investors</div>
+            <h3>Backing the Enterprise Proof Standard</h3>
+            <ul class="bullet-list" style="margin-top:10px;">
+              <li><strong>Working 5-language engine</strong> already verifying 11 of 11 modules in 1.03s.</li>
+              <li><strong>$800M+ late-2026 category wave</strong> validates immediate institutional demand.</li>
+              <li><strong>Use of funds:</strong> expand language coverage, enterprise vault, and design partners.</li>
+            </ul>
+          </div>
+          <div class="card">
+            <div class="card-kicker ochre">For Enterprise Leaders</div>
+            <h3>30-Day Guided Proof Pilot</h3>
+            <ul class="bullet-list ochre" style="margin-top:10px;">
+              <li><strong>Pick one high-risk service</strong> in TypeScript, Python, Rust, Go, or Solidity.</li>
+              <li><strong>Run Rattle Lab in one afternoon</strong> inside your private environment.</li>
+              <li><strong>Receive signed proof receipts</strong> and a full executive risk summary.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="cta-row">
+          <a class="cta-btn" href="/platform">Try Live Proof Platform →</a>
+          <a class="cta-btn secondary" href="/academy/whitepaper">Read Technical Whitepaper</a>
+          <a class="cta-btn secondary" href="/academy/slides">View 17-Slide Keynote</a>
+          <a class="cta-btn secondary" href="/academy">Explore Academy Course</a>
+        </div>
+      </div>
+      <div class="slide-foot">
+        <span class="foot-takeaway"><strong>Rattle Lab:</strong> Plain-English Rules In. Mathematical Proof Receipts Out.</span>
+        <span>13 / 13 · Press P to Print Handout</span>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Floating Presentation Controls -->
+  <nav class="controls-bar" aria-label="Presentation controls">
+    <button class="ctrl-btn" id="btnPrev" title="Previous Slide (←)">← Prev</button>
+    <span class="slide-counter" id="slideCounter">01 / 13</span>
+    <button class="ctrl-btn" id="btnNext" title="Next Slide (→ / Space)">Next →</button>
+    <span class="ctrl-divider"></span>
+    <button class="ctrl-btn" id="btnGrid" title="Slide Grid Overview (G)">Grid (G)</button>
+    <button class="ctrl-btn" id="btnTheme" title="Toggle Dark Stage Mode (D)">Dark Stage (D)</button>
+    <button class="ctrl-btn" id="btnFull" title="Toggle Fullscreen (F)">Full (F)</button>
+    <button class="ctrl-btn" id="btnPrint" title="Print / Save Landscape PDF (P)">Print (P)</button>
+  </nav>
+
+  <!-- Slide Grid Overview Modal -->
+  <div class="grid-overlay" id="gridOverlay" role="dialog" aria-modal="true" aria-label="Slide overview grid">
+    <div class="grid-top">
+      <div>
+        <div style="font-family:var(--font-mono); font-size:12px; letter-spacing:0.12em; color:#d87a4a;">SLIDE OVERVIEW · 13 SLIDES</div>
+        <h2 style="color:#f3ede2; font-size:28px; margin-top:4px;">Rattle Lab — Investor &amp; Enterprise Pitch Deck</h2>
+      </div>
+      <button class="ctrl-btn active" id="btnCloseGrid">Close (Esc)</button>
+    </div>
+    <div class="grid-cards" id="gridCards"></div>
+  </div>
+
+  <script>
+    (function () {
+      const slides = Array.from(document.querySelectorAll('.slide'));
+      const total = slides.length;
+      let current = 0;
+
+      const progressFill = document.getElementById('progressFill');
+      const slideCounter = document.getElementById('slideCounter');
+      const btnPrev = document.getElementById('btnPrev');
+      const btnNext = document.getElementById('btnNext');
+      const btnGrid = document.getElementById('btnGrid');
+      const btnTheme = document.getElementById('btnTheme');
+      const btnFull = document.getElementById('btnFull');
+      const btnPrint = document.getElementById('btnPrint');
+      const gridOverlay = document.getElementById('gridOverlay');
+      const gridCards = document.getElementById('gridCards');
+      const btnCloseGrid = document.getElementById('btnCloseGrid');
+
+      function pad(n) {
+        return String(n).padStart(2, '0');
+      }
+
+      function buildGrid() {
+        gridCards.innerHTML = '';
+        slides.forEach((s, idx) => {
+          const btn = document.createElement('button');
+          btn.className = 'thumb-card' + (idx === current ? ' current' : '');
+          btn.innerHTML =
+            '<span class="thumb-num">' + pad(idx + 1) + ' / ' + pad(total) + '</span>' +
+            '<div class="thumb-title">' + (s.dataset.title || 'Slide ' + (idx + 1)) + '</div>' +
+            '<div class="thumb-cat">' + (s.dataset.section || '') + '</div>';
+          btn.addEventListener('click', () => {
+            goTo(idx);
+            closeGrid();
+          });
+          gridCards.appendChild(btn);
+        });
+      }
+
+      function goTo(index, updateHash = true) {
+        const clamped = Math.max(0, Math.min(total - 1, index));
+        slides[current].classList.remove('active');
+        current = clamped;
+        slides[current].classList.add('active');
+
+        const pct = ((current + 1) / total) * 100;
+        progressFill.style.width = pct + '%';
+        slideCounter.textContent = pad(current + 1) + ' / ' + pad(total);
+
+        if (updateHash) {
+          history.replaceState(null, '', '#slide-' + (current + 1));
+        }
+
+        if (gridOverlay.classList.contains('open')) {
+          buildGrid();
+        }
+      }
+
+      function openGrid() {
+        buildGrid();
+        gridOverlay.classList.add('open');
+        btnGrid.classList.add('active');
+      }
+
+      function closeGrid() {
+        gridOverlay.classList.remove('open');
+        btnGrid.classList.remove('active');
+      }
+
+      function toggleGrid() {
+        if (gridOverlay.classList.contains('open')) {
+          closeGrid();
+        } else {
+          openGrid();
+        }
+      }
+
+      function toggleDarkStage() {
+        const isDark = document.body.classList.toggle('dark-stage');
+        btnTheme.classList.toggle('active', isDark);
+        btnTheme.textContent = isDark ? 'Cream Paper (D)' : 'Dark Stage (D)';
+      }
+
+      function toggleFullscreen() {
+        if (!document.fullscreenElement) {
+          document.documentElement.requestFullscreen().catch(() => {});
+        } else {
+          document.exitFullscreen().catch(() => {});
+        }
+      }
+
+      btnPrev.addEventListener('click', () => goTo(current - 1));
+      btnNext.addEventListener('click', () => goTo(current + 1));
+      btnGrid.addEventListener('click', toggleGrid);
+      btnCloseGrid.addEventListener('click', closeGrid);
+      btnTheme.addEventListener('click', toggleDarkStage);
+      btnFull.addEventListener('click', toggleFullscreen);
+      btnPrint.addEventListener('click', () => window.print());
+
+      document.addEventListener('fullscreenchange', () => {
+        btnFull.classList.toggle('active', Boolean(document.fullscreenElement));
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (e.target && (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA')) return;
+        const key = e.key;
+
+        if (key === 'Escape') {
+          if (gridOverlay.classList.contains('open')) {
+            closeGrid();
+          }
+          return;
+        }
+
+        if (gridOverlay.classList.contains('open')) {
+          if (key === 'g' || key === 'G') toggleGrid();
+          return;
+        }
+
+        if (key === 'ArrowRight' || key === ' ' || key === 'PageDown') {
+          e.preventDefault();
+          goTo(current + 1);
+        } else if (key === 'ArrowLeft' || key === 'PageUp') {
+          e.preventDefault();
+          goTo(current - 1);
+        } else if (key === 'Home') {
+          e.preventDefault();
+          goTo(0);
+        } else if (key === 'End') {
+          e.preventDefault();
+          goTo(total - 1);
+        } else if (key === 'g' || key === 'G') {
+          toggleGrid();
+        } else if (key === 'd' || key === 'D') {
+          toggleDarkStage();
+        } else if (key === 'f' || key === 'F') {
+          toggleFullscreen();
+        } else if (key === 'p' || key === 'P') {
+          e.preventDefault();
+          window.print();
+        }
+      });
+
+      let touchStartX = null;
+      document.addEventListener('touchstart', (e) => {
+        if (e.touches.length === 1) touchStartX = e.touches[0].clientX;
+      }, { passive: true });
+      document.addEventListener('touchend', (e) => {
+        if (touchStartX === null) return;
+        const dx = e.changedTouches[0].clientX - touchStartX;
+        touchStartX = null;
+        if (Math.abs(dx) > 50) {
+          goTo(dx < 0 ? current + 1 : current - 1);
+        }
+      }, { passive: true });
+
+      const hashMatch = window.location.hash.match(/^#slide-(\d+)$/);
+      const initialSlide = hashMatch ? parseInt(hashMatch[1], 10) - 1 : 0;
+      goTo(initialSlide, false);
+    })();
+  </script>
+<script src="/academy/assets/basics_helper.js"></script>
+</body>
+</html>

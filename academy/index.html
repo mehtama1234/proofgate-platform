@@ -1,0 +1,2479 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Signal Desk Academy — Zero-Background Course on Math-Checked Software | Rattle Lab</title>
+  <meta name="description" content="A zero-background, first-principles interactive course on how computers work, why example tests fail, how math proofs check every number, compilers, timing leaks, 5-computer voting, and the $800M+ late-2026 software proof wave." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,400&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans+Condensed:wght@500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-paper: #f3ede2;
+      --bg-card: #fbf7f0;
+      --bg-sand: #ece4d5;
+      --bg-sand-deep: #e2d8c5;
+      --ink: #2b2622;
+      --ink-muted: #5a5047;
+      --ink-soft: #7b6f64;
+      --border: #d9cebc;
+      --border-strong: #c5b69f;
+      --accent: #9a4a22;
+      --accent-hover: #7d3a19;
+      --accent-soft: rgba(154, 74, 34, 0.1);
+      --accent-border: rgba(154, 74, 34, 0.34);
+      --ochre: #b87333;
+      --ochre-soft: rgba(184, 115, 51, 0.14);
+      --umber: #6e5645;
+      --shadow-sm: 0 1px 2px rgba(43, 38, 34, 0.06);
+      --shadow-md: 0 6px 20px rgba(43, 38, 34, 0.07);
+      --radius-sm: 6px;
+      --radius-md: 10px;
+      --radius-lg: 14px;
+      --font-display: 'Fraunces', Georgia, serif;
+      --font-body: 'Source Serif 4', Georgia, serif;
+      --font-ui: 'IBM Plex Sans Condensed', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace;
+    }
+
+    [data-theme="dark"] {
+      --bg-paper: #1c1815;
+      --bg-card: #26211d;
+      --bg-sand: #2f2924;
+      --bg-sand-deep: #3a322c;
+      --ink: #f1e9dc;
+      --ink-muted: #bfb2a2;
+      --ink-soft: #96897b;
+      --border: #3d352e;
+      --border-strong: #52473e;
+      --accent: #d47444;
+      --accent-hover: #e28658;
+      --accent-soft: rgba(212, 116, 68, 0.14);
+      --accent-border: rgba(212, 116, 68, 0.42);
+      --ochre: #d89b5a;
+      --ochre-soft: rgba(216, 155, 90, 0.15);
+      --umber: #a68d78;
+      --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.28);
+      --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.36);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      background-color: var(--bg-paper);
+      background-image:
+        radial-gradient(rgba(154, 74, 34, 0.04) 1px, transparent 0),
+        linear-gradient(180deg, rgba(255, 255, 255, 0.12), rgba(43, 38, 34, 0.02));
+      background-size: 24px 24px, 100% 100%;
+      color: var(--ink);
+      font-family: var(--font-body);
+      font-size: 16.5px;
+      line-height: 1.68;
+      -webkit-font-smoothing: antialiased;
+      transition: background-color 0.22s ease, color 0.22s ease;
+    }
+
+    a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    a:hover {
+      color: var(--accent-hover);
+      text-decoration: underline;
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+    }
+
+    /* Top Masthead */
+    .masthead {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: var(--bg-card);
+      border-bottom: 1px solid var(--border);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .masthead-inner {
+      max-width: 1520px;
+      margin: 0 auto;
+      padding: 12px 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      color: var(--ink);
+    }
+
+    .brand:hover {
+      text-decoration: none;
+      color: var(--ink);
+    }
+
+    .brand-seal {
+      width: 36px;
+      height: 36px;
+      border-radius: 8px;
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 1.08rem;
+      letter-spacing: -0.01em;
+      line-height: 1.15;
+    }
+
+    .brand-sub {
+      font-family: var(--font-ui);
+      font-size: 0.72rem;
+      letter-spacing: 0.11em;
+      text-transform: uppercase;
+      color: var(--ink-soft);
+      display: block;
+    }
+
+    .masthead-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .nav-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--bg-sand);
+      color: var(--ink);
+      font-family: var(--font-ui);
+      font-size: 0.82rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      transition: border-color 0.15s, background-color 0.15s, color 0.15s;
+    }
+
+    .nav-pill:hover {
+      border-color: var(--accent-border);
+      background: var(--accent-soft);
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    .nav-pill.primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fbf7f0;
+    }
+
+    .nav-pill.primary:hover {
+      background: var(--accent-hover);
+      border-color: var(--accent-hover);
+      color: #fbf7f0;
+    }
+
+    .theme-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-card);
+      color: var(--ink);
+      font-family: var(--font-ui);
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    .theme-btn:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    /* 3-Column Signal Desk Shell */
+    .desk-shell {
+      max-width: 1520px;
+      margin: 0 auto;
+      padding: 24px 22px 56px;
+      display: grid;
+      grid-template-columns: 280px minmax(0, 1fr) 310px;
+      gap: 24px;
+      align-items: start;
+    }
+
+    .rail {
+      position: sticky;
+      top: 78px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      max-height: calc(100vh - 96px);
+      overflow-y: auto;
+      padding-right: 2px;
+    }
+
+    .rail::-webkit-scrollbar {
+      width: 5px;
+    }
+
+    .rail::-webkit-scrollbar-thumb {
+      background: var(--border-strong);
+      border-radius: 99px;
+    }
+
+    .panel {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-sm);
+      padding: 16px;
+    }
+
+    .panel-kicker {
+      font-family: var(--font-ui);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--ink-soft);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    /* Left Rail: Progress & Syllabus */
+    .progress-header {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      margin-bottom: 8px;
+    }
+
+    .progress-title {
+      font-family: var(--font-display);
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .progress-stat {
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--accent);
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 8px;
+      background: var(--bg-sand);
+      border-radius: 999px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--accent), var(--ochre));
+      border-radius: 999px;
+      transition: width 0.35s ease;
+    }
+
+    .progress-note {
+      margin: 8px 0 0;
+      font-size: 0.8rem;
+      line-height: 1.45;
+      color: var(--ink-muted);
+    }
+
+    .syllabus-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .syllabus-btn {
+      width: 100%;
+      text-align: left;
+      background: transparent;
+      border: 1px solid transparent;
+      border-left: 3px solid transparent;
+      border-radius: var(--radius-sm);
+      padding: 10px 10px 10px 11px;
+      display: grid;
+      grid-template-columns: 26px minmax(0, 1fr) 20px;
+      gap: 9px;
+      align-items: start;
+      color: var(--ink);
+      transition: background-color 0.15s, border-color 0.15s;
+    }
+
+    .syllabus-btn:hover {
+      background: var(--bg-sand);
+    }
+
+    .syllabus-btn.active {
+      background: var(--accent-soft);
+      border-color: var(--accent-border);
+      border-left-color: var(--accent);
+    }
+
+    .mod-num {
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: var(--accent);
+      padding-top: 2px;
+    }
+
+    .mod-meta-title {
+      font-family: var(--font-ui);
+      font-size: 0.9rem;
+      font-weight: 600;
+      line-height: 1.25;
+      color: var(--ink);
+      display: block;
+    }
+
+    .mod-meta-sub {
+      font-family: var(--font-body);
+      font-size: 0.76rem;
+      line-height: 1.3;
+      color: var(--ink-soft);
+      display: block;
+      margin-top: 2px;
+    }
+
+    .mod-check {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      border: 1.5px solid var(--border-strong);
+      display: grid;
+      place-items: center;
+      margin-top: 2px;
+      flex-shrink: 0;
+    }
+
+    .mod-check.done {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fbf7f0;
+    }
+
+    .quick-links {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .quick-link {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 9px 11px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-sand);
+      border: 1px solid var(--border);
+      color: var(--ink);
+      font-family: var(--font-ui);
+      font-size: 0.85rem;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      transition: border-color 0.15s, background-color 0.15s;
+    }
+
+    .quick-link:hover {
+      border-color: var(--accent-border);
+      background: var(--accent-soft);
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    .quick-link span.tag {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      color: var(--ink-soft);
+    }
+
+    /* Center Stage */
+    .stage {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-md);
+      padding: 34px 38px 38px;
+      min-width: 0;
+    }
+
+    .lesson-kicker-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .lesson-kicker {
+      font-family: var(--font-ui);
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.13em;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+
+    .lesson-readtime {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: var(--ink-soft);
+      background: var(--bg-sand);
+      border: 1px solid var(--border);
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+
+    .lesson-title {
+      font-family: var(--font-display);
+      font-size: clamp(1.65rem, 2.5vw, 2.2rem);
+      font-weight: 700;
+      line-height: 1.18;
+      letter-spacing: -0.015em;
+      margin: 0 0 14px;
+      color: var(--ink);
+    }
+
+    .lesson-lead {
+      font-size: 1.08rem;
+      line-height: 1.62;
+      color: var(--ink-muted);
+      margin: 0 0 24px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    /* Core Mechanism Card */
+    .mechanism-card {
+      background: var(--bg-sand);
+      border: 1px solid var(--border-strong);
+      border-left: 4px solid var(--accent);
+      border-radius: var(--radius-md);
+      padding: 18px 20px;
+      margin: 0 0 26px;
+      display: grid;
+      grid-template-columns: 44px minmax(0, 1fr);
+      gap: 16px;
+      align-items: start;
+    }
+
+    .mechanism-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 10px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      display: grid;
+      place-items: center;
+      color: var(--accent);
+    }
+
+    .mechanism-label {
+      font-family: var(--font-ui);
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 4px;
+    }
+
+    .mechanism-heading {
+      font-family: var(--font-display);
+      font-size: 1.06rem;
+      font-weight: 600;
+      margin: 0 0 6px;
+      color: var(--ink);
+    }
+
+    .mechanism-text {
+      margin: 0;
+      font-size: 0.96rem;
+      line-height: 1.6;
+      color: var(--ink-muted);
+    }
+
+    /* Start Here — Plain Words Micro-Glossary Card */
+    .start-here-glossary {
+      background: var(--bg-paper);
+      border: 1px solid var(--border-strong);
+      border-top: 3px solid var(--accent);
+      border-radius: var(--radius-md);
+      padding: 16px 18px 18px;
+      margin: 0 0 22px;
+    }
+
+    .glossary-header {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .glossary-kicker {
+      font-family: var(--font-ui);
+      font-size: 0.76rem;
+      font-weight: 700;
+      letter-spacing: 0.11em;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+
+    .glossary-sub {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--ink-soft);
+    }
+
+    .glossary-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .glossary-item {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 10px 12px;
+    }
+
+    .glossary-term {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--accent);
+      display: block;
+      margin-bottom: 3px;
+    }
+
+    .glossary-def {
+      font-size: 0.88rem;
+      line-height: 1.48;
+      color: var(--ink-muted);
+      margin: 0;
+    }
+
+    /* Concrete Numbers Example Box */
+    .concrete-example-box {
+      background: var(--bg-sand);
+      border: 1px solid var(--border-strong);
+      border-left: 4px solid var(--ochre);
+      border-radius: var(--radius-md);
+      padding: 16px 20px;
+      margin: 20px 0 24px;
+    }
+
+    .concrete-kicker {
+      font-family: var(--font-ui);
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.11em;
+      text-transform: uppercase;
+      color: var(--ochre);
+      margin-bottom: 4px;
+    }
+
+    .concrete-title {
+      font-family: var(--font-display);
+      font-size: 1.04rem;
+      font-weight: 600;
+      margin: 0 0 10px;
+      color: var(--ink);
+    }
+
+    .concrete-steps {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .concrete-steps li {
+      font-size: 0.92rem;
+      line-height: 1.54;
+      color: var(--ink);
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 8px 11px;
+    }
+
+    .concrete-steps strong {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      color: var(--accent);
+      margin-right: 6px;
+    }
+
+    /* Archival Plate Illustration */
+    .plate-figure {
+      margin: 0 0 28px;
+      background: var(--bg-sand);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+    }
+
+    .plate-figure img {
+      display: block;
+      width: 100%;
+      max-height: 360px;
+      object-fit: cover;
+      background: var(--bg-sand-deep);
+    }
+
+    .plate-caption {
+      padding: 10px 16px;
+      font-family: var(--font-ui);
+      font-size: 0.8rem;
+      color: var(--ink-muted);
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .plate-tag {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    /* Narrative Prose */
+    .lesson-prose h2 {
+      font-family: var(--font-display);
+      font-size: 1.28rem;
+      font-weight: 600;
+      margin: 26px 0 10px;
+      color: var(--ink);
+    }
+
+    .lesson-prose p {
+      margin: 0 0 14px;
+      color: var(--ink);
+    }
+
+    .lesson-prose strong {
+      color: var(--ink);
+      font-weight: 600;
+    }
+
+    .callout-strip {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      margin: 20px 0 26px;
+    }
+
+    .mini-fact {
+      background: var(--bg-sand);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 12px 14px;
+    }
+
+    .mini-fact-val {
+      font-family: var(--font-mono);
+      font-size: 1.08rem;
+      font-weight: 600;
+      color: var(--accent);
+      display: block;
+      margin-bottom: 3px;
+    }
+
+    .mini-fact-lbl {
+      font-family: var(--font-ui);
+      font-size: 0.78rem;
+      line-height: 1.3;
+      color: var(--ink-muted);
+    }
+
+    /* Inline SVG Diagram Container */
+    .diagram-box {
+      margin: 26px 0 28px;
+      background: var(--bg-paper);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 18px 18px 14px;
+    }
+
+    .diagram-header {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+
+    .diagram-title {
+      font-family: var(--font-ui);
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: var(--ink);
+    }
+
+    .diagram-sub {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--ink-soft);
+    }
+
+    .diagram-svg-wrap {
+      width: 100%;
+      overflow-x: auto;
+    }
+
+    .diagram-svg-wrap svg {
+      display: block;
+      width: 100%;
+      height: auto;
+      min-width: 500px;
+    }
+
+    /* 5-Whys Interactive Ladder */
+    .whys-section {
+      margin: 30px 0;
+      padding: 22px;
+      background: var(--bg-sand);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+    }
+
+    .whys-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+
+    .whys-heading {
+      font-family: var(--font-display);
+      font-size: 1.15rem;
+      font-weight: 600;
+      margin: 0;
+      color: var(--ink);
+    }
+
+    .whys-toggle-all {
+      font-family: var(--font-ui);
+      font-size: 0.76rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      background: var(--bg-card);
+      border: 1px solid var(--border-strong);
+      color: var(--ink-muted);
+      padding: 5px 10px;
+      border-radius: 999px;
+    }
+
+    .whys-toggle-all:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .whys-ladder {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      padding-left: 18px;
+    }
+
+    .whys-ladder::before {
+      content: "";
+      position: absolute;
+      left: 6px;
+      top: 12px;
+      bottom: 12px;
+      width: 2px;
+      background: var(--border-strong);
+    }
+
+    .why-item {
+      position: relative;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+      transition: border-color 0.15s;
+    }
+
+    .why-item::before {
+      content: "";
+      position: absolute;
+      left: -16px;
+      top: 18px;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--bg-card);
+      border: 2px solid var(--accent);
+    }
+
+    .why-item.open {
+      border-color: var(--accent-border);
+    }
+
+    .why-item.open::before {
+      background: var(--accent);
+    }
+
+    .why-trigger {
+      width: 100%;
+      text-align: left;
+      background: transparent;
+      border: none;
+      padding: 13px 15px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      color: var(--ink);
+    }
+
+    .why-trigger-left {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+    }
+
+    .why-badge {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--accent);
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      padding: 2px 7px;
+      border-radius: 4px;
+      flex-shrink: 0;
+    }
+
+    .why-q {
+      font-family: var(--font-body);
+      font-size: 0.96rem;
+      font-weight: 600;
+      line-height: 1.38;
+      color: var(--ink);
+    }
+
+    .why-chevron {
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
+      color: var(--ink-soft);
+      transition: transform 0.2s ease;
+      flex-shrink: 0;
+    }
+
+    .why-item.open .why-chevron {
+      transform: rotate(180deg);
+      color: var(--accent);
+    }
+
+    .why-body {
+      display: none;
+      padding: 0 15px 14px 15px;
+      border-top: 1px dashed var(--border);
+      margin-top: 2px;
+      padding-top: 11px;
+      font-size: 0.93rem;
+      line-height: 1.6;
+      color: var(--ink-muted);
+    }
+
+    .why-item.open .why-body {
+      display: block;
+    }
+
+    .why-root-tag {
+      display: inline-block;
+      margin-top: 8px;
+      font-family: var(--font-ui);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+
+    /* Check Your Intuition Box */
+    .intuition-box {
+      margin: 30px 0 24px;
+      padding: 22px 24px;
+      background: var(--bg-paper);
+      border: 1.5px solid var(--accent-border);
+      border-radius: var(--radius-md);
+    }
+
+    .intuition-kicker {
+      font-family: var(--font-ui);
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .intuition-status {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid var(--accent-border);
+    }
+
+    .intuition-q {
+      font-family: var(--font-display);
+      font-size: 1.08rem;
+      font-weight: 600;
+      line-height: 1.4;
+      margin: 0 0 14px;
+      color: var(--ink);
+    }
+
+    .intuition-options {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .opt-btn {
+      width: 100%;
+      text-align: left;
+      background: var(--bg-card);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      padding: 12px 14px;
+      display: flex;
+      align-items: flex-start;
+      gap: 11px;
+      color: var(--ink);
+      font-size: 0.94rem;
+      line-height: 1.45;
+      transition: border-color 0.15s, background-color 0.15s;
+    }
+
+    .opt-btn:hover {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    .opt-btn.selected-right {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      box-shadow: inset 3px 0 0 var(--accent);
+    }
+
+    .opt-btn.selected-wrong {
+      border-color: var(--umber);
+      background: var(--bg-sand);
+      opacity: 0.88;
+    }
+
+    .opt-letter {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 600;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: var(--bg-sand);
+      border: 1px solid var(--border-strong);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      color: var(--ink);
+    }
+
+    .opt-btn.selected-right .opt-letter {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fbf7f0;
+    }
+
+    .intuition-feedback {
+      display: none;
+      margin-top: 14px;
+      padding: 13px 15px;
+      border-radius: var(--radius-sm);
+      font-size: 0.92rem;
+      line-height: 1.55;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-card);
+      color: var(--ink);
+    }
+
+    .intuition-feedback.show {
+      display: block;
+    }
+
+    .intuition-feedback.is-right {
+      border-color: var(--accent-border);
+      background: var(--accent-soft);
+    }
+
+    /* Footer Navigation */
+    .stage-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+      margin-top: 24px;
+    }
+
+    .step-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 16px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: var(--bg-sand);
+      color: var(--ink);
+      font-family: var(--font-ui);
+      font-size: 0.86rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    .step-btn:hover:not(:disabled) {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    .step-btn.primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fbf7f0;
+    }
+
+    .step-btn.primary:hover:not(:disabled) {
+      background: var(--accent-hover);
+      color: #fbf7f0;
+    }
+
+    .step-btn:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+
+    /* Right Rail: Signal Desk Repo Board */
+    .live-dot {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      color: var(--accent);
+    }
+
+    .live-dot::before {
+      content: "";
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-soft);
+    }
+
+    .signal-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .signal-card {
+      background: var(--bg-sand);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 10px 12px;
+      display: grid;
+      grid-template-columns: 32px minmax(0, 1fr);
+      gap: 10px;
+      align-items: center;
+    }
+
+    .signal-ico {
+      width: 32px;
+      height: 32px;
+      border-radius: 7px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      display: grid;
+      place-items: center;
+      color: var(--accent);
+    }
+
+    .signal-metric {
+      font-family: var(--font-mono);
+      font-size: 0.96rem;
+      font-weight: 600;
+      color: var(--ink);
+      line-height: 1.2;
+    }
+
+    .signal-label {
+      font-family: var(--font-ui);
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--ink-muted);
+      line-height: 1.25;
+      margin-top: 1px;
+    }
+
+    .signal-detail {
+      font-size: 0.72rem;
+      color: var(--ink-soft);
+      line-height: 1.3;
+    }
+
+    .market-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .market-card {
+      padding: 9px 11px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-paper);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--ochre);
+    }
+
+    .market-top {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .market-name {
+      font-family: var(--font-ui);
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .market-val {
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: var(--accent);
+    }
+
+    .market-desc {
+      font-size: 0.75rem;
+      color: var(--ink-muted);
+      margin-top: 2px;
+      line-height: 1.35;
+    }
+
+    .live-links-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .live-link-btn {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      padding: 9px 10px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-sand);
+      border: 1px solid var(--border-strong);
+      color: var(--ink);
+      transition: border-color 0.15s, background-color 0.15s;
+    }
+
+    .live-link-btn:hover {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    .live-link-btn strong {
+      font-family: var(--font-ui);
+      font-size: 0.82rem;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+    }
+
+    .live-link-btn span {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      color: var(--ink-soft);
+    }
+
+    /* Completion Banner */
+    .grad-banner {
+      display: none;
+      margin-bottom: 22px;
+      padding: 16px 20px;
+      border-radius: var(--radius-md);
+      background: var(--accent-soft);
+      border: 1.5px solid var(--accent-border);
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .grad-banner.show {
+      display: flex;
+    }
+
+    .grad-title {
+      font-family: var(--font-display);
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--accent);
+      margin: 0 0 2px;
+    }
+
+    .grad-sub {
+      margin: 0;
+      font-size: 0.88rem;
+      color: var(--ink-muted);
+    }
+
+    /* Responsive Breakpoints */
+    @media (max-width: 1220px) {
+      .desk-shell {
+        grid-template-columns: 260px minmax(0, 1fr);
+      }
+      .rail-right {
+        grid-column: 1 / -1;
+        position: static;
+        max-height: none;
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 900px) {
+      .desk-shell {
+        grid-template-columns: 1fr;
+        padding: 16px 14px 44px;
+      }
+      .rail {
+        position: static;
+        max-height: none;
+      }
+      .rail-right {
+        grid-template-columns: 1fr;
+      }
+      .stage {
+        padding: 22px 18px 26px;
+      }
+      .callout-strip {
+        grid-template-columns: 1fr;
+      }
+      .mechanism-card {
+        grid-template-columns: 1fr;
+      }
+      .glossary-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Masthead -->
+  <header class="masthead">
+    <div class="masthead-inner">
+      <a class="brand" href="#module-1" aria-label="Rattle Lab Signal Desk Academy Home">
+        <div class="brand-seal" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+            <rect x="3" y="3" width="18" height="18" rx="3" stroke="#9a4a22" stroke-width="1.8" />
+            <path d="M7 15L10.5 9L14 13.5L17 8.5" stroke="#9a4a22" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+            <circle cx="17" cy="8.5" r="1.8" fill="#9a4a22" />
+          </svg>
+        </div>
+        <div>
+          <div class="brand-title">Rattle Lab · Signal Desk Academy</div>
+          <span class="brand-sub">Zero-Background First-Principles Course on Math-Checked Software</span>
+        </div>
+      </a>
+
+      <nav class="masthead-actions" aria-label="Primary Academy Navigation">
+        <a class="nav-pill" href="/academy/whitepaper">Whitepaper</a>
+        <a class="nav-pill" href="/academy/slides">Slide Deck</a>
+        <a class="nav-pill primary" href="/platform">Try Platform</a>
+        <button class="theme-btn" id="themeToggle" type="button" aria-label="Toggle warm dark mode">
+          <span id="themeIcon" aria-hidden="true">◐</span>
+          <span id="themeLabel">Espresso</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- 3-Column Signal Desk -->
+  <div class="desk-shell">
+    <!-- LEFT RAIL: Syllabus & Progress -->
+    <aside class="rail rail-left" aria-label="Course Syllabus">
+      <section class="panel">
+        <div class="panel-kicker">
+          <span>Course Progress</span>
+          <span id="progressPct" style="font-family:var(--font-mono);color:var(--accent);">0%</span>
+        </div>
+        <div class="progress-header">
+          <span class="progress-title">6-Module Track</span>
+          <span class="progress-stat" id="progressCount">0 / 6 Done</span>
+        </div>
+        <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="6" aria-valuenow="0" id="progressBar">
+          <div class="progress-fill" id="progressFill"></div>
+        </div>
+        <p class="progress-note">Answer the 1-question Intuition Check at the bottom of each module to mark it complete.</p>
+      </section>
+
+      <section class="panel">
+        <div class="panel-kicker">
+          <span>Syllabus</span>
+          <span>Plain English</span>
+        </div>
+        <ul class="syllabus-list" id="syllabusList"></ul>
+      </section>
+
+      <section class="panel">
+        <div class="panel-kicker"><span>Companion Editions</span></div>
+        <div class="quick-links">
+          <a class="quick-link" href="/academy/whitepaper">
+            <span>Full Whitepaper</span>
+            <span class="tag">/academy/whitepaper</span>
+          </a>
+          <a class="quick-link" href="/academy/slides">
+            <span>Executive Slide Deck</span>
+            <span class="tag">/academy/slides</span>
+          </a>
+          <a class="quick-link" href="/platform">
+            <span>Live Proof Platform</span>
+            <span class="tag">/platform</span>
+          </a>
+        </div>
+      </section>
+    </aside>
+
+    <!-- CENTER STAGE: Interactive Lesson Content -->
+    <main class="stage" id="lessonStage" aria-live="polite">
+      <div class="grad-banner" id="gradBanner">
+        <div>
+          <p class="grad-title">All 6 Modules Completed — Course Complete</p>
+          <p class="grad-sub">You traced math-checked software from 64 on/off switches all the way to chip instructions, 5-computer voting, and 50,000 replayed crash events.</p>
+        </div>
+        <a class="nav-pill primary" href="/platform">Run a Live Proof →</a>
+      </div>
+
+      <div id="lessonMount"></div>
+    </main>
+
+    <!-- RIGHT RAIL: Signal Desk Repo Board -->
+    <aside class="rail rail-right" aria-label="Signal Desk Repo Board">
+      <section class="panel">
+        <div class="panel-kicker">
+          <span>rattle-lab Repo Board</span>
+          <span class="live-dot">CHECKED</span>
+        </div>
+        <div class="signal-stack">
+          <div class="signal-card">
+            <div class="signal-ico" aria-hidden="true">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none">
+                <path d="M5 12l4.5 4.5L19 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </div>
+            <div>
+              <div class="signal-metric">11 / 11</div>
+              <div class="signal-label">Programs Proved in 5 Languages</div>
+              <div class="signal-detail">Same rules checked in Rust, Python, C, Go, TypeScript</div>
+            </div>
+          </div>
+
+          <div class="signal-card">
+            <div class="signal-ico" aria-hidden="true">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none">
+                <circle cx="12" cy="12" r="8" stroke="currentColor" stroke-width="1.8" />
+                <path d="M12 7v5l3.5 2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+              </svg>
+            </div>
+            <div>
+              <div class="signal-metric">50,000</div>
+              <div class="signal-label">Simulated Crash Events</div>
+              <div class="signal-detail">Replayed from 1 starting number · 0 broken rules</div>
+            </div>
+          </div>
+
+          <div class="signal-card">
+            <div class="signal-ico" aria-hidden="true">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none">
+                <rect x="4" y="5" width="16" height="14" rx="2" stroke="currentColor" stroke-width="1.8" />
+                <path d="M8 10h8M8 14h5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+              </svg>
+            </div>
+            <div>
+              <div class="signal-metric">5 / 5</div>
+              <div class="signal-label">Fixed-Time Chip Programs</div>
+              <div class="signal-detail">Secret text never changes run time on 64-switch code</div>
+            </div>
+          </div>
+
+          <div class="signal-card">
+            <div class="signal-ico" aria-hidden="true">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none">
+                <path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6l7-3z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" />
+              </svg>
+            </div>
+            <div>
+              <div class="signal-metric">13</div>
+              <div class="signal-label">Signed Proof Receipts</div>
+              <div class="signal-detail">Tamper-detecting records linked to each final file</div>
+            </div>
+          </div>
+
+          <div class="signal-card">
+            <div class="signal-ico" aria-hidden="true">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none">
+                <path d="M13 2L4 14h7l-1 8 9-12h-7l1-8z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" />
+              </svg>
+            </div>
+            <div>
+              <div class="signal-metric">0.014 ms</div>
+              <div class="signal-label">Saved Proof Lookup</div>
+              <div class="signal-detail">14 millionths of a second to reuse unchanged checks</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-kicker">
+          <span>Late-2026 Signals</span>
+          <span>Market Desk</span>
+        </div>
+        <div class="market-list">
+          <div class="market-card">
+            <div class="market-top">
+              <span class="market-name">Anthropic Rattle</span>
+              <span class="market-val">230k in 6m</span>
+            </div>
+            <div class="market-desc">Checked 230,000 math proofs in 6 minutes with one small independent checker.</div>
+          </div>
+
+          <div class="market-card">
+            <div class="market-top">
+              <span class="market-name">Rust Auto-Proofs</span>
+              <span class="market-val">93.9%</span>
+            </div>
+            <div class="market-desc">Share of Rust program parts proved automatically by AI in late-2026 tests.</div>
+          </div>
+
+          <div class="market-card">
+            <div class="market-top">
+              <span class="market-name">Harmonic</span>
+              <span class="market-val">$1.45B</span>
+            </div>
+            <div class="market-desc">AI math system that checks every step with the Lean proof checker.</div>
+          </div>
+
+          <div class="market-card">
+            <div class="market-top">
+              <span class="market-name">Axiom Math</span>
+              <span class="market-val">$1.6B+</span>
+            </div>
+            <div class="market-desc">AI math system built to find and check exact proofs automatically.</div>
+          </div>
+
+          <div class="market-card">
+            <div class="market-top">
+              <span class="market-name">Antithesis</span>
+              <span class="market-val">~$10M/yr</span>
+            </div>
+            <div class="market-desc">Repeatable crash simulator for groups of database computers.</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-kicker"><span>Try It Live</span></div>
+        <div class="live-links-grid">
+          <a class="live-link-btn" href="/platform">
+            <strong>Platform →</strong>
+            <span>/platform</span>
+          </a>
+          <a class="live-link-btn" href="/launch">
+            <strong>Launch →</strong>
+            <span>/launch</span>
+          </a>
+          <a class="live-link-btn" href="/compliance">
+            <strong>Receipts →</strong>
+            <span>/compliance</span>
+          </a>
+          <a class="live-link-btn" href="/">
+            <strong>Lab Home →</strong>
+            <span>/</span>
+          </a>
+        </div>
+      </section>
+    </aside>
+  </div>
+
+  <script>
+    const STORAGE_KEY = 'rattle_academy_completed_v1';
+    const THEME_KEY = 'rattle_academy_theme_v1';
+
+    const MODULES = [
+      {
+        id: 1,
+        shortTitle: 'Why Example Tests Break',
+        shortSub: '64 Switches, Loops & 5 Whys',
+        kicker: 'MODULE 01 OF 06 · 64 SWITCHES, LOOPS & THE 5 WHYS',
+        readTime: '5 min read',
+        title: 'Why Example Tests Miss Bugs When AI Writes Code',
+        lead: 'A software program is a list of step-by-step instructions written as text. For fifty years, teams checked programs by running a few dozen example inputs. When AI writes thousands of lines of instructions an hour, checking a few examples leaves almost every real input unchecked.',
+        glossary: [
+          { term: '64-switch number (64-bit)', def: 'A standard computer whole number stored in 64 tiny electrical on/off switches, holding any integer from 0 up to 18,446,744,073,709,551,615.' },
+          { term: 'Loop', def: 'A short block of instructions that a computer repeats step by step until a stopping condition becomes true.' },
+          { term: 'Proposed code change', def: 'A packaged list of added or edited lines of program text waiting for review and automated checks before customers run it.' },
+          { term: 'Rattle', def: 'Anthropic’s December 2026 rule-first programming language and tiny math proof checker built to check AI-written software down to chip instructions.' }
+        ],
+        concreteExample: {
+          title: 'Concrete Numbers Example: Bank Withdrawal Ceiling Reset',
+          steps: [
+            '<strong>Setup:</strong> A withdrawal function takes a 64-switch <code>balance</code> and <code>amount</code>. Two example tests check <code>50 - 20 = 30</code> and <code>100 - 10 = 90</code>. Both pass.',
+            '<strong>Coverage gap:</strong> Those 2 example tests check <code>2</code> pairs out of <code>18,446,744,073,709,551,616</code> possible 64-switch values (less than <code>0.0000001%</code>).',
+            '<strong>Exact failure:</strong> If <code>balance = 10</code> and <code>amount = 18,446,744,073,709,551,615</code> (all 64 switches on) with a missing ceiling check, 64-switch math wraps around instead of rejecting the withdrawal.',
+            '<strong>Math check:</strong> One algebraic inequality (<code>balance >= amount</code> and <code>balance - amount <= balance</code>) verifies all 18.4 quintillion values at once.'
+          ]
+        },
+        mechanismTitle: 'Fixed-Size Numbers Reset to Zero Past Their Ceiling',
+        mechanismText: 'A computer stores a whole number using a fixed row of 64 tiny on/off switches. Those 64 switches hold any number from 0 up to 18,446,744,073,709,551,615. Adding 1 past that maximum flips every switch back to 0. Running 10,000 example tests checks fewer than one in a quadrillion of those values, so rare reset bugs reach real users.',
+        mechanismIcon: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none"><rect x="3" y="4" width="18" height="16" rx="2.5" stroke="currentColor" stroke-width="1.8"/><path d="M7 10h10M7 14h6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="17" cy="14" r="1.5" fill="currentColor"/></svg>',
+        plate: {
+          src: 'assets/switches_25d_overflow.png',
+          tag: 'PLATE I · FIVE-STEP ROOT CAUSE',
+          caption: 'Five direct questions tracing missed example tests down to checking the program rules themselves.'
+        },
+        facts: [
+          { val: '18,446,744,073,709,551,616', lbl: 'Total values a fixed row of 64 on/off switches can hold' },
+          { val: '< 0.0000001%', lbl: 'Share of values checked by 10,000 example tests' },
+          { val: '100%', lbl: 'Values covered by one exact math proof' }
+        ],
+        prose: [
+          '<h2>Writing Proposed Code Changes Became Fast. Checking Them Did Not.</h2><p>Whenever a person or an AI edits a program, they submit a <strong>proposed code change</strong> for review before customers use it. AI tools can now draft a payment calculator or data reader in minutes. Writing instructions became fast and cheap, while proving those instructions are safe stayed slow.</p>',
+          '<p>Programs also rely on <strong>loops</strong>: a short set of instructions that the computer repeats step by step until a stopping condition is reached. If a loop stops one step too late, or if a 64-switch total exceeds its ceiling and resets to 0, ten thousand ordinary example tests can still pass while the live system loses money.</p>'
+        ],
+        diagramTitle: 'Example Tests vs. Checking Every Number',
+        diagramSub: '10,000 Picked Numbers vs. All 64-Switch Numbers',
+        diagramSvg: `
+          <svg viewBox="0 0 640 210" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Comparison of 10,000 picked example tests versus checking all numbers with math">
+            <rect x="0" y="0" width="640" height="210" rx="8" fill="none"/>
+            <text x="16" y="24" font-family="IBM Plex Sans Condensed, sans-serif" font-size="12" font-weight="700" fill="currentColor" opacity="0.75">EXAMPLE TESTS (RUN 10,000 PICKED NUMBERS)</text>
+            <rect x="16" y="34" width="608" height="36" rx="6" fill="var(--bg-sand)" stroke="var(--border-strong)"/>
+            <rect x="17" y="35" width="12" height="34" rx="4" fill="var(--accent)"/>
+            <text x="38" y="57" font-family="IBM Plex Mono, monospace" font-size="11.2" fill="var(--ink-muted)">Tiny tested part — 99.9999999% of numbers never run</text>
+            <circle cx="475" cy="52" r="5" fill="var(--accent)"/>
+            <text x="488" y="56" font-family="IBM Plex Sans Condensed, sans-serif" font-size="11.5" font-weight="600" fill="var(--accent)">Unchecked reset-to-0 bug</text>
+
+            <text x="16" y="106" font-family="IBM Plex Sans Condensed, sans-serif" font-size="12" font-weight="700" fill="currentColor" opacity="0.75">EXACT MATH PROOF (CHECK THE RULE FOR EVERY NUMBER AT ONCE)</text>
+            <rect x="16" y="116" width="608" height="36" rx="6" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.5"/>
+            <rect x="16" y="116" width="608" height="36" rx="6" fill="url(#hatchWarm)" opacity="0.35"/>
+            <text x="320" y="139" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="12" font-weight="600" fill="var(--accent)">For every possible input x: the rule holds — 0 unchecked numbers</text>
+
+            <defs>
+              <pattern id="hatchWarm" width="10" height="10" patternTransform="rotate(45 0 0)" patternUnits="userSpaceOnUse">
+                <line x1="0" y1="0" x2="0" y2="10" stroke="var(--accent)" stroke-width="1.5"/>
+              </pattern>
+            </defs>
+
+            <text x="16" y="184" font-family="Source Serif 4, serif" font-size="12" fill="var(--ink-soft)">When AI produces 20× more proposed code changes, rare unchecked bugs reach users every day.</text>
+          </svg>
+        `,
+        whys: [
+          { q: 'Why do AI-written proposed code changes still fail after all example tests pass?', a: 'Example tests only run the small list of inputs someone picked. AI often writes clean-looking instructions that fail on large or unusual numbers outside that list.' },
+          { q: 'Why not just ask the AI to write 500 more example tests?', a: 'When the same AI writes both the program and the tests, it repeats the same wrong assumptions in both places.' },
+          { q: 'Why can’t human reviewers catch every bug by reading AI instructions line by line?', a: 'Human reading speed stays fixed while AI output grows fast. Reading 4,000 lines of unfamiliar code causes fatigue, so 64-switch resets and loop-ending errors get missed.' },
+          { q: 'Why do rare bugs happen more often when teams ship more code?', a: 'Programs combine billions of numbers, dates, and loop counts. Shipping 10× more code creates 10× more unguarded boundary cases.' },
+          { q: 'Why is an exact math proof the first-principles answer?', a: 'Instead of running a few sample numbers, an exact proof checks the logical rules of the program itself and proves the bad result cannot happen for any input.', root: true }
+        ],
+        intuition: {
+          q: 'An AI writes a 60-line fee calculator and also generates 200 passing example tests for it. Why is this still risky for a live payment system?',
+          options: [
+            'Because 200 example tests take hours to run on a modern computer.',
+            'Because tests written by the same AI share the same missed cases and check only a tiny fraction of all possible 64-switch numbers.',
+            'Because example tests cannot check whole numbers.'
+          ],
+          correct: 1,
+          rightMsg: 'Correct. Passing 200 examples only confirms those 200 inputs, not the quintillions of other numbers—and an AI testing its own code easily repeats the exact mistake it wrote.',
+          wrongMsg: 'Not quite. Consider how many numbers a 64-switch input can hold, and who chose those 200 test numbers.'
+        }
+      },
+      {
+        id: 2,
+        shortTitle: 'Math Checks All Numbers',
+        shortSub: 'Algebra, Memory & Checkers',
+        kicker: 'MODULE 02 OF 06 · ALGEBRA RULES, MEMORY SLOTS & CHECKERS',
+        readTime: '6 min read',
+        title: 'How Math Checks Every Possible Number at Once',
+        lead: 'An exact math proof does not test 1, 2, 3, and 4 one by one. It uses a letter like x to represent any possible number and applies rules of algebra to check whether any value in existence can break the program.',
+        glossary: [
+          { term: 'Z3', def: 'A free automated math checker that turns program steps and rules into algebra equations, printing an exact failing number if any exists.' },
+          { term: 'Lean', def: 'A strict proof-checking language and tiny independent checking program that verifies every logical step line by line.' },
+          { term: 'Rust', def: 'A fast modern programming language with strict memory rules that forbid two writable names from editing the same memory slot at once.' },
+          { term: 'Memory slot', def: 'One numbered electronic cell inside computer memory where a program stores active numbers or text.' }
+        ],
+        concreteExample: {
+          title: 'Concrete Numbers Example: Splitting a $120 Bill Among n People',
+          steps: [
+            '<strong>Example tests pass:</strong> Testing <code>n = 2</code> gives <code>$60</code> each; testing <code>n = 4</code> gives <code>$30</code> each. Both sample tests report pass.',
+            '<strong>Algebra search (Z3):</strong> Z3 treats <code>n</code> as any of the <code>18,446,744,073,709,551,616</code> 64-switch whole numbers and checks for division by zero in <code>3 milliseconds</code>.',
+            '<strong>Exact failing number:</strong> Z3 immediately prints <code>n = 0</code> (division by zero crash).',
+            '<strong>After fix + saved proof:</strong> Adding <code>if n == 0: reject</code> eliminates every failing number across all <code>2^64</code> values; saving the proof lets unchanged checks finish in <code>0.014 ms</code>.'
+          ]
+        },
+        mechanismTitle: 'Separating Proof Search from Proof Checking',
+        mechanismText: 'Math-checking programs such as Z3 and Lean turn a program into algebra equations and search for any input that breaks your rule. If a failing number exists, the checker prints that exact number. If none can exist, it creates a proof record that a tiny independent checker verifies step by step.',
+        mechanismIcon: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M4 18L10 6l4 7 3-4 3 9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><line x1="3" y1="18" x2="21" y2="18" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>',
+        plate: {
+          src: 'assets/hero_25d_bridge.png',
+          tag: 'PLATE II · EXACT PROOF FLOW',
+          caption: 'Direct path from written program rules to independently checked proof records.'
+        },
+        facts: [
+          { val: '93.9%', lbl: 'Share of Rust program parts proved automatically in late-2026 benchmarks' },
+          { val: '230,000', lbl: 'Math proofs checked by Anthropic Rattle in 6 minutes' },
+          { val: '0.014 ms', lbl: 'Saved proof lookup (14 millionths of a second) for unchanged code' }
+        ],
+        prose: [
+          '<h2>Checking Every Input and Every Memory Slot with Algebra</h2><p>While a program runs, it stores numbers inside numbered boxes called <strong>memory slots</strong>. Suppose a program splits a bill among <code>n</code> people and saves each share in a memory slot. An example test tries <code>n = 2</code> and <code>n = 4</code>. A math checker asks whether <em>any</em> whole number <code>n</code> divides by zero or writes past the last owned memory slot.</p>',
+          '<p>In fractions of a second, the checker either prints a real failing input (such as <code>n = 0</code>) or produces a proof covering every 64-switch number. <strong>AI searches for the proof steps, while a small independent checker verifies every step.</strong> Even if the AI guesses wrong, the checker rejects every invalid step immediately.</p>'
+        ],
+        diagramTitle: 'Late-2026 Automated Proof Progress',
+        diagramSub: 'Share of Program Parts Proved Automatically',
+        diagramSvg: `
+          <svg viewBox="0 0 640 225" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Automated proof rate progression from 2024 to late 2026">
+            <line x1="175" y1="20" x2="175" y2="185" stroke="var(--border-strong)" stroke-width="1.2"/>
+            <line x1="175" y1="185" x2="610" y2="185" stroke="var(--border-strong)" stroke-width="1.2"/>
+
+            <text x="165" y="50" text-anchor="end" font-family="IBM Plex Sans Condensed, sans-serif" font-size="12" font-weight="600" fill="var(--ink)">2024 Early AI Systems</text>
+            <rect x="175" y="34" width="143" height="24" rx="4" fill="var(--umber)" opacity="0.55"/>
+            <text x="326" y="50" font-family="IBM Plex Mono, monospace" font-size="11.5" font-weight="600" fill="var(--ink-muted)">~33% auto-proved</text>
+
+            <text x="165" y="96" text-anchor="end" font-family="IBM Plex Sans Condensed, sans-serif" font-size="12" font-weight="600" fill="var(--ink)">2025 Lean Proof Systems</text>
+            <rect x="175" y="80" width="286" height="24" rx="4" fill="var(--ochre)" opacity="0.8"/>
+            <text x="469" y="96" font-family="IBM Plex Mono, monospace" font-size="11.5" font-weight="600" fill="var(--ink-muted)">~66% math libraries</text>
+
+            <text x="165" y="142" text-anchor="end" font-family="IBM Plex Sans Condensed, sans-serif" font-size="12" font-weight="700" fill="var(--accent)">Late 2026 Rust Auto-Proofs</text>
+            <rect x="175" y="126" width="398" height="24" rx="4" fill="var(--accent)"/>
+            <text x="580" y="142" font-family="IBM Plex Mono, monospace" font-size="11.5" font-weight="700" fill="var(--accent)">93.9%</text>
+
+            <text x="175" y="206" font-family="IBM Plex Mono, monospace" font-size="10.5" fill="var(--ink-soft)">0%</text>
+            <text x="385" y="206" font-family="IBM Plex Mono, monospace" font-size="10.5" fill="var(--ink-soft)">50%</text>
+            <text x="585" y="206" font-family="IBM Plex Mono, monospace" font-size="10.5" fill="var(--ink-soft)">100%</text>
+          </svg>
+        `,
+        whys: [
+          { q: 'Why can a computer check quintillions of numbers in under a second?', a: 'It applies algebra rules (such as x > 0 and y > 0 always giving x + y > 0) instead of plugging in numbers one by one.' },
+          { q: 'Why did exact proofs take too long for everyday teams in the past?', a: 'Humans had to write every small algebra step by hand, which often took ten times longer than writing the program itself.' },
+          { q: 'Why does AI pair so well with math checkers such as Z3 and Lean?', a: 'Searching for a valid chain of proof steps requires trial and error, where AI is fast. Checking each finished step is mechanical, so any AI error is caught at once.' },
+          { q: 'Why does saving past proofs (0.014 milliseconds per lookup) matter?', a: 'Most parts of a program stay unchanged during a proposed code change. Matching a text fingerprint lets the system reuse already-checked proofs almost instantly.' },
+          { q: 'Why must the final proof checker be small and independent?', a: 'You only need to trust one small, easy-to-inspect checking program—never the large AI model that searched for the proof.', root: true }
+        ],
+        intuition: {
+          q: 'Why can an AI model that sometimes makes mistakes still be used to produce exact proofs for safety-critical software?',
+          options: [
+            'Because the AI never makes mistakes when writing math.',
+            'Because a separate, mechanical proof checker verifies every step and rejects any invalid claim.',
+            'Because math proofs only work on programs shorter than 5 lines.'
+          ],
+          correct: 1,
+          rightMsg: 'Correct. Proof search and proof checking are separate: the AI proposes proof steps, and the independent checker rejects every single invalid step.',
+          wrongMsg: 'Focus on who approves the final proof. You never trust the AI’s guess—only the independent checker.'
+        }
+      },
+      {
+        id: 3,
+        shortTitle: 'The 10-Line Rule Sheet',
+        shortSub: 'Rules, Gaps & Bug Traps',
+        kicker: 'MODULE 03 OF 06 · RULE SHEETS, MISSING RULES & BUG TRAPS',
+        readTime: '6 min read',
+        title: 'The Hardest Part Isn’t the Proof — It’s the 10-Line Rule Sheet',
+        lead: 'Now that AI can produce exact proofs over 90% of the time, the hardest job happens first: writing a clear 10-line rule sheet that states exactly what the program must do, with no missing requirements.',
+        glossary: [
+          { term: 'Rule sheet', def: 'A short list (often 10 lines) of starting input rules and ending output promises that states what a program must always obey.' },
+          { term: 'Deliberate bug check', def: 'Planting a small real error into proved code—such as losing 1 cent—and re-running the checker to confirm the rule sheet rejects it.' },
+          { term: 'Rust & Python', def: 'Two widely used programming languages: Rust for fast, memory-safe systems code and Python for general applications and data tools.' },
+          { term: 'Impossible input rule', def: 'Two starting rules that contradict each other (such as x > 10 and x < 5), which lets logic approve any broken code because no valid input exists.' }
+        ],
+        concreteExample: {
+          title: 'Concrete Numbers Example: Checking a $250 Account Transfer',
+          steps: [
+            '<strong>Starting balances:</strong> Sender = <code>$1,000</code>, Receiver = <code>$400</code> (combined total = <code>$1,400</code>), Transfer = <code>$250</code>.',
+            '<strong>Weak rule loophole:</strong> A 1-line rule saying only <code>both balances >= 0</code> approves a broken function that does nothing (<code>$1,000</code> and <code>$400</code>).',
+            '<strong>Complete 4-line rule sheet:</strong> Require <code>amount > 0</code>, <code>sender_after = sender - amount</code> (<code>$750</code>), <code>receiver_after = receiver + amount</code> (<code>$650</code>), and <code>total_after = 1,400</code>.',
+            '<strong>Deliberate bug check:</strong> Planting a <code>-$1</code> error (<code>$750 + $649 = $1,399</code>) makes the math checker reject the code immediately, proving the rule sheet has no loophole.'
+          ]
+        },
+        mechanismTitle: 'Testing the Rule Sheet with Deliberate Bugs',
+        mechanismText: 'A math checker only verifies whether a program obeys the written rule sheet. If the rule sheet forgets a requirement, a broken program can still pass. Teams prevent this with deliberate bug checks: they insert a real error into the program and confirm that the rule sheet rejects it.',
+        mechanismIcon: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none"><rect x="5" y="3" width="14" height="18" rx="2" stroke="currentColor" stroke-width="1.8"/><path d="M9 8h6M9 12h6M9 16h4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>',
+        facts: [
+          { val: '10 lines', lbl: 'Typical size of a complete input and output rule sheet' },
+          { val: '3 rule errors', lbl: 'Missing output rules, impossible input rules, and unchecked totals' },
+          { val: 'Bug-trap check', lbl: 'Insert a real bug on purpose to confirm the rule sheet rejects it' }
+        ],
+        illustration: {
+          src: 'assets/rulesheet_25d_ledger.png',
+          alt: 'Isometric cutaway showing a bound ivory rule ledger connected to a mechanical calibration track that checks and reshapes blocks until they pass a precision gauge.',
+          caption: 'The rule sheet and automatic repair loop: every proposed code change must fit the exact written rules before approval.'
+        },
+        prose: [
+          '<h2>How a Math-Checked Program Can Still Do the Wrong Thing</h2><p>Suppose you ask an AI to write and prove a list-sorting program using only one rule: <em>"Each number in the output list must be smaller than the next."</em> A program that ignores your data and always outputs <code>[1, 2, 3]</code> obeys that rule. The math proof passes, yet every customer record vanished.</p>',
+          '<p>A complete 10-line rule sheet fixes this by requiring two facts together: <strong>the output is in order</strong> AND <strong>the output contains the exact same items as the input</strong>. Teams verify the rule sheet by running deliberate bug checks: insert a real error—such as losing 1 cent on a transfer—and confirm that the checker rejects it immediately.</p>'
+        ],
+        diagramTitle: 'The 10-Line Rule Sheet & Deliberate Bug Check',
+        diagramSub: 'Finding Missing Rules Before Customers Use the Code',
+        diagramSvg: `
+          <svg viewBox="0 0 640 215" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Three-step rule sheet and deliberate bug check flow">
+            <rect x="16" y="34" width="170" height="130" rx="8" fill="var(--bg-sand)" stroke="var(--border-strong)" stroke-width="1.4"/>
+            <text x="101" y="58" text-anchor="middle" font-family="IBM Plex Sans Condensed, sans-serif" font-size="12" font-weight="700" fill="var(--accent)">1. 10-LINE RULE SHEET</text>
+            <text x="28" y="82" font-family="IBM Plex Mono, monospace" font-size="10" fill="var(--ink)">in: balance ≥ amount</text>
+            <text x="28" y="102" font-family="IBM Plex Mono, monospace" font-size="10" fill="var(--ink)">out: total money same</text>
+            <text x="28" y="122" font-family="IBM Plex Mono, monospace" font-size="10" fill="var(--ink)">out: no 64-switch reset</text>
+            <text x="28" y="142" font-family="IBM Plex Mono, monospace" font-size="10" fill="var(--ink)">out: balance ≥ 0</text>
+
+            <path d="M186 99 L224 99" stroke="var(--accent)" stroke-width="2" marker-end="url(#arrRust)"/>
+
+            <rect x="228" y="34" width="182" height="130" rx="8" fill="var(--bg-card)" stroke="var(--accent)" stroke-width="1.5"/>
+            <text x="319" y="58" text-anchor="middle" font-family="IBM Plex Sans Condensed, sans-serif" font-size="12" font-weight="700" fill="var(--ink)">2. DELIBERATE BUG CHECK</text>
+            <rect x="240" y="72" width="158" height="22" rx="4" fill="var(--accent-soft)"/>
+            <text x="319" y="87" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9.8" fill="var(--accent)">Shortcut: return 0 → CAUGHT</text>
+            <rect x="240" y="101" width="158" height="22" rx="4" fill="var(--accent-soft)"/>
+            <text x="319" y="116" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9.8" fill="var(--accent)">Error: lose 1 cent → CAUGHT</text>
+            <rect x="240" y="130" width="158" height="22" rx="4" fill="var(--accent-soft)"/>
+            <text x="319" y="145" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9.8" fill="var(--accent)">Impossible input → CAUGHT</text>
+
+            <path d="M410 99 L448 99" stroke="var(--accent)" stroke-width="2" marker-end="url(#arrRust)"/>
+
+            <rect x="452" y="34" width="172" height="130" rx="8" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.5"/>
+            <text x="538" y="58" text-anchor="middle" font-family="IBM Plex Sans Condensed, sans-serif" font-size="12" font-weight="700" fill="var(--accent)">3. CHECKED RULES</text>
+            <text x="538" y="92" text-anchor="middle" font-family="Fraunces, serif" font-size="13" font-weight="600" fill="var(--ink)">Humans write rules.</text>
+            <text x="538" y="114" text-anchor="middle" font-family="Fraunces, serif" font-size="13" font-weight="600" fill="var(--ink)">AI finds the proof.</text>
+            <text x="538" y="144" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10" fill="var(--ink-muted)">0 missing checks</text>
+
+            <defs>
+              <marker id="arrRust" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--accent)"/>
+              </marker>
+            </defs>
+          </svg>
+        `,
+        whys: [
+          { q: 'Why can a math-checked program still give useless answers?', a: 'The checker only verifies that the code obeys the written rule sheet. If the rule sheet leaves out a key requirement, a shortcut can still pass.' },
+          { q: 'Why are impossible input rules one of the hardest errors to notice?', a: 'If a rule asks for a number that is both larger than 10 and smaller than 5, no such number exists. Because no valid input can fail, logic approves any broken code.' },
+          { q: 'Why should humans review the 10-line rule sheet instead of a 500-line proof?', a: 'Ten lines of plain rules ("total money before equals total money after") are easy for a person to inspect, while the machine checks every line of the proof.' },
+          { q: 'Why do teams insert bugs on purpose to test their own rules?', a: 'If you drop 1 cent on every transfer and the rule sheet still passes, you immediately expose a missing requirement before users hit it.' },
+          { q: 'Why is writing clear rules now the most valuable engineering skill?', a: 'With automated proof rates above 90%, teams that turn product requirements into tight 10-line rule sheets can ship math-checked software at AI speed.', root: true }
+        ],
+        intuition: {
+          q: 'You write one rule for moving money between two accounts: "After the transfer finishes, neither account balance is below zero." An AI writes an empty program that does nothing, and the checker approves it. What went wrong?',
+          options: [
+            'The math checker made an error when subtracting numbers.',
+            'The rule sheet forgot to require that money actually moved from the sender to the receiver while keeping the combined total equal.',
+            'Empty programs cannot be checked by math checkers.'
+          ],
+          correct: 1,
+          rightMsg: 'Correct. Doing nothing keeps both balances above zero. A complete rule sheet must require both safety (no negative balances) and the exact transfer (sender drops by the amount, receiver rises by the amount).',
+          wrongMsg: 'The checker obeyed your written rule—doing nothing really does keep balances above zero. Look at what the rule sheet forgot to state.'
+        }
+      },
+      {
+        id: 4,
+        shortTitle: 'Chip Instructions & Timing',
+        shortSub: 'Compilers, Bytes & Secrets',
+        kicker: 'MODULE 04 OF 06 · COMPILERS, CHIP INSTRUCTIONS & TIMING LEAKS',
+        readTime: '6 min read',
+        title: 'From Human Text to Chip Instructions and Timing Leaks',
+        lead: 'Humans write programs as readable text, but a computer chip cannot read words. A translator program—called a compiler—turns readable text into numeric instructions the chip runs directly. If that translation introduces an error or leaks secrets through timing, the original text proof no longer protects you.',
+        glossary: [
+          { term: 'Compiler', def: 'A translator program that converts human-readable text code into the raw numeric switch instructions a physical chip executes.' },
+          { term: 'Byte', def: 'A fixed group of 8 electrical on/off switches holding one character or a whole number from 0 to 255.' },
+          { term: 'Branch', def: 'An if-decision instruction where the chip jumps to a different step depending on a value, which can change how many clock ticks run.' },
+          { term: 'Timing leak', def: 'A security flaw where tiny differences in how long a chip takes to answer reveal secret password or key bytes even when the yes/no answer is right.' }
+        ],
+        concreteExample: {
+          title: 'Concrete Numbers Example: Timing a 32-Byte Secret Key',
+          steps: [
+            '<strong>Early-exit leak:</strong> Checking a 32-byte key one byte at a time stops in <code>10 nanoseconds</code> (10 billionths of a second) if byte 0 is wrong, and <code>14 nanoseconds</code> if byte 0 matches and byte 1 is wrong.',
+            '<strong>Search collapse:</strong> Timing each byte separately reduces <code>2^256</code> possible keys to at most <code>32 × 256 = 8,192</code> timed guesses.',
+            '<strong>Fixed-time chip check:</strong> Comparing all 32 bytes every time takes the exact same <code>138 nanoseconds</code> regardless of where a mismatch occurs.',
+            '<strong>Verified file shrinking:</strong> Verified compiler speed levels shrink the final chip file from <code>412 bytes</code> (Level 0) to <code>148 bytes</code> (Level 3, a <code>64%</code> reduction) while keeping <code>0</code> secret-based branches.'
+          ]
+        },
+        mechanismTitle: 'Checking the Final Numeric Instructions and Run Time',
+        mechanismText: 'To make programs run faster and take fewer bytes (where 1 byte is 8 on/off switches), compilers rewrite loops and remove extra steps. A verified compiler proves the fast numeric instructions behave identically to the original text. A timing check confirms that secret text never changes how many steps the chip takes.',
+        mechanismIcon: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none"><rect x="6" y="6" width="12" height="12" rx="2" stroke="currentColor" stroke-width="1.8"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>',
+        facts: [
+          { val: '5 / 5', lbl: 'rattle-lab fixed-time chip programs checked on 64-switch code' },
+          { val: 'Level 0 to 3', lbl: 'Verified speed rewrites shrink chip files by 64% with identical behavior' },
+          { val: '13 receipts', lbl: 'Signed records linking the rule sheet to the final chip file' }
+        ],
+        illustration: {
+          src: 'assets/chip_25d_timing.png',
+          alt: 'Isometric cutaway of a processor floorplate with two symmetrical parallel copper pathways of equal length beside a brass metronome.',
+          caption: 'Fixed-time processor execution: both secret-handling pathways take the exact same number of steps so response timing reveals nothing.'
+        },
+        prose: [
+          '<h2>Why Checking a Password Letter-by-Letter Leaks the Secret</h2><p>Suppose a program checks a secret password one letter at a time and stops on the first wrong letter. When letter 1 is wrong, the chip stops after 1 comparison. When letter 1 is right, the chip checks letter 1 and then spends extra time checking letter 2. Measuring response time in billionths of a second reveals which first letter took slightly longer—letting someone guess the password one letter at a time.</p>',
+          '<p>Standard compilers often turn careful fixed-time code back into fast early-exit checks. Verified translation (used in Anthropic Rattle research and our lab’s 64-switch compiler) proves two things on the final numeric instructions: <strong>the fast instructions match the source rules</strong>, and <strong>no secret value ever changes which branch or memory slot the chip uses</strong>.</p>'
+        ],
+        diagramTitle: 'Verified Chip File Size Reduction & Timing Check',
+        diagramSub: 'Final Chip File Size (Bytes, 1 Byte = 8 Switches) · Same Behavior',
+        diagramSvg: `
+          <svg viewBox="0 0 640 220" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Compiled chip file byte size reduction from Speed Level 0 to Level 3 with timing audit">
+            <line x1="70" y1="24" x2="70" y2="170" stroke="var(--border-strong)" stroke-width="1.2"/>
+            <line x1="70" y1="170" x2="430" y2="170" stroke="var(--border-strong)" stroke-width="1.2"/>
+
+            <rect x="94" y="34" width="60" height="136" rx="4" fill="var(--umber)" opacity="0.65"/>
+            <text x="124" y="28" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10.5" font-weight="600" fill="var(--ink)">412 bytes</text>
+            <text x="124" y="188" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10.5" font-weight="600" fill="var(--ink-muted)">Level 0</text>
+
+            <rect x="178" y="72" width="60" height="98" rx="4" fill="var(--ochre)" opacity="0.75"/>
+            <text x="208" y="66" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10.5" font-weight="600" fill="var(--ink)">296 bytes</text>
+            <text x="208" y="188" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10.5" font-weight="600" fill="var(--ink-muted)">Level 1</text>
+
+            <rect x="262" y="102" width="60" height="68" rx="4" fill="var(--ochre)"/>
+            <text x="292" y="96" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10.5" font-weight="600" fill="var(--ink)">204 bytes</text>
+            <text x="292" y="188" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10.5" font-weight="600" fill="var(--ink-muted)">Level 2</text>
+
+            <rect x="346" y="122" width="60" height="48" rx="4" fill="var(--accent)"/>
+            <text x="376" y="116" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10.5" font-weight="700" fill="var(--accent)">148 bytes</text>
+            <text x="376" y="188" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10.5" font-weight="700" fill="var(--accent)">Level 3</text>
+
+            <rect x="448" y="34" width="176" height="136" rx="8" fill="var(--bg-sand)" stroke="var(--accent-border)" stroke-width="1.4"/>
+            <text x="536" y="58" text-anchor="middle" font-family="IBM Plex Sans Condensed, sans-serif" font-size="11.5" font-weight="700" fill="var(--accent)">CHIP TIMING CHECK</text>
+            <text x="462" y="84" font-family="IBM Plex Mono, monospace" font-size="10.2" fill="var(--ink)">• 0 secret-based jumps</text>
+            <text x="462" y="106" font-family="IBM Plex Mono, monospace" font-size="10.2" fill="var(--ink)">• 0 secret slot lookups</text>
+            <text x="462" y="128" font-family="IBM Plex Mono, monospace" font-size="10.2" fill="var(--ink)">• 64% smaller chip file</text>
+            <text x="462" y="152" font-family="IBM Plex Mono, monospace" font-size="10.2" font-weight="700" fill="var(--accent)">5 / 5 PROGRAMS PASS</text>
+          </svg>
+        `,
+        whys: [
+          { q: 'Why is proving human-readable program text not enough?', a: 'A compiler translates that text into numeric chip instructions. A compiler bug can delete a safety check or alter a loop during translation.' },
+          { q: 'Why do normal compilers sometimes break password protection?', a: 'Normal compilers rewrite code for maximum speed, which can turn a fixed-time check into an early-exit check that stops as soon as one letter differs.' },
+          { q: 'Why does stopping early on a mismatched password letter leak the secret?', a: 'When letter 1 matches, the chip does extra work to check letter 2. Measuring that tiny time difference reveals each matching letter one by one.' },
+          { q: 'Why attach a signed proof receipt to the final chip file?', a: 'A signed receipt records the exact fingerprints of the rule sheet, the proof check, and the final chip file so nobody can swap in an unchecked file later.' },
+          { q: 'Why does verifying the final chip instructions reduce what you have to trust?', a: 'You verify the exact numeric instructions the chip actually runs, rather than hoping a large unverified compiler translated your text faithfully.', root: true }
+        ],
+        intuition: {
+          q: 'A password-checking function is proved correct in human-readable text, but a speed-focused compiler rewrites it to stop early on the first wrong letter. What problem did the compiler create?',
+          options: [
+            'The program will now accept wrong passwords as valid.',
+            'A timing leak: measuring how long the chip takes reveals how many leading letters matched the secret password.',
+            'The compiled file will no longer run on 64-switch chips.'
+          ],
+          correct: 1,
+          rightMsg: 'Correct. The yes/no answer stays right, but the extra time spent checking the next letter reveals matching letters—which is why timing checks must inspect the final chip instructions.',
+          wrongMsg: 'The yes/no answer is still accurate. Focus on why checking letter 1 and letter 2 takes measurably longer than stopping right after letter 1.'
+        }
+      },
+      {
+        id: 5,
+        shortTitle: 'When 5 Computers Vote',
+        shortSub: '3-of-5 Math & Crash Replay',
+        kicker: 'MODULE 05 OF 06 · 5-COMPUTER VOTING & 50,000-EVENT CRASH REPLAY',
+        readTime: '6 min read',
+        title: 'When Five Proved Computers Still Disagree',
+        lead: 'Banks and databases store copies of data on multiple computers—often 5 at once—so the service survives power loss. Even when every single computer’s program is proved by math, delayed messages and sudden restarts can still make two computers disagree.',
+        glossary: [
+          { term: 'Cluster & Server', def: 'A server is a computer running software continuously; a cluster is a group of linked servers (such as 5 bank computers) sharing copies of the same records.' },
+          { term: 'Database', def: 'Organized storage software that saves, updates, and retrieves customer balances, orders, and audit records.' },
+          { term: 'TypeScript, Go & C', def: 'Three mainstream programming languages: TypeScript for web apps, Go for network servers, and C for low-level operating systems and hardware.' },
+          { term: 'Millisecond (ms)', def: 'One thousandth of a second (1,000 milliseconds = 1 full second)—the small window in which two network messages or restarts can collide.' }
+        ],
+        concreteExample: {
+          title: 'Concrete Numbers Example: 5 Computers Holding One $100 Balance',
+          steps: [
+            '<strong>Network split:</strong> A cut cable divides 5 bank servers (each holding <code>$100</code>) into Group A (<code>2</code> computers) and Group B (<code>3</code> computers).',
+            '<strong>3-of-5 voting math:</strong> Because <code>3 + 3 = 6 > 5</code>, two isolated groups can never both reach <code>3</code> votes. Group B approves one <code>$100</code> withdrawal (<code>$100 -> $0</code>); Group A has only <code>2</code> votes and must refuse.',
+            '<strong>Crash replay speed:</strong> Driven by <code>1</code> starting number, the repeatable crash simulator runs <code>50,000</code> dropped messages, <code>+3 s</code> clock jumps, and leader restarts in <code>257 milliseconds</code>.',
+            '<strong>Result:</strong> <code>0</code> double leaders and <code>11 / 11</code> identical rule checks passing across Rust, Python, C, Go, and TypeScript.'
+          ]
+        },
+        mechanismTitle: 'Why 3 of 5 Votes Guarantees Overlap — Plus Seeded Crash Replay',
+        mechanismText: 'To pick one leader among 5 computers, a candidate needs at least 3 votes. Because 3 + 3 = 6 and only 5 computers exist, any two groups of 3 must share at least 1 computer in common. A repeatable crash simulator tests this rule by running all 5 computers, their messages, and their clocks inside one program driven by 1 starting number.',
+        mechanismIcon: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none"><circle cx="6" cy="12" r="2.5" stroke="currentColor" stroke-width="1.8"/><circle cx="18" cy="6" r="2.5" stroke="currentColor" stroke-width="1.8"/><circle cx="18" cy="18" r="2.5" stroke="currentColor" stroke-width="1.8"/><path d="M8.3 11l7.4-3.8M8.3 13l7.4 3.8" stroke="currentColor" stroke-width="1.6" stroke-dasharray="2.5 2"/></svg>',
+        facts: [
+          { val: '3 of 5', lbl: 'Votes needed so any two winning groups share at least 1 computer' },
+          { val: '50,000', lbl: 'Simulated message drops, clock jumps, and restarts from 1 starting number' },
+          { val: '11 / 11', lbl: 'Programs proved across Rust, Python, C, Go, and TypeScript' }
+        ],
+        illustration: {
+          src: 'assets/cluster_25d_five_nodes.png',
+          alt: 'Isometric architectural model of five computers arranged in a pentagon, with three linked in a solid majority triangle and two isolated across a severed cable gap.',
+          caption: 'Five-computer agreement under a cut cable: requiring 3 out of 5 votes prevents the isolated pair from electing a rival leader.'
+        },
+        prose: [
+          '<h2>Single-Computer Proofs Meet Messy Networks</h2><p>In a 5-computer system, errors hide <em>between</em> machines. One leader pauses for half a second, another computer assumes it lost power, and delayed messages arrive out of order. Running normal tests on live machines almost never reproduces that exact millisecond sequence.</p>',
+          '<p>Teams pair <strong>exact math proofs inside each computer</strong> with a <strong>repeatable crash simulator</strong> for the whole group. The simulator triggers 50,000 dropped messages, clock jumps, and restarts in seconds using 1 starting number. Because companies write software in different text formats—such as Rust, Python, C, Go, and TypeScript—proving the same rule sheet across all five stops services from drifting apart.</p>'
+        ],
+        diagramTitle: '5-Language Rule Parity & 50,000-Event Crash Replay',
+        diagramSub: 'Local Math Proofs + Single-Seed Whole-Group Simulator',
+        diagramSvg: `
+          <svg viewBox="0 0 640 225" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Five-language rule proof parity and 50,000-event repeatable crash replay timeline">
+            <text x="16" y="22" font-family="IBM Plex Sans Condensed, sans-serif" font-size="11.5" font-weight="700" fill="var(--ink-muted)">LAYER A · SAME RULES PROVED IN 5 LANGUAGES (11 / 11)</text>
+            <g font-family="IBM Plex Mono, monospace" font-size="11" font-weight="600">
+              <rect x="16" y="32" width="112" height="34" rx="6" fill="var(--bg-sand)" stroke="var(--accent-border)"/>
+              <text x="72" y="53" text-anchor="middle" fill="var(--ink)">Rust ✓</text>
+
+              <rect x="138" y="32" width="112" height="34" rx="6" fill="var(--bg-sand)" stroke="var(--accent-border)"/>
+              <text x="194" y="53" text-anchor="middle" fill="var(--ink)">Python ✓</text>
+
+              <rect x="260" y="32" width="112" height="34" rx="6" fill="var(--bg-sand)" stroke="var(--accent-border)"/>
+              <text x="316" y="53" text-anchor="middle" fill="var(--ink)">C ✓</text>
+
+              <rect x="382" y="32" width="112" height="34" rx="6" fill="var(--bg-sand)" stroke="var(--accent-border)"/>
+              <text x="438" y="53" text-anchor="middle" fill="var(--ink)">Go ✓</text>
+
+              <rect x="504" y="32" width="120" height="34" rx="6" fill="var(--bg-sand)" stroke="var(--accent-border)"/>
+              <text x="564" y="53" text-anchor="middle" fill="var(--ink)">TypeScript ✓</text>
+            </g>
+
+            <text x="16" y="96" font-family="IBM Plex Sans Condensed, sans-serif" font-size="11.5" font-weight="700" fill="var(--ink-muted)">LAYER B · REPEATABLE CRASH REPLAY (STARTING NUMBER #50000 · 50,000 EVENTS)</text>
+            <rect x="16" y="106" width="608" height="98" rx="8" fill="var(--bg-card)" stroke="var(--border-strong)"/>
+            <line x1="42" y1="154" x2="598" y2="154" stroke="var(--accent)" stroke-width="2.2"/>
+
+            <circle cx="88" cy="154" r="6" fill="var(--accent)"/>
+            <text x="88" y="135" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9.5" fill="var(--ink)">Event 12k</text>
+            <text x="88" y="182" text-anchor="middle" font-family="IBM Plex Sans Condensed, sans-serif" font-size="10.5" fill="var(--ink-muted)">Message Dropped</text>
+
+            <circle cx="220" cy="154" r="6" fill="var(--ochre)"/>
+            <text x="220" y="135" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9.5" fill="var(--ink)">Event 24k</text>
+            <text x="220" y="182" text-anchor="middle" font-family="IBM Plex Sans Condensed, sans-serif" font-size="10.5" fill="var(--ink-muted)">Clock Jump +3s</text>
+
+            <circle cx="362" cy="154" r="6" fill="var(--accent)"/>
+            <text x="362" y="135" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9.5" fill="var(--ink)">Event 37k</text>
+            <text x="362" y="182" text-anchor="middle" font-family="IBM Plex Sans Condensed, sans-serif" font-size="10.5" fill="var(--ink-muted)">Leader Paused</text>
+
+            <circle cx="520" cy="154" r="7" fill="var(--accent)"/>
+            <text x="520" y="135" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9.5" font-weight="700" fill="var(--accent)">Event 50,000</text>
+            <text x="520" y="182" text-anchor="middle" font-family="IBM Plex Sans Condensed, sans-serif" font-size="10.5" font-weight="700" fill="var(--accent)">0 Double Leaders</text>
+          </svg>
+        `,
+        whys: [
+          { q: 'Why does requiring 3 votes out of 5 computers prevent two rival leaders?', a: 'Because 3 + 3 = 6, which is more than 5. Any two groups of 3 computers must share at least 1 computer, and that shared computer will not vote for two leaders in the same round.' },
+          { q: 'Why can bug-free individual computers still corrupt shared data?', a: 'Group agreement depends on message order and timing across unreliable cables, not only on the math inside one machine.' },
+          { q: 'Why does a repeatable crash simulator catch bugs that normal tests miss?', a: 'It runs all 5 computers, message queues, and clocks inside one program driven by 1 starting number. Any failure across 50,000 events replays identically on demand.' },
+          { q: 'Why prove the same rules in 5 languages (Rust, Python, C, Go, TypeScript)?', a: 'Companies use different programming languages for billing, data work, and web pages. Checking the same rule sheet in all five keeps every part consistent.' },
+          { q: 'Why do exact proofs and repeatable crash simulators belong together?', a: 'Exact proofs verify the logic inside each computer; repeatable crash replay tests the message voting between computers. Together they cover both halves of system safety.', root: true }
+        ],
+        intuition: {
+          q: 'A 5-computer database hits a rare bug where two computers both act as leader after restarting within 15 milliseconds during a cable outage. Why is a repeatable crash simulator better than running real machines overnight?',
+          options: [
+            'The simulator tests 50,000 fault combinations in seconds and replays the exact failure every time from 1 starting number.',
+            'The simulator rewrites all five computers into a single computer.',
+            'The simulator prevents real network cables from ever dropping messages.'
+          ],
+          correct: 0,
+          rightMsg: 'Correct. Driving the whole group from 1 starting number turns a rare, hard-to-repeat outage into a fast, exact replay you can inspect, fix, and re-check.',
+          wrongMsg: 'A simulator does not stop real cables from failing—its value is testing thousands of faults in seconds and replaying any failure exactly from 1 starting number.'
+        }
+      },
+      {
+        id: 6,
+        shortTitle: 'The $800M+ Wave',
+        shortSub: 'New Engines vs. Existing Code',
+        kicker: 'MODULE 06 OF 06 · STARTUPS, EXISTING CODE & SIGNED RECEIPTS',
+        readTime: '6 min read',
+        title: 'The Big Picture: The $800M+ Proof Wave & What Wins Next',
+        lead: 'By late 2026, math-checked software grew into an $800M+ race. Comparing brand-new math engines against tools built for existing company software shows how real teams adopt exact proofs.',
+        glossary: [
+          { term: 'Production', def: 'Live software currently running on company servers and serving real paying customers.' },
+          { term: 'Rust, Python, TypeScript, Go, C', def: 'The five mainstream programming languages in which companies already run millions of lines of live customer software.' },
+          { term: 'Lean', def: 'The strict math proof-checking language paired with AI search by Harmonic ($1.45B valuation) to verify every reasoning step.' },
+          { term: 'Signed proof receipt', def: 'A tamper-detecting file record computed from the exact characters of the rule sheet and final program file so no unchecked file can be swapped in.' }
+        ],
+        concreteExample: {
+          title: 'Concrete Numbers Example: Adopting Proofs on 2,000,000 Existing Lines',
+          steps: [
+            '<strong>Full rewrite cost:</strong> Rewriting <code>2,000,000</code> lines of existing C, Python, Go, and TypeScript into a brand-new proof language takes <code>3+ years</code> and freezes product updates.',
+            '<strong>Targeted first step:</strong> Putting 10-line rule sheets on the <code>10</code> highest-risk functions (~<code>1,200</code> lines, or <code>0.06%</code> of the codebase: payment transfers, password checks, and database readers) takes days.',
+            '<strong>Daily check speed:</strong> Unchanged functions reuse saved proofs in <code>0.014 ms</code>; a 5-language auto-repair and re-proof finishes in <code>1.03 seconds</code>.',
+            '<strong>Audit handoff:</strong> Every release bundles <code>13</code> signed proof receipts that auditors and release gates verify automatically.'
+          ]
+        },
+        mechanismTitle: 'Adding Proofs One High-Risk Function at a Time',
+        mechanismText: 'Banks, hospitals, and cloud companies cannot stop product work for years to rewrite millions of lines of existing C, Python, Go, or TypeScript. They add 10-line rule sheets, repeatable crash replay, and signed proof receipts to their highest-risk functions first—payments, password checks, and data readers.',
+        mechanismIcon: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none"><rect x="4" y="4" width="7" height="7" rx="1.5" stroke="currentColor" stroke-width="1.8"/><rect x="13" y="4" width="7" height="7" rx="1.5" stroke="currentColor" stroke-width="1.8"/><rect x="4" y="13" width="7" height="7" rx="1.5" stroke="currentColor" stroke-width="1.8"/><path d="M13 16.5h7M16.5 13v7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>',
+        plate: {
+          src: 'assets/landscape_25d_city.png',
+          tag: 'PLATE III · LATE-2026 LANDSCAPE',
+          caption: 'Late-2026 map of automated math engines, crash simulators, and tools built for existing company software.'
+        },
+        facts: [
+          { val: '$1.45B / $1.6B+', lbl: 'Harmonic & Axiom Math valuations in automated math proofs' },
+          { val: '~$10M/yr', lbl: 'Antithesis annual revenue in repeatable crash simulation' },
+          { val: '95% Existing', lbl: 'Most real-world software already runs—step-by-step adoption wins' }
+        ],
+        prose: [
+          '<h2>New Math Engines vs. Existing Company Software</h2><p>Two large efforts are advancing side by side. On the research side, teams such as <strong>Harmonic ($1.45B)</strong>, <strong>Axiom Math ($1.6B+)</strong>, and <strong>Anthropic Rattle</strong> are scaling automated math proofs—checking 230,000 proofs in six minutes.</p>',
+          '<p>At the same time, large companies run millions of lines of existing software written over twenty years in C, Python, Go, and TypeScript. Tools that win daily use connect both worlds: <strong>10-line rule sheets, fast saved proof lookups, 5-language checks, repeatable crash replay, and signed proof receipts</strong> that auditors, insurers, and release checks verify automatically before every update.</p>'
+        ],
+        diagramTitle: 'Late-2026 Proof Landscape ($800M+ Capital Wave)',
+        diagramSub: 'Brand-New Math Engines vs. Existing Company Software',
+        diagramSvg: `
+          <svg viewBox="0 0 640 235" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Late-2026 math-checked software startup landscape">
+            <rect x="64" y="18" width="556" height="178" rx="8" fill="var(--bg-card)" stroke="var(--border-strong)"/>
+            <line x1="342" y1="18" x2="342" y2="196" stroke="var(--border)" stroke-dasharray="4 4"/>
+            <line x1="64" y1="107" x2="620" y2="107" stroke="var(--border)" stroke-dasharray="4 4"/>
+
+            <text x="202" y="36" text-anchor="middle" font-family="IBM Plex Sans Condensed, sans-serif" font-size="10.5" font-weight="700" fill="var(--ink-soft)">NEW MATH ENGINES</text>
+            <text x="480" y="36" text-anchor="middle" font-family="IBM Plex Sans Condensed, sans-serif" font-size="10.5" font-weight="700" fill="var(--accent)">EXISTING COMPANY SOFTWARE</text>
+
+            <circle cx="150" cy="72" r="24" fill="var(--ochre-soft)" stroke="var(--ochre)" stroke-width="1.6"/>
+            <text x="150" y="70" text-anchor="middle" font-family="IBM Plex Sans Condensed, sans-serif" font-size="10" font-weight="700" fill="var(--ink)">Axiom Math</text>
+            <text x="150" y="83" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9" fill="var(--accent)">$1.6B+</text>
+
+            <circle cx="244" cy="82" r="22" fill="var(--ochre-soft)" stroke="var(--ochre)" stroke-width="1.6"/>
+            <text x="244" y="80" text-anchor="middle" font-family="IBM Plex Sans Condensed, sans-serif" font-size="10.5" font-weight="700" fill="var(--ink)">Harmonic</text>
+            <text x="244" y="92" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9" fill="var(--accent)">$1.45B</text>
+
+            <rect x="368" y="54" width="122" height="40" rx="6" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.6"/>
+            <text x="429" y="71" text-anchor="middle" font-family="IBM Plex Sans Condensed, sans-serif" font-size="11" font-weight="700" fill="var(--accent)">Anthropic Rattle</text>
+            <text x="429" y="85" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9" fill="var(--ink-muted)">230k proofs in 6m</text>
+
+            <rect x="498" y="64" width="114" height="40" rx="6" fill="var(--accent)" />
+            <text x="555" y="81" text-anchor="middle" font-family="IBM Plex Sans Condensed, sans-serif" font-size="11" font-weight="700" fill="#fbf7f0">Rattle Lab</text>
+            <text x="555" y="95" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="8.2" fill="#f3ede2">5 Lang + Replay + Receipts</text>
+
+            <rect x="128" y="132" width="150" height="40" rx="6" fill="var(--bg-sand)" stroke="var(--border-strong)"/>
+            <text x="203" y="149" text-anchor="middle" font-family="IBM Plex Sans Condensed, sans-serif" font-size="11" font-weight="700" fill="var(--ink)">Rust Auto-Proofs</text>
+            <text x="203" y="163" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9" fill="var(--ink-muted)">93.9% Auto-Proved</text>
+
+            <rect x="406" y="132" width="156" height="40" rx="6" fill="var(--bg-sand)" stroke="var(--ochre)" stroke-width="1.4"/>
+            <text x="484" y="149" text-anchor="middle" font-family="IBM Plex Sans Condensed, sans-serif" font-size="11" font-weight="700" fill="var(--ink)">Antithesis</text>
+            <text x="484" y="163" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9" fill="var(--accent)">~$10M/yr · Crash Replay</text>
+
+            <text x="342" y="218" text-anchor="middle" font-family="IBM Plex Sans Condensed, sans-serif" font-size="11" font-weight="700" fill="var(--ink-muted)">← Brand-New Math Code &nbsp;&nbsp;&nbsp;|&nbsp;&nbsp;&nbsp; Existing Company Software →</text>
+          </svg>
+        `,
+        whys: [
+          { q: 'Why did over $800M+ flow into math-checked software by late 2026?', a: 'AI made writing code fast and abundant, so proving that code is safe became the scarce, high-value step.' },
+          { q: 'Why can’t most companies rewrite everything in a brand-new proof language?', a: 'Banks, hospitals, and cloud services run millions of lines of existing C, Python, Go, and TypeScript. Rewriting everything takes years and risks breaking working products.' },
+          { q: 'Why does step-by-step adoption on existing software win in practice?', a: 'Teams can add 10-line rule sheets and signed proof receipts to their 10 highest-risk functions—money transfers, password checks, and data readers—right away.' },
+          { q: 'Why do signed proof receipts matter outside the engineering team?', a: 'Auditors, business buyers, and insurers can verify the signed proof receipt for every software release automatically without reading the program text.' },
+          { q: 'What is the main first-principles takeaway of this entire course?', a: 'When AI writes the code, humans write the 10-line rules, and exact math proofs plus repeatable crash replay check every release down to the chip instructions.', root: true }
+        ],
+        intuition: {
+          q: 'A 15-year-old payment company wants to add exact math proofs to its AI-assisted software process. Which plan is most likely to succeed?',
+          options: [
+            'Stop all product updates for 3 years and rewrite the entire company in a brand-new proof language.',
+            'Add proofs step by step on existing company software: put 10-line rule sheets, repeatable crash replay, and signed proof receipts on the highest-risk payment and login functions first.',
+            'Skip human review and release whenever the AI’s own example tests pass.'
+          ],
+          correct: 1,
+          rightMsg: 'Correct—and course complete. Securing the highest-risk parts of existing multi-language software delivers immediate safety without halting the business.',
+          wrongMsg: 'Consider how real companies operate: a 3-year freeze hurts the business, while trusting self-written AI example tests repeats the exact mistakes from Module 1.'
+        }
+      }
+    ];
+
+    let activeModuleId = 1;
+    let completedSet = new Set();
+
+    function loadProgress() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed)) {
+            completedSet = new Set(parsed.filter(n => typeof n === 'number' && n >= 1 && n <= 6));
+          }
+        }
+      } catch (e) {
+        completedSet = new Set();
+      }
+    }
+
+    function saveProgress() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(Array.from(completedSet)));
+      } catch (e) {}
+    }
+
+    function applyTheme(theme) {
+      document.documentElement.setAttribute('data-theme', theme);
+      const label = document.getElementById('themeLabel');
+      const icon = document.getElementById('themeIcon');
+      if (theme === 'dark') {
+        label.textContent = 'Cream';
+        icon.textContent = '☀';
+      } else {
+        label.textContent = 'Espresso';
+        icon.textContent = '◐';
+      }
+      try {
+        localStorage.setItem(THEME_KEY, theme);
+      } catch (e) {}
+    }
+
+    function initTheme() {
+      let saved = 'light';
+      try {
+        const t = localStorage.getItem(THEME_KEY);
+        if (t === 'dark' || t === 'light') saved = t;
+      } catch (e) {}
+      applyTheme(saved);
+      document.getElementById('themeToggle').addEventListener('click', () => {
+        const curr = document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
+        applyTheme(curr === 'dark' ? 'light' : 'dark');
+      });
+    }
+
+    function updateProgressUI() {
+      const done = completedSet.size;
+      const total = MODULES.length;
+      const pct = Math.round((done / total) * 100);
+      document.getElementById('progressCount').textContent = `${done} / ${total} Done`;
+      document.getElementById('progressPct').textContent = `${pct}%`;
+      document.getElementById('progressFill').style.width = `${pct}%`;
+      document.getElementById('progressBar').setAttribute('aria-valuenow', String(done));
+      const banner = document.getElementById('gradBanner');
+      if (done === total) {
+        banner.classList.add('show');
+      } else {
+        banner.classList.remove('show');
+      }
+    }
+
+    function renderSyllabus() {
+      const list = document.getElementById('syllabusList');
+      list.innerHTML = MODULES.map(m => {
+        const isActive = m.id === activeModuleId;
+        const isDone = completedSet.has(m.id);
+        return `
+          <li>
+            <button type="button" class="syllabus-btn ${isActive ? 'active' : ''}" data-mod="${m.id}" aria-current="${isActive ? 'page' : 'false'}">
+              <span class="mod-num">0${m.id}</span>
+              <span>
+                <span class="mod-meta-title">${m.shortTitle}</span>
+                <span class="mod-meta-sub">${m.shortSub}</span>
+              </span>
+              <span class="mod-check ${isDone ? 'done' : ''}" aria-label="${isDone ? 'Completed' : 'Not completed'}">
+                ${isDone ? '<svg width="11" height="11" viewBox="0 0 16 16" fill="none"><path d="M3 8.5l3.2 3.2L13 4.8" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>' : ''}
+              </span>
+            </button>
+          </li>
+        `;
+      }).join('');
+
+      list.querySelectorAll('.syllabus-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const id = Number(btn.getAttribute('data-mod'));
+          selectModule(id, true);
+        });
+      });
+    }
+
+    function renderLesson(mod) {
+      const isDone = completedSet.has(mod.id);
+      const plateHtml = mod.plate ? `
+        <figure class="plate-figure">
+          <img src="${mod.plate.src}" alt="${mod.plate.caption}" loading="lazy" onerror="this.style.display='none'" />
+          <figcaption class="plate-caption">
+            <span>${mod.plate.caption}</span>
+            <span class="plate-tag">${mod.plate.tag}</span>
+          </figcaption>
+        </figure>
+      ` : '';
+
+      const factsHtml = `
+        <div class="callout-strip">
+          ${mod.facts.map(f => `
+            <div class="mini-fact">
+              <span class="mini-fact-val">${f.val}</span>
+              <span class="mini-fact-lbl">${f.lbl}</span>
+            </div>
+          `).join('')}
+        </div>
+      `;
+
+      const whysHtml = mod.whys.map((w, idx) => `
+        <div class="why-item ${idx === 0 ? 'open' : ''}" data-why="${idx}">
+          <button type="button" class="why-trigger" aria-expanded="${idx === 0 ? 'true' : 'false'}">
+            <span class="why-trigger-left">
+              <span class="why-badge">WHY ${idx + 1}</span>
+              <span class="why-q">${w.q}</span>
+            </span>
+            <span class="why-chevron" aria-hidden="true">▾</span>
+          </button>
+          <div class="why-body">
+            ${w.a}
+            ${w.root ? '<div><span class="why-root-tag">◆ Root Cause Reached</span></div>' : ''}
+          </div>
+        </div>
+      `).join('');
+
+      const letters = ['A', 'B', 'C'];
+      const optionsHtml = mod.intuition.options.map((opt, idx) => `
+        <button type="button" class="opt-btn ${isDone && idx === mod.intuition.correct ? 'selected-right' : ''}" data-opt="${idx}">
+          <span class="opt-letter">${letters[idx]}</span>
+          <span>${opt}</span>
+        </button>
+      `).join('');
+
+      const glossaryHtml = mod.glossary ? `
+        <section class="start-here-glossary" aria-label="Start Here — Plain Words for This Module">
+          <div class="glossary-header">
+            <span class="glossary-kicker">Start Here — Plain Words for This Module</span>
+            <span class="glossary-sub">Zero Background Required</span>
+          </div>
+          <div class="glossary-grid">
+            ${mod.glossary.map(g => `
+              <div class="glossary-item">
+                <span class="glossary-term">${g.term}</span>
+                <p class="glossary-def">${g.def}</p>
+              </div>
+            `).join('')}
+          </div>
+        </section>
+      ` : '';
+
+      const concreteHtml = mod.concreteExample ? `
+        <section class="concrete-example-box" aria-label="${mod.concreteExample.title}">
+          <div class="concrete-kicker">Concrete Numbers Example</div>
+          <h3 class="concrete-title">${mod.concreteExample.title}</h3>
+          <ul class="concrete-steps">
+            ${mod.concreteExample.steps.map(s => `<li>${s}</li>`).join('')}
+          </ul>
+        </section>
+      ` : '';
+
+      const mount = document.getElementById('lessonMount');
+      mount.innerHTML = `
+        <div class="lesson-kicker-row">
+          <span class="lesson-kicker">${mod.kicker}</span>
+          <span class="lesson-readtime">${mod.readTime}</span>
+        </div>
+        <h1 class="lesson-title">${mod.title}</h1>
+        <p class="lesson-lead">${mod.lead}</p>
+
+        ${glossaryHtml}
+
+        <section class="mechanism-card" aria-label="Core Mechanism">
+          <div class="mechanism-icon" aria-hidden="true">${mod.mechanismIcon}</div>
+          <div>
+            <div class="mechanism-label">Core Mechanism</div>
+            <h2 class="mechanism-heading">${mod.mechanismTitle}</h2>
+            <p class="mechanism-text">${mod.mechanismText}</p>
+          </div>
+        </section>
+
+        ${plateHtml}
+
+        <div class="lesson-prose">
+          ${mod.prose.join('')}
+        </div>
+
+        ${concreteHtml}
+
+        ${factsHtml}
+
+        <section class="diagram-box" aria-label="${mod.diagramTitle}">
+          <div class="diagram-header">
+            <span class="diagram-title">${mod.diagramTitle}</span>
+            <span class="diagram-sub">${mod.diagramSub}</span>
+          </div>
+          <div class="diagram-svg-wrap">
+            ${mod.diagramSvg}
+          </div>
+        </section>
+
+        <section class="whys-section" aria-label="5-Whys First-Principles Ladder">
+          <div class="whys-top">
+            <h2 class="whys-heading">Interactive 5-Whys Question Ladder</h2>
+            <button type="button" class="whys-toggle-all" id="toggleAllWhys">Expand All 5</button>
+          </div>
+          <div class="whys-ladder" id="whysLadder">
+            ${whysHtml}
+          </div>
+        </section>
+
+        <section class="intuition-box" aria-label="Check Your Intuition">
+          <div class="intuition-kicker">
+            <span>Check Your Intuition · 1-Question Challenge</span>
+            <span class="intuition-status" id="intuitionStatus">${isDone ? '✓ Module Completed' : 'Marks Module Complete'}</span>
+          </div>
+          <p class="intuition-q">${mod.intuition.q}</p>
+          <div class="intuition-options" id="intuitionOptions">
+            ${optionsHtml}
+          </div>
+          <div class="intuition-feedback ${isDone ? 'show is-right' : ''}" id="intuitionFeedback">
+            ${isDone ? mod.intuition.rightMsg : ''}
+          </div>
+        </section>
+
+        <footer class="stage-footer">
+          <button type="button" class="step-btn" id="prevModBtn" ${mod.id === 1 ? 'disabled' : ''}>← Previous Module</button>
+          <button type="button" class="step-btn primary" id="nextModBtn" ${mod.id === MODULES.length ? 'disabled' : ''}>Next Module →</button>
+        </footer>
+      `;
+
+      // Wire 5-Whys Accordion
+      const ladder = document.getElementById('whysLadder');
+      const toggleAllBtn = document.getElementById('toggleAllWhys');
+      ladder.querySelectorAll('.why-trigger').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const item = btn.closest('.why-item');
+          const willOpen = !item.classList.contains('open');
+          item.classList.toggle('open', willOpen);
+          btn.setAttribute('aria-expanded', String(willOpen));
+        });
+      });
+
+      toggleAllBtn.addEventListener('click', () => {
+        const items = Array.from(ladder.querySelectorAll('.why-item'));
+        const allOpen = items.every(el => el.classList.contains('open'));
+        items.forEach(el => {
+          el.classList.toggle('open', !allOpen);
+          el.querySelector('.why-trigger').setAttribute('aria-expanded', String(!allOpen));
+        });
+        toggleAllBtn.textContent = allOpen ? 'Expand All 5' : 'Collapse All';
+      });
+
+      // Wire Intuition Check
+      const optBtns = mount.querySelectorAll('.opt-btn');
+      const feedback = document.getElementById('intuitionFeedback');
+      const statusPill = document.getElementById('intuitionStatus');
+
+      optBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          const choice = Number(btn.getAttribute('data-opt'));
+          optBtns.forEach(b => b.classList.remove('selected-right', 'selected-wrong'));
+          if (choice === mod.intuition.correct) {
+            btn.classList.add('selected-right');
+            feedback.textContent = mod.intuition.rightMsg;
+            feedback.className = 'intuition-feedback show is-right';
+            statusPill.textContent = '✓ Module Completed';
+            completedSet.add(mod.id);
+            saveProgress();
+            updateProgressUI();
+            renderSyllabus();
+          } else {
+            btn.classList.add('selected-wrong');
+            feedback.textContent = mod.intuition.wrongMsg;
+            feedback.className = 'intuition-feedback show';
+          }
+        });
+      });
+
+      // Wire Prev/Next Buttons
+      document.getElementById('prevModBtn').addEventListener('click', () => {
+        if (mod.id > 1) selectModule(mod.id - 1, true);
+      });
+      document.getElementById('nextModBtn').addEventListener('click', () => {
+        if (mod.id < MODULES.length) selectModule(mod.id + 1, true);
+      });
+    }
+
+    function selectModule(id, scrollTop) {
+      const mod = MODULES.find(m => m.id === id) || MODULES[0];
+      activeModuleId = mod.id;
+      if (window.location.hash !== `#module-${mod.id}`) {
+        history.replaceState(null, '', `#module-${mod.id}`);
+      }
+      renderSyllabus();
+      renderLesson(mod);
+      if (scrollTop) {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    }
+
+    function init() {
+      initTheme();
+      loadProgress();
+      updateProgressUI();
+      const hashMatch = window.location.hash.match(/^#module-(\d)$/);
+      const initialId = hashMatch ? Number(hashMatch[1]) : 1;
+      selectModule(initialId, false);
+    }
+
+    init();
+  </script>
+<script src="/academy/assets/basics_helper.js"></script>
+</body>
+</html>

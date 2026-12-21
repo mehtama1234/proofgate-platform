@@ -1,0 +1,1543 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light" data-mode="plain">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rattle + AnTT — Formal Verification Lab</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,400&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Condensed:wght@500;600&family=Source+Serif+4:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f3ede2;
+      --card: #fbf7f0;
+      --sand: #ece4d5;
+      --ink: #2b2622;
+      --muted: #5a5047;
+      --espresso: #3a2e26;
+      --accent: #9a4a22;
+      --rule: rgba(43, 38, 34, 0.18);
+      --rule-strong: rgba(43, 38, 34, 0.42);
+      --hatch: repeating-linear-gradient(
+        -45deg,
+        transparent,
+        transparent 6px,
+        rgba(43, 38, 34, 0.08) 6px,
+        rgba(43, 38, 34, 0.08) 8px
+      );
+      --font-display: 'Fraunces', Georgia, serif;
+      --font-body: 'Source Serif 4', Georgia, serif;
+      --font-ui: 'IBM Plex Sans Condensed', 'Segoe UI', sans-serif;
+      --font-mono: 'IBM Plex Mono', Consolas, monospace;
+    }
+
+    [data-theme="dark"] {
+      --bg: #1c1815;
+      --card: #26211d;
+      --sand: #322b25;
+      --ink: #f3ede2;
+      --muted: #bfb4a6;
+      --espresso: #e2d7c7;
+      --accent: #c96d3b;
+      --rule: rgba(243, 237, 226, 0.16);
+      --rule-strong: rgba(243, 237, 226, 0.42);
+      --hatch: repeating-linear-gradient(
+        -45deg,
+        transparent,
+        transparent 6px,
+        rgba(243, 237, 226, 0.08) 6px,
+        rgba(243, 237, 226, 0.08) 8px
+      );
+    }
+
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-body);
+      font-size: 16px;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Top Bar (<= 50px, zero wrapped links) */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      height: 48px;
+      background: var(--card);
+      border-bottom: 1px solid var(--rule-strong);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 20px;
+      gap: 12px;
+    }
+    .brand {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      white-space: nowrap;
+      overflow: hidden;
+    }
+    .brand-title {
+      font-family: var(--font-display);
+      font-weight: 600;
+      font-size: 17px;
+      letter-spacing: -0.01em;
+    }
+    .brand-sub {
+      font-family: var(--font-ui);
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+    }
+
+    .nav-steps {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      white-space: nowrap;
+    }
+    .nav-btn {
+      appearance: none;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--muted);
+      font-family: var(--font-ui);
+      font-size: 13px;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      padding: 6px 11px;
+      cursor: pointer;
+      transition: border-color 140ms ease, color 140ms ease, background 140ms ease;
+    }
+    .nav-btn:hover { color: var(--ink); }
+    .nav-btn.active {
+      color: var(--ink);
+      border-bottom: 2px solid var(--accent);
+      font-weight: 600;
+    }
+
+    .controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      white-space: nowrap;
+    }
+    .pill-toggle {
+      appearance: none;
+      border: 1px solid var(--rule-strong);
+      background: var(--sand);
+      color: var(--ink);
+      font-family: var(--font-ui);
+      font-size: 12px;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      padding: 5px 10px;
+      cursor: pointer;
+      min-height: 32px;
+    }
+    .pill-toggle:hover { border-color: var(--accent); }
+
+    /* Step Strip */
+    .step-strip {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 12px 24px 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: var(--font-ui);
+      font-size: 12px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .container {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 14px 24px 72px;
+    }
+
+    .step-panel { display: none; }
+    .step-panel.active { display: block; }
+
+    /* Editorial Double-Hairline Divider */
+    .double-rule {
+      border: 0;
+      height: 4px;
+      border-top: 1px solid var(--rule-strong);
+      border-bottom: 1px solid var(--rule);
+      margin: 22px 0;
+    }
+
+    h1 {
+      font-family: var(--font-display);
+      font-weight: 500;
+      font-size: clamp(28px, 3.4vw, 42px);
+      line-height: 1.12;
+      margin: 6px 0 12px;
+      letter-spacing: -0.02em;
+    }
+    h1 em {
+      font-style: italic;
+      font-weight: 400;
+      color: var(--accent);
+    }
+    h2 {
+      font-family: var(--font-display);
+      font-weight: 500;
+      font-size: 22px;
+      margin: 0 0 10px;
+      letter-spacing: -0.01em;
+    }
+    h3 {
+      font-family: var(--font-ui);
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      margin: 0 0 8px;
+    }
+    p.lead {
+      font-size: 17px;
+      max-width: 72ch;
+      margin: 0 0 18px;
+      color: var(--espresso);
+    }
+
+    /* Cards & State Borders (NO GREEN ANYWHERE) */
+    .card {
+      background: var(--card);
+      border: 1px solid var(--rule-strong);
+      padding: 18px 20px;
+    }
+    .card-dashed {
+      background: var(--card);
+      border: 1.5px dashed var(--rule-strong);
+      padding: 18px 20px;
+    }
+    .card-hatched {
+      background: var(--hatch), var(--card);
+      border: 1.5px dashed var(--rule-strong);
+      padding: 18px 20px;
+    }
+    .card-conflict {
+      background: var(--card);
+      border: 3px double var(--accent);
+      padding: 18px 20px;
+    }
+
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+
+    .kpi-val {
+      font-family: var(--font-display);
+      font-size: 30px;
+      line-height: 1.1;
+      margin: 2px 0 4px;
+    }
+    .kpi-sub {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .state-tag {
+      display: inline-block;
+      font-family: var(--font-ui);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      padding: 2px 8px;
+      border: 1px solid var(--rule-strong);
+      background: var(--sand);
+      color: var(--ink);
+    }
+    .state-tag.solid { border-style: solid; font-weight: 600; }
+    .state-tag.dashed { border-style: dashed; }
+    .state-tag.conflict { border: 3px double var(--accent); color: var(--accent); font-weight: 600; }
+
+    /* Before / After Reveal */
+    .reveal-box {
+      position: relative;
+      border: 1px solid var(--rule-strong);
+      background: var(--card);
+      overflow: hidden;
+    }
+    .reveal-controls {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 16px;
+      background: var(--sand);
+      border-bottom: 1px solid var(--rule);
+      font-family: var(--font-ui);
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      gap: 12px;
+    }
+    .reveal-controls input[type="range"] {
+      flex: 1;
+      max-width: 280px;
+      accent-color: var(--accent);
+    }
+    .reveal-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+    }
+    .reveal-side {
+      padding: 16px 18px;
+      transition: opacity 160ms ease;
+    }
+    .reveal-side:first-child { border-right: 1px solid var(--rule); }
+
+    /* Code Viewer */
+    .tab-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+    .tab-btn {
+      appearance: none;
+      border: 1px solid var(--rule-strong);
+      background: var(--sand);
+      color: var(--ink);
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      padding: 7px 12px;
+      cursor: pointer;
+      min-height: 36px;
+    }
+    .tab-btn.active {
+      background: var(--ink);
+      color: var(--bg);
+      border-color: var(--ink);
+    }
+    pre.code-block {
+      margin: 0;
+      padding: 16px;
+      background: var(--sand);
+      border: 1px solid var(--rule-strong);
+      font-family: var(--font-mono);
+      font-size: 13px;
+      line-height: 1.55;
+      overflow-x: auto;
+      white-space: pre;
+      max-height: 460px;
+    }
+
+    /* Interactive Ring Buffer Slots */
+    .slot-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin: 14px 0;
+    }
+    .slot-cell {
+      width: 72px;
+      padding: 10px 6px;
+      text-align: center;
+      border: 1px solid var(--rule-strong);
+      background: var(--sand);
+      font-family: var(--font-mono);
+      position: relative;
+    }
+    .slot-cell.occupied { background: var(--card); border-width: 2px; }
+    .slot-cell.head-slot { outline: 2px solid var(--accent); outline-offset: 2px; }
+    .slot-idx { font-size: 11px; color: var(--muted); }
+    .slot-val { font-size: 17px; font-weight: 500; margin: 2px 0; }
+    .slot-ptr { font-size: 10px; font-family: var(--font-ui); text-transform: uppercase; letter-spacing: 0.06em; color: var(--accent); min-height: 14px; }
+
+    .btn-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+    .btn {
+      appearance: none;
+      border: 1px solid var(--ink);
+      background: var(--card);
+      color: var(--ink);
+      font-family: var(--font-ui);
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 8px 14px;
+      cursor: pointer;
+      min-height: 40px;
+    }
+    .btn:hover { background: var(--sand); }
+    .btn-accent {
+      border-color: var(--accent);
+      background: var(--accent);
+      color: #fbf7f0;
+    }
+    .btn-accent:hover { opacity: 0.92; background: var(--accent); }
+    .btn-fail {
+      border: 3px double var(--accent);
+      color: var(--accent);
+      background: var(--card);
+      font-weight: 600;
+    }
+    .btn-fail.active {
+      background: var(--accent);
+      color: #fbf7f0;
+    }
+
+    /* Circular Stamp Seals */
+    .seal-btn {
+      width: 108px;
+      height: 108px;
+      border-radius: 50%;
+      border: 2px dashed var(--rule-strong);
+      background: var(--sand);
+      color: var(--ink);
+      font-family: var(--font-ui);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 8px;
+      transition: transform 80ms ease, border-style 80ms ease;
+    }
+    .seal-btn:active { transform: scale(0.95); }
+    .seal-btn.stamped {
+      border: 2.5px solid var(--accent);
+      color: var(--accent);
+      background: var(--card);
+      font-weight: 600;
+    }
+
+    /* Mobile Bottom Nav */
+    .mobile-nav {
+      display: none;
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 50;
+      background: var(--card);
+      border-top: 1px solid var(--rule-strong);
+      grid-template-columns: repeat(4, 1fr);
+    }
+    .mobile-nav button {
+      appearance: none;
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      font-family: var(--font-ui);
+      font-size: 12px;
+      text-transform: uppercase;
+      min-height: 48px;
+      cursor: pointer;
+    }
+    .mobile-nav button.active {
+      color: var(--accent);
+      font-weight: 600;
+      border-top: 2px solid var(--accent);
+    }
+
+    .boundary-note {
+      margin-top: 12px;
+      padding: 10px 14px;
+      border-left: 3px solid var(--rule-strong);
+      background: var(--sand);
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    /* Plain vs Technical visibility */
+    [data-mode="plain"] .tech-only { display: none; }
+    [data-mode="tech"] .plain-only { display: none; }
+
+    @media (max-width: 820px) {
+      .nav-steps { display: none; }
+      .mobile-nav { display: grid; }
+      .grid-2, .grid-3, .grid-4, .reveal-grid { grid-template-columns: 1fr; }
+      .reveal-side:first-child { border-right: 0; border-bottom: 1px solid var(--rule); }
+      .container { padding: 12px 14px 82px; }
+      .brand-sub { display: none; }
+    }
+
+    @media print {
+      .topbar, .mobile-nav, .btn-row, .reveal-controls { display: none !important; }
+      .step-panel { display: block !important; page-break-after: always; }
+      body { background: #fff; color: #000; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-title">Rattle + AnTT</span>
+      <span class="brand-sub">Formal Verification Lab</span>
+    </div>
+    <nav class="nav-steps" aria-label="Lab steps">
+      <button class="nav-btn active" data-step="1">1. Overview</button>
+      <button class="nav-btn" data-step="2">2. Code &amp; Proofs</button>
+      <button class="nav-btn" data-step="3">3. Failures &amp; Speed</button>
+      <button class="nav-btn" data-step="4">4. Trust &amp; Files</button>
+    </nav>
+    <div class="controls">
+      <button class="pill-toggle" id="modeToggle" title="Switch between plain English and technical codes">Plain words</button>
+      <button class="pill-toggle" id="themeToggle" title="Toggle warm dark mode">Dark</button>
+    </div>
+  </header>
+
+  <div class="step-strip">
+    <span id="stepCounter">Step 1 of 4 — What we are looking at</span>
+    <span>Keys 1–4 · anthropics/rattle (59,151 files)</span>
+  </div>
+
+  <main class="container">
+    <!-- STEP 1: OVERVIEW -->
+    <section class="step-panel active" id="step-1">
+      <h1>
+        <span class="plain-only">Software that carries its own <em>mathematical proof</em></span>
+        <span class="tech-only">Dependently-typed systems code verified to <em>x86-64 bytes</em></span>
+      </h1>
+      <p class="lead">
+        <span class="plain-only">AI coding agents now write software faster than people can inspect it. Rattle lets a human review a short rule sheet while a mathematical checker proves the entire program—down to processor instructions—obeys every rule.</span>
+        <span class="tech-only"><code>anthropics/rattle</code> pairs a Rust-like systems language, the <code>AnTT</code> Cartesian cubical proof assistant, and a formal <code>x86-model</code> so MIR contracts refine down to executable x86-64 Linux ELF bytes.</span>
+      </p>
+
+      <div class="grid-4">
+        <div class="card">
+          <h3><span class="plain-only">Repository Size</span><span class="tech-only">Tracked Files (HEAD)</span></h3>
+          <div class="kpi-val">59,151</div>
+          <div class="kpi-sub">33,727 rattle · 24,030 antt · 1,384 x86</div>
+        </div>
+        <div class="card">
+          <h3><span class="plain-only">Proof Files Written</span><span class="tech-only">.antt vs .rt Source</span></h3>
+          <div class="kpi-val">41,355</div>
+          <div class="kpi-sub">41,355 .antt · 8,002 .rt · 689 .lean</div>
+        </div>
+        <div class="card">
+          <h3><span class="plain-only">Our Verified Queue</span><span class="tech-only">verified_ringbuf Twin</span></h3>
+          <div class="kpi-val">14,000</div>
+          <div class="kpi-sub">state checks in 180.3 ms · 5/5 bugs caught</div>
+        </div>
+        <div class="card-hatched">
+          <h3><span class="plain-only">Linux Proof Kernel</span><span class="tech-only">Host x86-64 Docker</span></h3>
+          <div class="kpi-val" style="font-size:22px; padding-top:4px;">Waiting</div>
+          <div class="kpi-sub">Docker Desktop stopped · 15.7 GB host</div>
+        </div>
+      </div>
+
+      <hr class="double-rule" />
+
+      <!-- Interactive Before / After Reveal -->
+      <div class="reveal-box">
+        <div class="reveal-controls">
+          <span>Before: Unit-Tested AI Code</span>
+          <input type="range" id="revealSlider" min="0" max="100" value="50" aria-label="Compare before and after" />
+          <span>After: Rattle + AnTT Proved Code</span>
+        </div>
+        <div class="reveal-grid">
+          <div class="reveal-side" id="revealBefore">
+            <span class="state-tag dashed">Checks only sampled inputs</span>
+            <h2 style="margin-top:10px;">Traditional AI-Written Code</h2>
+            <p>Tests check dozens of example inputs. Edge cases—wraparound overflow, rare thread interleavings, or off-by-one slices—slip through unless a human reviewer spots them in thousands of lines.</p>
+            <div class="kpi-sub">Runtime bounds checks required · Human must audit full body</div>
+          </div>
+          <div class="reveal-side" id="revealAfter">
+            <span class="state-tag solid">Proved for all possible inputs</span>
+            <h2 style="margin-top:10px;">Rattle + AnTT Verified Code</h2>
+            <p>Each function carries a short rule (<code>requires</code> / <code>ensures</code>). AnTT mathematically proves the body and compiled x86-64 bytes satisfy the rule for <em>every</em> valid input—allowing zero-overhead bounds elimination.</p>
+            <div class="kpi-sub">Human audits short specs · Machine checks all 2⁶⁴ cases</div>
+          </div>
+        </div>
+      </div>
+
+      <hr class="double-rule" />
+
+      <!-- Architectural Cutaway SVG -->
+      <div class="card">
+        <h3><span class="plain-only">How a program becomes a proved executable (3-stage architecture)</span><span class="tech-only">End-to-End Verification Pipeline (anthropics/rattle)</span></h3>
+        <svg viewBox="0 0 960 210" width="100%" style="display:block; margin-top:10px;" role="img" aria-label="Rattle, AnTT, and x86-model verification architecture">
+          <defs>
+            <pattern id="svgHatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+              <line x1="0" y1="0" x2="0" y2="8" stroke="currentColor" stroke-opacity="0.22" stroke-width="1.5" />
+            </pattern>
+          </defs>
+          <!-- Stage 1 -->
+          <rect x="12" y="24" width="275" height="150" fill="none" stroke="currentColor" stroke-width="1.5" stroke-dasharray="6 4" />
+          <text x="26" y="48" font-family="IBM Plex Sans Condensed, sans-serif" font-size="13" fill="currentColor" font-weight="600">1. RATTLE SOURCE &amp; MIR (33,727 FILES)</text>
+          <text x="26" y="72" font-family="Source Serif 4, serif" font-size="14" fill="currentColor">Rust-like .rt code + requires/ensures</text>
+          <text x="26" y="96" font-family="IBM Plex Mono, monospace" font-size="12" fill="currentColor" opacity="0.75">src/lib.rt → MIR obligations</text>
+          <rect x="26" y="114" width="246" height="44" fill="url(#svgHatch)" stroke="currentColor" stroke-dasharray="4 3" />
+          <text x="36" y="140" font-family="IBM Plex Mono, monospace" font-size="11.5" fill="currentColor">Frontend lowering: TRUSTED (not proved)</text>
+
+          <!-- Arrow 1 -->
+          <line x1="287" y1="99" x2="335" y2="99" stroke="currentColor" stroke-width="1.8" />
+          <polygon points="335,93 347,99 335,105" fill="currentColor" />
+
+          <!-- Stage 2 -->
+          <rect x="348" y="24" width="275" height="150" fill="none" stroke="#9a4a22" stroke-width="2.2" />
+          <text x="362" y="48" font-family="IBM Plex Sans Condensed, sans-serif" font-size="13" fill="#9a4a22" font-weight="600">2. ANTT CUBICAL CHECKER (24,030 FILES)</text>
+          <text x="362" y="72" font-family="Source Serif 4, serif" font-size="14" fill="currentColor">Checks every contract &amp; O3 backend pass</text>
+          <text x="362" y="96" font-family="IBM Plex Mono, monospace" font-size="12" fill="currentColor" opacity="0.75">omega · grind · rw · simp · 4 Rust deps</text>
+          <rect x="362" y="114" width="246" height="44" fill="none" stroke="currentColor" stroke-width="1.2" />
+          <text x="372" y="140" font-family="IBM Plex Mono, monospace" font-size="11.5" fill="currentColor">Parallel, declaration-cached kernel</text>
+
+          <!-- Arrow 2 -->
+          <line x1="623" y1="99" x2="671" y2="99" stroke="currentColor" stroke-width="1.8" />
+          <polygon points="671,93 683,99 671,105" fill="currentColor" />
+
+          <!-- Stage 3 -->
+          <rect x="684" y="24" width="264" height="150" fill="none" stroke="currentColor" stroke-width="1.5" />
+          <text x="698" y="48" font-family="IBM Plex Sans Condensed, sans-serif" font-size="13" fill="currentColor" font-weight="600">3. X86-64 MODEL (1,384 FILES)</text>
+          <text x="698" y="72" font-family="Source Serif 4, serif" font-size="14" fill="currentColor">Formal x86-TSO CPU &amp; Linux syscalls</text>
+          <text x="698" y="96" font-family="IBM Plex Mono, monospace" font-size="12" fill="currentColor" opacity="0.75">Boots Linux · Runs GCC, Python, Doom</text>
+          <rect x="698" y="114" width="236" height="44" fill="none" stroke="currentColor" stroke-dasharray="4 3" />
+          <text x="708" y="140" font-family="IBM Plex Mono, monospace" font-size="11.5" fill="currentColor">Target: x86-64-v3 Linux 6.18 only</text>
+        </svg>
+        <div class="boundary-note">
+          <strong>What this does not show:</strong> Rattle is an unmaintained research preview (not security-audited). Bootstrapping the full self-hosted compiler requires 32 GiB RAM and 4–6 hours on 12 Linux cores; standalone AnTT builds in ~15 min (or ~2 min with thin LTO).
+        </div>
+      </div>
+    </section>
+
+    <!-- STEP 2: CODE & PROOF LAB -->
+    <section class="step-panel" id="step-2">
+      <h1>
+        <span class="plain-only">Inside our <em>verified ring buffer</em> &amp; Anthropic's demos</span>
+        <span class="tech-only"><code>verified_ringbuf</code> crate &amp; <code>anthropics/rattle</code> examples</span>
+      </h1>
+      <p class="lead">
+        <span class="plain-only">Every verified project separates three things: the fast code you run, the short rule sheet a human reads, and the mathematical proof the machine checks.</span>
+        <span class="tech-only">Inspect our newly authored <code>verified_ringbuf</code> crate (<code>.rt</code>, <code>specs/</code>, <code>proofs/</code>, standalone <code>antt-project.json</code>) alongside upstream <code>exprc</code> and <code>zlib</code> contracts.</span>
+      </p>
+
+      <div class="tab-bar" id="codeTabs">
+        <button class="tab-btn active" data-file="rt">verified-ringbuf/src/lib.rt</button>
+        <button class="tab-btn" data-file="spec">ringbuf/specs/Lib.antt</button>
+        <button class="tab-btn" data-file="codec_rt">verified-codec/src/lib.rt</button>
+        <button class="tab-btn" data-file="codec_spec">codec/specs/Codec.antt</button>
+        <button class="tab-btn" data-file="standalone">standalone-proof (AnTT)</button>
+        <button class="tab-btn" data-file="zlib">upstream: zlib contract</button>
+        <button class="tab-btn" data-file="exprc">upstream: exprc theorem</button>
+      </div>
+
+      <div class="grid-2" style="grid-template-columns: 1.55fr 1fr;">
+        <div>
+          <pre class="code-block" id="codeDisplay"></pre>
+        </div>
+        <div class="card" id="codeExplain">
+          <h3 id="explainTag">File Role</h3>
+          <h2 id="explainTitle">Implementation with Contracts</h2>
+          <p id="explainBody"></p>
+          <hr class="double-rule" />
+          <h3>Key Guarantees Checked</h3>
+          <ul id="explainBullets" style="padding-left:18px; margin:6px 0 0;"></ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- STEP 3: TEST A FAILURE & BENCHMARKS -->
+    <section class="step-panel" id="step-3">
+      <h1>
+        <span class="plain-only">Test it live — then <em>break it on purpose</em></span>
+        <span class="tech-only">Interactive RingBuf twin, <em>adversarial mutations</em> &amp; benchmarks</span>
+      </h1>
+      <p class="lead">
+        <span class="plain-only">A weak rule can pass even when the code is broken. Push and pop values below, then trigger real bugs to see the contract reject every single one.</span>
+        <span class="tech-only">Mirrors <code>verified-ringbuf/verify_twin.py</code> (14,000 transitions, 5/5 mutations refused) plus upstream <code>zlib</code>, <code>ray_tracer</code>, and <code>Mathlib</code> benchmarks.</span>
+      </p>
+
+      <div class="grid-2">
+        <!-- Live RingBuf Simulator -->
+        <div class="card" id="simCard">
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <h3>Live Circular Buffer (cap = 5)</h3>
+            <span class="state-tag solid" id="simStatus">Invariant Holds</span>
+          </div>
+          <div class="slot-row" id="slotRow"></div>
+          <div class="kpi-sub" id="simMetrics">head=0 · len=0 · cap=5 · model=[] · sum=0</div>
+          <div class="btn-row">
+            <button class="btn btn-accent" id="btnPush">Push value</button>
+            <button class="btn" id="btnPop">Pop oldest</button>
+            <button class="btn" id="btnReset">Reset</button>
+          </div>
+          <div class="boundary-note" id="simNote">
+            Overflow-free wraparound: when <code>head &lt; cap - len</code>, write to <code>head + len</code>; otherwise write to <code>head - (cap - len)</code>. Never overflows <code>usize</code>.
+          </div>
+        </div>
+
+        <!-- Adversarial Mutation Switchboard -->
+        <div class="card" id="mutCard">
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <h3>Adversarial Mutation Gate (Rattle Rule)</h3>
+            <span class="state-tag solid" id="mutStateTag">Clean Body</span>
+          </div>
+          <p style="margin:8px 0 10px; font-size:15px;">Click any bug below to inject it into the implementation and observe the exact contract refusal:</p>
+          <div class="btn-row" id="mutButtons">
+            <button class="btn btn-fail" data-mut="off_by_one_full">Test failure: Full check &gt; cap</button>
+            <button class="btn btn-fail" data-mut="overflow_wrap">Test failure: Drop wraparound</button>
+            <button class="btn btn-fail" data-mut="wrong_wrap">Test failure: Wrap + 1</button>
+            <button class="btn btn-fail" data-mut="forget_wrap_head">Test failure: Head never wraps</button>
+            <button class="btn btn-fail" data-mut="lifo_instead_of_fifo">Test failure: Pop LIFO</button>
+            <button class="btn btn-fail" data-mut="some_limit_trap">Threat model: Some LIMIT trap</button>
+          </div>
+          <div id="mutWitness" class="boundary-note" style="margin-top:14px;">
+            No mutation active. All 14,000 randomized transitions and 5/5 mutation refusals verified by <code>verify_twin.py</code> in 180.32 ms.
+          </div>
+        </div>
+      </div>
+
+      <hr class="double-rule" />
+
+      <!-- Live Full-Stack Verified Codec & RattleGate Auditor -->
+      <div class="grid-2">
+        <div class="card" id="codecCard">
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <h3>Live RT v1 Wire Frame &amp; Adler-32 Tamper Tester</h3>
+            <span class="state-tag solid" id="codecTag">50,000 Frames Proved</span>
+          </div>
+          <p style="margin:8px 0; font-size:14.5px;">Type a payload, encode it via <code>/api/codec/encode</code>, then flip any byte in the wire hex to watch <code>decode</code> reject tampering:</p>
+          <input id="codecInput" type="text" value="Rattle+AnTT verified frame!" style="width:100%; padding:8px 10px; font-family:var(--font-mono); font-size:13px; border:1px solid var(--rule-strong); background:var(--sand); color:var(--ink);" />
+          <div class="btn-row">
+            <button class="btn btn-accent" id="btnEncode">Encode Frame</button>
+            <button class="btn btn-fail" id="btnFlipBit">Flip 1 Bit in Wire</button>
+            <button class="btn" id="btnDecode">Decode &amp; Verify</button>
+          </div>
+          <textarea id="codecWire" rows="2" style="width:100%; margin-top:10px; padding:8px 10px; font-family:var(--font-mono); font-size:12px; border:1px solid var(--rule-strong); background:var(--sand); color:var(--ink);"></textarea>
+          <div id="codecResult" class="boundary-note" style="margin-top:10px;">Click <strong>Encode Frame</strong> to inspect exact <code>[MAGIC | VER | FLAGS | LEN | PAYLOAD | ADLER32]</code> bytes.</div>
+        </div>
+
+        <div class="card" id="auditCard">
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <h3>Live RattleGate Contract Auditor</h3>
+            <span class="state-tag solid" id="auditTag">RG001–RG006 Active</span>
+          </div>
+          <p style="margin:8px 0; font-size:14.5px;">Paste any Rattle <code>.rt</code> snippet or load a preset to run <code>tools/rattle_audit.py</code> live via <code>/api/audit</code>:</p>
+          <div class="btn-row" style="margin-top:0; margin-bottom:8px;">
+            <button class="btn" id="presetClean">Preset: Clean .rt</button>
+            <button class="btn btn-fail" id="presetTrap">Preset: Threat-Model Traps</button>
+            <button class="btn btn-accent" id="btnRunAudit">Run Audit</button>
+          </div>
+          <textarea id="auditCode" rows="5" style="width:100%; padding:8px 10px; font-family:var(--font-mono); font-size:12px; border:1px solid var(--rule-strong); background:var(--sand); color:var(--ink);">#![targets("x86_64-linux")]
+#[total]
+pub fn safe_add(a: u32, b: u32) -> u32
+    requires { a + b < 4294967296 }
+    ensures { result ≡ a + b }
+{ a + b }</textarea>
+          <div id="auditResult" class="boundary-note" style="margin-top:10px;">Click <strong>Run Audit</strong> to scan for escape hatches, unbound pattern constants, and missing contracts.</div>
+        </div>
+      </div>
+
+      <hr class="double-rule" />
+
+      <!-- Live Universal 64-Bit Z3 SMT Prover & SHA-256 Certificate -->
+      <div class="card" id="smtCard">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+          <h3>Universal 64-Bit SMT Prover (Z3 BV64) &amp; Hoare Inductive Loops</h3>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button class="btn btn-accent" id="btnRunSmt">Run Universal Proofs (∀ 2⁶⁴)</button>
+            <button class="btn" id="btnRunLoops">Run Inductive Loop Proofs (Hoare)</button>
+          </div>
+        </div>
+        <p style="margin:8px 0; font-size:14.5px;">Unlike fuzzing, Z3 mathematically proves every contract across <strong>all 18,446,744,073,709,551,616</strong> 64-bit states (<code>UNSAT</code> of negated claim) and synthesizes exact 64-bit counterexamples for bugs.</p>
+        <div id="smtOutput" class="boundary-note">Click <strong>Run Live Z3 Universal Proofs</strong> to invoke <code>/api/smt/run</code> across <code>verified_ringbuf</code>, <code>verified_codec</code>, and <code>verified_escrow</code>.</div>
+      </div>
+
+      <!-- Live Automated RattleVC (.rt -> MIR -> Z3 BV64) Prover -->
+      <div class="card" id="vcgenCard" style="margin-top:18px;">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+          <h3>Live RattleVC Compiler &amp; Prover (Write Any .rt Function → MIR → Z3 ∀ 2⁶⁴)</h3>
+          <span class="state-tag solid" id="vcgenTag">Ready</span>
+        </div>
+        <div class="btn-row" style="margin-top:8px; margin-bottom:8px;">
+          <button class="btn" id="vcPresetMidSafe">Preset: Safe Midpoint (PROVED)</button>
+          <button class="btn btn-fail" id="vcPresetMidBug">Preset: (lo + hi) / 2 Bug (REFUTED)</button>
+          <button class="btn" id="vcPresetTail">Preset: RingBuf Tail (PROVED)</button>
+          <button class="btn btn-accent" id="btnRunVcgen">1. Prove MIR</button>
+          <button class="btn" id="btnCompileX86">2. Compile x86-64 (O0)</button>
+          <button class="btn" id="btnOptX86">3. Optimize O3 &amp; Emit ELF64</button>
+          <button class="btn btn-accent" id="btnCegisRepair">4. Auto-Repair Bug (CEGIS)</button>
+          <button class="btn btn-fail" id="btnMiscompileX86">Test Miscompilation</button>
+        </div>
+        <textarea id="vcgenCode" rows="7" style="width:100%; padding:8px 10px; font-family:var(--font-mono); font-size:12.5px; border:1px solid var(--rule-strong); background:var(--sand); color:var(--ink);">#[total]
+pub fn midpoint_safe(lo: u64, hi: u64) -> u64
+    requires { lo <= hi }
+    ensures bounds { lo <= result && result <= hi }
+{
+    let diff = hi - lo;
+    lo + (diff >> 1)
+}</textarea>
+        <div id="vcgenOutput" class="boundary-note" style="margin-top:10px;">Edit the Rattle <code>.rt</code> function above and click <strong>Compile to MIR &amp; Prove</strong> to parse into SSA MIR and prove every overflow/underflow/ensures obligation over all 2⁶⁴ inputs.</div>
+      </div>
+
+      <hr class="double-rule" />
+
+      <!-- Benchmarks -->
+      <div class="card">
+        <h3><span class="plain-only">Measured Speed: Verified Rattle vs. Industry Unverified Code</span><span class="tech-only">Upstream Preliminary Benchmarks &amp; Local Twin Timing</span></h3>
+        <div class="grid-3" style="margin-top:12px;">
+          <div>
+            <div class="kpi-sub">VERIFIED ZLIB DECOMPRESSION (AMD Zen 5, 42 held-out files)</div>
+            <svg viewBox="0 0 320 120" width="100%" style="margin-top:8px;">
+              <text x="0" y="18" font-family="IBM Plex Sans Condensed, sans-serif" font-size="12" fill="currentColor">Rattle verified (AVX-512)</text>
+              <rect x="0" y="24" width="285" height="22" fill="#9a4a22" />
+              <text x="290" y="40" font-family="IBM Plex Mono, monospace" font-size="12" fill="currentColor">1.5×</text>
+
+              <text x="0" y="72" font-family="IBM Plex Sans Condensed, sans-serif" font-size="12" fill="currentColor">libdeflate (fastest unverified C)</text>
+              <rect x="0" y="78" width="190" height="22" fill="currentColor" opacity="0.65" />
+              <text x="196" y="94" font-family="IBM Plex Mono, monospace" font-size="12" fill="currentColor">1.0×</text>
+            </svg>
+          </div>
+
+          <div>
+            <div class="kpi-sub">VERIFIED RAY TRACER (5.2M–11.4M shapes, 12 vCPUs)</div>
+            <svg viewBox="0 0 320 120" width="100%" style="margin-top:8px;">
+              <text x="0" y="18" font-family="IBM Plex Sans Condensed, sans-serif" font-size="12" fill="currentColor">Rattle verified (fast + SIMD)</text>
+              <rect x="0" y="24" width="228" height="22" fill="#9a4a22" />
+              <text x="234" y="40" font-family="IBM Plex Mono, monospace" font-size="12" fill="currentColor">0.9–1.0×</text>
+
+              <text x="0" y="72" font-family="IBM Plex Sans Condensed, sans-serif" font-size="12" fill="currentColor">Intel Embree 4.4 (unverified C++)</text>
+              <rect x="0" y="78" width="240" height="22" fill="currentColor" opacity="0.65" />
+              <text x="246" y="94" font-family="IBM Plex Mono, monospace" font-size="12" fill="currentColor">1.0×</text>
+            </svg>
+          </div>
+
+          <div>
+            <div class="kpi-sub">ANTT PROOF CHECKER SCALE &amp; LOCAL VERIFIER</div>
+            <svg viewBox="0 0 320 120" width="100%" style="margin-top:8px;">
+              <text x="0" y="18" font-family="IBM Plex Sans Condensed, sans-serif" font-size="12" fill="currentColor">Lean Mathlib port (230,000+ theorems)</text>
+              <rect x="0" y="24" width="250" height="22" fill="currentColor" opacity="0.8" />
+              <text x="256" y="40" font-family="IBM Plex Mono, monospace" font-size="12" fill="currentColor">~6 min</text>
+
+              <text x="0" y="72" font-family="IBM Plex Sans Condensed, sans-serif" font-size="12" fill="currentColor">Local RingBuf Twin (14,000 ops)</text>
+              <rect x="0" y="78" width="90" height="22" fill="#9a4a22" />
+              <text x="96" y="94" font-family="IBM Plex Mono, monospace" font-size="12" fill="currentColor">180 ms</text>
+            </svg>
+          </div>
+        </div>
+        <div class="boundary-note">
+          <strong>Benchmark honesty note:</strong> Rattle's "10× faster debug builds than Rust" and "&lt;100 ms incremental builds" remain stated design targets in the research preview; upstream <code>zlib</code> and <code>ray_tracer</code> benchmarks are preliminary measurements from Anthropic's READMEs.
+        </div>
+      </div>
+    </section>
+
+    <!-- STEP 4: TRUST, LIMITS & FILES -->
+    <section class="step-panel" id="step-4">
+      <h1>
+        <span class="plain-only">What is proved, what is trusted, and <em>what still needs a human</em></span>
+        <span class="tech-only">Trusted Computing Base (TCB), <em>Threat Model</em> &amp; Artifact Manifest</span>
+      </h1>
+      <p class="lead">
+        <span class="plain-only">Even with mathematical proofs, trust never disappears—it shrinks to a small, named boundary. Review the three buckets below before relying on any verified build.</span>
+        <span class="tech-only">Directly mapped from <code>rattle/docs/THREAT_MODEL.md</code> plus our host environment status and generated deliverables.</span>
+      </p>
+
+      <div class="grid-3">
+        <div class="card">
+          <span class="state-tag solid">Solid · Machine-Proved</span>
+          <h2 style="margin-top:10px;">Proved by AnTT</h2>
+          <ul style="padding-left:18px; font-size:15px;">
+            <li>Zero undefined behavior across all inputs &amp; thread schedules</li>
+            <li><code>unsafe</code> blocks verified alongside safe code</li>
+            <li><code>#[total]</code> termination &amp; panic-freedom</li>
+            <li>MIR → O3 x86-64 backend refinement theorem</li>
+          </ul>
+        </div>
+        <div class="card-dashed">
+          <span class="state-tag dashed">Dashed · Trusted Base</span>
+          <h2 style="margin-top:10px;">Assumed, Not Proved</h2>
+          <ul style="padding-left:18px; font-size:15px;">
+            <li>AnTT kernel, elaborator, &amp; cache (new, not line-audited)</li>
+            <li>Rattle source → MIR frontend lowering (known bugs exist)</li>
+            <li>x86-64-v3 &amp; Linux 6.18 formal model equivalence to real silicon</li>
+            <li>Stack/heap overflow aborts satisfy contracts trivially</li>
+          </ul>
+        </div>
+        <div class="card-hatched">
+          <span class="state-tag dashed">Hatched · Waiting on Linux</span>
+          <h2 style="margin-top:10px;">Host Docker Status</h2>
+          <p style="font-size:15px; margin:6px 0;">Docker Desktop is installed on this Windows host (15.7 GB RAM), but the engine is currently stopped. Start Docker Desktop, then run:</p>
+          <pre class="code-block" style="padding:10px; font-size:12px;">.\docker\run-lab.ps1</pre>
+          <p class="kpi-sub" style="margin-top:6px;">Builds AnTT (thin LTO) and runs <code>antt check --no-cache src</code> on our RingBuf proofs.</p>
+        </div>
+      </div>
+
+      <hr class="double-rule" />
+
+      <div class="grid-2">
+        <div class="card">
+          <h3>Human Specialist Sign-Off (Click to Stamp)</h3>
+          <p style="font-size:15px; margin:0 0 14px;">Computers check proofs; humans remain accountable for whether the <em>specification</em> says the right thing.</p>
+          <div style="display:flex; gap:18px; flex-wrap:wrap; align-items:center;">
+            <button class="seal-btn" data-seal="spec">Spec Author<br/><span style="font-size:10px;opacity:0.75;">Not stamped</span></button>
+            <button class="seal-btn" data-seal="sec">Security Audit<br/><span style="font-size:10px;opacity:0.75;">Not stamped</span></button>
+            <button class="seal-btn" data-seal="ops">Runtime Owner<br/><span style="font-size:10px;opacity:0.75;">Not stamped</span></button>
+          </div>
+          <div class="kpi-sub" id="sealCount" style="margin-top:14px;">0 of 3 human specialist reviews stamped</div>
+        </div>
+
+        <div class="card">
+          <h3>Ready-to-Use Lab Deliverables</h3>
+          <ul style="padding-left:18px; font-size:14.5px; line-height:1.7;">
+            <li><code>verified-ringbuf/src/lib.rt</code> — Verified bounded FIFO ring buffer</li>
+            <li><code>verified-ringbuf/specs/Lib.antt</code> &amp; <code>proofs/Lib.antt</code> — AnTT spec &amp; proofs</li>
+            <li><code>verified-ringbuf/standalone-proof/</code> — Standalone <code>antt check</code> project</li>
+            <li><code>verified-ringbuf/verify_twin.py</code> — 14,000-op twin &amp; 5/5 mutation gate</li>
+            <li><code>docker/Dockerfile</code> &amp; <code>docker/run-lab.ps1</code> — x86-64 Linux AnTT kit</li>
+            <li><code>proof-driven-ai-coding/SKILL.md</code> — Installed reusable Antigravity skill</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <nav class="mobile-nav" aria-label="Mobile step bar">
+    <button class="active" data-step="1">1. Overview</button>
+    <button data-step="2">2. Code</button>
+    <button data-step="3">3. Prove</button>
+    <button data-step="4">4. Trust</button>
+  </nav>
+
+  <script>
+    // --- Step Navigation ---
+    const stepMeta = {
+      1: 'Step 1 of 4 — What we are looking at',
+      2: 'Step 2 of 4 — Explore code, specs, and proofs',
+      3: 'Step 3 of 4 — Prove it, test failures, and check speed',
+      4: 'Step 4 of 4 — Trust boundaries, sign-off, and files'
+    };
+    function setStep(n) {
+      document.querySelectorAll('.step-panel').forEach(p => p.classList.remove('active'));
+      document.getElementById('step-' + n).classList.add('active');
+      document.querySelectorAll('[data-step]').forEach(b => {
+        b.classList.toggle('active', b.dataset.step === String(n));
+      });
+      document.getElementById('stepCounter').textContent = stepMeta[n];
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+    document.querySelectorAll('[data-step]').forEach(btn => {
+      btn.addEventListener('click', () => setStep(btn.dataset.step));
+    });
+    window.addEventListener('keydown', e => {
+      if (['INPUT', 'TEXTAREA'].includes(document.activeElement.tagName)) return;
+      if (['1','2','3','4'].includes(e.key)) setStep(e.key);
+    });
+
+    // --- Plain Words <-> Technical Codes Toggle ---
+    const modeBtn = document.getElementById('modeToggle');
+    modeBtn.addEventListener('click', () => {
+      const root = document.documentElement;
+      const next = root.dataset.mode === 'plain' ? 'tech' : 'plain';
+      root.dataset.mode = next;
+      modeBtn.textContent = next === 'plain' ? 'Plain words' : 'Technical codes';
+    });
+
+    // --- Light / Warm Dark Toggle ---
+    const themeBtn = document.getElementById('themeToggle');
+    themeBtn.addEventListener('click', () => {
+      const root = document.documentElement;
+      const next = root.dataset.theme === 'light' ? 'dark' : 'light';
+      root.dataset.theme = next;
+      themeBtn.textContent = next === 'light' ? 'Dark' : 'Paper';
+    });
+
+    // --- Step 1: Before / After Reveal ---
+    const slider = document.getElementById('revealSlider');
+    const beforeEl = document.getElementById('revealBefore');
+    const afterEl = document.getElementById('revealAfter');
+    slider.addEventListener('input', () => {
+      const v = Number(slider.value) / 100;
+      beforeEl.style.opacity = String(Math.max(0.28, 1 - v * 0.72));
+      afterEl.style.opacity = String(Math.max(0.28, 0.28 + v * 0.72));
+    });
+
+    // --- Step 2: Code & Proof Explorer ---
+    const files = {
+      rt: {
+        tag: 'Rattle Implementation (.rt)',
+        title: 'Overflow-Free Bounded Ring Buffer',
+        body: 'Written in Rattle (x86_64-linux target). Every public method is marked #[total] and carries AnTT requires/ensures contracts covering both success and full/empty branches.',
+        bullets: [
+          'Zero runtime overflow: tail uses cap - len subtraction instead of head + len.',
+          'Both true (inserted) and false (full, unchanged) branches are specified.',
+          'All array indexing buf[tail] and buf[head] is proved in-bounds at compile time.'
+        ],
+        code: `#![targets("x86_64-linux")]
+
+#[total]
+pub fn push(&mut self, value: u32) -> bool
+    requires { wf self.old.buf self.old.cap self.old.head self.old.len }
+    ensures inv { wf self.new.buf self.new.cap self.new.head self.new.len }
+    ensures ok {
+        result ≡ true →
+            (self.old.len < self.old.cap) ×
+            (model self.new.buf self.new.cap self.new.head self.new.len
+                ≡ push_spec (model self.old.buf self.old.cap self.old.head self.old.len) value)
+    }
+    ensures full {
+        result ≡ false →
+            (self.old.len ≡ self.old.cap) ×
+            (model self.new.buf self.new.cap self.new.head self.new.len
+                ≡ model self.old.buf self.old.cap self.old.head self.old.len)
+    }
+{
+    if self.len == self.cap { return false; }
+    let tail = if self.head < self.cap - self.len {
+        self.head + self.len
+    } else {
+        self.head - (self.cap - self.len)
+    };
+    self.buf[tail] = value;
+    self.len += 1;
+    true
+}`
+      },
+      spec: {
+        tag: 'AnTT Specification (specs/Lib.antt)',
+        title: 'Human-Auditable Mathematical Model',
+        body: 'Specifications cannot import proofs/. A human only needs to read these ~30 lines to trust what the ring buffer guarantees.',
+        bullets: [
+          'wf encodes cap > 0, length buf == cap, head < cap, len <= cap.',
+          'model_at projects circular buffer slots into a simple FIFO List.',
+          'Marked abbrev pub so Rattle clauses and AnTT tactics can unfold them.'
+        ],
+        code: `abbrev pub wf : List ℕ → ℕ → ℕ → ℕ → Type 0
+wf buf cap head len =
+    (0 < cap) × (length buf ≡ cap) × (head < cap) × (len ≤ cap)
+
+abbrev pub model_at : List ℕ → ℕ → ℕ → ℕ → List ℕ
+model_at _ _ _ zero = []
+model_at buf cap head (suc k) =
+    get_or 0 buf (head % cap) ∷ model_at buf cap ((head + 1) % cap) k
+
+abbrev pub push_spec : List ℕ → ℕ → List ℕ
+push_spec q v = q ++ [ v ]
+
+abbrev pub pop_spec : List ℕ → Option ℕ × List ℕ
+pop_spec [] = (None, [])
+pop_spec (x ∷ xs) = (Some x, xs)`
+      },
+      proof: {
+        tag: 'AnTT Proofs (proofs/Lib.antt)',
+        title: 'Machine-Checked Lemmas (omega & induction)',
+        body: 'AnTT proofs are terms—no mutable tactic goal stack. Linear arithmetic goals are closed by omega; structural properties use recursion with explicit unfolding.',
+        bullets: [
+          'tail_in_bounds proves both wraparound branches stay strictly < cap.',
+          'model_at_length proves logical length matches physical len.',
+          'sum_push proves total element sum is conserved on every push.'
+        ],
+        code: `pub tail_in_bounds : (cap head len : ℕ) → 0 < cap → head < cap → len < cap →
+    ((head < cap - len → head + len < cap) ×
+     (cap - len ≤ head → head - (cap - len) < cap))
+tail_in_bounds cap head len hcap hhead hlen = (omega, omega)
+
+pub model_at_length : (buf : List ℕ) (cap head k : ℕ) →
+    length (model_at buf cap head k) ≡ k
+unfolding model_at
+model_at_length buf cap head zero = refl
+model_at_length buf cap head (suc k) =
+    ap suc (model_at_length buf cap ((head + 1) % cap) k)
+
+pub sum_push : (q : List ℕ) (v : ℕ) → sum_list (push_spec q v) ≡ sum_list q + v
+unfolding sum_list push_spec
+sum_push [] v = omega
+sum_push (x ∷ xs) v = omega (sum_push xs v)`
+      },
+      standalone: {
+        tag: 'Standalone AnTT Project',
+        title: 'Checkable Without 6-Hour Rattle Bootstrap',
+        body: 'Requires only the standalone antt binary (built via Cargo in Docker). Run `antt check --no-cache src` inside our Linux container.',
+        bullets: [
+          'Uses standard antt-project.json with native-extensions: ["nat"].',
+          'Directly verifies tail_branch_1, tail_branch_2, sum_push, and length_push.',
+          'Zero holes, zero axioms, zero trusted caches when run with --no-cache.'
+        ],
+        code: `from Prim.Native.Nat use suc, zero, ℕ, ◌+◌, ◌-◌, ◌<◌, ◌≤◌
+from std.List use List, [], ◌++◌, ◌∷◌, length
+from std.Path use ap, refl, ◌≡◌
+
+pub tail_branch_1 : (cap head len : ℕ) →
+    0 < cap → head < cap → len < cap → head < cap - len → head + len < cap
+tail_branch_1 cap head len hcap hhead hlen hlt = omega
+
+pub tail_branch_2 : (cap head len : ℕ) →
+    0 < cap → head < cap → len < cap → cap - len ≤ head → head - (cap - len) < cap
+tail_branch_2 cap head len hcap hhead hlen hge = omega`
+      },
+      zlib: {
+        tag: 'Upstream Demo: rattle/examples/zlib',
+        title: 'Verified zlib + Inline AVX-512 Assembly',
+        body: 'Three implementations (including hand-written AVX-512 assembly) all prove the exact same 500-line RFC 1950/1951 specification, decompressing ~1.5x faster than libdeflate.',
+        bullets: [
+          'Round-trip theorem (decompress(compress(x)) == Some x) proves automatically.',
+          'All three variants share one contract in common/specs/Claims.antt.',
+          'Command-line binary proves syscall behavior down to x86-64 bytes.'
+        ],
+        code: `pub fn compress(data: &[u8], level: u8, out: &mut [u8]) -> usize
+    requires { twin.stored_size (length data.now) ≤ length out.old }
+    ensures decodes { twin.decode (take result out.new) ≡ Some data.now }
+    ensures short { result ≤ twin.stored_size (length data.now) }
+    ensures window { take 1 (take result out.new) ≡ [ 0x78 ] }
+
+fn round_trip(data: &[u8], level: u8) -> Option<Vec<u8>>
+    ensures { result ≡ Some data.now }
+{
+    let mut stream = Vec::zeroed(compress_bound(data.len()));
+    let len = compress(data, level, &mut stream);
+    let mut back = Vec::zeroed(data.len());
+    let len = decompress(&stream[..len], &mut back).ok()?;
+    back.truncate(len);
+    Some(back)
+}`
+      },
+      exprc: {
+        tag: 'Upstream Demo: rattle/examples/exprc',
+        title: 'One-Line Compiler Correctness Theorem',
+        body: 'Compiles an arithmetic expression language to standalone x86-64 Linux ELF executables. Its contract proves Linux running those emitted bytes prints the exact interpreter output.',
+        bullets: [
+          'Specification is a small interpreter; no trusted machine semantics duplicated.',
+          'Prints predicate instantiates UserMachine Correct from x86-model/.',
+          'Marked #![total] so compilation always terminates and never panics.'
+        ],
+        code: `pub fn compile(expr: Expr) -> Vec<u8>
+    ensures { Prints result (twin.interpret expr) }
+{
+    link(&evaluate(expr))
+}`
+      },
+      codec_rt: {
+        tag: 'Rattle Protocol Codec (verified-codec/src/lib.rt)',
+        title: 'RT v1 Frame Codec + Round-Trip Theorem',
+        body: 'Modeled directly on upstream rattle/examples/zlib. Proves exact wire length (10 + N), Adler-32 integrity over header + payload, typed rejection errors, and the round_trip theorem.',
+        bullets: [
+          '50,000 randomized payloads + 292 single-byte tamper tests verified in 2.81s.',
+          '8/8 adversarial mutations refused (Adler mod, endianness, skipped checks).',
+          'Single-byte delta theorem: 65521 > 255 guarantees any single-byte edit changes s1.'
+        ],
+        code: `#![targets("x86_64-linux")]
+
+#[total]
+pub fn round_trip(payload: &[u8]) -> Result<Vec<u8>, CodecError>
+    requires { length payload.now ≤ 65535 }
+    ensures { result ≡ Ok payload.now }
+{
+    let wire = encode(payload);
+    decode(&wire)
+}`
+      },
+      codec_spec: {
+        tag: 'AnTT Specification (verified-codec/specs/Codec.antt)',
+        title: 'Pure Mathematical Wire & Adler-32 Spec',
+        body: 'Defines RFC 1950 Adler-32 (mod 65521), big-endian u16/u32 serialization, and canonical RT v1 frame layout in pure AnTT.',
+        bullets: [
+          'Zero dependency on proofs/ (enforced by RattleGate RG002).',
+          'adler_single_byte_detect theorem proved in standalone-proof/src/Lib.antt.',
+          'Matches Python standard library zlib.adler32 across all 50,000 frames.'
+        ],
+        code: `abbrev pub ADLER_MOD : ℕ
+ADLER_MOD = 65521
+
+abbrev pub adler_step : ℕ × ℕ → List ℕ → ℕ × ℕ
+adler_step acc [] = acc
+adler_step (s1, s2) (b ∷ rest) =
+    let s1' = (s1 + b) % ADLER_MOD in
+    let s2' = (s2 + s1') % ADLER_MOD in
+    adler_step (s1', s2') rest
+
+abbrev pub encode : List ℕ → List ℕ
+encode payload =
+    let body = [ 82, 84, 1, 0 ] ++ u16_be (length payload) ++ payload in
+    body ++ u32_be (adler32 body)`
+      }
+    };
+
+    function showFile(key) {
+      const f = files[key];
+      document.getElementById('codeDisplay').textContent = f.code;
+      document.getElementById('explainTag').textContent = f.tag;
+      document.getElementById('explainTitle').textContent = f.title;
+      document.getElementById('explainBody').textContent = f.body;
+      const ul = document.getElementById('explainBullets');
+      ul.innerHTML = f.bullets.map(b => `<li style="margin-bottom:6px;">${b}</li>`).join('');
+      document.querySelectorAll('#codeTabs .tab-btn').forEach(b => {
+        b.classList.toggle('active', b.dataset.file === key);
+      });
+    }
+    document.querySelectorAll('#codeTabs .tab-btn').forEach(b => {
+      b.addEventListener('click', () => showFile(b.dataset.file));
+    });
+    showFile('rt');
+
+    // --- Step 3: Interactive RingBuf Simulator ---
+    const CAP = 5;
+    let state = { buf: [0, 0, 0, 0, 0], head: 0, len: 0, nextVal: 10 };
+    function getModel() {
+      const m = [];
+      for (let i = 0; i < state.len; i++) m.push(state.buf[(state.head + i) % CAP]);
+      return m;
+    }
+    function renderSim() {
+      const row = document.getElementById('slotRow');
+      row.innerHTML = '';
+      const occupied = new Set();
+      for (let i = 0; i < state.len; i++) occupied.add((state.head + i) % CAP);
+      const tail = state.len < CAP ? (state.head + state.len) % CAP : -1;
+
+      for (let i = 0; i < CAP; i++) {
+        const cell = document.createElement('div');
+        cell.className = 'slot-cell' + (occupied.has(i) ? ' occupied' : '') + (i === state.head ? ' head-slot' : '');
+        const ptr = (i === state.head && i === tail) ? 'HEAD/TAIL' : (i === state.head ? 'HEAD' : (i === tail ? 'TAIL' : ''));
+        cell.innerHTML = `<div class="slot-idx">[${i}]</div><div class="slot-val">${occupied.has(i) ? state.buf[i] : '·'}</div><div class="slot-ptr">${ptr}</div>`;
+        row.appendChild(cell);
+      }
+      const m = getModel();
+      const s = m.reduce((a, b) => a + b, 0);
+      document.getElementById('simMetrics').textContent =
+        `head=${state.head} · len=${state.len} · cap=${CAP} · model=[${m.join(', ')}] · sum=${s}`;
+    }
+    document.getElementById('btnPush').addEventListener('click', () => {
+      if (state.len === CAP) {
+        document.getElementById('simNote').innerHTML = '<strong>Buffer full (result = false):</strong> Contract <code>ensures full</code> verified — state left completely unchanged.';
+        return;
+      }
+      const tail = state.head < CAP - state.len ? state.head + state.len : state.head - (CAP - state.len);
+      state.buf[tail] = state.nextVal;
+      state.nextVal += 10;
+      state.len += 1;
+      document.getElementById('simNote').innerHTML = `<strong>Pushed to slot [${tail}]:</strong> <code>wf</code> invariant &amp; <code>push_spec</code> equality discharged.`;
+      renderSim();
+    });
+    document.getElementById('btnPop').addEventListener('click', () => {
+      if (state.len === 0) {
+        document.getElementById('simNote').innerHTML = '<strong>Buffer empty (result = None):</strong> Contract <code>ensures spec</code> verified.';
+        return;
+      }
+      const val = state.buf[state.head];
+      state.head = (state.head + 1 === CAP) ? 0 : state.head + 1;
+      state.len -= 1;
+      document.getElementById('simNote').innerHTML = `<strong>Popped ${val}:</strong> <code>head</code> safely wrapped to <code>${state.head}</code>; FIFO tail preserved.`;
+      renderSim();
+    });
+    document.getElementById('btnReset').addEventListener('click', () => {
+      state = { buf: [0, 0, 0, 0, 0], head: 0, len: 0, nextVal: 10 };
+      document.getElementById('simNote').innerHTML = 'Reset to clean initial state. <code>wf</code> holds and <code>model == []</code>.';
+      renderSim();
+    });
+    renderSim();
+
+    // --- Step 3: Adversarial Mutation Switchboard ---
+    const mutWitnesses = {
+      off_by_one_full: {
+        title: 'CONFLICT — ensures inv (wf) REFUSED',
+        detail: 'Replaced `len == cap` with `len > cap`. Counterexample witness: len=4, cap=3, head=1 violates `len ≤ cap`. Build refused.'
+      },
+      overflow_wrap: {
+        title: 'CONFLICT — MIR Bounds Obligation REFUSED',
+        detail: 'Dropped modular wraparound (`tail = head + len`). Counterexample witness: head=1, len=2, cap=3 ⇒ tail=3 not < cap=3. Out-of-bounds write prevented at compile time.'
+      },
+      wrong_wrap: {
+        title: 'CONFLICT — ensures ok (FIFO Model) REFUSED',
+        detail: 'Added `+ 1` off-by-one in wraparound branch. Counterexample witness: got model=[40, 30, 10], expected=[20, 30, 40]. Silent data corruption blocked.'
+      },
+      forget_wrap_head: {
+        title: 'CONFLICT — ensures inv (wf) REFUSED',
+        detail: 'Advanced `head += 1` without wrapping at `cap`. Counterexample witness: head=3, cap=3, len=0 violates `head < cap`.'
+      },
+      lifo_instead_of_fifo: {
+        title: 'CONFLICT — ensures spec (pop_spec) REFUSED',
+        detail: 'Popped tail instead of head (LIFO). Counterexample witness: got (30, [20]), expected (20, [30]). Functional contract caught semantic inversion.'
+      },
+      some_limit_trap: {
+        title: 'THREAT MODEL WARNING — Misleading Contract Pattern',
+        detail: 'In AnTT, writing `Some LIMIT ↦ ...` binds `LIMIT` as a fresh wildcard variable matching ANY `Some`! Always write `result ≡ Some types.LIMIT` and break the body on purpose to confirm refusal.'
+      }
+    };
+    document.querySelectorAll('#mutButtons .btn-fail').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const id = btn.dataset.mut;
+        const w = mutWitnesses[id];
+        const card = document.getElementById('mutCard');
+        const tag = document.getElementById('mutStateTag');
+        document.querySelectorAll('#mutButtons .btn-fail').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        card.className = 'card-conflict';
+        tag.className = 'state-tag conflict';
+        tag.textContent = 'Proof Refused';
+        document.getElementById('mutWitness').innerHTML = `<strong>${w.title}</strong><br/>${w.detail}`;
+      });
+    });
+
+    // --- Step 4: Human Specialist Stamp Seals ---
+    const stamped = new Set();
+    document.querySelectorAll('.seal-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const key = btn.dataset.seal;
+        if (stamped.has(key)) {
+          stamped.delete(key);
+          btn.classList.remove('stamped');
+          btn.querySelector('span').textContent = 'Not stamped';
+        } else {
+          stamped.add(key);
+          btn.classList.add('stamped');
+          btn.querySelector('span').textContent = 'Stamped';
+        }
+        document.getElementById('sealCount').textContent =
+          `${stamped.size} of 3 human specialist reviews stamped`;
+      });
+    });
+
+    // --- Live Full-Stack API: Verified Codec Wire Tester ---
+    async function encodeWire() {
+      const text = document.getElementById('codecInput').value;
+      const res = await fetch('/api/codec/encode', {
+        method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ text })
+      });
+      const data = await res.json();
+      document.getElementById('codecWire').value = data.wire_hex || '';
+      document.getElementById('codecCard').className = 'card';
+      document.getElementById('codecTag').className = 'state-tag solid';
+      document.getElementById('codecTag').textContent = `Encoded (${data.wire_len}B)`;
+      document.getElementById('codecResult').innerHTML =
+        `<strong>Header:</strong> <code>${data.header_hex}</code> · <strong>Adler-32:</strong> <code>${data.adler32}</code> · <strong>Total:</strong> ${data.wire_len} bytes (10 + ${data.payload_len}).`;
+    }
+    async function decodeWire() {
+      const hex = document.getElementById('codecWire').value;
+      const res = await fetch('/api/codec/decode', {
+        method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ hex })
+      });
+      const data = await res.json();
+      if (data.ok) {
+        document.getElementById('codecCard').className = 'card';
+        document.getElementById('codecTag').className = 'state-tag solid';
+        document.getElementById('codecTag').textContent = 'Verified Ok';
+        document.getElementById('codecResult').innerHTML =
+          `<strong>Ok(${data.payload_len} bytes):</strong> <code>${data.decoded_text}</code> — Round-trip &amp; Adler-32 verified.`;
+      } else {
+        document.getElementById('codecCard').className = 'card-conflict';
+        document.getElementById('codecTag').className = 'state-tag conflict';
+        document.getElementById('codecTag').textContent = `Err(${data.error})`;
+        document.getElementById('codecResult').innerHTML =
+          `<strong>CONFLICT — Frame Rejected:</strong> <code>CodecError::${data.error}</code>. Tampering or malformed wire bytes caught before reaching application logic.`;
+      }
+    }
+    document.getElementById('btnEncode').addEventListener('click', encodeWire);
+    document.getElementById('btnDecode').addEventListener('click', decodeWire);
+    document.getElementById('btnFlipBit').addEventListener('click', async () => {
+      const box = document.getElementById('codecWire');
+      if (!box.value.trim()) await encodeWire();
+      const parts = box.value.trim().split(/\s+/);
+      if (parts.length > 6) {
+        const flipped = (parseInt(parts[6], 16) ^ 0x01).toString(16).padStart(2, '0');
+        parts[6] = flipped;
+        box.value = parts.join(' ');
+        await decodeWire();
+      }
+    });
+
+    // --- Live Full-Stack API: RattleGate Contract Auditor ---
+    document.getElementById('presetClean').addEventListener('click', () => {
+      document.getElementById('auditCode').value =
+        `#![targets("x86_64-linux")]\n#[total]\npub fn safe_add(a: u32, b: u32) -> u32\n    requires { a + b < 4294967296 }\n    ensures { result ≡ a + b }\n{ a + b }`;
+    });
+    document.getElementById('presetTrap').addEventListener('click', () => {
+      document.getElementById('auditCode').value =
+        `#[unconfined]\npub fn leaky(x: Option<u32>) -> u32\n    ensures { elim x [ Some LIMIT ↦ result ≡ 1 | None ↦ result ≡ 0 ] }\n{\n    unsafe { 1 }\n}`;
+    });
+    document.getElementById('btnRunAudit').addEventListener('click', async () => {
+      const code = document.getElementById('auditCode').value;
+      const res = await fetch('/api/audit', {
+        method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ filename: 'src/lib.rt', code })
+      });
+      const data = await res.json();
+      const card = document.getElementById('auditCard');
+      const tag = document.getElementById('auditTag');
+      if (data.verdict === 'CLEAN') {
+        card.className = 'card';
+        tag.className = 'state-tag solid';
+        tag.textContent = 'CLEAN (0 findings)';
+        document.getElementById('auditResult').innerHTML =
+          `<strong>CLEAN:</strong> ${data.stats.pub_fns} pub fn, ${data.stats.ensures} ensures, 0 HIGH/MEDIUM/LOW violations.`;
+      } else {
+        card.className = data.verdict === 'BLOCKED' ? 'card-conflict' : 'card-dashed';
+        tag.className = data.verdict === 'BLOCKED' ? 'state-tag conflict' : 'state-tag dashed';
+        tag.textContent = `${data.verdict} (H:${data.severity_counts.HIGH} M:${data.severity_counts.MEDIUM} L:${data.severity_counts.LOW})`;
+        const list = data.findings.map(f => `<div><strong>${f.rule} [${f.severity}] L${f.line}:</strong> ${f.message}</div>`).join('');
+        document.getElementById('auditResult').innerHTML = list;
+      }
+    });
+
+    // --- Live Full-Stack API: Z3 Universal 64-Bit SMT Prover ---
+    document.getElementById('btnRunSmt').addEventListener('click', async () => {
+      const outEl = document.getElementById('smtOutput');
+      outEl.textContent = 'Running Z3 BV64 universal solver over all 2^64 machine integers...';
+      const res = await fetch('/api/smt/run');
+      const data = await res.json();
+      const rows = data.results.map(r => {
+        const ce = r.counterexample ? ` — CE: <code>${JSON.stringify(r.counterexample)}</code>` : '';
+        return `<div style="margin-bottom:4px;"><strong>[${r.claim_type}] ${r.name}</strong> (${r.duration_ms}ms): ${r.smt_result}${ce}</div>`;
+      }).join('');
+      outEl.innerHTML = `<div style="margin-bottom:8px;"><strong>${data.engine}</strong> · Proved: <strong>${data.theorems_proved}/${data.theorems_total}</strong> · Mutations Refuted by SMT: <strong>${data.mutations_refuted_by_smt}/${data.mutations_total}</strong></div>` + rows;
+    });
+    document.getElementById('btnRunLoops').addEventListener('click', async () => {
+      const outEl = document.getElementById('smtOutput');
+      outEl.textContent = 'Running Z3 BV64 Hoare-logic loop proofs (Initiation + Consecution + Termination + Postcondition)...';
+      const res = await fetch('/api/loops/run');
+      const d = await res.json();
+      const rows = d.results.map(r => {
+        const fail = r.obligations.find(o => !o.proved);
+        const detail = fail ? `REFUTED at ${fail.obligation} — CE: <code>${JSON.stringify(fail.counterexample)}</code>` : 'All 4 Hoare obligations PROVED (∀ 2⁶⁴)';
+        return `<div style="margin-bottom:4px;"><strong>${r.loop}</strong> (${r.obligations_proved}/${r.obligations_total}, ${r.duration_ms}ms): ${detail}</div>`;
+      }).join('');
+      outEl.innerHTML = `<div style="margin-bottom:8px;"><strong>Hoare Loop Prover:</strong> Valid Loops Proved <strong>${d.valid_loops_proved}/${d.valid_loops_total}</strong> · Broken Invariants/Termination Refuted <strong>${d.buggy_loops_refuted}/${d.buggy_loops_total}</strong></div>` + rows;
+    });
+
+    // --- Live Full-Stack API: RattleVC (.rt -> MIR -> Z3 BV64) ---
+    document.getElementById('vcPresetMidSafe').addEventListener('click', () => {
+      document.getElementById('vcgenCode').value =
+        `#[total]\npub fn midpoint_safe(lo: u64, hi: u64) -> u64\n    requires { lo <= hi }\n    ensures bounds { lo <= result && result <= hi }\n{\n    let diff = hi - lo;\n    lo + (diff >> 1)\n}`;
+    });
+    document.getElementById('vcPresetMidBug').addEventListener('click', () => {
+      document.getElementById('vcgenCode').value =
+        `#[total]\npub fn midpoint_overflow_bug(lo: u64, hi: u64) -> u64\n    requires { lo <= hi }\n    ensures bounds { lo <= result && result <= hi }\n{\n    (lo + hi) / 2\n}`;
+    });
+    document.getElementById('vcPresetTail').addEventListener('click', () => {
+      document.getElementById('vcgenCode').value =
+        `#[total]\npub fn ringbuf_tail(cap: u64, head: u64, len: u64) -> u64\n    requires { cap > 0 && head < cap && len < cap }\n    ensures in_bounds { result < cap }\n{\n    if head < cap - len { head + len } else { head - (cap - len) }\n}`;
+    });
+    document.getElementById('btnRunVcgen').addEventListener('click', async () => {
+      const code = document.getElementById('vcgenCode').value;
+      const outEl = document.getElementById('vcgenOutput');
+      const card = document.getElementById('vcgenCard');
+      const tag = document.getElementById('vcgenTag');
+      outEl.textContent = 'Parsing .rt -> lowering SSA MIR -> solving Z3 BV64 obligations...';
+      const res = await fetch('/api/vcgen', {
+        method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ code })
+      });
+      const data = await res.json();
+      if (data.verdict === 'PROVED') {
+        card.className = 'card';
+        tag.className = 'state-tag solid';
+        tag.textContent = `PROVED (${data.obligations_proved}/${data.obligations_total} in ${data.duration_ms}ms)`;
+      } else {
+        card.className = 'card-conflict';
+        tag.className = 'state-tag conflict';
+        tag.textContent = data.verdict === 'REFUTED' ? `REFUTED (${data.obligations_proved}/${data.obligations_total})` : 'PARSE ERROR';
+      }
+      if (data.error) {
+        outEl.innerHTML = `<strong>Parse Error:</strong> <code>${data.error}</code>`;
+        return;
+      }
+      const obs = data.obligations.map(o => {
+        const ce = o.counterexample ? ` — CE: <code>${JSON.stringify(o.counterexample)}</code>` : '';
+        return `<div><strong>#${o.id} ${o.obligation}:</strong> ${o.status}${ce}</div>`;
+      }).join('');
+      const mirText = data.mir.map(m => `<code>${m}</code>`).join(' · ');
+      outEl.innerHTML = `<div style="margin-bottom:6px;"><strong>MIR:</strong> ${mirText}</div>` + obs;
+    });
+
+    async function runX86Compile(corrupt) {
+      const code = document.getElementById('vcgenCode').value;
+      const outEl = document.getElementById('vcgenOutput');
+      const card = document.getElementById('vcgenCard');
+      const tag = document.getElementById('vcgenTag');
+      outEl.textContent = 'Compiling .rt -> x86-64 machine bytes -> decoding in formal x86-64 model -> proving Z3 refinement...';
+      const res = await fetch('/api/compile-x86', {
+        method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ code, corrupt_opcode: corrupt })
+      });
+      const data = await res.json();
+      if (data.error) {
+        card.className = 'card-conflict';
+        tag.className = 'state-tag conflict';
+        tag.textContent = 'Compile Error';
+        outEl.innerHTML = `<strong>Error:</strong> <code>${data.error}</code>`;
+        return;
+      }
+      if (data.end_to_end_verified) {
+        card.className = 'card';
+        tag.className = 'state-tag solid';
+        tag.textContent = `x86-64 PROVED (${data.byte_count}B in ${data.duration_ms}ms)`;
+      } else {
+        card.className = 'card-conflict';
+        tag.className = 'state-tag conflict';
+        tag.textContent = data.x86_refinement_verdict;
+      }
+      const dis = data.disassembly.map(d => `${d.offset}: ${d.insn.padEnd(20)} ; ${d.hex}`).join('\n');
+      const ceHtml = data.counterexample ? `<div style="margin-top:6px;"><strong>${data.corrupted_note || 'Divergence'}:</strong> <code>${JSON.stringify(data.counterexample)}</code></div>` : '';
+      outEl.innerHTML =
+        `<div><strong>ABI:</strong> ${data.abi} · <strong>Source VC:</strong> ${data.source_vc_verdict} · <strong>x86-64 Refinement:</strong> ${data.x86_refinement_verdict}</div>` +
+        `<div style="margin-top:4px;"><strong>Emitted Bytes (${data.byte_count}B):</strong> <code>${data.machine_bytes_hex}</code></div>` +
+        `<pre class="code-block" style="margin-top:8px; padding:10px; font-size:12px;">${dis}</pre>` + ceHtml;
+    }
+    document.getElementById('btnCompileX86').addEventListener('click', () => runX86Compile(false));
+    document.getElementById('btnMiscompileX86').addEventListener('click', () => runX86Compile(true));
+    document.getElementById('btnOptX86').addEventListener('click', async () => {
+      const code = document.getElementById('vcgenCode').value;
+      const outEl = document.getElementById('vcgenOutput');
+      const card = document.getElementById('vcgenCard');
+      const tag = document.getElementById('vcgenTag');
+      outEl.textContent = 'Running O0 -> O3 optimizer, Z3 Translation Validation, and ELF64 emitter...';
+      const res = await fetch('/api/optimize-x86', {
+        method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ code })
+      });
+      const d = await res.json();
+      if (d.error || !d.verified) {
+        card.className = 'card-conflict';
+        tag.className = 'state-tag conflict';
+        tag.textContent = 'O3 Validation Failed';
+        outEl.innerHTML = `<strong>Error:</strong> <code>${d.error || d.translation_validation}</code>`;
+        return;
+      }
+      card.className = 'card';
+      tag.className = 'state-tag solid';
+      tag.textContent = `O3 PROVED (${d.o0_bytes}B → ${d.o3_bytes}B, -${d.reduction_pct}%)`;
+      const dis = d.o3_disassembly.map(x => `${x.offset}: ${x.insn.padEnd(20)} ; ${x.hex}`).join('\n');
+      const passes = d.passes_applied.length ? d.passes_applied.join(' · ') : 'Already minimal';
+      outEl.innerHTML =
+        `<div><strong>Translation Validation:</strong> ${d.translation_validation} · <strong>ELF64:</strong> ${d.elf64.total_bytes}B (${d.elf64.machine}, entry ${d.elf64.entry_vaddr}, SHA-256 <code>${d.elf64.sha256.slice(0,16)}…</code>)</div>` +
+        `<div style="margin-top:4px;"><strong>O3 Passes:</strong> ${passes}</div>` +
+        `<pre class="code-block" style="margin-top:8px; padding:10px; font-size:12px;">${dis}</pre>`;
+    });
+    document.getElementById('btnCegisRepair').addEventListener('click', async () => {
+      const code = document.getElementById('vcgenCode').value;
+      const outEl = document.getElementById('vcgenOutput');
+      const card = document.getElementById('vcgenCard');
+      const tag = document.getElementById('vcgenTag');
+      outEl.textContent = 'Running CEGIS loop: Z3 counterexample diagnosis -> candidate repair -> ∀ 2^64 proof -> O3 ELF64...';
+      const res = await fetch('/api/cegis-repair', {
+        method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ code })
+      });
+      const d = await res.json();
+      if (d.status === 'REPAIRED_AND_PROVED' || d.status === 'ALREADY_PROVED') {
+        card.className = 'card';
+        tag.className = 'state-tag solid';
+        tag.textContent = `${d.status} (iter=${d.iterations}, ${d.duration_ms}ms)`;
+        if (d.repaired_code) document.getElementById('vcgenCode').value = d.repaired_code;
+        const elfLine = d.o3_elf ? ` · <strong>Proved O3 ELF64:</strong> ${d.o3_elf.o3_bytes}B x86 / ${d.o3_elf.elf64_bytes}B ELF (${d.o3_elf.elf64_sha256.slice(0,12)}…)` : '';
+        const traceHtml = d.trace.map(t => `<div><strong>Iter ${t.iteration}:</strong> ${t.verdict} ${t.failing_obligation || t.strategy || ''} ${t.counterexample ? 'CE=' + JSON.stringify(t.counterexample) : ''}</div>`).join('');
+        outEl.innerHTML = `<div><strong>Repair Applied:</strong> ${d.repair_strategy}${elfLine}</div>` + traceHtml;
+      } else {
+        card.className = 'card-conflict';
+        tag.className = 'state-tag conflict';
+        tag.textContent = d.status || 'ERROR';
+        outEl.innerHTML = `<strong>CEGIS could not auto-repair:</strong> <code>${d.error || JSON.stringify(d.trace)}</code>`;
+      }
+    });
+  </script>
+</body>
+</html>

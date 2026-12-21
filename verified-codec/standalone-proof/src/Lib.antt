@@ -1,0 +1,21 @@
+-- Standalone AnTT proof module for verified_codec
+-- Run with: antt check --no-cache src
+from Prim.Native.Nat use suc, zero, ℕ, ◌%◌, ◌*◌, ◌+◌, ◌/◌, ◌<◌, ◌≤◌
+from std.Path use refl, ◌≡◌
+
+pub ADLER_MOD : ℕ
+ADLER_MOD = 65521
+
+-- Theorem 1: Big-endian u16 encoding/decoding is an exact bijection on 0..=65535
+pub u16_be_bijection : (n : ℕ) → n ≤ 65535 → ((n / 256) % 256) * 256 + (n % 256) ≡ n
+u16_be_bijection n h = omega
+
+-- Theorem 2: Wire frame size never overflows for any valid payload length
+pub frame_size_bound : (n : ℕ) → n ≤ 65535 → 10 + n ≤ 65545
+frame_size_bound n h = omega
+
+-- Theorem 3: Adler-32 s1 sensitivity to any single-byte non-zero delta (1 <= d <= 255)
+-- Because ADLER_MOD = 65521 > 255, (s1 + d) % 65521 cannot equal s1.
+pub adler_single_byte_detect : (s1 d : ℕ) → s1 < 65521 → 0 < d → d < 256 →
+    ((s1 + d) % 65521 ≡ s1) → ⊥
+adler_single_byte_detect s1 d hs hd1 hd2 heq = omega

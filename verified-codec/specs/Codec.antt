@@ -1,0 +1,47 @@
+-- Formal Specification for verified_codec (AnTT)
+-- Pure mathematical specification; cannot import proofs/.
+
+from Prim.Native.Nat use suc, zero
+from RattleGenerated.Prelude use
+    Bool, Err, List, Ok, Result, [], cond, drop, eqb, false, length, ltb, refl, take, true,
+    ℕ, ◌%◌, ◌*◌, ◌++◌, ◌+◌, ◌-◌, ◌/◌, ◌<◌, ◌∷◌, ◌≡◌, ◌≤◌
+from native.List use get_or
+
+abbrev pub ADLER_MOD : ℕ
+ADLER_MOD = 65521
+
+-- Adler-32 accumulator state (s1, s2)
+abbrev pub adler_step : ℕ × ℕ → List ℕ → ℕ × ℕ
+adler_step acc [] = acc
+adler_step (s1, s2) (b ∷ rest) =
+    let s1' = (s1 + b) % ADLER_MOD in
+    let s2' = (s2 + s1') % ADLER_MOD in
+    adler_step (s1', s2') rest
+
+abbrev pub adler32 : List ℕ → ℕ
+adler32 bytes =
+    let (s1, s2) = adler_step (1, 0) bytes in
+    s2 * 65536 + s1
+
+-- Big-endian u16 / u32 byte serialization
+abbrev pub u16_be : ℕ → List ℕ
+u16_be n = [ (n / 256) % 256, n % 256 ]
+
+abbrev pub u32_be : ℕ → List ℕ
+u32_be n = [ (n / 16777216) % 256, (n / 65536) % 256, (n / 256) % 256, n % 256 ]
+
+abbrev pub read_u16_be : ℕ → ℕ → ℕ
+read_u16_be b0 b1 = b0 * 256 + b1
+
+abbrev pub read_u32_be : ℕ → ℕ → ℕ → ℕ → ℕ
+read_u32_be b0 b1 b2 b3 = b0 * 16777216 + b1 * 65536 + b2 * 256 + b3
+
+-- Canonical wire encoding: [0x52, 0x54, 0x01, 0x00] ++ u16_be(len) ++ payload ++ u32_be(adler32)
+abbrev pub encode_body : List ℕ → List ℕ
+encode_body payload =
+    [ 82, 84, 1, 0 ] ++ u16_be (length payload) ++ payload
+
+abbrev pub encode : List ℕ → List ℕ
+encode payload =
+    let body = encode_body payload in
+    body ++ u32_be (adler32 body)

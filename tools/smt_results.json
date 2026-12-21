@@ -1,0 +1,126 @@
+{
+  "engine": "Z3 5.5.0",
+  "theorems_proved": 7,
+  "theorems_total": 7,
+  "mutations_refuted_by_smt": 3,
+  "mutations_total": 3,
+  "all_passed": true,
+  "results": [
+    {
+      "name": "ringbuf_tail_in_bounds",
+      "crate": "verified_ringbuf",
+      "description": "\u2200 cap, head, len : u64. overflow-free tail computation never overflows and satisfies tail < cap",
+      "claim_type": "PROVE",
+      "smt_result": "UNSAT (PROVED FOR ALL 2^64 INPUTS)",
+      "passed": true,
+      "duration_ms": 7104.81,
+      "counterexample": null
+    },
+    {
+      "name": "ringbuf_mut_naive_u64_wrap",
+      "crate": "verified_ringbuf",
+      "description": "Mutation: naive `(head + len) % cap` in u64 silently corrupts index on 64-bit overflow",
+      "claim_type": "REFUTE_MUTATION",
+      "smt_result": "SAT (COUNTEREXAMPLE SYNTHESIZED)",
+      "passed": true,
+      "duration_ms": 4521.23,
+      "counterexample": {
+        "cap": "12898652298301690773",
+        "head": "12393919201671991768",
+        "len": "6341121034767745504",
+        "naive_tail": "288296162730185656",
+        "exact_tail": "5836387938138046499"
+      }
+    },
+    {
+      "name": "codec_u16_be_bijection",
+      "crate": "verified_codec",
+      "description": "\u2200 n : u64 \u2264 65535. big-endian u16 encode/decode is an exact bijection",
+      "claim_type": "PROVE",
+      "smt_result": "UNSAT (PROVED FOR ALL 2^64 INPUTS)",
+      "passed": true,
+      "duration_ms": 7.29,
+      "counterexample": null
+    },
+    {
+      "name": "codec_adler_single_byte_detect",
+      "crate": "verified_codec",
+      "description": "\u2200 s1 < 65521, 1 \u2264 d \u2264 255. single-byte delta ALWAYS changes Adler-32 s1 mod 65521",
+      "claim_type": "PROVE",
+      "smt_result": "UNSAT (PROVED FOR ALL 2^64 INPUTS)",
+      "passed": true,
+      "duration_ms": 64.15,
+      "counterexample": null
+    },
+    {
+      "name": "escrow_fund_conservation",
+      "crate": "verified_escrow",
+      "description": "\u2200 buyer, seller, amount : u64. fund() strictly conserves total value without overflow",
+      "claim_type": "PROVE",
+      "smt_result": "UNSAT (PROVED FOR ALL 2^64 INPUTS)",
+      "passed": true,
+      "duration_ms": 2559.94,
+      "counterexample": null
+    },
+    {
+      "name": "escrow_release_conservation",
+      "crate": "verified_escrow",
+      "description": "\u2200 buyer, seller, locked : u64. release() strictly conserves total value without u64 overflow",
+      "claim_type": "PROVE",
+      "smt_result": "UNSAT (PROVED FOR ALL 2^64 INPUTS)",
+      "passed": true,
+      "duration_ms": 135.89,
+      "counterexample": null
+    },
+    {
+      "name": "escrow_refund_conservation",
+      "crate": "verified_escrow",
+      "description": "\u2200 buyer, seller, locked : u64. refund() strictly conserves total value without u64 overflow",
+      "claim_type": "PROVE",
+      "smt_result": "UNSAT (PROVED FOR ALL 2^64 INPUTS)",
+      "passed": true,
+      "duration_ms": 96.92,
+      "counterexample": null
+    },
+    {
+      "name": "escrow_no_double_settlement",
+      "crate": "verified_escrow",
+      "description": "State machine monotonicity: once Released, double-release or refund is unreachable",
+      "claim_type": "PROVE",
+      "smt_result": "UNSAT (PROVED FOR ALL 2^64 INPUTS)",
+      "passed": true,
+      "duration_ms": 10.25,
+      "counterexample": null
+    },
+    {
+      "name": "escrow_mut_forget_zero_locked",
+      "crate": "verified_escrow",
+      "description": "Mutation: forgetting `self.locked = 0` in release() violates conservation (prints money)",
+      "claim_type": "REFUTE_MUTATION",
+      "smt_result": "SAT (COUNTEREXAMPLE SYNTHESIZED)",
+      "passed": true,
+      "duration_ms": 49.85,
+      "counterexample": {
+        "buyer": "9223372036854710275",
+        "seller": "65535",
+        "locked": "131068",
+        "old_total": "9223372036854906878",
+        "new_total": "9223372036855037946"
+      }
+    },
+    {
+      "name": "escrow_mut_u64_overflow",
+      "crate": "verified_escrow",
+      "description": "Mutation: unguarded `seller_bal + locked` wraps u64 to near-zero (silent balance wipe)",
+      "claim_type": "REFUTE_MUTATION",
+      "smt_result": "SAT (COUNTEREXAMPLE SYNTHESIZED)",
+      "passed": true,
+      "duration_ms": 52.97,
+      "counterexample": {
+        "seller": "17314086915",
+        "locked": "18446744056395464703",
+        "wrapped_seller": "2"
+      }
+    }
+  ]
+}

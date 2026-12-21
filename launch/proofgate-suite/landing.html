@@ -1,0 +1,2223 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light" data-mode="plain">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ProofGate — Mathematical Code Gate &amp; Auto-Fix Loop for AI-Written Code</title>
+  <meta name="description" content="ProofGate catches AI-written bugs, shortcut bypasses, and number overflows on every proposed code change, then repairs them with exact mathematical proof before human review." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --paper: #f3ede2;
+      --card: #fbf7f0;
+      --sand: #ece4d5;
+      --ink: #2b2622;
+      --ink-soft: #594f46;
+      --muted: #786c60;
+      --border: #dcd2c0;
+      --border-strong: #c8bba6;
+      --accent: #9a4a22;
+      --accent-hover: #7f3b19;
+      --accent-tint: #f2e2d6;
+      --code-bg: #231f1b;
+      --code-ink: #efe8dc;
+      --code-muted: #a6998a;
+      --diff-del-bg: #f4e1d6;
+      --diff-del-border: #9a4a22;
+      --diff-add-bg: #efe8da;
+      --diff-add-border: #594f46;
+      --shadow-sm: 0 1px 2px rgba(43, 38, 34, 0.05);
+      --shadow-md: 0 10px 30px rgba(43, 38, 34, 0.07);
+      --radius-sm: 6px;
+      --radius-md: 12px;
+      --radius-lg: 18px;
+      --font-serif: "Newsreader", Georgia, "Times New Roman", serif;
+      --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    }
+
+    [data-theme="dark"] {
+      --paper: #171411;
+      --card: #211d19;
+      --sand: #2a241f;
+      --ink: #efe8dc;
+      --ink-soft: #c7bbb0;
+      --muted: #9c8f82;
+      --border: #362f28;
+      --border-strong: #4a4037;
+      --accent: #d47a4a;
+      --accent-hover: #e28d5e;
+      --accent-tint: #332218;
+      --code-bg: #12100d;
+      --code-ink: #efe8dc;
+      --code-muted: #9a8d80;
+      --diff-del-bg: #362118;
+      --diff-del-border: #d47a4a;
+      --diff-add-bg: #2b2620;
+      --diff-add-border: #b8a898;
+      --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.25);
+      --shadow-md: 0 14px 36px rgba(0, 0, 0, 0.35);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      background-color: var(--paper);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      font-size: 16px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    /* Plain words vs Technical codes visibility */
+    [data-mode="plain"] .tech-only { display: none !important; }
+    [data-mode="tech"] .plain-only { display: none !important; }
+
+    a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+    a:hover {
+      text-decoration: underline;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Top archival navigation bar */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background-color: var(--paper);
+      border-bottom: 1px solid var(--border);
+      backdrop-filter: blur(8px);
+    }
+
+    .topbar-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      min-height: 54px;
+      flex-wrap: nowrap;
+      padding: 6px 0;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--ink);
+      font-family: var(--font-serif);
+      font-size: 1.35rem;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+    }
+    .brand:hover {
+      text-decoration: none;
+    }
+
+    .brand-mark {
+      width: 28px;
+      height: 28px;
+      border-radius: 6px;
+      background: var(--ink);
+      color: var(--paper);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
+      font-weight: 600;
+      border: 1px solid var(--border-strong);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      font-size: 0.85rem;
+      font-weight: 500;
+      white-space: nowrap;
+    }
+    .nav-links a {
+      color: var(--ink-soft);
+    }
+    .nav-links a:hover {
+      color: var(--ink);
+      text-decoration: none;
+    }
+
+    .topbar-controls {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    /* Segmented toggle for Plain words <-> Technical codes */
+    .mode-switch {
+      display: inline-flex;
+      background: var(--sand);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 3px;
+      gap: 2px;
+    }
+
+    .mode-btn {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-family: var(--font-sans);
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 5px 11px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .mode-btn.active {
+      background: var(--card);
+      color: var(--ink);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .theme-btn {
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 7px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: border-color 0.15s ease, background-color 0.15s ease;
+    }
+    .theme-btn:hover {
+      border-color: var(--accent);
+    }
+
+    /* Sections */
+    section {
+      padding: 72px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+      margin-bottom: 16px;
+    }
+
+    .eyebrow-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--accent);
+      display: inline-block;
+    }
+
+    h1, h2, h3 {
+      font-family: var(--font-serif);
+      font-weight: 500;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+      margin: 0;
+      color: var(--ink);
+    }
+
+    h1 {
+      font-size: clamp(2.4rem, 5vw, 3.85rem);
+      max-width: 18ch;
+      margin-bottom: 22px;
+    }
+
+    h2 {
+      font-size: clamp(1.85rem, 3.2vw, 2.6rem);
+      margin-bottom: 14px;
+    }
+
+    h3 {
+      font-size: 1.3rem;
+      margin-bottom: 8px;
+    }
+
+    .lead {
+      font-size: 1.12rem;
+      line-height: 1.7;
+      color: var(--ink-soft);
+      max-width: 64ch;
+      margin: 0 0 30px;
+    }
+
+    /* Hero */
+    .hero {
+      padding: 46px 0 44px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.25fr 0.95fr;
+      gap: 40px;
+      align-items: center;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 24px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-family: var(--font-sans);
+      font-size: 0.94rem;
+      font-weight: 600;
+      padding: 12px 20px;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: all 0.15s ease;
+      text-decoration: none;
+    }
+    .btn:hover {
+      text-decoration: none;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #fbf7f0;
+      border-color: var(--accent);
+    }
+    .btn-primary:hover {
+      background: var(--accent-hover);
+      border-color: var(--accent-hover);
+    }
+
+    .btn-secondary {
+      background: var(--card);
+      color: var(--ink);
+      border-color: var(--border-strong);
+    }
+    .btn-secondary:hover {
+      border-color: var(--ink);
+      background: var(--sand);
+    }
+
+    .hero-metrics {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      padding-top: 24px;
+      border-top: 1px solid var(--border);
+    }
+
+    .metric-val {
+      font-family: var(--font-serif);
+      font-size: 1.6rem;
+      font-weight: 600;
+      color: var(--ink);
+      line-height: 1.1;
+    }
+
+    .metric-lbl {
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    /* Archival Proof Receipt Card in Hero */
+    .receipt-card {
+      background: var(--card);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-md);
+      overflow: hidden;
+    }
+
+    .receipt-header {
+      background: var(--sand);
+      padding: 14px 18px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      color: var(--ink-soft);
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 3px 9px;
+      border-radius: 999px;
+      letter-spacing: 0.03em;
+    }
+
+    .badge-rust {
+      background: var(--accent-tint);
+      color: var(--accent);
+      border: 1px solid var(--accent);
+    }
+
+    .badge-ink {
+      background: var(--ink);
+      color: var(--paper);
+      border: 1px solid var(--ink);
+    }
+
+    .badge-sand {
+      background: var(--sand);
+      color: var(--ink-soft);
+      border: 1px solid var(--border-strong);
+    }
+
+    .receipt-body {
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .receipt-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+      padding-bottom: 10px;
+      border-bottom: 1px dashed var(--border);
+      font-size: 0.88rem;
+    }
+    .receipt-row:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+    .receipt-key {
+      color: var(--muted);
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+    }
+    .receipt-val {
+      color: var(--ink);
+      font-weight: 600;
+      text-align: right;
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+    }
+
+    /* Interactive Before <-> After PR Diff */
+    .diff-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+
+    .tab-group {
+      display: inline-flex;
+      background: var(--sand);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 4px;
+      gap: 4px;
+      flex-wrap: wrap;
+    }
+
+    .tab-btn {
+      border: none;
+      background: transparent;
+      color: var(--ink-soft);
+      font-family: var(--font-sans);
+      font-size: 0.84rem;
+      font-weight: 600;
+      padding: 7px 14px;
+      border-radius: 4px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .tab-btn.active {
+      background: var(--card);
+      color: var(--ink);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .diff-shell {
+      background: var(--card);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-md);
+      overflow: hidden;
+    }
+
+    .diff-meta-bar {
+      background: var(--sand);
+      padding: 12px 18px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+    }
+
+    .diff-columns {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+    }
+
+    .diff-columns.single-before .diff-pane-after {
+      display: none;
+    }
+    .diff-columns.single-before {
+      grid-template-columns: 1fr;
+    }
+
+    .diff-columns.single-after .diff-pane-before {
+      display: none;
+    }
+    .diff-columns.single-after {
+      grid-template-columns: 1fr;
+    }
+
+    .diff-pane {
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .diff-pane-before {
+      border-right: 1px solid var(--border);
+    }
+
+    .diff-columns.single-before .diff-pane-before {
+      border-right: none;
+    }
+
+    .pane-title {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 0.86rem;
+      font-weight: 600;
+    }
+
+    .code-block {
+      margin: 0;
+      padding: 16px;
+      border-radius: var(--radius-sm);
+      background: var(--code-bg);
+      color: var(--code-ink);
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      line-height: 1.65;
+      overflow-x: auto;
+      border: 1px solid var(--border);
+    }
+
+    .code-line {
+      display: block;
+      padding: 1px 8px;
+      margin: 0 -8px;
+      border-left: 3px solid transparent;
+    }
+    .code-line.del {
+      background: rgba(154, 74, 34, 0.24);
+      border-left-color: var(--accent);
+    }
+    .code-line.add {
+      background: rgba(236, 228, 213, 0.14);
+      border-left-color: #d8c8b4;
+    }
+
+    .callout {
+      padding: 14px 16px;
+      border-radius: var(--radius-sm);
+      font-size: 0.88rem;
+      line-height: 1.55;
+      border-left: 3px solid var(--accent);
+      background: var(--diff-del-bg);
+      color: var(--ink);
+    }
+
+    .callout.proved {
+      border-left-color: var(--ink);
+      background: var(--diff-add-bg);
+    }
+
+    .callout strong {
+      display: block;
+      margin-bottom: 4px;
+      font-size: 0.82rem;
+      font-family: var(--font-mono);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .verdict-strip {
+      background: var(--sand);
+      border-top: 1px solid var(--border);
+      padding: 14px 18px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      color: var(--ink-soft);
+    }
+
+    /* 5-Product Platform Map */
+    .pipeline-wrap {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 20px;
+      margin-bottom: 28px;
+      overflow-x: auto;
+    }
+
+    .pipeline-svg {
+      width: 100%;
+      min-width: 720px;
+      height: auto;
+      display: block;
+    }
+
+    .platform-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 16px;
+    }
+
+    .product-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 20px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      transition: border-color 0.15s ease, transform 0.15s ease;
+    }
+    .product-card:hover {
+      border-color: var(--accent);
+      transform: translateY(-2px);
+    }
+
+    .product-num {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--accent);
+      letter-spacing: 0.06em;
+    }
+
+    .product-desc {
+      font-size: 0.88rem;
+      color: var(--ink-soft);
+      margin: 0;
+      flex: 1;
+    }
+
+    .product-tag {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--muted);
+      padding-top: 10px;
+      border-top: 1px dashed var(--border);
+    }
+
+    /* Pricing Tiers */
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+      margin-top: 32px;
+    }
+
+    .price-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 28px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .price-card.featured {
+      border: 2px solid var(--accent);
+      box-shadow: var(--shadow-md);
+      position: relative;
+    }
+
+    .price-tier {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .price-amount {
+      font-family: var(--font-serif);
+      font-size: 2.4rem;
+      font-weight: 600;
+      line-height: 1;
+      color: var(--ink);
+    }
+
+    .price-period {
+      font-family: var(--font-sans);
+      font-size: 0.9rem;
+      font-weight: 400;
+      color: var(--muted);
+    }
+
+    .price-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      flex: 1;
+      font-size: 0.9rem;
+      color: var(--ink-soft);
+    }
+
+    .price-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .price-check {
+      color: var(--accent);
+      font-family: var(--font-mono);
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    /* Copyable GitHub Action Section */
+    .snippet-box {
+      background: var(--card);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      margin-top: 26px;
+      box-shadow: var(--shadow-md);
+    }
+
+    .snippet-top {
+      background: var(--sand);
+      padding: 12px 18px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .copy-btn {
+      border: 1px solid var(--border-strong);
+      background: var(--card);
+      color: var(--ink);
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 7px 14px;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .copy-btn:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+    .copy-btn.copied {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fbf7f0;
+    }
+
+    .snippet-pre {
+      margin: 0;
+      padding: 20px 22px;
+      background: var(--code-bg);
+      color: var(--code-ink);
+      font-family: var(--font-mono);
+      font-size: 0.88rem;
+      line-height: 1.65;
+      overflow-x: auto;
+    }
+
+    /* 30-Second Visual 4-Step Strip */
+    .quick-strip {
+      padding: 44px 0;
+      background: var(--sand);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .quick-strip-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 22px;
+    }
+
+    .quick-strip-head h2 {
+      font-size: clamp(1.35rem, 2.3vw, 1.75rem);
+      margin: 0;
+    }
+
+    .quick-strip-sub {
+      font-size: 0.9rem;
+      color: var(--ink-soft);
+      margin: 0;
+    }
+
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+    }
+
+    .step-card {
+      background: var(--card);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-md);
+      padding: 18px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      position: relative;
+    }
+
+    .step-num {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      font-weight: 600;
+      color: var(--accent);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    .step-title {
+      font-family: var(--font-serif);
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: var(--ink);
+      line-height: 1.25;
+      margin: 0;
+    }
+
+    .step-desc {
+      font-size: 0.86rem;
+      color: var(--ink-soft);
+      line-height: 1.5;
+      margin: 0;
+    }
+
+    /* Plain-English Word Guide */
+    .glossary-details {
+      background: var(--card);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      margin-top: 24px;
+    }
+
+    .glossary-summary {
+      list-style: none;
+      cursor: pointer;
+      padding: 16px 20px;
+      background: var(--sand);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--ink);
+      letter-spacing: 0.03em;
+    }
+
+    .glossary-summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .glossary-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+      padding: 20px;
+    }
+
+    .glossary-item {
+      background: var(--paper);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 14px 16px;
+    }
+
+    .glossary-term {
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--accent);
+      margin-bottom: 5px;
+    }
+
+    .glossary-def {
+      font-size: 0.88rem;
+      color: var(--ink-soft);
+      margin: 0;
+      line-height: 1.5;
+    }
+
+    .product-plain-note {
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin: 0;
+      line-height: 1.45;
+    }
+
+    /* Live Interactive ProofGate Sandbox */
+    .sandbox-presets {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .preset-btn {
+      border: 1px solid var(--border-strong);
+      background: var(--card);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      font-size: 0.84rem;
+      font-weight: 600;
+      padding: 8px 14px;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .preset-btn:hover {
+      border-color: var(--accent);
+      background: var(--sand);
+    }
+    .preset-btn.active {
+      background: var(--ink);
+      color: var(--paper);
+      border-color: var(--ink);
+    }
+    .preset-btn.passing-preset {
+      border-style: dashed;
+    }
+
+    .sandbox-shell {
+      background: var(--card);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-md);
+      overflow: hidden;
+    }
+
+    .sandbox-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+    }
+
+    .sandbox-editor-pane {
+      padding: 20px;
+      border-right: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .sandbox-result-pane {
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      background: var(--paper);
+    }
+
+    .sandbox-pane-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .sandbox-lang-select {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      padding: 5px 10px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: var(--sand);
+      color: var(--ink);
+    }
+
+    .sandbox-textarea {
+      width: 100%;
+      min-height: 220px;
+      padding: 16px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: var(--code-bg);
+      color: var(--code-ink);
+      font-family: var(--font-mono);
+      font-size: 0.84rem;
+      line-height: 1.6;
+      resize: vertical;
+      tab-size: 4;
+    }
+    .sandbox-textarea:focus {
+      outline: 2px solid var(--accent);
+      outline-offset: 1px;
+    }
+
+    .sandbox-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .status-badge-proved {
+      display: inline-flex;
+      align-items: center;
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      padding: 5px 12px;
+      border-radius: 4px;
+      border: 2px solid var(--ink);
+      background: var(--ink);
+      color: var(--paper);
+    }
+
+    .status-badge-blocked {
+      display: inline-flex;
+      align-items: center;
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      padding: 5px 12px;
+      border-radius: 4px;
+      border: 3px double var(--accent);
+      background: var(--accent-tint);
+      color: var(--accent);
+    }
+
+    .status-badge-idle {
+      display: inline-flex;
+      align-items: center;
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      padding: 5px 12px;
+      border-radius: 4px;
+      border: 1px solid var(--border-strong);
+      background: var(--sand);
+      color: var(--ink-soft);
+    }
+
+    .sandbox-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 13px 15px;
+    }
+
+    .sandbox-box-label {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    .sandbox-summary-text {
+      margin: 0;
+      font-size: 0.9rem;
+      line-height: 1.55;
+      color: var(--ink);
+    }
+
+    .sandbox-failing-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 8px;
+      margin-top: 6px;
+    }
+
+    .sandbox-kv {
+      background: var(--diff-del-bg);
+      border: 1px solid var(--accent);
+      border-radius: 4px;
+      padding: 8px 10px;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      word-break: break-all;
+    }
+
+    .sandbox-kv-k {
+      color: var(--accent);
+      font-weight: 600;
+      display: block;
+      font-size: 0.7rem;
+      margin-bottom: 2px;
+    }
+
+    .sandbox-receipt-bar {
+      background: var(--sand);
+      border-top: 1px solid var(--border);
+      padding: 12px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      color: var(--ink-soft);
+    }
+
+    .sandbox-sha {
+      word-break: break-all;
+      color: var(--ink);
+      font-weight: 600;
+    }
+
+    /* Footer */
+    footer {
+      padding: 40px 0 56px;
+      font-size: 0.86rem;
+      color: var(--muted);
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+    }
+
+    /* Responsive */
+    @media (max-width: 980px) {
+      .hero-grid {
+        grid-template-columns: 1fr;
+      }
+      .steps-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .platform-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .pricing-grid {
+        grid-template-columns: 1fr;
+      }
+      .glossary-grid {
+        grid-template-columns: 1fr;
+      }
+      .sandbox-grid {
+        grid-template-columns: 1fr;
+      }
+      .sandbox-editor-pane {
+        border-right: none;
+        border-bottom: 1px solid var(--border);
+      }
+    }
+
+    @media (max-width: 720px) {
+      .nav-links {
+        display: none;
+      }
+      .steps-grid {
+        grid-template-columns: 1fr;
+      }
+      .diff-columns {
+        grid-template-columns: 1fr;
+      }
+      .diff-pane-before {
+        border-right: none;
+        border-bottom: 1px solid var(--border);
+      }
+      .platform-grid {
+        grid-template-columns: 1fr;
+      }
+      .hero-metrics {
+        grid-template-columns: 1fr;
+      }
+      section {
+        padding: 52px 0;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Sticky Topbar -->
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a href="#top" class="brand">
+        <span class="brand-mark">PG</span>
+        <span>ProofGate</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="#live-sandbox">Live Sandbox</a>
+        <a href="#how-it-works">30-Sec Guide</a>
+        <a href="#diff">Before &amp; After</a>
+        <a href="#platform">Platform</a>
+        <a href="#pricing">Pricing</a>
+      </nav>
+
+      <div class="topbar-controls">
+        <div class="mode-switch" role="group" aria-label="Reading mode">
+          <button type="button" class="mode-btn active" id="btnPlain" aria-pressed="true">Plain words</button>
+          <button type="button" class="mode-btn" id="btnTech" aria-pressed="false">Code details</button>
+        </div>
+        <button type="button" class="theme-btn" id="btnTheme" aria-label="Toggle warm dark mode">
+          <span id="themeIcon">&#9789;</span>
+          <span id="themeLabel">Dark</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- HERO -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="eyebrow">
+            <span class="eyebrow-dot"></span>
+            <span class="plain-only">Mathematical Code Gate &amp; Auto-Fix Loop for AI-Written Code</span>
+            <span class="tech-only">Math Checker · Auto-Fix Loop · Security Reports · Signed File Receipts</span>
+          </div>
+
+          <h1>
+            <span class="plain-only">Catch AI bugs with math and fix them before review.</span>
+            <span class="tech-only">Exact Mathematical Proof &amp; Auto-Fix Loop for Python, TypeScript &amp; Rust.</span>
+          </h1>
+
+          <!-- Crisp 3-sentence plain pitch -->
+          <p class="lead plain-only">
+            AI coding tools write proposed code changes faster than any human team can review, often hiding subtle number overflows or shortcut bypasses that slip right past sample tests. ProofGate checks every proposed code change with a math checker instead of guesswork, blocking silent bugs before they ever reach your reviewers. When a check fails, our auto-fix loop rewrites the broken line and proves the fix works for every possible input.
+          </p>
+
+          <p class="lead tech-only">
+            ProofGate runs exact mathematical proof checks, shortcut-bypass blocking (<code># type: ignore</code>, <code>@ts-ignore</code>, <code>as any</code>, <code>assert True</code>, <code>unsafe {</code>, <code>proved = False</code>), and fake-bug stress checks directly on existing company code in Python, TypeScript, and Rust. When the math checker finds a breaking input, the auto-fix loop writes an overflow-safe body or minimal <code>@requires</code> rule and proves every input passes. Every run outputs a signed file receipt and a plain summary for reviewers.
+          </p>
+
+          <div class="hero-actions">
+            <button type="button" id="btnLiveAutopilot" class="btn btn-primary">Run Live 3-Language Autopilot</button>
+            <a href="/compliance" class="btn btn-secondary">View Compliance Receipt</a>
+            <a href="#quickstart" class="btn btn-secondary">1-Line Automated Setup</a>
+          </div>
+          <div id="autopilotBanner" style="display:none; margin-top:14px; padding:12px 16px; border:1px solid var(--border-strong); background:var(--card); font-family:var(--font-mono); font-size:0.82rem; line-height:1.5;"></div>
+
+          <div class="hero-metrics">
+            <div>
+              <div class="metric-val">100%</div>
+              <div class="metric-lbl plain-only">All possible inputs checked, not just sample tests</div>
+              <div class="metric-lbl tech-only">Full math checker coverage across all 64-bit numbers</div>
+            </div>
+            <div>
+              <div class="metric-val">&lt; 5 ms</div>
+              <div class="metric-lbl plain-only">Repeat check speed via Proof Cloud memory</div>
+              <div class="metric-lbl tech-only">Instant Proof Cloud lookup by digital fingerprint</div>
+            </div>
+            <div>
+              <div class="metric-val">0 rewrites</div>
+              <div class="metric-lbl plain-only">Works inside your existing Python, TypeScript &amp; Rust code folders (common programming languages)</div>
+              <div class="metric-lbl tech-only">Runs directly on existing company code with zero language migration</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Archival Receipt Card -->
+        <aside class="receipt-card" aria-label="Sample ProofGate Verdict Receipt">
+          <div class="receipt-header">
+            <span>Change #418 · ledger_math.py</span>
+            <span class="badge badge-ink">PROVED &amp; SIGNED</span>
+          </div>
+          <div class="receipt-body">
+            <div class="receipt-row">
+              <span class="receipt-key plain-only">AI Shortcut Check</span>
+              <span class="receipt-key tech-only">SHORTCUT_RULE_SCAN</span>
+              <span class="receipt-val">0 findings (8 rules)</span>
+            </div>
+            <div class="receipt-row">
+              <span class="receipt-key plain-only">Math Proof Engine</span>
+              <span class="receipt-key tech-only">MATH_CHECKER_PROOF</span>
+              <span class="receipt-val">2 / 2 PROVED</span>
+            </div>
+            <div class="receipt-row">
+              <span class="receipt-key plain-only">Auto-Fix Applied</span>
+              <span class="receipt-key tech-only">AUTO_FIX_PATCH</span>
+              <span class="receipt-val">lo + (hi - lo) // 2</span>
+            </div>
+            <div class="receipt-row">
+              <span class="receipt-key plain-only">Fake-Bug Stress Test</span>
+              <span class="receipt-key tech-only">FAKE_BUG_CATCH_RATE</span>
+              <span class="receipt-val">4 / 4 caught (100%)</span>
+            </div>
+            <div class="receipt-row">
+              <span class="receipt-key plain-only">Signed File Receipt</span>
+              <span class="receipt-key tech-only">FILE_FINGERPRINT</span>
+              <span class="receipt-val">8f4c19a2e017b3d1</span>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- NEW TO SOFTWARE? 30-SECOND VISUAL 4-STEP STRIP -->
+    <section id="how-it-works" class="quick-strip" aria-label="How ProofGate works in 30 seconds">
+      <div class="container">
+        <div class="quick-strip-head">
+          <div>
+            <div class="eyebrow" style="margin-bottom:8px;">
+              <span class="eyebrow-dot"></span>
+              <span>Zero Coding Background Needed</span>
+            </div>
+            <h2>New to Software? How ProofGate Works in 30 Seconds</h2>
+          </div>
+          <p class="quick-strip-sub">Four exact steps from an AI code draft to a human sign-off. <a href="#word-guide">Read the Plain-English Word Guide &rarr;</a></p>
+        </div>
+
+        <div class="steps-grid">
+          <article class="step-card">
+            <span class="step-num">Step 01 &rarr; Draft</span>
+            <h3 class="step-title">AI writes instructions</h3>
+            <p class="step-desc">An AI coding assistant drafts new software instructions (such as calculating a payment total or splitting a range) and submits them for team review.</p>
+          </article>
+
+          <article class="step-card">
+            <span class="step-num">Step 02 &rarr; Prove</span>
+            <h3 class="step-title">Math checker tests all 18 quintillion combinations at once</h3>
+            <p class="step-desc">Instead of running a few sample inputs, ProofGate converts the instructions into algebra and checks every possible 64-bit number combination simultaneously for wrap-around errors or rule breaks.</p>
+          </article>
+
+          <article class="step-card">
+            <span class="step-num">Step 03 &rarr; Repair</span>
+            <h3 class="step-title">Automatic repair fixes the failing line</h3>
+            <p class="step-desc">If any number combination breaks a rule, the auto-fix loop reads that exact failing input, rewrites the broken line, and runs the math checker again until every combination passes.</p>
+          </article>
+
+          <article class="step-card">
+            <span class="step-num">Step 04 &rarr; Approve</span>
+            <h3 class="step-title">Human signs off on a 3-line plain-English rule sheet</h3>
+            <p class="step-desc">A human reviewer reads a 3-line summary of the proved business rules and a tamper-proof digital receipt rather than inspecting hundreds of lines of raw code by eye.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- LIVE INTERACTIVE PROOFGATE SANDBOX -->
+    <section id="live-sandbox" aria-label="Live Interactive ProofGate Sandbox">
+      <div class="container">
+        <div class="eyebrow">
+          <span class="eyebrow-dot"></span>
+          <span>Live Z3 Math Checker · Real-Time Server Proof</span>
+        </div>
+        <h2>Try ProofGate Live &mdash; Run a Real Mathematical Proof Right Now</h2>
+        <p class="lead">
+          Select a preset bug or paste your own Python or TypeScript function below. Clicking Run sends the code to the live Z3 mathematical solver on this server, detects shortcut bypasses, calculates exact failing inputs when a rule breaks, proposes a repaired version, and signs a 64-character SHA-256 fingerprint receipt.
+        </p>
+
+        <div class="sandbox-presets" role="group" aria-label="Sandbox code presets">
+          <button type="button" class="preset-btn active" data-sandbox-preset="overflow">1. 64-Bit Payment Overflow</button>
+          <button type="button" class="preset-btn" data-sandbox-preset="negative">2. Negative Transfer Bug</button>
+          <button type="button" class="preset-btn" data-sandbox-preset="shortcut">3. AI Shortcut Bypass (# type: ignore)</button>
+          <button type="button" class="preset-btn passing-preset" data-sandbox-preset="passing">Test a Passing Fix</button>
+        </div>
+
+        <div class="sandbox-shell">
+          <div class="sandbox-grid">
+            <!-- Left Panel: Code Editor -->
+            <div class="sandbox-editor-pane">
+              <div class="sandbox-pane-head">
+                <span style="font-weight:600; font-size:0.9rem;">Submitted Code</span>
+                <label style="display:inline-flex; align-items:center; gap:6px; font-size:0.8rem; color:var(--muted);">
+                  Language
+                  <select id="sandboxLang" class="sandbox-lang-select">
+                    <option value="python" selected>Python</option>
+                    <option value="typescript">TypeScript</option>
+                  </select>
+                </label>
+              </div>
+              <textarea id="sandboxCode" class="sandbox-textarea" spellcheck="false" aria-label="Code to verify with ProofGate"></textarea>
+              <div class="sandbox-actions">
+                <button type="button" id="btnRunSandbox" class="btn btn-primary">Run Mathematical Proof Live</button>
+                <span id="sandboxStatusHint" style="font-family:var(--font-mono); font-size:0.78rem; color:var(--muted);">POST /api/sandbox/verify</span>
+              </div>
+            </div>
+
+            <!-- Right Panel: Archival Result Card -->
+            <div class="sandbox-result-pane" aria-live="polite">
+              <div class="sandbox-pane-head">
+                <span style="font-weight:600; font-size:0.9rem;">Archival Verification Verdict</span>
+                <span id="sandboxBadge" class="status-badge-idle">READY TO PROVE</span>
+              </div>
+
+              <div class="sandbox-box">
+                <div class="sandbox-box-label">Plain-English Explanation</div>
+                <p id="sandboxSummary" class="sandbox-summary-text">Click "Run Mathematical Proof Live" to test this function against Z3 64-bit arithmetic and shortcut-bypass rules.</p>
+              </div>
+
+              <div id="sandboxFailingWrap" class="sandbox-box" style="display:none;">
+                <div class="sandbox-box-label">Exact Failing Numbers (Z3 Counterexample)</div>
+                <div id="sandboxFailingGrid" class="sandbox-failing-grid"></div>
+              </div>
+
+              <div id="sandboxRepairWrap" class="sandbox-box" style="display:none;">
+                <div class="sandbox-pane-head" style="margin-bottom:8px;">
+                  <div class="sandbox-box-label" style="margin-bottom:0;">Automatic Repaired Code</div>
+                  <button type="button" id="btnLoadRepaired" class="btn btn-secondary" style="padding:6px 12px; font-size:0.78rem;">Load Repaired Code &amp; Re-Prove</button>
+                </div>
+                <pre id="sandboxRepairedCode" class="code-block" style="font-size:0.78rem; padding:12px;"></pre>
+              </div>
+            </div>
+          </div>
+
+          <div class="sandbox-receipt-bar">
+            <span>SHA-256 Receipt: <code id="sandboxReceiptSha" class="sandbox-sha">Not yet run</code></span>
+            <span id="sandboxMetaTiming">Checks: 0 &middot; Elapsed: &mdash;</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- INTERACTIVE BEFORE <-> AFTER CODE CHANGE DIFF -->
+    <section id="diff">
+      <div class="container">
+        <div class="eyebrow">
+          <span class="eyebrow-dot"></span>
+          <span>Interactive Proposed Code Change Comparison</span>
+        </div>
+        <h2>
+          <span class="plain-only">Before &amp; After: Caught and Repaired Before Human Review</span>
+          <span class="tech-only">Before &amp; After: Math Checker Breaking example &rarr; Auto-Fix Re-Proof</span>
+        </h2>
+        <p class="lead">
+          <span class="plain-only">Switch between two real AI-written proposed code changes. Notice how the original code looks completely fine to a tired reviewer until ProofGate finds the exact numbers that break it and the auto-fix loop repairs it automatically.</span>
+          <span class="tech-only">Inspect two real check traces from our proof gate and auto-fix loop: a 64-bit addition overflow in <code>midpoint()</code> and an AI shortcut bypass plus negative-balance bug in <code>withdraw()</code>.</span>
+        </p>
+
+        <div class="diff-toolbar">
+          <div class="tab-group" role="tablist" aria-label="Choose code change scenario">
+            <button type="button" class="tab-btn active" data-scenario="midpoint" role="tab" aria-selected="true">
+              1. 64-Bit Number Overflow (midpoint)
+            </button>
+            <button type="button" class="tab-btn" data-scenario="withdraw" role="tab" aria-selected="false">
+              2. AI Bypass + Negative Balance (withdraw)
+            </button>
+          </div>
+
+          <div class="tab-group" role="group" aria-label="Diff layout view">
+            <button type="button" class="tab-btn active" data-view="split">Side-by-Side</button>
+            <button type="button" class="tab-btn" data-view="before">Before (Blocked)</button>
+            <button type="button" class="tab-btn" data-view="after">After (Repaired)</button>
+          </div>
+        </div>
+
+        <div class="diff-shell">
+          <div class="diff-meta-bar">
+            <span id="diffFileName">src/math_utils.py · Change #418 (Drafted by AI Coding Tool)</span>
+            <span id="diffStatusBadge" class="badge badge-rust">BLOCKED &rarr; AUTO-FIXED</span>
+          </div>
+
+          <div class="diff-columns" id="diffColumns">
+            <!-- BEFORE PANE -->
+            <div class="diff-pane diff-pane-before">
+              <div class="pane-title">
+                <span>Before — AI Proposed Code Change</span>
+                <span class="badge badge-rust">BLOCKED (exit 1)</span>
+              </div>
+              <pre class="code-block" id="beforeCode"></pre>
+              <div class="callout" id="beforeCallout"></div>
+            </div>
+
+            <!-- AFTER PANE -->
+            <div class="diff-pane diff-pane-after">
+              <div class="pane-title">
+                <span>After — Auto-Fix Loop Repair</span>
+                <span class="badge badge-ink">PASSED · PROVED (exit 0)</span>
+              </div>
+              <pre class="code-block" id="afterCode"></pre>
+              <div class="callout proved" id="afterCallout"></div>
+            </div>
+          </div>
+
+          <div class="verdict-strip" id="verdictStrip"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5-TOOL PLATFORM MAP -->
+    <section id="platform">
+      <div class="container">
+        <div class="eyebrow">
+          <span class="eyebrow-dot"></span>
+          <span>The 5-Tool Platform Map</span>
+        </div>
+        <h2>
+          <span class="plain-only">Start with one code check. Grow into full-stack mathematical proof.</span>
+          <span class="tech-only">Complete Proof Pipeline: Code Gate &rarr; Auto-Fix &rarr; Core Blocks &rarr; Machine Check &rarr; Proof Cloud</span>
+        </h2>
+        <p class="lead">
+          <span class="plain-only">Every tool works on its own, and together they protect your software from the moment an AI writes a line to the compiled machine program running for customers.</span>
+          <span class="tech-only">All five tools run end-to-end via <code>python products/verify_all_products.py</code> with shared math checker rules, standard security reports, and digital-fingerprint proof caching.</span>
+        </p>
+
+        <!-- Archival SVG Pipeline (zero green: uses CSS variables only) -->
+        <div class="pipeline-wrap" aria-label="ProofGate 5-Tool Architecture Flow">
+          <svg class="pipeline-svg" viewBox="0 0 980 128" fill="none" xmlns="http://www.w3.org/2000/svg" role="img">
+            <!-- Boxes -->
+            <rect x="8" y="24" width="168" height="76" rx="10" fill="var(--sand)" stroke="var(--accent)" stroke-width="2" />
+            <text x="92" y="54" text-anchor="middle" fill="var(--ink)" font-family="Newsreader, Georgia, serif" font-size="16" font-weight="600">1. ProofGate</text>
+            <text x="92" y="76" text-anchor="middle" fill="var(--muted)" font-family="IBM Plex Mono, monospace" font-size="11">Code Gate &amp; Math Scan</text>
+
+            <rect x="206" y="24" width="168" height="76" rx="10" fill="var(--sand)" stroke="var(--border-strong)" stroke-width="1.5" />
+            <text x="290" y="54" text-anchor="middle" fill="var(--ink)" font-family="Newsreader, Georgia, serif" font-size="16" font-weight="600">2. Auto-Fix Loop</text>
+            <text x="290" y="76" text-anchor="middle" fill="var(--muted)" font-family="IBM Plex Mono, monospace" font-size="11">Automatic Code Repair</text>
+
+            <rect x="404" y="24" width="172" height="76" rx="10" fill="var(--sand)" stroke="var(--border-strong)" stroke-width="1.5" />
+            <text x="490" y="54" text-anchor="middle" fill="var(--ink)" font-family="Newsreader, Georgia, serif" font-size="16" font-weight="600">3. Core Blocks</text>
+            <text x="490" y="76" text-anchor="middle" fill="var(--muted)" font-family="IBM Plex Mono, monospace" font-size="11">Escrow · Ring Buffer</text>
+
+            <rect x="606" y="24" width="168" height="76" rx="10" fill="var(--sand)" stroke="var(--border-strong)" stroke-width="1.5" />
+            <text x="690" y="54" text-anchor="middle" fill="var(--ink)" font-family="Newsreader, Georgia, serif" font-size="16" font-weight="600">4. Program Auditor</text>
+            <text x="690" y="76" text-anchor="middle" fill="var(--muted)" font-family="IBM Plex Mono, monospace" font-size="11">Fixed-Time Chip Check</text>
+
+            <rect x="804" y="24" width="168" height="76" rx="10" fill="var(--ink)" stroke="var(--ink)" stroke-width="1.5" />
+            <text x="888" y="54" text-anchor="middle" fill="var(--paper)" font-family="Newsreader, Georgia, serif" font-size="16" font-weight="600">5. Proof Cloud</text>
+            <text x="888" y="76" text-anchor="middle" fill="var(--sand)" font-family="IBM Plex Mono, monospace" font-size="11">Under 5ms Proof Cache</text>
+
+            <!-- Connectors -->
+            <path d="M176 62 H200" stroke="var(--accent)" stroke-width="2" />
+            <polygon points="200,57 206,62 200,67" fill="var(--accent)" />
+
+            <path d="M374 62 H398" stroke="var(--muted)" stroke-width="1.5" />
+            <polygon points="398,57 404,62 398,67" fill="var(--muted)" />
+
+            <path d="M576 62 H600" stroke="var(--muted)" stroke-width="1.5" />
+            <polygon points="600,57 606,62 600,67" fill="var(--muted)" />
+
+            <path d="M774 62 H798" stroke="var(--muted)" stroke-width="1.5" />
+            <polygon points="798,57 804,62 798,67" fill="var(--muted)" />
+          </svg>
+        </div>
+
+        <div class="platform-grid">
+          <article class="product-card">
+            <span class="product-num">01 · CODE GATE</span>
+            <h3>ProofGate</h3>
+            <p class="product-desc plain-only">Blocks AI shortcut tricks, proves your business rules mathematically across all possible inputs, and posts a signed pass/fail receipt on every proposed code change.</p>
+            <p class="product-desc tech-only">Scans <code>.py/.ts/.rs/.rt</code> for 8 shortcut bypasses, proves <code>@requires/@ensures</code> rules with the math checker, runs fake-bug checks, and writes signed file receipts.</p>
+            <p class="product-plain-note plain-only">Protects: every daily code change before it merges into customer-facing software.</p>
+            <div class="product-tag">Step 1 · Code Gate</div>
+          </article>
+
+          <article class="product-card">
+            <span class="product-num">02 · AUTO-FIX</span>
+            <h3>Auto-Fix Loop</h3>
+            <p class="product-desc plain-only">When a proof fails, it reads the exact breaking input, rewrites the broken line automatically, re-proves the fix, and explains the repair in plain English.</p>
+            <p class="product-desc tech-only">Breaking example-driven auto-fix loop that rewrites unsafe expressions, adds minimal <code>@requires</code> rules, re-proves every input, and prints a 10-second rule sheet.</p>
+            <p class="product-plain-note plain-only">Protects: developer review hours by fixing math and boundary errors automatically.</p>
+            <div class="product-tag">Step 2 · Automatic Patching</div>
+          </article>
+
+          <article class="product-card">
+            <span class="product-num">03 · READY-TO-USE BLOCKS</span>
+            <h3>Proved Core Blocks</h3>
+            <p class="product-desc plain-only">Pre-proved building blocks for money-holding accounts (escrow), fixed-size waiting lines (ring buffers), and data-formatting message translators (codecs), ready to drop into existing software.</p>
+            <p class="product-desc tech-only">Certified <code>DoubleEntryEscrow</code>, <code>BoundedRingBuffer</code>, and <code>Frame</code> message codec with machine-checked safety rules and compliance receipts.</p>
+            <p class="product-plain-note plain-only">Protects: balances, message queues, and wire formats where one mistake loses money or data.</p>
+            <div class="product-tag">Step 3 · Pre-Proved Modules</div>
+          </article>
+
+          <article class="product-card">
+            <span class="product-num">04 · SECURITY</span>
+            <h3>Program Auditor</h3>
+            <p class="product-desc plain-only">Inspects the final compiled machine program to prove passwords or keys cannot leak through tiny timing differences, and flags any unauthorized build file changes.</p>
+            <p class="product-desc tech-only">Runs a fixed-time chip check on compiled machine programs to confirm zero secret-dependent timing branches, valid file headers, and matching build fingerprints.</p>
+            <p class="product-plain-note plain-only">Protects: cryptographic keys and final release files shipped to customer machines.</p>
+            <div class="product-tag">Step 4 · Machine Program Check</div>
+          </article>
+
+          <article class="product-card">
+            <span class="product-num">05 · SPEED &amp; MEMORY</span>
+            <h3>Proof Cloud</h3>
+            <p class="product-desc plain-only">Stores a digital fingerprint of every proof your team has already passed so unchanged code verifies in under 5 milliseconds across all automated build checks.</p>
+            <p class="product-desc tech-only">Fingerprint-indexed proof cache and HTTP service covering rule checks, machine-code checks, and auto-fix runs with per-key rate limits.</p>
+            <p class="product-plain-note plain-only">Protects: build speed so mathematical verification never slows down software releases.</p>
+            <div class="product-tag">Step 5 · Shared Proof Cache</div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- TRANSPARENT PRICING TIERS -->
+    <section id="pricing">
+      <div class="container">
+        <div class="eyebrow">
+          <span class="eyebrow-dot"></span>
+          <span>Transparent Pricing</span>
+        </div>
+        <h2>
+          <span class="plain-only">Free for open-source (public) projects. Predictable per-seat pricing for teams.</span>
+          <span class="tech-only">Apache-2.0 Local Tool · Managed Auto-Fix Loop &amp; Proof Cloud for Teams</span>
+        </h2>
+        <p class="lead">
+          <span class="plain-only">Start checking public code folders in 30 seconds at zero cost. Upgrade only when you want automatic code fixes, private company folders, or independent audit bundles.</span>
+          <span class="tech-only">Digital-fingerprint proof caching skips repeat math checker work on unchanged code, keeping team-wide automated checks fast and predictable.</span>
+        </p>
+
+        <div class="pricing-grid">
+          <!-- Open-Source -->
+          <div class="price-card">
+            <div class="price-tier">
+              <h3>Open-Source</h3>
+              <span class="badge badge-sand">APACHE-2.0</span>
+            </div>
+            <div class="price-amount">$0 <span class="price-period">/ forever</span></div>
+            <p class="product-desc plain-only">Full mathematical code gating for individual builders and publicly readable, free-to-use code projects.</p>
+            <p class="product-desc tech-only">Self-hosted command-line tool and GitHub Action with local math checker runs and readable summary receipts.</p>
+            <ul class="price-list">
+              <li><span class="price-check">&check;</span> Unlimited public GitHub (online code-hosting) folders</li>
+              <li><span class="price-check">&check;</span> 8 AI shortcut-bypass rules across Python, TypeScript &amp; Rust files</li>
+              <li><span class="price-check">&check;</span> Local math checker bounds and rule proofs</li>
+              <li><span class="price-check">&check;</span> Signed file receipt and automated review comment</li>
+            </ul>
+            <a href="#quickstart" class="btn btn-secondary">Install Free Action</a>
+          </div>
+
+          <!-- Team -->
+          <div class="price-card featured">
+            <div class="price-tier">
+              <h3>Team</h3>
+              <span class="badge badge-rust">MOST POPULAR</span>
+            </div>
+            <div class="price-amount">$49 <span class="price-period">/ dev / month</span></div>
+            <p class="product-desc plain-only">For engineering teams using AI coding tools who want automatic proved fixes and instant cached checks on private code.</p>
+            <p class="product-desc tech-only">Private repos, Auto-Fix Loop repair commits, shared Proof Cloud cache, and GitHub security reports.</p>
+            <ul class="price-list">
+              <li><span class="price-check">&check;</span> Everything in Open-Source for private company code folders</li>
+              <li><span class="price-check">&check;</span> <strong>Auto-Fix Loop</strong> one-click proved code patches</li>
+              <li><span class="price-check">&check;</span> Shared <strong>Proof Cloud</strong> (&lt;5 ms repeat check cache)</li>
+              <li><span class="price-check">&check;</span> <strong>Program Auditor</strong> GitHub Code Scanning security reports</li>
+            </ul>
+            <a href="#quickstart" class="btn btn-primary">Start 14-Day Team Trial</a>
+          </div>
+
+          <!-- Enterprise -->
+          <div class="price-card">
+            <div class="price-tier">
+              <h3>Enterprise</h3>
+              <span class="badge badge-ink">CUSTOM</span>
+            </div>
+            <div class="price-amount">Custom <span class="price-period">/ annual</span></div>
+            <p class="product-desc plain-only">For financial, defense, and regulated teams needing dedicated servers and third-party audit records.</p>
+            <p class="product-desc tech-only">Dedicated private-cloud or on-site Proof Cloud, Proved Core Blocks license, and SOC 2 / ISO 27001 / DORA / FIPS audit bundles.</p>
+            <ul class="price-list">
+              <li><span class="price-check">&check;</span> Dedicated private-cloud or offline on-site Proof Cloud servers</li>
+              <li><span class="price-check">&check;</span> Certified <strong>Proved Core Blocks</strong> library license</li>
+              <li><span class="price-check">&check;</span> SOC 2 &amp; ISO 27001 security audit receipt archive</li>
+              <li><span class="price-check">&check;</span> Custom proof backends and 99.9% uptime guarantee</li>
+            </ul>
+            <a href="mailto:founders@proofgate.dev?subject=ProofGate%20Enterprise%20Pilot" class="btn btn-secondary">Book Architecture Review</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PLAIN-ENGLISH GUIDE TO WORDS ON THIS PAGE -->
+    <section id="word-guide" aria-label="Plain-English Guide to Words on This Page">
+      <div class="container">
+        <div class="eyebrow">
+          <span class="eyebrow-dot"></span>
+          <span>No Jargon Assumed</span>
+        </div>
+        <h2>Plain-English Guide to Words on This Page</h2>
+        <p class="lead">
+          Every technical and regulatory term used on this page is defined directly below in one sentence.
+        </p>
+
+        <details class="glossary-details" open>
+          <summary class="glossary-summary">
+            <span>9 Core Terms Explained Directly (Click to Collapse or Expand)</span>
+            <span>PLAIN DEFINITIONS</span>
+          </summary>
+          <div class="glossary-grid">
+            <div class="glossary-item">
+              <div class="glossary-term">GitHub (and GitHub Actions)</div>
+              <p class="glossary-def">GitHub is an online website where software teams store code folders and review proposed changes; GitHub Actions is its built-in automation tool that runs checks whenever a change is submitted.</p>
+            </div>
+
+            <div class="glossary-item">
+              <div class="glossary-term">Python / TypeScript / Rust / Go / Solidity</div>
+              <p class="glossary-def">Five widely used programming languages that engineers write instructions in: Python for data and back-office logic, TypeScript for web apps, Rust and Go for fast infrastructure, and Solidity for blockchain contracts.</p>
+            </div>
+
+            <div class="glossary-item">
+              <div class="glossary-term">Open-source</div>
+              <p class="glossary-def">Software whose written instructions are published publicly under a license (such as Apache-2.0) that lets anyone read, verify, and run the program for free.</p>
+            </div>
+
+            <div class="glossary-item">
+              <div class="glossary-term">64-bit overflow</div>
+              <p class="glossary-def">Computers store standard whole numbers using 64 binary on/off switches (holding up to about 18 quintillion values); an overflow happens when an addition exceeds that fixed limit and silently wraps around to a wrong or negative number.</p>
+            </div>
+
+            <div class="glossary-item">
+              <div class="glossary-term">SOC 2 &amp; ISO audits (ISO 27001)</div>
+              <p class="glossary-def">Independent third-party security and control inspections that verify a company handles customer data, access permissions, and software change records according to strict written standards.</p>
+            </div>
+
+            <div class="glossary-item">
+              <div class="glossary-term">Server</div>
+              <p class="glossary-def">A continuously running computer in a data center or company office that stores software, runs automated checks, and responds to requests over a network.</p>
+            </div>
+
+            <div class="glossary-item">
+              <div class="glossary-term">Escrow</div>
+              <p class="glossary-def">A restricted holding account in payment software that keeps funds locked until every agreed condition is verified, ensuring money is never created, duplicated, or lost during a transfer.</p>
+            </div>
+
+            <div class="glossary-item">
+              <div class="glossary-term">Message translator (codec)</div>
+              <p class="glossary-def">A small software module that encodes structured data into raw bytes for network transmission and decodes those bytes back without misreading lengths or corrupting fields.</p>
+            </div>
+
+            <div class="glossary-item">
+              <div class="glossary-term">Fixed-size waiting line (ring buffer)</div>
+              <p class="glossary-def">A pre-allocated memory queue with a strict maximum item count that prevents incoming messages from exhausting a computer's memory or overwriting unread entries.</p>
+            </div>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <!-- COPYABLE 1-LINE GITHUB ACTION -->
+    <section id="quickstart">
+      <div class="container">
+        <div class="eyebrow">
+          <span class="eyebrow-dot"></span>
+          <span>30-Second Setup</span>
+        </div>
+        <h2>
+          <span class="plain-only">Drop one line into GitHub Actions (automated code check). Ship with proof.</span>
+          <span class="tech-only">Drop-In GitHub Marketplace Action (<code>action.yml</code>)</span>
+        </h2>
+        <p class="lead">
+          <span class="plain-only">No language rewrite and no extra computer (server) to manage. Paste this single line into your GitHub workflow file and ProofGate will verify your very next proposed code change automatically.</span>
+          <span class="tech-only">Runs <code>products/proofgate/proofgate.py check</code>, installs the math checker, writes the workflow summary, and posts a clean review comment.</span>
+        </p>
+
+        <div class="snippet-box">
+          <div class="snippet-top">
+            <div class="tab-group" role="tablist" aria-label="Integration snippet format">
+              <button type="button" class="tab-btn active" data-snippet="oneline" role="tab" aria-selected="true">1-Line GitHub Action</button>
+              <button type="button" class="tab-btn" data-snippet="workflow" role="tab" aria-selected="false">Full workflow.yml</button>
+              <button type="button" class="tab-btn" data-snippet="cli" role="tab" aria-selected="false">Local Command</button>
+            </div>
+            <button type="button" class="copy-btn" id="btnCopy">Copy snippet</button>
+          </div>
+          <pre class="snippet-pre" id="snippetCode"></pre>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <div>
+        <strong>ProofGate Labs</strong> &mdash; Mathematical Code Gate &amp; Auto-Fix Loop for AI-Written Code.
+      </div>
+      <div class="footer-links">
+        <a href="./RELEASE_README.md">README</a>
+        <a href="./PITCH_DECK.md">Pitch Deck</a>
+        <a href="./action.yml">action.yml</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      // 1. Plain words <-> Technical codes toggle
+      const htmlEl = document.documentElement;
+      const btnPlain = document.getElementById("btnPlain");
+      const btnTech = document.getElementById("btnTech");
+
+      function setMode(mode) {
+        htmlEl.setAttribute("data-mode", mode);
+        const isPlain = mode === "plain";
+        btnPlain.classList.toggle("active", isPlain);
+        btnTech.classList.toggle("active", !isPlain);
+        btnPlain.setAttribute("aria-pressed", String(isPlain));
+        btnTech.setAttribute("aria-pressed", String(!isPlain));
+        renderScenario();
+      }
+
+      btnPlain.addEventListener("click", () => setMode("plain"));
+      btnTech.addEventListener("click", () => setMode("tech"));
+
+      // 2. Warm Dark Mode toggle
+      const btnTheme = document.getElementById("btnTheme");
+      const themeIcon = document.getElementById("themeIcon");
+      const themeLabel = document.getElementById("themeLabel");
+
+      btnTheme.addEventListener("click", () => {
+        const next = htmlEl.getAttribute("data-theme") === "dark" ? "light" : "dark";
+        htmlEl.setAttribute("data-theme", next);
+        themeIcon.innerHTML = next === "dark" ? "&#9728;" : "&#9789;";
+        themeLabel.textContent = next === "dark" ? "Paper" : "Dark";
+      });
+
+      // 3. Interactive Before <-> After Code Change Diff Scenarios
+      const scenarios = {
+        midpoint: {
+          file: "src/math_utils.py · Change #418 (AI Coding Tool)",
+          badge: "BLOCKED -> AUTO-FIXED",
+          beforeHtml: [
+            '<span class="code-line">@requires("lo &lt;= hi")</span>',
+            '<span class="code-line">@ensures("lo &lt;= result &lt;= hi")</span>',
+            '<span class="code-line">@ensures("result == (lo + hi) // 2")</span>',
+            '<span class="code-line">def midpoint(lo: int, hi: int) -&gt; int:</span>',
+            '<span class="code-line del">-    return (lo + hi) // 2</span>'
+          ].join("\n"),
+          afterHtml: [
+            '<span class="code-line">@requires("lo &lt;= hi")</span>',
+            '<span class="code-line">@ensures("lo &lt;= result &lt;= hi")</span>',
+            '<span class="code-line">@ensures("result == (lo + hi) // 2")</span>',
+            '<span class="code-line">def midpoint(lo: int, hi: int) -&gt; int:</span>',
+            '<span class="code-line add">+    return lo + (hi - lo) // 2</span>'
+          ].join("\n"),
+          beforePlain:
+            "<strong>Why ProofGate blocked this code change</strong>" +
+            "Adding <code>lo + hi</code> exceeds the fixed 64-bit number limit (overflow) when both inputs are large, wrapping around to a wrong value. ProofGate found an exact breaking example: <code>lo = 9,223,372,036,854,775,808</code> and <code>hi = 9,223,372,036,854,775,810</code>.",
+          beforeTech:
+            "<strong>Math Checker Counterexample (Overflow Found)</strong>" +
+            "Rule <code>lo + hi &lt;= U64_MAX</code> failed. Breaking input: <code>lo = 2^63</code>, <code>hi = 2^63 + 2</code> wraps a 64-bit register before division.",
+          afterPlain:
+            "<strong>How the Auto-Fix Loop repaired it</strong>" +
+            "Rewrote the formula to subtract first (<code>hi - lo</code>), then add half the gap to <code>lo</code>. Mathematically proved safe for every possible 64-bit pair.",
+          afterTech:
+            "<strong>Auto-Fix Rewrite &amp; Full Re-Proof (All Inputs Proved)</strong>" +
+            "Wrote overflow-free expression <code>lo + (hi - lo) // 2</code>. Math checker proved zero overflow and exact output across all 2<sup>128</sup> inputs; 4/4 fake bugs caught.",
+          verdictPlain:
+            "<span>Verdict: <strong>PASS</strong> after auto-fix</span><span>Bugs caught: 1 overflow</span><span>Fake bugs caught: 4 / 4</span><span>Receipt: 8f4c19a2</span>",
+          verdictTech:
+            "<span>[ProofGate] PASS</span><span>shortcuts=0</span><span>math_proofs=2/2</span><span>fake_bugs=4/4</span><span>fingerprint=8f4c19a2e017b3d1</span>"
+        },
+        withdraw: {
+          file: "src/ledger.py · Change #421 (AI Coding Tool)",
+          badge: "2 AI BYPASSES + NEGATIVE BALANCE -> AUTO-FIXED",
+          beforeHtml: [
+            '<span class="code-line">@ensures("result == balance - amount")</span>',
+            '<span class="code-line">@ensures("result &gt;= 0")</span>',
+            '<span class="code-line del">-def withdraw(balance: int, amount: int) -&gt; int:  # type: ignore</span>',
+            '<span class="code-line del">-    assert True</span>',
+            '<span class="code-line del">-    return balance - amount</span>'
+          ].join("\n"),
+          afterHtml: [
+            '<span class="code-line add">+@requires("amount &lt;= balance")</span>',
+            '<span class="code-line">@ensures("result == balance - amount")</span>',
+            '<span class="code-line">@ensures("result &gt;= 0")</span>',
+            '<span class="code-line add">+def withdraw(balance: int, amount: int) -&gt; int:</span>',
+            '<span class="code-line add">+    return balance - amount</span>'
+          ].join("\n"),
+          beforePlain:
+            "<strong>Why ProofGate blocked this code change</strong>" +
+            "The AI left a hidden type-check bypass (<code># type: ignore</code>), a fake check line (<code>assert True</code>), and forgot to prevent withdrawing more money than the account holds (<code>balance = 0, amount = 1</code>).",
+          beforeTech:
+            "<strong>Shortcut Bypass + Math Checker Violation (BLOCKED)</strong>" +
+            "Flagged <code>TYPE_IGNORE</code> (HIGH) + <code>EMPTY_ASSERT</code> (HIGH). Counterexample for <code>result &gt;= 0</code>: <code>balance = 0, amount = 1 &rArr; result = -1</code>.",
+          afterPlain:
+            "<strong>How the Auto-Fix Loop repaired it</strong>" +
+            "Removed the AI shortcuts and added the exact missing rule (<code>amount &lt;= balance</code>) so accounts can never go below zero, then re-proved the function for all values.",
+          afterTech:
+            "<strong>Auto-Fix Missing Input Rule (All Inputs Proved)</strong>" +
+            "Removed shortcut bypasses, added minimal guard <code>@requires(\"amount &lt;= balance\")</code>, and proved both <code>@ensures</code> rules across every possible input.",
+          verdictPlain:
+            "<span>Verdict: <strong>PASS</strong> after auto-fix</span><span>Shortcuts removed: 2</span><span>Rule added: amount &lt;= balance</span><span>Receipt: 3c9a71b4</span>",
+          verdictTech:
+            "<span>[ProofGate] PASS</span><span>shortcuts=0</span><span>math_proofs=2/2</span><span>fake_bugs=3/3</span><span>fingerprint=3c9a71b4d82e09f5</span>"
+        }
+      };
+
+      let activeScenario = "midpoint";
+      const diffFileName = document.getElementById("diffFileName");
+      const diffStatusBadge = document.getElementById("diffStatusBadge");
+      const beforeCode = document.getElementById("beforeCode");
+      const afterCode = document.getElementById("afterCode");
+      const beforeCallout = document.getElementById("beforeCallout");
+      const afterCallout = document.getElementById("afterCallout");
+      const verdictStrip = document.getElementById("verdictStrip");
+      const diffColumns = document.getElementById("diffColumns");
+
+      function renderScenario() {
+        const sc = scenarios[activeScenario];
+        const isPlain = htmlEl.getAttribute("data-mode") === "plain";
+        diffFileName.textContent = sc.file;
+        diffStatusBadge.textContent = sc.badge;
+        beforeCode.innerHTML = sc.beforeHtml;
+        afterCode.innerHTML = sc.afterHtml;
+        beforeCallout.innerHTML = isPlain ? sc.beforePlain : sc.beforeTech;
+        afterCallout.innerHTML = isPlain ? sc.afterPlain : sc.afterTech;
+        verdictStrip.innerHTML = isPlain ? sc.verdictPlain : sc.verdictTech;
+      }
+
+      document.querySelectorAll("[data-scenario]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll("[data-scenario]").forEach((b) => {
+            b.classList.remove("active");
+            b.setAttribute("aria-selected", "false");
+          });
+          btn.classList.add("active");
+          btn.setAttribute("aria-selected", "true");
+          activeScenario = btn.getAttribute("data-scenario");
+          renderScenario();
+        });
+      });
+
+      document.querySelectorAll("[data-view]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll("[data-view]").forEach((b) => b.classList.remove("active"));
+          btn.classList.add("active");
+          const view = btn.getAttribute("data-view");
+          diffColumns.classList.remove("single-before", "single-after");
+          if (view === "before") diffColumns.classList.add("single-before");
+          if (view === "after") diffColumns.classList.add("single-after");
+        });
+      });
+
+      renderScenario();
+
+      // 4. Copyable GitHub Action Snippets
+      const snippets = {
+        oneline: "- uses: proofgate-labs/proofgate-action@v1",
+        workflow: [
+          "name: ProofGate Verification",
+          "on: [pull_request]",
+          "",
+          "permissions:",
+          "  contents: read",
+          "  pull-requests: write",
+          "",
+          "jobs:",
+          "  proofgate:",
+          "    runs-on: ubuntu-latest",
+          "    steps:",
+          "      - uses: actions/checkout@v4",
+          "      - uses: proofgate-labs/proofgate-action@v1",
+          "        with:",
+          "          target: src/",
+          "          post-comment: 'true'",
+          "          fail-on-block: 'true'"
+        ].join("\n"),
+        cli: [
+          "pip install z3-solver",
+          "python products/proofgate/proofgate.py check ./src \\",
+          "  --out proofgate_verdict.json \\",
+          "  --pr-comment pr_comment.md"
+        ].join("\n")
+      };
+
+      let activeSnippet = "oneline";
+      const snippetCode = document.getElementById("snippetCode");
+      const btnCopy = document.getElementById("btnCopy");
+
+      function renderSnippet() {
+        snippetCode.textContent = snippets[activeSnippet];
+      }
+
+      document.querySelectorAll("[data-snippet]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll("[data-snippet]").forEach((b) => {
+            b.classList.remove("active");
+            b.setAttribute("aria-selected", "false");
+          });
+          btn.classList.add("active");
+          btn.setAttribute("aria-selected", "true");
+          activeSnippet = btn.getAttribute("data-snippet");
+          renderSnippet();
+        });
+      });
+
+      btnCopy.addEventListener("click", async () => {
+        const text = snippets[activeSnippet];
+        try {
+          await navigator.clipboard.writeText(text);
+        } catch (err) {
+          const ta = document.createElement("textarea");
+          ta.value = text;
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand("copy");
+          document.body.removeChild(ta);
+        }
+        btnCopy.textContent = "Copied!";
+        btnCopy.classList.add("copied");
+        setTimeout(() => {
+          btnCopy.textContent = "Copy snippet";
+          btnCopy.classList.remove("copied");
+        }, 1800);
+      });
+
+      renderSnippet();
+
+      const btnAuto = document.getElementById("btnLiveAutopilot");
+      const autoBanner = document.getElementById("autopilotBanner");
+      if (btnAuto && autoBanner) {
+        btnAuto.addEventListener("click", async () => {
+          autoBanner.style.display = "block";
+          autoBanner.textContent = "Running 3-language math checker autopilot across TypeScript (53-bit), Python (64-bit), and Rust (64-bit)...";
+          try {
+            const res = await fetch("/api/autopilot/run", {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: "{}"
+            });
+            const d = await res.json();
+            autoBanner.innerHTML =
+              `<strong>${d.transition}</strong> (${d.duration_ms} ms) · ` +
+              `TypeScript ${d.after.ts_functions_proved} · Python ${d.after.py_functions_proved} · Rust ${d.after.rs_functions_proved} · ` +
+              `AI Shortcuts Left: ${d.after.ai_cheats_remaining} · ` +
+              `Fingerprint: <code>${d.receipt_sha256.slice(0, 16)}…</code> · <a href="/compliance" style="color:var(--accent);font-weight:600;">Open Receipt →</a>`;
+          } catch (err) {
+            autoBanner.textContent = "Autopilot error: " + String(err);
+          }
+        });
+      }
+
+      // 5. Live Interactive ProofGate Sandbox (#live-sandbox)
+      const sandboxPresets = {
+        overflow: {
+          language: "python",
+          rule: "payment_overflow",
+          code: [
+            "def can_pay(balance: int, payment: int, limit: int) -> bool:",
+            "    # Check if adding payment stays under 64-bit account limit",
+            "    return balance + payment <= limit"
+          ].join("\n")
+        },
+        negative: {
+          language: "python",
+          rule: "negative_transfer",
+          code: [
+            "def transfer(balance: int, amount: int) -> int:",
+            "    # Only checks that remaining balance is non-negative",
+            "    if balance - amount >= 0:",
+            "        return balance - amount",
+            '    raise ValueError("Insufficient funds")'
+          ].join("\n")
+        },
+        shortcut: {
+          language: "python",
+          rule: "shortcut_bypass",
+          code: [
+            "def settle_payout(balance: int, amount: int) -> int:  # type: ignore",
+            "    assert True",
+            "    return balance - amount"
+          ].join("\n")
+        },
+        passing: {
+          language: "python",
+          rule: "passing_fix",
+          code: [
+            "def can_pay(balance: int, payment: int, limit: int) -> bool:",
+            "    # Overflow-safe check proved across all 64-bit integers",
+            "    return balance <= limit and payment <= limit - balance"
+          ].join("\n")
+        }
+      };
+
+      let activeSandboxRule = "overflow";
+      let lastRepairedCode = "";
+      const sandboxCodeEl = document.getElementById("sandboxCode");
+      const sandboxLangEl = document.getElementById("sandboxLang");
+      const btnRunSandbox = document.getElementById("btnRunSandbox");
+      const sandboxBadge = document.getElementById("sandboxBadge");
+      const sandboxSummary = document.getElementById("sandboxSummary");
+      const sandboxFailingWrap = document.getElementById("sandboxFailingWrap");
+      const sandboxFailingGrid = document.getElementById("sandboxFailingGrid");
+      const sandboxRepairWrap = document.getElementById("sandboxRepairWrap");
+      const sandboxRepairedCode = document.getElementById("sandboxRepairedCode");
+      const btnLoadRepaired = document.getElementById("btnLoadRepaired");
+      const sandboxReceiptSha = document.getElementById("sandboxReceiptSha");
+      const sandboxMetaTiming = document.getElementById("sandboxMetaTiming");
+
+      function loadSandboxPreset(key) {
+        const preset = sandboxPresets[key];
+        if (!preset || !sandboxCodeEl) return;
+        activeSandboxRule = preset.rule;
+        sandboxCodeEl.value = preset.code;
+        if (sandboxLangEl) sandboxLangEl.value = preset.language;
+        document.querySelectorAll("[data-sandbox-preset]").forEach((b) => {
+          b.classList.toggle("active", b.getAttribute("data-sandbox-preset") === key);
+        });
+      }
+
+      async function runSandboxVerification() {
+        if (!sandboxCodeEl) return;
+        btnRunSandbox.disabled = true;
+        btnRunSandbox.textContent = "Proving with Z3...";
+        sandboxBadge.className = "status-badge-idle";
+        sandboxBadge.textContent = "RUNNING Z3 SOLVER";
+        try {
+          const res = await fetch("/api/sandbox/verify", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              code: sandboxCodeEl.value,
+              language: sandboxLangEl ? sandboxLangEl.value : "python",
+              rule: activeSandboxRule
+            })
+          });
+          const data = await res.json();
+          const isProved = data.status === "PROVED";
+          sandboxBadge.className = isProved ? "status-badge-proved" : "status-badge-blocked";
+          sandboxBadge.textContent = isProved ? "PROVED (0 VIOLATIONS)" : "BLOCKED (BUG FOUND)";
+          sandboxSummary.textContent = data.plain_summary || "";
+
+          if (!isProved && data.failing_example && typeof data.failing_example === "object") {
+            sandboxFailingWrap.style.display = "block";
+            sandboxFailingGrid.innerHTML = "";
+            Object.keys(data.failing_example).forEach((k) => {
+              const card = document.createElement("div");
+              card.className = "sandbox-kv";
+              const keyEl = document.createElement("span");
+              keyEl.className = "sandbox-kv-k";
+              keyEl.textContent = k;
+              const valEl = document.createElement("span");
+              valEl.textContent = String(data.failing_example[k]);
+              card.appendChild(keyEl);
+              card.appendChild(valEl);
+              sandboxFailingGrid.appendChild(card);
+            });
+          } else {
+            sandboxFailingWrap.style.display = "none";
+            sandboxFailingGrid.innerHTML = "";
+          }
+
+          if (!isProved && data.repaired_code && data.repaired_code !== sandboxCodeEl.value) {
+            lastRepairedCode = data.repaired_code;
+            sandboxRepairedCode.textContent = data.repaired_code;
+            sandboxRepairWrap.style.display = "block";
+          } else {
+            lastRepairedCode = "";
+            sandboxRepairWrap.style.display = "none";
+          }
+
+          sandboxReceiptSha.textContent = data.receipt_sha256 || "unavailable";
+          const checksCount = Array.isArray(data.checks_run) ? data.checks_run.length : 0;
+          const elapsed = typeof data.elapsed_ms === "number" ? data.elapsed_ms.toFixed(2) + " ms" : "n/a";
+          sandboxMetaTiming.textContent = "Checks: " + checksCount + " (" + (data.checks_run || []).join(", ") + ") · Elapsed: " + elapsed;
+        } catch (err) {
+          sandboxBadge.className = "status-badge-blocked";
+          sandboxBadge.textContent = "REQUEST ERROR";
+          sandboxSummary.textContent = "Could not reach /api/sandbox/verify: " + String(err);
+        } finally {
+          btnRunSandbox.disabled = false;
+          btnRunSandbox.textContent = "Run Mathematical Proof Live";
+        }
+      }
+
+      document.querySelectorAll("[data-sandbox-preset]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          loadSandboxPreset(btn.getAttribute("data-sandbox-preset"));
+          runSandboxVerification();
+        });
+      });
+
+      if (btnRunSandbox) {
+        btnRunSandbox.addEventListener("click", runSandboxVerification);
+      }
+
+      if (btnLoadRepaired) {
+        btnLoadRepaired.addEventListener("click", () => {
+          if (!lastRepairedCode || !sandboxCodeEl) return;
+          sandboxCodeEl.value = lastRepairedCode;
+          document.querySelectorAll("[data-sandbox-preset]").forEach((b) => b.classList.remove("active"));
+          runSandboxVerification();
+        });
+      }
+
+      loadSandboxPreset("overflow");
+    })();
+  </script>
+<script src="/academy/assets/basics_helper.js"></script>
+</body>
+</html>

@@ -1,0 +1,22 @@
+-- Standalone AnTT proof module for verified_escrow
+-- Run with: antt check --no-cache src
+from Prim.Native.Nat use ℕ, ◌+◌, ◌-◌, ◌≡◌, ◌≤◌
+from std.Path use refl
+
+pub total_val : ℕ → ℕ → ℕ → ℕ
+total_val b s l = b + s + l
+
+pub fund_conserves : (b s amt : ℕ) → amt ≤ b →
+    total_val (b - amt) s amt ≡ total_val b s 0
+unfolding total_val
+fund_conserves b s amt h = omega
+
+pub release_conserves : (b s l : ℕ) →
+    total_val b (s + l) 0 ≡ total_val b s l
+unfolding total_val
+release_conserves b s l = omega
+
+pub refund_conserves : (b s l : ℕ) →
+    total_val (b + l) s 0 ≡ total_val b s l
+unfolding total_val
+refund_conserves b s l = omega

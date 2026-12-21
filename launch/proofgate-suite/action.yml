@@ -1,0 +1,161 @@
+name: 'ProofGate — Mathematical PR Gate'
+description: 'Catch AI code-generation anti-patterns, verify Z3 contracts & bounds, kill adversarial mutants, and post a SHA-256 signed verdict on every Pull Request.'
+author: 'ProofGate Labs'
+
+branding:
+  icon: 'shield'
+  color: 'orange'
+
+inputs:
+  target:
+    description: 'File or directory to verify (scans .py, .ts, .rs, and .rt files).'
+    required: false
+    default: '.'
+  out:
+    description: 'Output path for the SHA-256 signed JSON verdict.'
+    required: false
+    default: 'proofgate_verdict.json'
+  pr-comment:
+    description: 'Output path for the rendered Markdown PR comment.'
+    required: false
+    default: 'pr_comment.md'
+  python-version:
+    description: 'Python version used to run ProofGate.'
+    required: false
+    default: '3.12'
+  proofgate-script:
+    description: 'Path to proofgate.py relative to the repository or action root.'
+    required: false
+    default: 'products/proofgate/proofgate.py'
+  post-comment:
+    description: 'Post or update the ProofGate Markdown verdict as a Pull Request comment.'
+    required: false
+    default: 'true'
+  fail-on-block:
+    description: 'Fail the workflow step when ProofGate returns BLOCK_MERGE.'
+    required: false
+    default: 'true'
+  github-token:
+    description: 'GitHub token with pull-requests:write permission for posting PR comments.'
+    required: false
+    default: '${{ github.token }}'
+
+outputs:
+  verdict:
+    description: 'Final ProofGate verdict (PASS or BLOCK_MERGE).'
+    value: ${{ steps.run-proofgate.outputs.verdict }}
+  exit-code:
+    description: 'Raw exit code returned by proofgate.py (0 = PASS, 1 = BLOCK_MERGE).'
+    value: ${{ steps.run-proofgate.outputs.exit_code }}
+  verdict-path:
+    description: 'Path to the generated SHA-256 signed JSON verdict.'
+    value: ${{ inputs.out }}
+  pr-comment-path:
+    description: 'Path to the generated Markdown PR report.'
+    value: ${{ inputs.pr-comment }}
+  payload-sha256:
+    description: 'SHA-256 digest of the canonical verdict payload.'
+    value: ${{ steps.run-proofgate.outputs.payload_sha256 }}
+
+runs:
+  using: 'composite'
+  steps:
+    - name: Set up Python
+      uses: actions/setup-python@v5
+      with:
+        python-version: ${{ inputs.python-version }}
+
+    - name: Install ProofGate SMT runtime (z3-solver)
+      shell: bash
+      run: |
+        python -m pip install --upgrade --quiet pip
+        python -m pip install --quiet z3-solver
+
+    - name: Run ProofGate verification gate
+      id: run-proofgate
+      shell: bash
+      env:
+        PG_TARGET: ${{ inputs.target }}
+        PG_OUT: ${{ inputs.out }}
+        PG_PR_COMMENT: ${{ inputs.pr-comment }}
+        PG_SCRIPT: ${{ inputs.proofgate-script }}
+      run: |
+        set +e
+        SCRIPT_PATH="${PG_SCRIPT}"
+        if [ ! -f "${SCRIPT_PATH}" ] && [ -f "${GITHUB_ACTION_PATH}/../../products/proofgate/proofgate.py" ]; then
+          SCRIPT_PATH="${GITHUB_ACTION_PATH}/../../products/proofgate/proofgate.py"
+        fi
+
+        if [ ! -f "${SCRIPT_PATH}" ]; then
+          echo "::error::ProofGate script not found at '${SCRIPT_PATH}'."
+          exit 1
+        fi
+
+        python "${SCRIPT_PATH}" check "${PG_TARGET}" \
+          --out "${PG_OUT}" \
+          --pr-comment "${PG_PR_COMMENT}"
+        EXIT_CODE=$?
+        set -e
+
+        echo "exit_code=${EXIT_CODE}" >> "${GITHUB_OUTPUT}"
+
+        if [ -f "${PG_OUT}" ]; then
+          VERDICT=$(python -c "import json,sys; d=json.load(open(sys.argv[1])); print(d.get('verdict','UNKNOWN'))" "${PG_OUT}")
+          SHA256=$(python -c "import json,sys; d=json.load(open(sys.argv[1])); print(d.get('signature',{}).get('payload_sha256',''))" "${PG_OUT}")
+          echo "verdict=${VERDICT}" >> "${GITHUB_OUTPUT}"
+          echo "payload_sha256=${SHA256}" >> "${GITHUB_OUTPUT}"
+        else
+          echo "verdict=ERROR" >> "${GITHUB_OUTPUT}"
+          echo "payload_sha256=" >> "${GITHUB_OUTPUT}"
+        fi
+
+        if [ -f "${PG_PR_COMMENT}" ]; then
+          cat "${PG_PR_COMMENT}" >> "${GITHUB_STEP_SUMMARY}"
+        fi
+
+    - name: Post ProofGate verdict to Pull Request
+      if: ${{ always() && inputs.post-comment == 'true' && github.event_name == 'pull_request' }}
+      uses: actions/github-script@v7
+      with:
+        github-token: ${{ inputs.github-token }}
+        script: |
+          const fs = require('fs');
+          const commentPath = '${{ inputs.pr-comment }}';
+          if (!fs.existsSync(commentPath)) {
+            core.warning(`ProofGate PR comment file not found at ${commentPath}`);
+            return;
+          }
+          const marker = '<!-- proofgate-verdict -->';
+          const body = `${marker}\n${fs.readFileSync(commentPath, 'utf8')}`;
+          const { owner, repo } = context.repo;
+          const issue_number = context.issue.number;
+
+          const comments = await github.paginate(github.rest.issues.listComments, {
+            owner,
+            repo,
+            issue_number,
+          });
+          const existing = comments.find((c) => c.body && c.body.includes(marker));
+
+          if (existing) {
+            await github.rest.issues.updateComment({
+              owner,
+              repo,
+              comment_id: existing.id,
+              body,
+            });
+          } else {
+            await github.rest.issues.createComment({
+              owner,
+              repo,
+              issue_number,
+              body,
+            });
+          }
+
+    - name: Enforce ProofGate merge gate
+      if: ${{ inputs.fail-on-block == 'true' && steps.run-proofgate.outputs.exit_code != '0' }}
+      shell: bash
+      run: |
+        echo "::error::ProofGate blocked merge (verdict=${{ steps.run-proofgate.outputs.verdict }}, sha256=${{ steps.run-proofgate.outputs.payload_sha256 }}). Review the PR comment or step summary for counterexamples."
+        exit ${{ steps.run-proofgate.outputs.exit_code }}

@@ -1,0 +1,191 @@
+{
+  "valid_loops_proved": 3,
+  "valid_loops_total": 3,
+  "buggy_loops_refuted": 2,
+  "buggy_loops_total": 2,
+  "all_passed": true,
+  "results": [
+    {
+      "loop": "ringbuf_init_loop",
+      "verdict": "PROVED",
+      "obligations_proved": 4,
+      "obligations_total": 4,
+      "obligations": [
+        {
+          "obligation": "LOOP_INITIATION",
+          "status": "PROVED (\u2200 2^64)",
+          "proved": true,
+          "counterexample": null
+        },
+        {
+          "obligation": "LOOP_CONSECUTION_AND_SAFETY",
+          "status": "PROVED (\u2200 2^64)",
+          "proved": true,
+          "counterexample": null
+        },
+        {
+          "obligation": "LOOP_TERMINATION_VARIANT",
+          "status": "PROVED (\u2200 2^64)",
+          "proved": true,
+          "counterexample": null
+        },
+        {
+          "obligation": "LOOP_POSTCONDITION",
+          "status": "PROVED (\u2200 2^64)",
+          "proved": true,
+          "counterexample": null
+        }
+      ],
+      "duration_ms": 345.85
+    },
+    {
+      "loop": "gauss_sum_loop",
+      "verdict": "PROVED",
+      "obligations_proved": 4,
+      "obligations_total": 4,
+      "obligations": [
+        {
+          "obligation": "LOOP_INITIATION",
+          "status": "PROVED (\u2200 2^64)",
+          "proved": true,
+          "counterexample": null
+        },
+        {
+          "obligation": "LOOP_CONSECUTION_AND_SAFETY",
+          "status": "PROVED (\u2200 2^64)",
+          "proved": true,
+          "counterexample": null
+        },
+        {
+          "obligation": "LOOP_TERMINATION_VARIANT",
+          "status": "PROVED (\u2200 2^64)",
+          "proved": true,
+          "counterexample": null
+        },
+        {
+          "obligation": "LOOP_POSTCONDITION",
+          "status": "PROVED (\u2200 2^64)",
+          "proved": true,
+          "counterexample": null
+        }
+      ],
+      "duration_ms": 2701.82
+    },
+    {
+      "loop": "euclid_div_loop",
+      "verdict": "PROVED",
+      "obligations_proved": 4,
+      "obligations_total": 4,
+      "obligations": [
+        {
+          "obligation": "LOOP_INITIATION",
+          "status": "PROVED (\u2200 2^64)",
+          "proved": true,
+          "counterexample": null
+        },
+        {
+          "obligation": "LOOP_CONSECUTION_AND_SAFETY",
+          "status": "PROVED (\u2200 2^64)",
+          "proved": true,
+          "counterexample": null
+        },
+        {
+          "obligation": "LOOP_TERMINATION_VARIANT",
+          "status": "PROVED (\u2200 2^64)",
+          "proved": true,
+          "counterexample": null
+        },
+        {
+          "obligation": "LOOP_POSTCONDITION",
+          "status": "PROVED (\u2200 2^64)",
+          "proved": true,
+          "counterexample": null
+        }
+      ],
+      "duration_ms": 3984.78
+    },
+    {
+      "loop": "gauss_sum_loop_weak_inv_bug",
+      "verdict": "REFUTED",
+      "obligations_proved": 2,
+      "obligations_total": 4,
+      "obligations": [
+        {
+          "obligation": "LOOP_INITIATION",
+          "status": "PROVED (\u2200 2^64)",
+          "proved": true,
+          "counterexample": null
+        },
+        {
+          "obligation": "LOOP_CONSECUTION_AND_SAFETY",
+          "status": "REFUTED (COUNTEREXAMPLE)",
+          "proved": false,
+          "counterexample": {
+            "n": "1",
+            "i": "0",
+            "acc": "18446744073709551615"
+          }
+        },
+        {
+          "obligation": "LOOP_TERMINATION_VARIANT",
+          "status": "PROVED (\u2200 2^64)",
+          "proved": true,
+          "counterexample": null
+        },
+        {
+          "obligation": "LOOP_POSTCONDITION",
+          "status": "REFUTED (COUNTEREXAMPLE)",
+          "proved": false,
+          "counterexample": {
+            "n": "1000000000",
+            "i": "1000000000",
+            "acc": "262631601801408596"
+          }
+        }
+      ],
+      "duration_ms": 147.9
+    },
+    {
+      "loop": "euclid_div_loop_nonterm_bug",
+      "verdict": "REFUTED",
+      "obligations_proved": 2,
+      "obligations_total": 4,
+      "obligations": [
+        {
+          "obligation": "LOOP_INITIATION",
+          "status": "PROVED (\u2200 2^64)",
+          "proved": true,
+          "counterexample": null
+        },
+        {
+          "obligation": "LOOP_CONSECUTION_AND_SAFETY",
+          "status": "REFUTED (COUNTEREXAMPLE)",
+          "proved": false,
+          "counterexample": {
+            "n": "18446744073709551615",
+            "d": "0",
+            "q": "18446744073709551615",
+            "r": "18446744073709551615"
+          }
+        },
+        {
+          "obligation": "LOOP_TERMINATION_VARIANT",
+          "status": "REFUTED (COUNTEREXAMPLE)",
+          "proved": false,
+          "counterexample": {
+            "n": "0",
+            "d": "0",
+            "r": "0"
+          }
+        },
+        {
+          "obligation": "LOOP_POSTCONDITION",
+          "status": "PROVED (\u2200 2^64)",
+          "proved": true,
+          "counterexample": null
+        }
+      ],
+      "duration_ms": 2705.99
+    }
+  ]
+}

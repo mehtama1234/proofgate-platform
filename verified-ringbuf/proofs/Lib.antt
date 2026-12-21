@@ -1,0 +1,39 @@
+-- Core AnTT proofs for verified_ringbuf
+from Prim.Native.Nat use suc, zero
+from RattleGenerated.Prelude use
+    List, None, Some, [], length, refl, ℕ, ◌%◌, ◌++◌, ◌+◌, ◌-◌, ◌<◌, ◌∷◌, ◌≡◌, ◌≤◌
+from std.Path use ap, sym
+from Rattle.verified_ringbuf.crate.specs.Lib use
+    model, model_at, pop_spec, push_spec, sum_list, wf
+
+-- Default tactic configuration for Rattle obligation discharge
+-- (In a live Bazel build, `rattle_library` invokes this on every MIR obligation.)
+
+-- Lemma 1: Overflow-free tail computation stays strictly below capacity.
+pub tail_in_bounds : (cap head len : ℕ) → 0 < cap → head < cap → len < cap →
+    ((head < cap - len → head + len < cap) ×
+     (cap - len ≤ head → head - (cap - len) < cap))
+tail_in_bounds cap head len hcap hhead hlen = (omega, omega)
+
+-- Lemma 2: Advancing head by 1 with wraparound stays strictly below capacity.
+pub next_head_in_bounds : (cap head : ℕ) → 0 < cap → head < cap →
+    ((head + 1 ≡ cap → 0 < cap) × (head + 1 < cap → head + 1 < cap))
+next_head_in_bounds cap head hcap hhead = (omega, omega)
+
+-- Lemma 3: Logical length of model_at equals the requested count.
+pub model_at_length : (buf : List ℕ) (cap head k : ℕ) →
+    length (model_at buf cap head k) ≡ k
+unfolding model_at
+model_at_length buf cap head zero = refl
+model_at_length buf cap head (suc k) = ap suc (model_at_length buf cap ((head + 1) % cap) k)
+
+-- Lemma 4: Pushing onto an empty queue and immediately popping returns the exact value.
+pub push_pop_empty : (v : ℕ) → pop_spec (push_spec [] v) ≡ (Some v, [])
+unfolding pop_spec push_spec
+push_pop_empty v = refl
+
+-- Lemma 5: Sum distributes over queue append (conservation of totals on push).
+pub sum_push : (q : List ℕ) (v : ℕ) → sum_list (push_spec q v) ≡ sum_list q + v
+unfolding sum_list push_spec
+sum_push [] v = omega
+sum_push (x ∷ xs) v = omega (sum_push xs v)

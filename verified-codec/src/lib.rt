@@ -1,0 +1,128 @@
+#![targets("x86_64-linux")]
+
+//! Verified Binary Frame Protocol (`RT` v1) with Adler-32 integrity trailer.
+//!
+//! Wire layout (big-endian):
+//!   [0..2]   Magic = 0x52, 0x54 ("RT")
+//!   [2]      Version = 0x01
+//!   [3]      Flags = 0x00
+//!   [4..6]   Payload length (u16, big-endian, 0..=65535)
+//!   [6..6+N] Payload bytes
+//!   [6+N..10+N] Adler-32 checksum (u32, big-endian) over bytes [0..6+N]
+
+ghost { use Rattle.verified_codec.crate.specs.Codec as twin };
+
+pub const MAGIC_0: u8 = 0x52;
+pub const MAGIC_1: u8 = 0x54;
+pub const VERSION_1: u8 = 0x01;
+pub const FLAGS_ZERO: u8 = 0x00;
+pub const HEADER_LEN: usize = 6;
+pub const TRAILER_LEN: usize = 4;
+pub const MAX_PAYLOAD: usize = 65535;
+pub const ADLER_MOD: u32 = 65521;
+
+#[derive(Copy, Clone, PartialEq, Eq, Drop)]
+pub enum CodecError {
+    TooShort,
+    BadMagic,
+    UnsupportedVersion,
+    LengthMismatch,
+    ChecksumMismatch,
+}
+
+/// RFC 1950 Adler-32 checksum over an arbitrary byte slice.
+#[total]
+pub fn adler32(data: &[u8]) -> u32
+    ensures { result ≡ twin.adler32 data.now }
+{
+    let mut s1: u32 = 1;
+    let mut s2: u32 = 0;
+    let mut i: usize = 0;
+    'checksum: while i < data.len() {
+        s1 = (s1 + data[i] as u32) % ADLER_MOD;
+        s2 = (s2 + s1) % ADLER_MOD;
+        i += 1;
+    }
+    (s2 << 16) | s1
+}
+
+/// Encodes `payload` into a verified `RT` v1 wire frame.
+#[total]
+pub fn encode(payload: &[u8]) -> Vec<u8>
+    requires { length payload.now ≤ 65535 }
+    ensures wire { result ≡ twin.encode payload.now }
+    ensures size { length result ≡ 10 + length payload.now }
+{
+    let n = payload.len();
+    let mut out = Vec::new();
+    out.push(MAGIC_0);
+    out.push(MAGIC_1);
+    out.push(VERSION_1);
+    out.push(FLAGS_ZERO);
+    out.push((n >> 8) as u8);
+    out.push((n & 0xFF) as u8);
+
+    let mut i: usize = 0;
+    'copy_payload: while i < n {
+        out.push(payload[i]);
+        i += 1;
+    }
+
+    let csum = adler32(&out);
+    out.push((csum >> 24) as u8);
+    out.push(((csum >> 16) & 0xFF) as u8);
+    out.push(((csum >> 8) & 0xFF) as u8);
+    out.push((csum & 0xFF) as u8);
+    out
+}
+
+/// Decodes and verifies an `RT` v1 wire frame.
+/// Every malformed or tampered byte sequence is rejected with a typed `CodecError`.
+#[total]
+pub fn decode(frame: &[u8]) -> Result<Vec<u8>, CodecError>
+    ensures { result ≡ twin.decode frame.now }
+{
+    if frame.len() < HEADER_LEN + TRAILER_LEN {
+        return Err(CodecError::TooShort);
+    }
+    if frame[0] != MAGIC_0 || frame[1] != MAGIC_1 {
+        return Err(CodecError::BadMagic);
+    }
+    if frame[2] != VERSION_1 || frame[3] != FLAGS_ZERO {
+        return Err(CodecError::UnsupportedVersion);
+    }
+    let declared_len: usize = ((frame[4] as usize) << 8) | (frame[5] as usize);
+    if HEADER_LEN + declared_len + TRAILER_LEN != frame.len() {
+        return Err(CodecError::LengthMismatch);
+    }
+
+    let body_end = HEADER_LEN + declared_len;
+    let expected_csum = adler32(&frame[0..body_end]);
+    let actual_csum: u32 =
+        ((frame[body_end] as u32) << 24)
+        | ((frame[body_end + 1] as u32) << 16)
+        | ((frame[body_end + 2] as u32) << 8)
+        | (frame[body_end + 3] as u32);
+
+    if expected_csum != actual_csum {
+        return Err(CodecError::ChecksumMismatch);
+    }
+
+    let mut payload = Vec::new();
+    let mut i: usize = HEADER_LEN;
+    'extract: while i < body_end {
+        payload.push(frame[i]);
+        i += 1;
+    }
+    Ok(payload)
+}
+
+/// Top-level round-trip theorem: decoding an encoded payload ALWAYS recovers the exact payload.
+#[total]
+pub fn round_trip(payload: &[u8]) -> Result<Vec<u8>, CodecError>
+    requires { length payload.now ≤ 65535 }
+    ensures { result ≡ Ok payload.now }
+{
+    let wire = encode(payload);
+    decode(&wire)
+}

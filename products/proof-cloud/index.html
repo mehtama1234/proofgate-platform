@@ -1,0 +1,625 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Proof Cloud — Rattle + AnTT Content-Addressed Proof Sandbox</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,400&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Condensed:wght@500;600&family=Source+Serif+4:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f3ede2;
+      --card: #fbf7f0;
+      --sand: #ece4d5;
+      --ink: #2b2622;
+      --muted: #5a5047;
+      --espresso: #3a2e26;
+      --accent: #9a4a22;
+      --ok: #2f6b48;
+      --warn: #8c5a18;
+      --err: #9c2b23;
+      --rule: rgba(43, 38, 34, 0.18);
+      --rule-strong: rgba(43, 38, 34, 0.42);
+      --font-display: 'Fraunces', Georgia, serif;
+      --font-body: 'Source Serif 4', Georgia, serif;
+      --font-ui: 'IBM Plex Sans Condensed', 'Segoe UI', sans-serif;
+      --font-mono: 'IBM Plex Mono', Consolas, monospace;
+    }
+
+    [data-theme="dark"] {
+      --bg: #1c1815;
+      --card: #26211d;
+      --sand: #322b25;
+      --ink: #f3ede2;
+      --muted: #bfb4a6;
+      --espresso: #e2d7c7;
+      --accent: #c96d3b;
+      --ok: #59a87a;
+      --warn: #d89e47;
+      --err: #e06c65;
+      --rule: rgba(243, 237, 226, 0.16);
+      --rule-strong: rgba(243, 237, 226, 0.42);
+    }
+
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-body);
+      font-size: 16px;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      height: 50px;
+      background: var(--card);
+      border-bottom: 1px solid var(--rule-strong);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 24px;
+      gap: 16px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      white-space: nowrap;
+    }
+
+    .brand-title {
+      font-family: var(--font-display);
+      font-weight: 600;
+      font-size: 18px;
+      letter-spacing: -0.01em;
+    }
+
+    .brand-sub {
+      font-family: var(--font-ui);
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+    }
+
+    .topbar-right {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .pill {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      padding: 3px 9px;
+      border: 1px solid var(--rule-strong);
+      background: var(--sand);
+      color: var(--ink);
+    }
+
+    .pill.ok { border-color: var(--ok); color: var(--ok); }
+    .pill.err { border-color: var(--err); color: var(--err); }
+
+    .btn-ghost {
+      appearance: none;
+      border: 1px solid var(--rule-strong);
+      background: transparent;
+      color: var(--ink);
+      font-family: var(--font-ui);
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 5px 10px;
+      cursor: pointer;
+    }
+    .btn-ghost:hover { background: var(--sand); }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 28px 24px 56px;
+    }
+
+    .hero {
+      border-bottom: 1px solid var(--rule-strong);
+      padding-bottom: 20px;
+      margin-bottom: 24px;
+    }
+
+    .kicker {
+      font-family: var(--font-ui);
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--accent);
+      margin-bottom: 6px;
+    }
+
+    h1 {
+      font-family: var(--font-display);
+      font-weight: 600;
+      font-size: 32px;
+      line-height: 1.15;
+      margin: 0 0 8px;
+    }
+
+    .lead {
+      color: var(--muted);
+      margin: 0;
+      max-width: 760px;
+    }
+
+    .telemetry {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+
+    .stat-card {
+      background: var(--card);
+      border: 1px solid var(--rule);
+      padding: 12px 14px;
+    }
+
+    .stat-label {
+      font-family: var(--font-ui);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+    }
+
+    .stat-value {
+      font-family: var(--font-mono);
+      font-size: 20px;
+      font-weight: 500;
+      margin-top: 2px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 20px;
+      align-items: start;
+    }
+
+    .panel {
+      background: var(--card);
+      border: 1px solid var(--rule-strong);
+      padding: 18px;
+    }
+
+    .panel-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--rule);
+      padding-bottom: 10px;
+      margin-bottom: 14px;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .panel-title {
+      font-family: var(--font-ui);
+      font-size: 13px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin: 0;
+    }
+
+    .controls-row {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+      align-items: center;
+    }
+
+    label.field-label {
+      font-family: var(--font-ui);
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    select, input[type="text"] {
+      background: var(--bg);
+      color: var(--ink);
+      border: 1px solid var(--rule-strong);
+      font-family: var(--font-mono);
+      font-size: 13px;
+      padding: 6px 9px;
+    }
+
+    textarea {
+      width: 100%;
+      min-height: 230px;
+      background: var(--bg);
+      color: var(--ink);
+      border: 1px solid var(--rule-strong);
+      font-family: var(--font-mono);
+      font-size: 13px;
+      line-height: 1.5;
+      padding: 12px;
+      resize: vertical;
+    }
+
+    .actions {
+      display: flex;
+      gap: 10px;
+      margin-top: 12px;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary {
+      appearance: none;
+      border: 1px solid var(--accent);
+      background: var(--accent);
+      color: #fbf7f0;
+      font-family: var(--font-ui);
+      font-size: 13px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 8px 16px;
+      cursor: pointer;
+    }
+    .btn-primary:hover { opacity: 0.92; }
+
+    .btn-secondary {
+      appearance: none;
+      border: 1px solid var(--rule-strong);
+      background: var(--sand);
+      color: var(--ink);
+      font-family: var(--font-ui);
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 8px 14px;
+      cursor: pointer;
+    }
+    .btn-secondary:hover { border-color: var(--accent); }
+
+    .meta-strip {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .meta-box {
+      background: var(--sand);
+      border: 1px solid var(--rule);
+      padding: 8px 10px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+    }
+
+    .meta-box span {
+      display: block;
+      font-family: var(--font-ui);
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: var(--muted);
+    }
+
+    .hash-line {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--muted);
+      word-break: break-all;
+      margin-bottom: 10px;
+    }
+
+    pre.output {
+      margin: 0;
+      background: var(--bg);
+      border: 1px solid var(--rule);
+      padding: 12px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      line-height: 1.45;
+      max-height: 360px;
+      overflow: auto;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    .api-ref {
+      margin-top: 24px;
+      background: var(--card);
+      border: 1px solid var(--rule);
+      padding: 16px 18px;
+    }
+
+    .api-ref code {
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      background: var(--sand);
+      padding: 2px 5px;
+    }
+
+    @media (max-width: 860px) {
+      .telemetry { grid-template-columns: repeat(2, 1fr); }
+      .grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-title">Proof Cloud</span>
+      <span class="brand-sub">Rattle + AnTT &middot; Product 5</span>
+    </div>
+    <div class="topbar-right">
+      <span id="health-pill" class="pill">checking&hellip;</span>
+      <button class="btn-ghost" id="theme-toggle" type="button">Dark Mode</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div class="kicker">Zero-Setup Cloud Proof Sandbox &amp; Content-Addressed Cache</div>
+      <h1>SHA-256 Proof-as-a-Service Workbench</h1>
+      <p class="lead">
+        Submit Rattle (<code>.rt</code>) contracts to Z3 BV64 verification (<code>vcgen</code>),
+        certified x86-64 lowering (<code>x86</code>), verified O3 ELF64 compilation (<code>opt-elf</code>),
+        or autonomous counterexample-guided repair (<code>cegis</code>). Identical proofs return in &lt;5 ms from the content-addressed cache.
+      </p>
+    </section>
+
+    <section class="telemetry" aria-label="Cache telemetry">
+      <div class="stat-card">
+        <div class="stat-label">Cached Proofs</div>
+        <div class="stat-value" id="stat-entries">0</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Cache Hits</div>
+        <div class="stat-value" id="stat-hits">0</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Cache Misses</div>
+        <div class="stat-value" id="stat-misses">0</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Hit Rate</div>
+        <div class="stat-value" id="stat-rate">0%</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Time Saved</div>
+        <div class="stat-value" id="stat-saved">0.0 ms</div>
+      </div>
+    </section>
+
+    <section class="grid">
+      <div class="panel">
+        <div class="panel-header">
+          <h2 class="panel-title">Rattle Source (.rt)</h2>
+          <select id="preset-select" aria-label="Load preset">
+            <option value="midpoint_safe">Preset: Safe Midpoint (PROVED)</option>
+            <option value="midpoint_buggy">Preset: Buggy Midpoint (CEGIS Repair)</option>
+            <option value="saturating_sub">Preset: Saturating Sub (x86 / opt-elf)</option>
+            <option value="div_buggy">Preset: Unguarded Division (CEGIS Guard)</option>
+          </select>
+        </div>
+
+        <div class="controls-row">
+          <label class="field-label">
+            Proof Engine
+            <select id="engine-select">
+              <option value="vcgen">vcgen — Z3 BV64 VCGen</option>
+              <option value="x86">x86 — Certified x86-64 Backend</option>
+              <option value="opt-elf">opt-elf — Verified O3 + ELF64</option>
+              <option value="cegis">cegis — Autonomous Proof Repair</option>
+            </select>
+          </label>
+          <label class="field-label" style="flex:1; min-width:160px;">
+            API Key (X-API-Key)
+            <input id="api-key" type="text" value="sandbox-demo-key" />
+          </label>
+        </div>
+
+        <textarea id="code-input" spellcheck="false"></textarea>
+
+        <div class="actions">
+          <button class="btn-primary" id="run-btn" type="button">Run Proof</button>
+          <button class="btn-secondary" id="rerun-btn" type="button">Re-Run (Verify Cache Hit)</button>
+          <button class="btn-ghost" id="refresh-stats-btn" type="button">Refresh Cache Stats</button>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-header">
+          <h2 class="panel-title">Verification Verdict</h2>
+          <span id="cache-badge" class="pill">IDLE</span>
+        </div>
+
+        <div class="meta-strip">
+          <div class="meta-box">
+            <span>Latency</span>
+            <strong id="meta-latency">—</strong>
+          </div>
+          <div class="meta-box">
+            <span>Time Saved</span>
+            <strong id="meta-saved">—</strong>
+          </div>
+          <div class="meta-box">
+            <span>Rate Limit Rem.</span>
+            <strong id="meta-rl">—</strong>
+          </div>
+        </div>
+
+        <div class="hash-line" id="meta-hash">SHA-256: —</div>
+        <pre class="output" id="output-box">Select a preset and click "Run Proof" to invoke POST /api/v1/prove.</pre>
+      </div>
+    </section>
+
+    <section class="api-ref">
+      <div class="panel-title" style="margin-bottom:8px;">REST API Quick Reference</div>
+      <p style="margin:4px 0;">
+        <code>GET /api/v1/health</code> &middot;
+        <code>GET /api/v1/cache/stats</code> &middot;
+        <code>POST /api/v1/prove</code> with header <code>X-API-Key</code> and JSON body
+        <code>{"engine":"vcgen|x86|opt-elf|cegis","code":"..."}</code>
+      </p>
+    </section>
+  </main>
+
+  <script>
+    const PRESETS = {
+      midpoint_safe: {
+        engine: "vcgen",
+        code: `#[total]
+pub fn midpoint_safe(lo: u64, hi: u64) -> u64
+    requires { lo <= hi }
+    ensures { result >= lo && result <= hi }
+{
+    let diff = hi - lo;
+    lo + (diff >> 1)
+}`
+      },
+      midpoint_buggy: {
+        engine: "cegis",
+        code: `#[total]
+pub fn midpoint_buggy(lo: u64, hi: u64) -> u64
+    requires { lo <= hi }
+    ensures { result >= lo && result <= hi }
+{
+    (lo + hi) / 2
+}`
+      },
+      saturating_sub: {
+        engine: "opt-elf",
+        code: `#[total]
+pub fn saturating_sub(a: u64, b: u64) -> u64
+    ensures { result <= a }
+{
+    if a >= b { a - b } else { 0 }
+}`
+      },
+      div_buggy: {
+        engine: "cegis",
+        code: `#[total]
+pub fn safe_ratio(total: u64, parts: u64) -> u64
+    ensures { result <= total }
+{
+    total / parts
+}`
+      }
+    };
+
+    const presetEl = document.getElementById("preset-select");
+    const engineEl = document.getElementById("engine-select");
+    const codeEl = document.getElementById("code-input");
+    const apiKeyEl = document.getElementById("api-key");
+    const outputEl = document.getElementById("output-box");
+    const cacheBadgeEl = document.getElementById("cache-badge");
+    const healthPillEl = document.getElementById("health-pill");
+
+    function loadPreset(key) {
+      const p = PRESETS[key];
+      if (!p) return;
+      engineEl.value = p.engine;
+      codeEl.value = p.code;
+    }
+
+    async function refreshHealth() {
+      try {
+        const res = await fetch("/api/v1/health");
+        const data = await res.json();
+        healthPillEl.textContent = `ONLINE · ${data.engines.length} engines`;
+        healthPillEl.className = "pill ok";
+      } catch (err) {
+        healthPillEl.textContent = "OFFLINE";
+        healthPillEl.className = "pill err";
+      }
+    }
+
+    async function refreshStats() {
+      try {
+        const res = await fetch("/api/v1/cache/stats");
+        const s = await res.json();
+        document.getElementById("stat-entries").textContent = s.entries;
+        document.getElementById("stat-hits").textContent = s.hits;
+        document.getElementById("stat-misses").textContent = s.misses;
+        document.getElementById("stat-rate").textContent = `${s.hit_rate_pct}%`;
+        document.getElementById("stat-saved").textContent = `${s.time_saved_ms.toFixed(1)} ms`;
+      } catch (_) {}
+    }
+
+    async function runProof() {
+      outputEl.textContent = "Running proof engine...";
+      cacheBadgeEl.textContent = "RUNNING";
+      cacheBadgeEl.className = "pill";
+      try {
+        const res = await fetch("/api/v1/prove", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            "X-API-Key": apiKeyEl.value || "sandbox-demo-key"
+          },
+          body: JSON.stringify({
+            engine: engineEl.value,
+            code: codeEl.value
+          })
+        });
+        const rlRem = res.headers.get("X-RateLimit-Remaining") || "—";
+        const rlLim = res.headers.get("X-RateLimit-Limit") || "";
+        document.getElementById("meta-rl").textContent = rlLim ? `${rlRem}/${rlLim}` : rlRem;
+
+        const data = await res.json();
+        if (!res.ok) {
+          cacheBadgeEl.textContent = `HTTP ${res.status}`;
+          cacheBadgeEl.className = "pill err";
+          outputEl.textContent = JSON.stringify(data, null, 2);
+          return;
+        }
+        cacheBadgeEl.textContent = data.cache_hit ? "CACHE HIT" : "CACHE MISS";
+        cacheBadgeEl.className = data.cache_hit ? "pill ok" : "pill";
+        document.getElementById("meta-latency").textContent = `${data.elapsed_ms.toFixed(2)} ms`;
+        document.getElementById("meta-saved").textContent = `${data.time_saved_ms.toFixed(2)} ms`;
+        document.getElementById("meta-hash").textContent = `SHA-256: ${data.cache_key}`;
+        outputEl.textContent = JSON.stringify(data.result, null, 2);
+        refreshStats();
+      } catch (err) {
+        cacheBadgeEl.textContent = "ERROR";
+        cacheBadgeEl.className = "pill err";
+        outputEl.textContent = String(err);
+      }
+    }
+
+    presetEl.addEventListener("change", () => loadPreset(presetEl.value));
+    document.getElementById("run-btn").addEventListener("click", runProof);
+    document.getElementById("rerun-btn").addEventListener("click", runProof);
+    document.getElementById("refresh-stats-btn").addEventListener("click", refreshStats);
+
+    const themeBtn = document.getElementById("theme-toggle");
+    themeBtn.addEventListener("click", () => {
+      const root = document.documentElement;
+      const dark = root.getAttribute("data-theme") === "dark";
+      root.setAttribute("data-theme", dark ? "light" : "dark");
+      themeBtn.textContent = dark ? "Dark Mode" : "Light Mode";
+    });
+
+    loadPreset("midpoint_safe");
+    refreshHealth();
+    refreshStats();
+  </script>
+</body>
+</html>

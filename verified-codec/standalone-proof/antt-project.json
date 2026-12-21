@@ -1,0 +1,8 @@
+{
+  "name": "codec_proof",
+  "mounts": {
+    "std": "/workspace/rattle/antt/lib",
+    "native": "/workspace/rattle/antt/lib/native"
+  },
+  "native-extensions": ["nat"]
+}

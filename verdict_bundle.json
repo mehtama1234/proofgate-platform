@@ -1,0 +1,96 @@
+{
+  "schema": "rattle-lab-verdict/v1",
+  "generated_at_utc": "2026-12-19T22:30:29.040548+00:00",
+  "overall_verdict": "CERTIFIED",
+  "crates_certified": [
+    "verified-ringbuf",
+    "verified-codec",
+    "verified-escrow"
+  ],
+  "source_sha256": {
+    "verified-ringbuf/BUILD.bazel": "a78250897033a0ad4861230ac2060e3db65afbaa3eeddc797e9685e53bbfd909",
+    "verified-ringbuf/proofs/Invariants.antt": "620961e3deef01867d04e4f0fdcef2e8c21fc555733822f2821d175a56ca2779",
+    "verified-ringbuf/proofs/Lib.antt": "d24844be3a0eb4719255d62d2c9140a8b2904b0f4fb3326e310f94140d05d6a6",
+    "verified-ringbuf/specs/Lib.antt": "af9e00ae3fafba1ce8f3ca36b388a1129c3e38ce611b816780e6030ac64316ee",
+    "verified-ringbuf/src/lib.rt": "3aea3e81a88b720e19f5a96320aaedecc3ea5925e4681078a2a975169c8f3b3a",
+    "verified-ringbuf/standalone-proof/src/Lib.antt": "e60e0dc22010de2ee4b0285bef9cb3172367f5e0d3f5153e00bbaebaea4cfcb9",
+    "verified-codec/BUILD.bazel": "f9860fbaafcea8dd289b072c75174b45ace9a71c4e22e0a94ab725f8c5df5c6a",
+    "verified-codec/proofs/Codec.antt": "c4146a463b9d74686ee19af185eed5e0fbc04a2ae1f4d8f395edf7bb2550edf9",
+    "verified-codec/specs/Codec.antt": "7246f2c71b53229460408acd7aa924b84f7f95c91bd08dc9a91b9479c5b9a0b8",
+    "verified-codec/src/lib.rt": "3b88de3ccdbef063d41b32a2628b67a6b547f38be63d0207ea80e0a8e0261483",
+    "verified-codec/standalone-proof/src/Lib.antt": "4fd2889b03a485a164c7f7fbcbe0f83d780fa58703fd55166038c6636ecf3356",
+    "verified-escrow/BUILD.bazel": "532c9a7269142685de6b6b4e6fdd48d0208da0cbb64b68bcc685b04bf65205d5",
+    "verified-escrow/proofs/Escrow.antt": "e3d680855e47993cc44f14c17953424d137a462e1e7b75a0a086f8b730521bb3",
+    "verified-escrow/specs/Escrow.antt": "f1e0c3ae9401106a94d110ce53c7958ddb83654b5a2784631a916e920ea487d6",
+    "verified-escrow/src/lib.rt": "1f89b7ae99484bd54fda2175ddcc2002c96de7d26280383f9759b7e6d181745b",
+    "verified-escrow/standalone-proof/src/Lib.antt": "c119ddc404625abe36e46878f36599a2398410ae9f749d8f8fbad9acb981d38c"
+  },
+  "rattlegate_audits": {
+    "verified-ringbuf": {
+      "verdict": "CLEAN",
+      "stats": {
+        "files": 6,
+        "pub_fns": 6,
+        "ensures": 14,
+        "requires": 6,
+        "total_attrs": 6,
+        "unsafe_blocks": 0
+      },
+      "severity_counts": {
+        "HIGH": 0,
+        "MEDIUM": 0,
+        "LOW": 0
+      }
+    },
+    "verified-codec": {
+      "verdict": "CLEAN",
+      "stats": {
+        "files": 5,
+        "pub_fns": 4,
+        "ensures": 5,
+        "requires": 2,
+        "total_attrs": 4,
+        "unsafe_blocks": 0
+      },
+      "severity_counts": {
+        "HIGH": 0,
+        "MEDIUM": 0,
+        "LOW": 0
+      }
+    },
+    "verified-escrow": {
+      "verdict": "CLEAN",
+      "stats": {
+        "files": 5,
+        "pub_fns": 4,
+        "ensures": 13,
+        "requires": 4,
+        "total_attrs": 4,
+        "unsafe_blocks": 0
+      },
+      "severity_counts": {
+        "HIGH": 0,
+        "MEDIUM": 0,
+        "LOW": 0
+      }
+    }
+  },
+  "rattlesmt_universal_proofs": {
+    "engine": "Z3 5.5.0",
+    "theorems_proved": "7/7",
+    "mutations_refuted": "3/3"
+  },
+  "executable_twins": {
+    "verified_ringbuf": {
+      "transitions": 14000,
+      "mutations_refused": "5/5"
+    },
+    "verified_codec": {
+      "frames": 50000,
+      "tamper_checks": 292,
+      "mutations_refused": "8/8"
+    }
+  },
+  "tcb_note": "Z3 BV64 proves universal 64-bit arithmetic & state-machine theorems; full Rattle->x86 ELF lowering requires AnTT+Rattle on x86-64 Linux.",
+  "bundle_sha256": "c9bbe0e8a5e6ec75f16bce276b45c93e11d55a3f0d3156ea749d8e31c6961ec3"
+}

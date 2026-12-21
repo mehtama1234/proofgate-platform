@@ -1,0 +1,45 @@
+{
+  "crate": "verified_ringbuf",
+  "transitions_checked": 14000,
+  "clean_pass": true,
+  "clean_duration_ms": 180.32,
+  "mutations_tested": 5,
+  "mutations_refused": 5,
+  "mutations": [
+    {
+      "id": "off_by_one_full",
+      "function": "push",
+      "description": "Replace `len == cap` with `len > cap` (writes past capacity)",
+      "refused_by_contract": true,
+      "witness": "ensures inv (wf) FAILED: len=4, cap=3, head=1"
+    },
+    {
+      "id": "overflow_wrap",
+      "function": "push",
+      "description": "Drop modular wraparound (`tail = head + len`)",
+      "refused_by_contract": true,
+      "witness": "MIR bounds obligation FAILED: tail=3 not < cap=3 (head=1, len=2)"
+    },
+    {
+      "id": "wrong_wrap",
+      "function": "push",
+      "description": "Off-by-one in wraparound branch (`+ 1`)",
+      "refused_by_contract": true,
+      "witness": "ensures ok FAILED: got model=[40, 30, 10], expected=[20, 30, 40]"
+    },
+    {
+      "id": "forget_wrap_head",
+      "function": "pop",
+      "description": "Advance `head += 1` without wrapping at `cap`",
+      "refused_by_contract": true,
+      "witness": "ensures inv (wf) FAILED: head=3, cap=3, len=0"
+    },
+    {
+      "id": "lifo_instead_of_fifo",
+      "function": "pop",
+      "description": "Pop newest element (LIFO) instead of oldest (FIFO)",
+      "refused_by_contract": true,
+      "witness": "ensures spec FAILED: got (30, [20]), expected (20, [30])"
+    }
+  ]
+}

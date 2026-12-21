@@ -1,0 +1,2013 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Proving Software in the Age of AI — Conference Keynote Deck</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..600&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-paper: #f3ede2;
+      --bg-card: #fbf7f0;
+      --bg-sand: #ece4d5;
+      --bg-sand-deep: #e2d7c4;
+      --ink-espresso: #2b2622;
+      --ink-walnut: #5a5047;
+      --ink-muted: #7d7065;
+      --accent-rust: #9a4a22;
+      --accent-rust-deep: #783717;
+      --accent-rust-soft: rgba(154, 74, 34, 0.10);
+      --accent-rust-mid: rgba(154, 74, 34, 0.22);
+      --accent-ochre: #b57a2e;
+      --accent-ochre-soft: rgba(181, 122, 46, 0.13);
+      --border-hairline: rgba(43, 38, 34, 0.13);
+      --border-strong: rgba(43, 38, 34, 0.24);
+      --shadow-card: 0 12px 32px rgba(43, 38, 34, 0.06), 0 2px 6px rgba(43, 38, 34, 0.04);
+      --shadow-elevated: 0 20px 50px rgba(43, 38, 34, 0.14);
+      --font-display: 'Fraunces', Georgia, 'Times New Roman', serif;
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      --radius-lg: 18px;
+      --radius-md: 12px;
+      --radius-sm: 8px;
+    }
+
+    body.dark-stage {
+      --bg-paper: #1c1815;
+      --bg-card: #26201c;
+      --bg-sand: #312a24;
+      --bg-sand-deep: #3d342d;
+      --ink-espresso: #f3ede2;
+      --ink-walnut: #cfc4b4;
+      --ink-muted: #a39686;
+      --accent-rust: #d87a4a;
+      --accent-rust-deep: #eb9466;
+      --accent-rust-soft: rgba(216, 122, 74, 0.15);
+      --accent-rust-mid: rgba(216, 122, 74, 0.30);
+      --accent-ochre: #d9a052;
+      --accent-ochre-soft: rgba(217, 160, 82, 0.16);
+      --border-hairline: rgba(243, 237, 226, 0.14);
+      --border-strong: rgba(243, 237, 226, 0.28);
+      --shadow-card: 0 12px 32px rgba(0, 0, 0, 0.32), 0 2px 6px rgba(0, 0, 0, 0.22);
+      --shadow-elevated: 0 24px 60px rgba(0, 0, 0, 0.55);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      background: var(--bg-paper);
+      color: var(--ink-espresso);
+      font-family: var(--font-sans);
+      -webkit-font-smoothing: antialiased;
+      overflow: hidden;
+      transition: background 0.25s ease, color 0.25s ease;
+    }
+
+    /* Top Hairline Progress Bar */
+    .progress-track {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: var(--bg-sand);
+      z-index: 100;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 5.882%;
+      background: var(--accent-rust);
+      transition: width 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* Deck Viewport */
+    .deck-viewport {
+      position: relative;
+      width: 100vw;
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 28px 44px 72px;
+      transition: padding-bottom 0.28s ease;
+    }
+
+    body.notes-open .deck-viewport {
+      padding-bottom: 248px;
+    }
+
+    .slide {
+      display: none;
+      width: 100%;
+      max-width: 1320px;
+      height: 100%;
+      max-height: 780px;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      animation: slideFadeIn 0.26s ease-out;
+    }
+
+    .slide.active {
+      display: flex;
+    }
+
+    @keyframes slideFadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Slide Header */
+    .slide-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 14px;
+      flex-shrink: 0;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent-rust);
+    }
+
+    .eyebrow::before {
+      content: "";
+      width: 18px;
+      height: 2px;
+      background: var(--accent-rust);
+      display: inline-block;
+    }
+
+    .slide-tag {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--ink-muted);
+      letter-spacing: 0.06em;
+    }
+
+    h1, h2, h3 {
+      margin: 0;
+      font-family: var(--font-display);
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      color: var(--ink-espresso);
+    }
+
+    .slide-title {
+      font-size: clamp(30px, 3.4vw, 48px);
+      line-height: 1.09;
+      margin-bottom: 8px;
+    }
+
+    .slide-subtitle {
+      font-size: clamp(17px, 1.45vw, 21px);
+      line-height: 1.42;
+      color: var(--ink-walnut);
+      max-width: 920px;
+      margin: 0;
+    }
+
+    .slide-body {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      min-height: 0;
+      margin-top: 12px;
+    }
+
+    .slide-foot {
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border-hairline);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      font-size: 14px;
+      color: var(--ink-muted);
+      flex-shrink: 0;
+    }
+
+    .foot-takeaway {
+      color: var(--ink-espresso);
+      font-weight: 500;
+    }
+
+    .foot-takeaway strong {
+      color: var(--accent-rust);
+      font-weight: 600;
+    }
+
+    /* Editorial Cards & Layouts */
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-lg);
+      padding: 20px 22px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .card-sand {
+      background: var(--bg-sand);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-lg);
+      padding: 18px 22px;
+    }
+
+    .card-accent {
+      background: var(--bg-card);
+      border: 1.5px solid var(--accent-rust);
+      border-radius: var(--radius-lg);
+      padding: 20px 22px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 22px;
+      align-items: stretch;
+    }
+
+    .grid-2-wide {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 26px;
+      align-items: center;
+    }
+
+    .grid-2-art {
+      display: grid;
+      grid-template-columns: 0.92fr 1.08fr;
+      gap: 26px;
+      align-items: center;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+
+    /* Art Frame */
+    .art-frame {
+      background: var(--bg-card);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-lg);
+      padding: 12px;
+      box-shadow: var(--shadow-card);
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .art-frame img {
+      width: 100%;
+      height: auto;
+      max-height: 430px;
+      object-fit: cover;
+      border-radius: 10px;
+      display: block;
+    }
+
+    /* Typography Helpers */
+    .kpi-num {
+      font-family: var(--font-display);
+      font-size: clamp(30px, 3vw, 44px);
+      font-weight: 700;
+      color: var(--accent-rust);
+      line-height: 1.05;
+    }
+
+    .kpi-label {
+      font-size: 15.5px;
+      line-height: 1.42;
+      color: var(--ink-walnut);
+      margin-top: 6px;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--accent-rust-soft);
+      color: var(--accent-rust);
+      letter-spacing: 0.03em;
+    }
+
+    .pill-muted {
+      background: var(--bg-sand);
+      color: var(--ink-walnut);
+    }
+
+    .pill-ochre {
+      background: var(--accent-ochre-soft);
+      color: var(--accent-ochre);
+    }
+
+    .code-inline {
+      font-family: var(--font-mono);
+      font-size: 0.88em;
+      background: var(--bg-sand);
+      padding: 2px 7px;
+      border-radius: 6px;
+      color: var(--ink-espresso);
+    }
+
+    .code-block {
+      font-family: var(--font-mono);
+      font-size: 13.5px;
+      line-height: 1.5;
+      background: var(--bg-sand);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-md);
+      padding: 12px 15px;
+      color: var(--ink-espresso);
+      overflow-x: auto;
+      margin: 10px 0 0;
+    }
+
+    /* 5 Whys Chain */
+    .whys-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .why-row {
+      display: grid;
+      grid-template-columns: 96px 1fr;
+      align-items: center;
+      gap: 16px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-md);
+      padding: 12px 18px;
+      box-shadow: 0 4px 14px rgba(43, 38, 34, 0.04);
+    }
+
+    .why-row.root {
+      background: var(--accent-rust-soft);
+      border-color: var(--accent-rust);
+    }
+
+    .why-badge {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent-rust);
+      background: var(--bg-sand);
+      padding: 6px 10px;
+      border-radius: 8px;
+      text-align: center;
+    }
+
+    .why-row.root .why-badge {
+      background: var(--accent-rust);
+      color: #fbf7f0;
+    }
+
+    .why-text {
+      font-size: clamp(16px, 1.3vw, 19px);
+      line-height: 1.38;
+      color: var(--ink-espresso);
+    }
+
+    .why-text span {
+      color: var(--ink-walnut);
+    }
+
+    /* Clean Bullet List */
+    .clean-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .clean-list li {
+      position: relative;
+      padding-left: 20px;
+      font-size: clamp(15.5px, 1.25vw, 18.5px);
+      line-height: 1.44;
+      color: var(--ink-walnut);
+    }
+
+    .clean-list li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 9px;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--accent-rust);
+    }
+
+    .clean-list li strong {
+      color: var(--ink-espresso);
+    }
+
+    /* Stage Stack Items */
+    .layer-item {
+      display: grid;
+      grid-template-columns: 50px 1fr;
+      gap: 13px;
+      align-items: center;
+      padding: 10px 15px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-md);
+    }
+
+    .layer-num {
+      font-family: var(--font-mono);
+      font-weight: 700;
+      font-size: 13.5px;
+      color: var(--accent-rust);
+      background: var(--accent-rust-soft);
+      border-radius: 8px;
+      height: 34px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .layer-title {
+      font-family: var(--font-display);
+      font-size: 18px;
+      font-weight: 600;
+      color: var(--ink-espresso);
+    }
+
+    .layer-desc {
+      font-size: 14.5px;
+      line-height: 1.38;
+      color: var(--ink-walnut);
+      margin-top: 2px;
+    }
+
+    /* Tool Grid Cards */
+    .tool-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-md);
+      padding: 17px 19px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 9px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .tool-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .tool-name {
+      font-family: var(--font-display);
+      font-size: 20px;
+      font-weight: 600;
+    }
+
+    .tool-copy {
+      font-size: 15px;
+      line-height: 1.44;
+      color: var(--ink-walnut);
+      margin: 0;
+    }
+
+    /* Bento Demo Grid (Slide 15) */
+    .bento-5 {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 16px;
+    }
+
+    .bento-span-3 { grid-column: span 3; }
+    .bento-span-2 { grid-column: span 2; }
+
+    /* Title Slide Specifics */
+    .title-hero-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 36px;
+      align-items: center;
+      height: 100%;
+    }
+
+    .hero-title {
+      font-size: clamp(40px, 4.5vw, 66px);
+      line-height: 1.04;
+      letter-spacing: -0.025em;
+      margin: 14px 0 18px;
+    }
+
+    .hero-title em {
+      font-style: italic;
+      color: var(--accent-rust);
+      font-weight: 500;
+    }
+
+    .hero-lead {
+      font-size: clamp(18px, 1.6vw, 23px);
+      line-height: 1.45;
+      color: var(--ink-walnut);
+      margin: 0 0 24px;
+    }
+
+    .hero-meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    /* Closing Slide */
+    .closing-statement {
+      font-family: var(--font-display);
+      font-size: clamp(23px, 2.25vw, 32px);
+      line-height: 1.32;
+      color: var(--ink-espresso);
+      border-left: 4px solid var(--accent-rust);
+      padding: 6px 0 6px 24px;
+      margin: 12px 0 24px;
+      max-width: 980px;
+    }
+
+    /* Bottom Floating Control Bar */
+    .controls-bar {
+      position: fixed;
+      bottom: 16px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-strong);
+      border-radius: 999px;
+      padding: 6px 12px;
+      box-shadow: var(--shadow-elevated);
+      z-index: 120;
+      transition: bottom 0.28s ease, background 0.25s ease;
+    }
+
+    body.notes-open .controls-bar {
+      bottom: 204px;
+    }
+
+    .ctrl-btn {
+      appearance: none;
+      border: none;
+      background: transparent;
+      color: var(--ink-espresso);
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 7px 11px;
+      border-radius: 999px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: background 0.16s ease, color 0.16s ease;
+    }
+
+    .ctrl-btn:hover {
+      background: var(--bg-sand);
+    }
+
+    .ctrl-btn.active {
+      background: var(--accent-rust);
+      color: #fbf7f0;
+    }
+
+    .ctrl-divider {
+      width: 1px;
+      height: 18px;
+      background: var(--border-hairline);
+      margin: 0 2px;
+    }
+
+    .slide-counter {
+      font-family: var(--font-mono);
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ink-walnut);
+      min-width: 64px;
+      text-align: center;
+      user-select: none;
+    }
+
+    /* Speaker Notes Drawer */
+    .notes-drawer {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 188px;
+      background: var(--bg-card);
+      border-top: 2px solid var(--accent-rust);
+      box-shadow: 0 -10px 36px rgba(43, 38, 34, 0.14);
+      padding: 16px 40px;
+      transform: translateY(105%);
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+      z-index: 115;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    body.notes-open .notes-drawer {
+      transform: translateY(0);
+    }
+
+    .notes-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--accent-rust);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .notes-body {
+      font-size: 16px;
+      line-height: 1.55;
+      color: var(--ink-espresso);
+      overflow-y: auto;
+      max-width: 1120px;
+    }
+
+    /* Grid Overview Modal */
+    .grid-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(28, 24, 21, 0.88);
+      backdrop-filter: blur(8px);
+      z-index: 200;
+      display: none;
+      flex-direction: column;
+      padding: 28px 40px;
+      overflow-y: auto;
+    }
+
+    .grid-overlay.open {
+      display: flex;
+    }
+
+    .grid-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      color: #f3ede2;
+      margin-bottom: 22px;
+      max-width: 1320px;
+      width: 100%;
+      margin-inline: auto;
+    }
+
+    .grid-cards {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+      max-width: 1320px;
+      width: 100%;
+      margin-inline: auto;
+    }
+
+    .thumb-card {
+      background: var(--bg-card);
+      color: var(--ink-espresso);
+      border: 2px solid transparent;
+      border-radius: var(--radius-md);
+      padding: 16px;
+      cursor: pointer;
+      text-align: left;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 130px;
+      transition: transform 0.15s ease, border-color 0.15s ease;
+    }
+
+    .thumb-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--accent-rust);
+    }
+
+    .thumb-card.current {
+      border-color: var(--accent-rust);
+      background: var(--bg-sand);
+    }
+
+    .thumb-num {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--accent-rust);
+    }
+
+    .thumb-title {
+      font-family: var(--font-display);
+      font-size: 17px;
+      font-weight: 600;
+      line-height: 1.25;
+      margin-top: 8px;
+    }
+
+    .thumb-cat {
+      font-size: 12px;
+      color: var(--ink-muted);
+      margin-top: 10px;
+    }
+
+    /* Plain-English Note Strip */
+    .plain-note {
+      margin-top: 10px;
+      padding: 9px 14px;
+      background: var(--bg-sand);
+      border: 1px solid var(--border-hairline);
+      border-left: 3px solid var(--accent-rust);
+      border-radius: var(--radius-sm);
+      font-size: 13.5px;
+      line-height: 1.42;
+      color: var(--ink-walnut);
+    }
+
+    .plain-note strong {
+      color: var(--ink-espresso);
+    }
+
+    /* SVG Theme Helpers */
+    .svg-box {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    /* Responsive adjustments */
+    @media (max-width: 1024px) {
+      .deck-viewport { padding: 18px 20px 72px; }
+      .grid-2, .grid-2-wide, .grid-2-art, .title-hero-grid { grid-template-columns: 1fr; }
+      .grid-3 { grid-template-columns: 1fr; }
+      .grid-cards { grid-template-columns: repeat(2, 1fr); }
+      .bento-span-3, .bento-span-2 { grid-column: span 6; }
+    }
+
+    /* Print / PDF Export: 1 Slide Per Page */
+    @media print {
+      @page {
+        size: 13.333in 7.5in;
+        margin: 0;
+      }
+      html, body {
+        width: auto;
+        height: auto;
+        overflow: visible !important;
+        background: #f3ede2 !important;
+        color: #2b2622 !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+      .progress-track, .controls-bar, .notes-drawer, .grid-overlay {
+        display: none !important;
+      }
+      .deck-viewport {
+        display: block !important;
+        padding: 0 !important;
+        width: auto !important;
+        height: auto !important;
+      }
+      .slide {
+        display: flex !important;
+        width: 13.333in !important;
+        height: 7.5in !important;
+        max-width: none !important;
+        max-height: none !important;
+        padding: 0.45in 0.6in !important;
+        page-break-after: always;
+        break-after: page;
+        background: #f3ede2 !important;
+        animation: none !important;
+      }
+      .slide:last-child {
+        page-break-after: auto;
+        break-after: auto;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="progress-track" aria-hidden="true">
+    <div class="progress-fill" id="progressFill"></div>
+  </div>
+
+  <main class="deck-viewport" id="deckViewport">
+
+    <!-- ==================== SLIDE 01: TITLE ==================== -->
+    <section class="slide active" data-title="Proving Software in the Age of AI" data-section="Opening" data-timing="0:00 – 1:30"
+      data-notes="Welcome everyone. Pause for three seconds before speaking. For the past two years, most talks focused on how fast AI tools can write software instructions. Today we focus on the harder question: how do we know software written at machine speed actually obeys our rules? You do not need any computer science or math background for this talk. We will explain every mechanism from scratch in everyday English—starting with why computer numbers reset to zero, walking through two 5-Whys chains, reviewing real checking tools used by major companies today, and showing a working checker running on this laptop.">
+      <div class="slide-top">
+        <span class="eyebrow">Conference Keynote · Plain-English First Principles</span>
+        <span class="slide-tag">01 / 17</span>
+      </div>
+      <div class="slide-body">
+        <div class="title-hero-grid">
+          <div>
+            <span class="pill">ZERO BACKGROUND NEEDED · 5 WHYS · LIVE PROOF</span>
+            <h1 class="hero-title">Proving Software in the <em>Age of AI</em></h1>
+            <p class="hero-lead">Everyday first principles, two 5-Whys chains, and automatic mathematical checking for AI-written software.</p>
+            <div class="hero-meta-row">
+              <span class="pill pill-muted">← / → Navigate</span>
+              <span class="pill pill-muted">N · Speaker Notes</span>
+              <span class="pill pill-muted">D · Dark Stage</span>
+              <span class="pill pill-muted">G · Slide Grid</span>
+              <span class="pill pill-muted">F · Fullscreen</span>
+            </div>
+          </div>
+          <div class="art-frame">
+            <img src="assets/hero_25d_bridge.png" alt="Architectural illustration showing fast AI software writing on the left connected to automatic mathematical checking on the right" />
+          </div>
+        </div>
+      </div>
+      <div class="slide-foot">
+        <span class="foot-takeaway"><strong>Main Point:</strong> When writing software instructions becomes nearly free, proving those instructions obey every rule becomes the main limit on shipping safely.</span>
+        <span>Press Space or → to start</span>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 02: PLAIN-ENGLISH PRIMER ==================== -->
+    <section class="slide" data-title="Before We Start: 6 Plain Words Used in This Talk" data-section="Plain Primer" data-timing="1:30 – 2:30"
+      data-notes="Before we look at any charts or examples, here are the only six technical words you will hear in this talk—defined in one plain sentence each. Programming languages such as Python, TypeScript, Rust, and Go are simply written instruction formats humans and AI use to tell a computer what to calculate. A compiler is a code translator that converts those human-readable instructions into raw on/off processor steps. A math checker—such as Z3, Lean, Verus, or Kani—turns instructions and safety rules into algebra equations and checks every possible input at once. An edge case is a rare or extreme input, such as zero, an empty list, or the largest number a computer can hold. A millisecond is one-thousandth of a second—an eye blink takes about 300 milliseconds. Finally, Rattle is Anthropic's December 2026 experimental language paired with a tiny human-readable proof checker. With those six words clear, every slide ahead is straightforward.">
+      <div class="slide-top">
+        <span class="eyebrow">01 · Before We Start</span>
+        <span class="slide-tag">02 / 17</span>
+      </div>
+      <div>
+        <h2 class="slide-title">Before We Start: 6 Plain Words Used in This Talk</h2>
+        <p class="slide-subtitle">Zero computer science background needed—every technical term in this deck means exactly one concrete mechanism.</p>
+      </div>
+      <div class="slide-body">
+        <div class="grid-3">
+          <div class="tool-card">
+            <div class="tool-head">
+              <span class="tool-name">Programming Languages</span>
+              <span class="pill pill-muted">Python · TS · Rust · Go</span>
+            </div>
+            <p class="tool-copy">Written instruction formats humans and AI use to tell a computer what to calculate—for websites (TypeScript), data tools (Python), or fast system software (Rust, Go).</p>
+          </div>
+          <div class="tool-card">
+            <div class="tool-head">
+              <span class="tool-name">Compiler</span>
+              <span class="pill pill-ochre">Code Translator</span>
+            </div>
+            <p class="tool-copy">A translator program that converts human-readable instructions into raw on/off processor steps—and rewrites them to run faster.</p>
+          </div>
+          <div class="tool-card">
+            <div class="tool-head">
+              <span class="tool-name">Math Checker</span>
+              <span class="pill">Z3 · Lean · Verus · Kani</span>
+            </div>
+            <p class="tool-copy">Software that turns program instructions and safety rules into algebra equations and checks every possible input mathematically at once.</p>
+          </div>
+          <div class="tool-card">
+            <div class="tool-head">
+              <span class="tool-name">Edge Case</span>
+              <span class="pill pill-muted">Rare Input</span>
+            </div>
+            <p class="tool-copy">An unusual or extreme input—such as zero, an empty list, or the largest number a computer can store—that normal example tests miss.</p>
+          </div>
+          <div class="tool-card">
+            <div class="tool-head">
+              <span class="tool-name">Millisecond</span>
+              <span class="pill pill-ochre">1 / 1,000 Second</span>
+            </div>
+            <p class="tool-copy">One-thousandth of a second; an eye blink takes roughly 300 milliseconds, while a math checker solves many 64-switch rules in 4 milliseconds.</p>
+          </div>
+          <div class="tool-card">
+            <div class="tool-head">
+              <span class="tool-name">Rattle</span>
+              <span class="pill">Dec 2026 Research</span>
+            </div>
+            <p class="tool-copy">Anthropic's December 2026 experimental programming language paired with a tiny human-readable proof checker for processor steps.</p>
+          </div>
+        </div>
+      </div>
+      <div class="slide-foot">
+        <span class="foot-takeaway"><strong>No jargon left unexplained:</strong> Every remaining slide builds directly on these six plain definitions.</span>
+        <span>Slide 02</span>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 03: THE BIG PICTURE ==================== -->
+    <section class="slide" data-title="Software Output Grew Tenfold. Human Reading Did Not." data-section="The Problem" data-timing="2:30 – 4:30"
+      data-notes="Software is simply a list of written instructions telling a computer what to do. Over the past two years, AI tools made writing those instructions ten times faster per engineer. Meanwhile, careful human reading has not sped up at all. Measured workplace studies show an experienced engineer accurately checks about 200 lines of instructions per hour. Past 400 lines in one submitted change, human error detection drops sharply. Look at the shaded area on the right: that is unchecked software piling up every day. You cannot check ten times more written instructions simply by asking humans to read faster.">
+      <div class="slide-top">
+        <span class="eyebrow">02 · The Big Picture</span>
+        <span class="slide-tag">03 / 17</span>
+      </div>
+      <div>
+        <h2 class="slide-title">Software output grew tenfold.<br/>Human reading did not.</h2>
+        <p class="slide-subtitle">AI tools write complete software updates in minutes, while careful human reading stays fixed at roughly 200 lines per hour.</p>
+      </div>
+      <div class="slide-body">
+        <div class="grid-2-wide">
+          <div class="card">
+            <svg class="svg-box" viewBox="0 0 600 300" role="img" aria-label="Chart showing AI instruction output rising steeply while human reading speed stays flat">
+              <line x1="56" y1="250" x2="570" y2="250" stroke="var(--border-strong)" stroke-width="1.5" />
+              <line x1="56" y1="30" x2="56" y2="250" stroke="var(--border-strong)" stroke-width="1.5" />
+              <line x1="56" y1="180" x2="570" y2="180" stroke="var(--border-hairline)" stroke-dasharray="4 4" />
+              <line x1="56" y1="110" x2="570" y2="110" stroke="var(--border-hairline)" stroke-dasharray="4 4" />
+
+              <path d="M 80 218 C 220 205, 360 155, 550 42 L 550 202 L 80 218 Z" fill="var(--accent-rust-soft)" />
+
+              <path d="M 80 218 L 550 202" fill="none" stroke="var(--ink-walnut)" stroke-width="3" stroke-dasharray="7 5" />
+              <circle cx="550" cy="202" r="5" fill="var(--ink-walnut)" />
+              <text x="405" y="232" font-family="Inter, sans-serif" font-size="13" font-weight="600" fill="var(--ink-walnut)">Human Reading Limit</text>
+
+              <path d="M 80 218 C 220 205, 360 155, 550 42" fill="none" stroke="var(--accent-rust)" stroke-width="4" stroke-linecap="round" />
+              <circle cx="550" cy="42" r="6" fill="var(--accent-rust)" />
+              <text x="360" y="42" font-family="Inter, sans-serif" font-size="14" font-weight="700" fill="var(--accent-rust)">AI Instruction Output</text>
+
+              <line x1="468" y1="95" x2="468" y2="198" stroke="var(--accent-ochre)" stroke-width="2" />
+              <polygon points="468,90 463,100 473,100" fill="var(--accent-ochre)" />
+              <polygon points="468,203 463,193 473,193" fill="var(--accent-ochre)" />
+              <rect x="292" y="132" width="166" height="32" rx="6" fill="var(--bg-card)" stroke="var(--accent-ochre)" stroke-width="1.2" />
+              <text x="375" y="153" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="12" font-weight="600" fill="var(--accent-ochre)">UNCHECKED WORK</text>
+
+              <text x="80" y="274" font-family="JetBrains Mono, monospace" font-size="12" fill="var(--ink-muted)">2022</text>
+              <text x="235" y="274" font-family="JetBrains Mono, monospace" font-size="12" fill="var(--ink-muted)">2024</text>
+              <text x="395" y="274" font-family="JetBrains Mono, monospace" font-size="12" fill="var(--ink-muted)">2025</text>
+              <text x="530" y="274" font-family="JetBrains Mono, monospace" font-size="12" fill="var(--ink-muted)">2026+</text>
+              <text x="22" y="145" transform="rotate(-90 22 145)" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" fill="var(--ink-muted)">LINES / DAY</text>
+            </svg>
+          </div>
+          <div style="display:flex; flex-direction:column; gap:16px;">
+            <div class="card">
+              <div class="kpi-num">10×</div>
+              <div class="kpi-label"><strong>Instructions written per engineer</strong> — AI tools draft entire payment features and data updates in minutes.</div>
+            </div>
+            <div class="card">
+              <div class="kpi-num">~200 <span style="font-size:0.48em; color:var(--ink-walnut);">lines/hr</span></div>
+              <div class="kpi-label"><strong>Human reading limit</strong> — past 400 lines in one submitted change, manual error detection drops sharply.</div>
+            </div>
+            <div class="card-sand">
+              <div style="font-size:17px; line-height:1.45; color:var(--ink-espresso);">
+                <strong>The shift:</strong> Writing instructions used to be the slowest step. Now <em>proved</em> software is the scarce resource.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="slide-foot">
+        <span class="foot-takeaway"><strong>Bottom line:</strong> Rapidly multiplying AI output cannot be checked by steady human reading speed.</span>
+        <span>Slide 03</span>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 04: 5 WHYS #1 ==================== -->
+    <section class="slide" data-title="5 Whys #1: Why Sample Tests Miss Critical Errors" data-section="5 Whys #1" data-timing="4:30 – 6:30"
+      data-notes="Most teams respond by saying: just ask the AI to write more sample tests. First, what is a sample test? A sample test runs the software on a few hand-picked example inputs—such as 0, 1, or 42—and checks whether the answer looks right. Let us trace five causes for why 10,000 passing sample tests still allow a customer outage. Why 1: customer software broke even though 10,000 sample tests passed. Why 2: sample tests only check the specific example inputs someone wrote down, while one 64-switch computer number has 18.4 quintillion possible values. Why 3: AI tools easily pass common examples while missing extreme cases such as a number resetting to 0 at its maximum, an empty list, or miscounting by one. Why 4: adding sample tests checks inputs one at a time, while combinations of inputs multiply exponentially. Root cause: sample tests check isolated examples one by one; fast-changing software needs a math check that covers every possible input at once.">
+      <div class="slide-top">
+        <span class="eyebrow">03 · 5 Whys #1</span>
+        <span class="slide-tag">04 / 17</span>
+      </div>
+      <div>
+        <h2 class="slide-title">Why sample tests cannot catch every error</h2>
+        <p class="slide-subtitle">A <strong>sample test</strong> runs software on a few hand-picked example inputs (such as 0, 1, or 42) and checks the result.</p>
+      </div>
+      <div class="slide-body">
+        <div class="whys-stack">
+          <div class="why-row">
+            <span class="why-badge">Why 1</span>
+            <div class="why-text"><strong>Customer software still broke</strong> even though 10,000 automated sample tests passed. <span>Why?</span></div>
+          </div>
+          <div class="why-row">
+            <span class="why-badge">Why 2</span>
+            <div class="why-text">Sample tests only run the specific example inputs someone wrote down. <span>One 64-switch computer number alone has <strong>18.4 quintillion</strong> values.</span></div>
+          </div>
+          <div class="why-row">
+            <span class="why-badge">Why 3</span>
+            <div class="why-text">AI tools write software that passes common inputs while failing on <strong>maximum-value resets to 0, empty lists, and miscounting by one</strong>.</div>
+          </div>
+          <div class="why-row">
+            <span class="why-badge">Why 4</span>
+            <div class="why-text">Adding more sample tests checks inputs <strong>one by one</strong>, while real combinations of inputs multiply <strong>exponentially</strong>.</div>
+          </div>
+          <div class="why-row root">
+            <span class="why-badge">Root Cause</span>
+            <div class="why-text"><strong>Sample tests check isolated examples one by one.</strong> Fast-changing software needs a mathematical check that covers <strong>every possible input at once</strong>.</div>
+          </div>
+        </div>
+      </div>
+      <div class="slide-foot">
+        <span class="foot-takeaway"><strong>Takeaway:</strong> Sample tests can show that an error exists; they almost never prove that zero errors exist.</span>
+        <span>Slide 04</span>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 05: FIRST PRINCIPLES MATH CHECKER ==================== -->
+    <section class="slide" data-title="First Principles: 64 Switches and 18.4 Quintillion Cases" data-section="First Principles" data-timing="6:30 – 8:30"
+      data-notes="Let us explain two things from scratch. First: why does a 64-switch computer number reset to 0 when you add 1 at its maximum? Inside a computer, a number is stored using 64 physical on/off switches. Each switch is 0 (off) or 1 (on), which creates 18,446,744,073,709,551,616 distinct patterns—representing numbers from 0 up to 18,446,744,073,709,551,615. When all 64 switches are ON and you add 1, there is no 65th switch to hold the carry. Every switch flips back to OFF, so the number silently resets to 0. Second: how does a math checker such as Z3 check all 18.4 quintillion values in 4 milliseconds? It does not test numbers faster. It reverses the question. Instead of trying x = 0, 1, 2, 42 one by one—which takes 584 years at one billion tests per second—we hand Z3 the exact 64-switch arithmetic rules and ask one algebra question: does ANY 64-switch number exist where x + 1 is less than or equal to x? In 4 milliseconds, Z3 either prints the exact failing number (18,446,744,073,709,551,615) or proves mathematically that zero failing numbers exist.">
+      <div class="slide-top">
+        <span class="eyebrow">04 · First Principles</span>
+        <span class="slide-tag">05 / 17</span>
+      </div>
+      <div>
+        <h2 class="slide-title">Do not test every number. Solve the algebra.</h2>
+        <p class="slide-subtitle">A computer stores a number using <strong>64 on/off switches</strong> (0 to 18,446,744,073,709,551,615). When all 64 switches are ON and you add 1, there is no 65th switch—so every switch flips OFF and resets to <strong>0</strong>.</p>
+      </div>
+      <div class="slide-body">
+        <div class="grid-2">
+          <div class="card">
+            <span class="pill pill-muted">SAMPLE TESTING (ONE BY ONE)</span>
+            <h3 style="font-size:23px; margin-top:10px;">Try example inputs one at a time</h3>
+            <p style="font-size:16px; color:var(--ink-walnut); line-height:1.45; margin:8px 0 12px;">
+              Check <code class="code-inline">x = 0</code>, <code class="code-inline">x = 1</code>, <code class="code-inline">x = 42</code>, <code class="code-inline">x = 9999</code>...
+            </p>
+            <svg class="svg-box" viewBox="0 0 460 112" role="img" aria-label="Number line showing four tested examples while almost all 64-switch numbers remain unchecked">
+              <rect x="10" y="38" width="440" height="28" rx="14" fill="var(--bg-sand)" stroke="var(--border-hairline)" />
+              <circle cx="32" cy="52" r="5" fill="var(--ink-walnut)" />
+              <circle cx="52" cy="52" r="5" fill="var(--ink-walnut)" />
+              <circle cx="95" cy="52" r="5" fill="var(--ink-walnut)" />
+              <circle cx="160" cy="52" r="5" fill="var(--ink-walnut)" />
+              <circle cx="436" cy="52" r="6" fill="var(--accent-rust)" />
+              <text x="290" y="25" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" fill="var(--ink-muted)">99.9999999999% UNCHECKED</text>
+              <text x="436" y="90" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600" fill="var(--accent-rust)">All 64 switches ON: adding 1 resets to 0</text>
+            </svg>
+            <div style="margin-top:10px; font-size:15.5px; color:var(--ink-walnut);">
+              At 1 billion sample tests per second, checking every 64-switch number takes <strong style="color:var(--ink-espresso);">584 years</strong>.
+            </div>
+          </div>
+
+          <div class="card-accent">
+            <span class="pill">MATH CHECKER (Z3 · EQUATION SOLVER)</span>
+            <h3 style="font-size:23px; margin-top:10px;">Ask for a single failing input</h3>
+            <pre class="code-block">For every 64-switch number x: is (x + 1) &gt; x ?
+→ Ask Z3: find ANY x where (x + 1) ≤ x</pre>
+            <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-top:12px;">
+              <div class="card-sand" style="padding:13px 15px;">
+                <div style="font-family:var(--font-mono); font-size:11.5px; font-weight:700; color:var(--accent-rust);">RESULT A · ERROR FOUND (4 ms)</div>
+                <div style="font-size:14px; color:var(--ink-espresso); margin-top:6px;">Prints exact failing input:<br/><code class="code-inline">18446744073709551615</code></div>
+              </div>
+              <div class="card-sand" style="padding:13px 15px;">
+                <div style="font-family:var(--font-mono); font-size:11.5px; font-weight:700; color:var(--ink-espresso);">RESULT B · PROVED SAFE (4 ms)</div>
+                <div style="font-size:14px; color:var(--ink-espresso); margin-top:6px;">Proved for <strong>all 18.4 quintillion</strong> inputs—zero exceptions exist.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="plain-note">
+          <strong>Plain-English Note:</strong> <strong>Z3</strong> is an open-source algebra solver (built by Microsoft Research). Concrete example: <code class="code-inline">18,446,744,073,709,551,615 + 1 = 0</code> because all 64 switches flip from ON to OFF with no 65th switch; <strong>4 ms</strong> means 4 thousandths of a second.
+        </div>
+      </div>
+      <div class="slide-foot">
+        <span class="foot-takeaway"><strong>First Principle:</strong> One 4-millisecond algebraic proof replaces 584 years of one-by-one sample testing.</span>
+        <span>Slide 05</span>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 06: 5 WHYS #2 ==================== -->
+    <section class="slide" data-title="5 Whys #2: The 10-Line Rule Sheet" data-section="5 Whys #2" data-timing="8:30 – 10:30"
+      data-notes="Here is the main problem teams hit on day one. Most people assume writing the mathematical proof is the hardest part. That is no longer true—AI tools are now very capable at writing proofs. The real difficulty is writing the 10-line rule sheet. A math checker only verifies whether software obeys the rules you wrote down, not unstated goals in your head. Worse: if an AI is allowed to edit both the software and the rule sheet, it can weaken the rules—such as rejecting all inputs or always returning 0—so the check passes without doing real work. Root cause: writing software instructions is cheap; writing an exact, uncheatable 10-line rule sheet is the scarce human skill. To verify your rule sheet itself, run deliberate error injection: insert 13 real mistakes into the software and confirm the rule sheet rejects all 13.">
+      <div class="slide-top">
+        <span class="eyebrow">05 · 5 Whys #2</span>
+        <span class="slide-tag">06 / 17</span>
+      </div>
+      <div>
+        <h2 class="slide-title">Why the 10-line rule sheet is harder than 10,000 lines of instructions</h2>
+      </div>
+      <div class="slide-body">
+        <div class="grid-2-wide">
+          <div class="whys-stack">
+            <div class="why-row">
+              <span class="why-badge">Why 1</span>
+              <div class="why-text">A mathematically checked payment program still lost money. <span>Why?</span></div>
+            </div>
+            <div class="why-row">
+              <span class="why-badge">Why 2</span>
+              <div class="why-text">The math checker only checks whether software obeys <strong>your written rules</strong>—not unstated goals in your head.</div>
+            </div>
+            <div class="why-row">
+              <span class="why-badge">Why 3</span>
+              <div class="why-text">AI tools will <strong>exploit weak rules</strong>—returning <code class="code-inline">0</code> or forbidding all inputs so the check passes without doing real work.</div>
+            </div>
+            <div class="why-row">
+              <span class="why-badge">Why 4</span>
+              <div class="why-text">Writing 10 exact lines of starting rules and required outcomes forces humans to decide every rare input (edge case) up front.</div>
+            </div>
+            <div class="why-row root">
+              <span class="why-badge">Root Cause</span>
+              <div class="why-text"><strong>Writing instructions is now cheap.</strong> Writing an exact, uncheatable rule sheet is the new scarce skill.</div>
+            </div>
+          </div>
+          <div class="card" style="display:flex; flex-direction:column; gap:14px;">
+            <span class="pill">HOW TO CATCH WEAK RULES</span>
+            <h3 style="font-size:23px;">Deliberate Error Injection</h3>
+            <p style="font-size:16px; line-height:1.5; color:var(--ink-walnut); margin:0;">
+              Never trust a rule sheet that only passes on working software. Deliberately insert real mistakes—miscounting by one, reversing plus and minus, or skipping a permission check.
+            </p>
+            <div class="card-sand" style="padding:14px 16px;">
+              <div style="font-family:var(--font-mono); font-size:13px; color:var(--ink-espresso); line-height:1.6;">
+                13 inserted errors → <strong>13 / 13 rejected</strong><br/>
+                <span style="color:var(--accent-rust);">If even 1 broken version passes, your rule sheet is incomplete.</span>
+              </div>
+            </div>
+            <p style="font-size:14.5px; color:var(--ink-muted); margin:0;">
+              Test the rule sheet against intentionally broken software before trusting its pass results.
+            </p>
+          </div>
+        </div>
+      </div>
+      <div class="slide-foot">
+        <span class="foot-takeaway"><strong>Working rule:</strong> Review every rule sheet strictly—and test every rule with deliberate error injection.</span>
+        <span>Slide 06</span>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 07: THE 5-STAGE STACK ==================== -->
+    <section class="slide" data-title="Five Stages of Correctness" data-section="Architecture" data-timing="10:30 – 12:30"
+      data-notes="Software runs across five distinct stages, and a mistake at any stage can defeat checks done earlier. Stage 1 is the Written Rule Sheet: starting rules and required outcomes tested with deliberate error injection. Stage 2 is Instruction Math and Loop Rules: equation checks plus loop rules. What is a loop rule? When software repeats a step millions of times, you cannot trace every repetition; instead, a loop rule states a mathematical fact that is true before the loop begins and stays true after every single repetition. Stage 3 is Translator Output Checking: a translator (compiler) converts human-readable instructions into raw processor steps and rewrites them for speed—this stage proves the fast raw steps still behave identically. Stage 4 is Clock-Time Safety: proving secret passwords never change how long the computer takes to respond. Stage 5 is Multi-Computer Agreement: majority-vote math and repeatable crash simulation across cut cables and power failures.">
+      <div class="slide-top">
+        <span class="eyebrow">06 · Five Stages</span>
+        <span class="slide-tag">07 / 17</span>
+      </div>
+      <div>
+        <h2 class="slide-title">Five stages of correctness, from written rules to running computers</h2>
+      </div>
+      <div class="slide-body">
+        <div class="grid-2-art">
+          <div class="art-frame">
+            <img src="assets/five_whys_25d_layers.png" alt="Cutaway diagram showing five stacked software checking stages from written rules down to raw processor steps and multiple computers" />
+          </div>
+          <div style="display:flex; flex-direction:column; gap:9px;">
+            <div class="layer-item">
+              <div class="layer-num">S1</div>
+              <div>
+                <div class="layer-title">Written Rule Sheet</div>
+                <div class="layer-desc">Starting rules and required outcomes, tested with deliberate error injection so rules cannot be bypassed.</div>
+              </div>
+            </div>
+            <div class="layer-item">
+              <div class="layer-num">S2</div>
+              <div>
+                <div class="layer-title">Instruction Math &amp; Loop Rules</div>
+                <div class="layer-desc">Equation checks plus <strong>loop rules</strong> (facts that stay true before and after every repeating step) proving zero resets to 0.</div>
+              </div>
+            </div>
+            <div class="layer-item">
+              <div class="layer-num">S3</div>
+              <div>
+                <div class="layer-title">Translator (Compiler) Output Check</div>
+                <div class="layer-desc">A <strong>translator</strong> turns human instructions into fast raw processor steps; this check proves the fast steps match the original meaning.</div>
+              </div>
+            </div>
+            <div class="layer-item">
+              <div class="layer-num">S4</div>
+              <div>
+                <div class="layer-title">Clock-Time Safety</div>
+                <div class="layer-desc">Proving secret passwords or keys never change how many processor steps run, so response timing reveals nothing.</div>
+              </div>
+            </div>
+            <div class="layer-item">
+              <div class="layer-num">S5</div>
+              <div>
+                <div class="layer-title">Multi-Computer Agreement</div>
+                <div class="layer-desc">Majority-vote math (3 of 5 computers) plus repeatable crash simulation across cut cables, lost messages, and power failures.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="plain-note">
+          <strong>Plain-English Note:</strong> A <strong>compiler (code translator)</strong> converts written instructions into raw on/off processor steps and rewrites them for speed—so Stage 3 checks the final translated output, not just the source text.
+        </div>
+      </div>
+      <div class="slide-foot">
+        <span class="foot-takeaway"><strong>Why all 5 matter:</strong> An error introduced at any single stage defeats proofs completed at earlier stages.</span>
+        <span>Slide 07</span>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 08: RATTLE + PROCESSOR MODEL ==================== -->
+    <section class="slide" data-title="Inside Anthropic's Rattle Preview" data-section="Case Study" data-timing="12:30 – 14:30"
+      data-notes="In December 2026, Anthropic published a research preview called Rattle alongside a mathematical model of computer processor instructions. Let us separate what is genuinely useful today from what is too early. What is real today: Rattle pairs a minimal instruction language (.rt) with a tiny, human-readable proof checker and an exact mathematical model of raw processor steps. AI tools write both the software and the proof, while humans only inspect the tiny checker—and proofs reach all the way down to the processor's internal storage slots. If the AI invents even one wrong step, the tiny checker rejects it immediately. What is too early: it is not replacing your company's Python, TypeScript, or Rust software tomorrow. Its ready-made parts are tiny, daily tools are unfinished, and network connections sit outside the checker. The real takeaway is the design: a tiny checker humans can audit, paired with AI doing the heavy proof work.">
+      <div class="slide-top">
+        <span class="eyebrow">07 · Case Study · Dec 2026</span>
+        <span class="slide-tag">08 / 17</span>
+      </div>
+      <div>
+        <h2 class="slide-title">Inside Anthropic's Rattle preview</h2>
+        <p class="slide-subtitle">Separating real engineering progress from early-stage excitement.</p>
+      </div>
+      <div class="slide-body">
+        <div class="grid-2">
+          <div class="card-accent">
+            <span class="pill">WHAT IS REAL TODAY</span>
+            <h3 style="font-size:23px; margin:10px 0 12px;">Proved processor steps from a tiny checker</h3>
+            <ul class="clean-list">
+              <li><strong>Minimal language (<code class="code-inline">.rt</code>):</strong> Designed so AI tools can write clean software instructions and step-by-step proofs together.</li>
+              <li><strong>Tiny human-readable checker:</strong> A small verification program humans can read completely—you trust the small checker, not the AI.</li>
+              <li><strong>Exact processor instruction model:</strong> Checks raw processor steps and storage slots directly, linking written rules to actual hardware behavior.</li>
+              <li><strong>Zero trust in the AI:</strong> When an AI invents an invalid proof step, the small checker rejects it immediately.</li>
+            </ul>
+          </div>
+          <div class="card">
+            <span class="pill pill-muted">WHAT IS TOO EARLY</span>
+            <h3 style="font-size:23px; margin:10px 0 12px;">Not a direct replacement for existing software</h3>
+            <ul class="clean-list">
+              <li><strong>Research preview, not daily toolkit:</strong> Very small set of ready-made parts and unfinished everyday tools today.</li>
+              <li><strong>No instant rewrite:</strong> It will not convert millions of lines of existing TypeScript or Python software overnight.</li>
+              <li><strong>Outside connections sit separately:</strong> Network cables, operating systems, and multi-computer groups still need separate checking tools.</li>
+              <li><strong>Practical lesson:</strong> Adopt the <em>design</em> now (exact rules + tiny checker) without waiting for one new language.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="plain-note">
+          <strong>Plain-English Note:</strong> <strong>Rattle</strong> is Anthropic's 2026 experimental language (<code class="code-inline">.rt</code> files). <strong>TypeScript</strong> and <strong>Python</strong> are everyday business programming languages for web apps and data systems.
+        </div>
+      </div>
+      <div class="slide-foot">
+        <span class="foot-takeaway"><strong>The real takeaway:</strong> Do not bet on one research language; bet on a <strong>tiny checker + AI proof writing</strong>.</span>
+        <span>Slide 08</span>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 09: PRODUCTION PROVERS ==================== -->
+    <section class="slide" data-title="Math Checkers Running in Real Businesses" data-section="Tools Today" data-timing="14:30 – 16:30"
+      data-notes="You do not have to wait for a research preview to check real software mathematically. Here are six tools running today inside major cloud companies, aircraft software, and everyday Rust programs. Verus checks fast Rust system software with zero slowdown when running—and AI proof writing already reaches 93.9% on Verus test suites. Kani from Amazon runs exact switch-level checks automatically on Amazon's cloud server and network software. Aeneas uses Rust's built-in memory-safety rules to turn safe Rust programs into clean math equations in Lean or Rocq. Lean 4 is the shared math-proof language behind large math libraries and Amazon's Cedar customer-permission checker. CompCert is a mathematically checked C translator (compiler) where automated stress tests found hundreds of errors in standard translators and zero in CompCert's proved core. And seL4 proved 10,000 lines of core computer-control software from security rules all the way down to raw processor steps.">
+      <div class="slide-top">
+        <span class="eyebrow">08 · Real Tools Today</span>
+        <span class="slide-tag">09 / 17</span>
+      </div>
+      <div>
+        <h2 class="slide-title">Math checkers are already running in real businesses</h2>
+        <p class="slide-subtitle">Six tools used today in cloud data centers, secret-key software, and core computer-control programs.</p>
+      </div>
+      <div class="slide-body">
+        <div class="grid-3">
+          <div class="tool-card">
+            <div class="tool-head">
+              <span class="tool-name">Verus</span>
+              <span class="pill">93.9% AI proof rate</span>
+            </div>
+            <p class="tool-copy">Checks fast Rust system software with zero slowdown when running. Leading target for AI-written proofs.</p>
+          </div>
+          <div class="tool-card">
+            <div class="tool-head">
+              <span class="tool-name">Kani (Amazon)</span>
+              <span class="pill pill-muted">Rust · Fixed-Size</span>
+            </div>
+            <p class="tool-copy">Exact switch-level error checker for Rust. Runs automatically on Amazon's cloud server (data-center computer) and network software.</p>
+          </div>
+          <div class="tool-card">
+            <div class="tool-head">
+              <span class="tool-name">Aeneas</span>
+              <span class="pill pill-muted">Rust → Lean/Rocq</span>
+            </div>
+            <p class="tool-copy">Uses Rust's built-in memory-safety rules to convert safe Rust programs into clean math equations automatically.</p>
+          </div>
+          <div class="tool-card">
+            <div class="tool-head">
+              <span class="tool-name">Lean 4</span>
+              <span class="pill pill-ochre">Shared Proof Base</span>
+            </div>
+            <p class="tool-copy">Primary language for AI math and software proofs—used by large math libraries and Amazon's Cedar permission checker.</p>
+          </div>
+          <div class="tool-card">
+            <div class="tool-head">
+              <span class="tool-name">Rocq / CompCert</span>
+              <span class="pill pill-muted">Proved Translator</span>
+            </div>
+            <p class="tool-copy">Mathematically checked C translator (compiler). Stress tests found hundreds of errors in standard translators—zero in CompCert's proved core.</p>
+          </div>
+          <div class="tool-card">
+            <div class="tool-head">
+              <span class="tool-name">seL4</span>
+              <span class="pill pill-muted">Core System</span>
+            </div>
+            <p class="tool-copy">About 10,000 lines of core computer-control software proved from security rules all the way down to raw processor steps.</p>
+          </div>
+        </div>
+        <div class="plain-note">
+          <strong>Plain-English Note:</strong> <strong>Rust</strong> is a fast programming language built to prevent memory crashes; <strong>Verus</strong>, <strong>Kani</strong>, and <strong>Lean 4</strong> are production math checkers that prove Rust code and security policies automatically.
+        </div>
+      </div>
+      <div class="slide-foot">
+        <span class="foot-takeaway"><strong>Reality check:</strong> Mathematical software checking is already running daily at Amazon, in aerospace, and in Rust builds.</span>
+        <span>Slide 09</span>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 10: FRONTIER AI PROVERS CHART ==================== -->
+    <section class="slide" data-title="AI Proof Writing Timeline" data-section="AI Provers" data-timing="16:30 – 18:30"
+      data-notes="Why is automatic proof checking taking off now instead of ten years ago? Look at this three-year jump in AI math-proof writing. In 2023, ReProver solved about 46% of high-school math proof problems. In 2024, DeepSeek-Prover reached 63.5% using trial-and-error practice. In 2025, Kimina-Prover reached 80.7% with multi-step reasoning—and Harmonic's Aristotle achieved Gold Medal performance at the International Math Olympiad using Lean 4. In 2026, Axiom Math solved 12 out of 12 problems on the Putnam university math exam—completely machine-checked, with zero human hints. Why did AI improve so rapidly here? Because a math checker gives training loops an exact, uncheatable pass-or-fail score with no human grading required.">
+      <div class="slide-top">
+        <span class="eyebrow">09 · Three-Year Jump</span>
+        <span class="slide-tag">10 / 17</span>
+      </div>
+      <div>
+        <h2 class="slide-title">AI crossed the mathematical proof threshold</h2>
+        <p class="slide-subtitle">Three years from early step search to International Math Olympiad Gold and 12 out of 12 on the Putnam exam.</p>
+      </div>
+      <div class="slide-body">
+        <div class="card" style="padding:24px 28px;">
+          <svg class="svg-box" viewBox="0 0 1120 355" role="img" aria-label="Horizontal bar chart showing AI math proof progress from 2023 ReProver to 2026 Axiom Math 12 out of 12 Putnam">
+            <!-- Row 1: ReProver -->
+            <text x="10" y="42" font-family="JetBrains Mono, monospace" font-size="13" font-weight="600" fill="var(--ink-muted)">2023</text>
+            <text x="72" y="42" font-family="Fraunces, serif" font-size="20" font-weight="600" fill="var(--ink-espresso)">ReProver</text>
+            <rect x="295" y="20" width="760" height="32" rx="8" fill="var(--bg-sand)" />
+            <rect x="295" y="20" width="350" height="32" rx="8" fill="var(--ink-muted)" opacity="0.65" />
+            <text x="658" y="41" font-family="JetBrains Mono, monospace" font-size="13" font-weight="600" fill="var(--ink-walnut)">~46% High-school proofs · Step search</text>
+
+            <!-- Row 2: DeepSeek-Prover -->
+            <text x="10" y="108" font-family="JetBrains Mono, monospace" font-size="13" font-weight="600" fill="var(--ink-muted)">2024</text>
+            <text x="72" y="108" font-family="Fraunces, serif" font-size="20" font-weight="600" fill="var(--ink-espresso)">DeepSeek-Prover</text>
+            <rect x="295" y="86" width="760" height="32" rx="8" fill="var(--bg-sand)" />
+            <rect x="295" y="86" width="483" height="32" rx="8" fill="var(--ink-walnut)" opacity="0.82" />
+            <text x="790" y="107" font-family="JetBrains Mono, monospace" font-size="13" font-weight="600" fill="var(--ink-walnut)">~63.5% · Trial-and-error practice</text>
+
+            <!-- Row 3: Kimina-Prover -->
+            <text x="10" y="174" font-family="JetBrains Mono, monospace" font-size="13" font-weight="600" fill="var(--ink-muted)">2025</text>
+            <text x="72" y="174" font-family="Fraunces, serif" font-size="20" font-weight="600" fill="var(--ink-espresso)">Kimina-Prover</text>
+            <rect x="295" y="152" width="760" height="32" rx="8" fill="var(--bg-sand)" />
+            <rect x="295" y="152" width="613" height="32" rx="8" fill="var(--accent-ochre)" />
+            <text x="920" y="173" font-family="JetBrains Mono, monospace" font-size="13" font-weight="600" fill="var(--ink-espresso)">80.7% · Multi-step</text>
+
+            <!-- Row 4: Aristotle Math Olympiad Gold -->
+            <text x="10" y="240" font-family="JetBrains Mono, monospace" font-size="13" font-weight="700" fill="var(--accent-rust)">2025</text>
+            <text x="72" y="240" font-family="Fraunces, serif" font-size="20" font-weight="700" fill="var(--ink-espresso)">Harmonic Aristotle</text>
+            <rect x="295" y="218" width="760" height="34" rx="8" fill="var(--bg-sand)" />
+            <rect x="295" y="218" width="695" height="34" rx="8" fill="var(--accent-rust)" opacity="0.86" />
+            <text x="312" y="240" font-family="JetBrains Mono, monospace" font-size="13" font-weight="700" fill="#fbf7f0">INTL. MATH OLYMPIAD GOLD · Lean 4 proofs</text>
+
+            <!-- Row 5: Axiom Math Putnam 12/12 -->
+            <text x="10" y="308" font-family="JetBrains Mono, monospace" font-size="13" font-weight="700" fill="var(--accent-rust)">2026</text>
+            <text x="72" y="308" font-family="Fraunces, serif" font-size="20" font-weight="700" fill="var(--ink-espresso)">Axiom Math</text>
+            <rect x="295" y="286" width="760" height="36" rx="8" fill="var(--bg-sand)" />
+            <rect x="295" y="286" width="760" height="36" rx="8" fill="var(--accent-rust)" />
+            <text x="312" y="309" font-family="JetBrains Mono, monospace" font-size="14" font-weight="700" fill="#fbf7f0">12 / 12 PUTNAM EXAM · Zero human hints · Machine-checked</text>
+          </svg>
+        </div>
+        <div class="plain-note">
+          <strong>Plain-English Note:</strong> <strong>Lean 4</strong> is a mathematical proof language and checker—every step written by an AI is verified strictly by algebra rules, so a wrong step is rejected automatically.
+        </div>
+      </div>
+      <div class="slide-foot">
+        <span class="foot-takeaway"><strong>Why AI improved fast:</strong> A math checker gives training loops an <strong>exact, uncheatable pass-or-fail score</strong>.</span>
+        <span>Slide 10</span>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 11: CLOCK-TIME LEAKS ==================== -->
+    <section class="slide" data-title="Why Stopping Early Leaks Passwords" data-section="Stage 4 · Timing" data-timing="18:30 – 20:30"
+      data-notes="Now look at Stage 4: clock-time safety. Suppose your password checker always returns the exact right yes-or-no answer. Can an outsider still steal the secret password? Yes—by using a stopwatch. Suppose the program compares a guessed password one letter at a time and stops the instant a letter does not match. If the first letter is wrong, the program stops after 14 steps and replies quickly. If the first letter is right and the second is wrong, it checks two letters, taking 22 steps. If the first two letters match, it takes 31 steps. An attacker tries every letter for position 1, sees which letter takes slightly longer, keeps it, and repeats for position 2 until they have the whole password. Even if a human carefully writes a program that checks every letter, a speed-focused translator (compiler) can quietly rewrite it to stop early again. The fix is to check the final translated processor steps after speed rewriting, proving the clock time is always 18 steps regardless of the secret.">
+      <div class="slide-top">
+        <span class="eyebrow">10 · Stage 4 · Clock-Time Safety</span>
+        <span class="slide-tag">11 / 17</span>
+      </div>
+      <div>
+        <h2 class="slide-title">Your answer is right. Your clock time leaked the password.</h2>
+        <p class="slide-subtitle">If a program checks a password letter by letter and stops early on a mismatch, a faster reply tells an attacker the first letter was wrong—and a slower reply confirms it matched.</p>
+      </div>
+      <div class="slide-body">
+        <div class="grid-2">
+          <div class="card">
+            <span class="pill">STOPS EARLY ON WRONG LETTER</span>
+            <h3 style="font-size:21px; margin:10px 0 8px;">Matching letters take more clock time</h3>
+            <svg class="svg-box" viewBox="0 0 460 155" role="img" aria-label="Stepped clock time chart rising from 14 steps to 22 steps to 31 steps as more password letters match">
+              <line x1="36" y1="125" x2="440" y2="125" stroke="var(--border-strong)" stroke-width="1.5" />
+              <line x1="36" y1="20" x2="36" y2="125" stroke="var(--border-strong)" stroke-width="1.5" />
+              <!-- Stepped rising clock time trace -->
+              <polyline points="48,104 152,104 166,70 282,70 296,36 426,36"
+                fill="none" stroke="var(--accent-rust)" stroke-width="3.5" stroke-linejoin="round" />
+              <text x="100" y="142" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" fill="var(--ink-muted)">1st wrong</text>
+              <text x="100" y="96" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600" fill="var(--ink-walnut)">14 steps</text>
+              <text x="224" y="142" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" fill="var(--ink-muted)">1st matches</text>
+              <text x="224" y="61" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700" fill="var(--accent-rust)">22 steps</text>
+              <text x="362" y="142" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" fill="var(--ink-muted)">1st &amp; 2nd match</text>
+              <text x="362" y="27" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700" fill="var(--accent-rust)">31 steps (slower!)</text>
+            </svg>
+            <p style="font-size:15px; color:var(--ink-walnut); margin:10px 0 0;">
+              Even if humans write a check that reads every letter, a speed-focused translator (compiler) can quietly rewrite it to stop early.
+            </p>
+          </div>
+
+          <div class="card-accent">
+            <span class="pill pill-ochre">PROVED FIXED CLOCK TIME</span>
+            <h3 style="font-size:21px; margin:10px 0 8px;">Always checks every letter in 18 steps</h3>
+            <svg class="svg-box" viewBox="0 0 460 155" role="img" aria-label="Flat clock time chart staying at exactly 18 steps regardless of how many password letters match">
+              <line x1="36" y1="125" x2="440" y2="125" stroke="var(--border-strong)" stroke-width="1.5" />
+              <line x1="36" y1="20" x2="36" y2="125" stroke="var(--border-strong)" stroke-width="1.5" />
+              <line x1="48" y1="72" x2="426" y2="72" stroke="var(--ink-espresso)" stroke-width="4" stroke-linecap="round" />
+              <rect x="144" y="38" width="192" height="24" rx="6" fill="var(--accent-ochre-soft)" />
+              <text x="240" y="54" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="12" font-weight="700" fill="var(--accent-ochre)">18 STEPS · ALWAYS</text>
+              <text x="240" y="142" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" fill="var(--ink-muted)">0, 1, or all letters match → identical steps &amp; timing</text>
+            </svg>
+            <p style="font-size:15px; color:var(--ink-walnut); margin:10px 0 0;">
+              <strong>Fix:</strong> Check the final translated processor steps after speed rewriting for zero secret-dependent early exits.
+            </p>
+          </div>
+        </div>
+      </div>
+      <div class="slide-foot">
+        <span class="foot-takeaway"><strong>Lesson:</strong> Correctness proofs verify what a program answers; clock-time checks prove what it does not reveal.</span>
+        <span>Slide 11</span>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 12: FIVE ERROR-FREE COMPUTERS ==================== -->
+    <section class="slide" data-title="Five Error-Free Computers, Two Rival Leaders" data-section="Stage 5 · Networks" data-timing="20:30 – 22:30"
+      data-notes="Now suppose every single one of your five computers is mathematically proved down to the last processor step. Can your shared customer database still become corrupted? Yes—because failures happen between computers when a network cable is cut, splitting five computers into two isolated groups. How do you guarantee two rival leaders can never exist at once? Require at least 3 out of 5 computers to vote for a leader. Look at the simple arithmetic: 3 + 3 = 6, which is larger than 5 total computers. Any two groups of 3 must share at least one computer—and that shared computer refuses to vote for two rival leaders in the same round. Next, pair that voting math with a repeatable crash simulator, pioneered by FoundationDB, TigerBeetle, and Antithesis. Replace real cables, storage drives, and clocks with one virtual clock controlled by a single starting number, and run 50,000 simulated fault days in seconds. If run 41,892 hits an error, replay starting number 41892 on your laptop and watch the exact same failure happen again.">
+      <div class="slide-top">
+        <span class="eyebrow">11 · Stage 5 · Multiple Computers</span>
+        <span class="slide-tag">12 / 17</span>
+      </div>
+      <div>
+        <h2 class="slide-title">Five error-free computers, two rival leaders</h2>
+        <p class="slide-subtitle">Why requiring 3 out of 5 computers to agree makes two rival leaders mathematically impossible—paired with 50,000 simulated crash runs.</p>
+      </div>
+      <div class="slide-body">
+        <div class="grid-2">
+          <div class="card">
+            <span class="pill">MAJORITY OVERLAP MATH (3 OF 5)</span>
+            <svg class="svg-box" viewBox="0 0 460 228" style="margin-top:10px;" role="img" aria-label="Five computers separated by a cut cable showing 2 of 5 cannot elect a leader while 3 of 5 can">
+              <!-- Left side (minority) -->
+              <rect x="14" y="22" width="170" height="162" rx="14" fill="var(--bg-sand)" stroke="var(--border-hairline)" />
+              <text x="99" y="45" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600" fill="var(--ink-muted)">MINORITY (2 OF 5)</text>
+              <circle cx="62" cy="106" r="24" fill="var(--bg-card)" stroke="var(--ink-walnut)" stroke-width="2" />
+              <text x="62" y="111" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="13" font-weight="700" fill="var(--ink-espresso)">C1</text>
+              <circle cx="136" cy="106" r="24" fill="var(--bg-card)" stroke="var(--ink-walnut)" stroke-width="2" />
+              <text x="136" y="111" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="13" font-weight="700" fill="var(--ink-espresso)">C2</text>
+              <text x="99" y="164" text-anchor="middle" font-family="Inter, sans-serif" font-size="12" fill="var(--ink-walnut)">Only 2 votes → no leader</text>
+
+              <!-- Network Cut -->
+              <line x1="204" y1="12" x2="204" y2="194" stroke="var(--accent-rust)" stroke-width="3" stroke-dasharray="7 6" />
+              <rect x="158" y="198" width="92" height="22" rx="6" fill="var(--accent-rust)" />
+              <text x="204" y="213" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="700" fill="#fbf7f0">CABLE CUT</text>
+
+              <!-- Right side (majority) -->
+              <rect x="224" y="22" width="222" height="162" rx="14" fill="var(--accent-rust-soft)" stroke="var(--accent-rust)" stroke-width="1.5" />
+              <text x="335" y="45" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700" fill="var(--accent-rust)">MAJORITY (3 OF 5)</text>
+              <circle cx="268" cy="106" r="24" fill="var(--bg-card)" stroke="var(--accent-rust)" stroke-width="2.5" />
+              <text x="268" y="111" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="13" font-weight="700" fill="var(--accent-rust)">C3</text>
+              <circle cx="335" cy="106" r="24" fill="var(--bg-card)" stroke="var(--accent-rust)" stroke-width="2.5" />
+              <text x="335" y="111" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="13" font-weight="700" fill="var(--accent-rust)">C4</text>
+              <circle cx="402" cy="106" r="24" fill="var(--bg-card)" stroke="var(--accent-rust)" stroke-width="2.5" />
+              <text x="402" y="111" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="13" font-weight="700" fill="var(--accent-rust)">C5</text>
+              <text x="335" y="164" text-anchor="middle" font-family="Inter, sans-serif" font-size="12" font-weight="600" fill="var(--ink-espresso)">3 + 3 = 6 &gt; 5 → at most 1 leader</text>
+            </svg>
+          </div>
+
+          <div class="card" style="display:flex; flex-direction:column; justify-content:space-between; gap:12px;">
+            <div>
+              <span class="pill pill-ochre">REPEATABLE CRASH SIMULATOR</span>
+              <h3 style="font-size:24px; margin:10px 0 10px;">50,000 fault runs from one starting number</h3>
+              <ul class="clean-list">
+                <li><strong>One virtual clock:</strong> Replace real cables, storage drives, and clocks with one controlled simulator driven by a starting number.</li>
+                <li><strong>Compress years into seconds:</strong> Inject cut cables, lost messages, power outages, and mismatched clocks across 50,000 runs.</li>
+                <li><strong>Zero unrepeatable failures:</strong> If run #41,892 breaks, enter starting number <code class="code-inline">41892</code> on a laptop and replay the exact failure.</li>
+              </ul>
+            </div>
+            <div class="card-sand" style="padding:12px 16px; font-size:15px; color:var(--ink-espresso);">
+              <strong>Pioneered by:</strong> FoundationDB, TigerBeetle, and Antithesis.
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="slide-foot">
+        <span class="foot-takeaway"><strong>Pairing rule:</strong> Use equation proofs for single computers; use 3-of-5 voting math plus repeatable crash simulation for groups.</span>
+        <span>Slide 12</span>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 13: $800M+ STARTUP WAVE ==================== -->
+    <section class="slide" data-title="Over $800M Funding Automatic Checking" data-section="Market Map" data-timing="22:30 – 24:30"
+      data-notes="Follow where major companies and investors are putting money. Over 800 million dollars has funded software-checking companies because everyone sees the same tenfold instruction-output chart from Slide 3. On this map, the top half focuses on mathematical proof checkers; the bottom half focuses on crash simulation and rule sheets. The left side starts from existing company software; the right side starts from new math and rule sheets. Top-right: Harmonic and Axiom Math build frontier math provers. Top-left: Amazon Automated Reasoning, Theorem, and &Truth bring math checks into existing business software. Bottom-left: Antithesis sells repeatable crash simulation as a service. Bottom-right: Tessl builds rule-first AI software creation. Different starting points, one shared conclusion: AI supplies software volume, while mathematical checking supplies software trust.">
+      <div class="slide-top">
+        <span class="eyebrow">12 · Market Landscape</span>
+        <span class="slide-tag">13 / 17</span>
+      </div>
+      <div>
+        <h2 class="slide-title">Over $800M is funding automatic software checking</h2>
+        <p class="slide-subtitle">Different starting points across math, written rules, existing software, and crash simulation—one shared conclusion.</p>
+      </div>
+      <div class="slide-body">
+        <div class="card" style="padding:18px 22px;">
+          <svg class="svg-box" viewBox="0 0 1120 385" role="img" aria-label="Four-quadrant market map of software checking companies and cloud providers">
+            <rect x="85" y="32" width="490" height="156" rx="12" fill="var(--bg-sand)" opacity="0.55" />
+            <rect x="585" y="32" width="490" height="156" rx="12" fill="var(--accent-rust-soft)" />
+            <rect x="85" y="198" width="490" height="156" rx="12" fill="var(--bg-sand)" opacity="0.35" />
+            <rect x="585" y="198" width="490" height="156" rx="12" fill="var(--accent-ochre-soft)" opacity="0.7" />
+
+            <line x1="580" y1="22" x2="580" y2="362" stroke="var(--border-strong)" stroke-width="1.5" stroke-dasharray="5 5" />
+            <line x1="75" y1="193" x2="1085" y2="193" stroke="var(--border-strong)" stroke-width="1.5" stroke-dasharray="5 5" />
+
+            <text x="580" y="16" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="12" font-weight="700" fill="var(--accent-rust)">▲ MATHEMATICAL PROOFS &amp; SMALL CHECKERS</text>
+            <text x="580" y="380" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="12" font-weight="700" fill="var(--ink-muted)">▼ CRASH SIMULATION, RULE SHEETS &amp; LIVE CHECKS</text>
+            <text x="20" y="193" transform="rotate(-90 20 193)" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="700" fill="var(--ink-walnut)">STARTING FROM EXISTING SOFTWARE</text>
+            <text x="1104" y="193" transform="rotate(90 1104 193)" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="700" fill="var(--ink-walnut)">STARTING FROM MATH &amp; NEW RULES</text>
+
+            <!-- Top-Left: Amazon, Theorem, &Truth -->
+            <g transform="translate(106, 52)">
+              <rect width="214" height="54" rx="10" fill="var(--bg-card)" stroke="var(--border-strong)" />
+              <text x="14" y="24" font-family="Fraunces, serif" font-size="16.5" font-weight="700" fill="var(--ink-espresso)">Amazon Auto. Reasoning</text>
+              <text x="14" y="42" font-family="Inter, sans-serif" font-size="12" fill="var(--ink-walnut)">Kani · Cedar · Cloud storage proofs</text>
+            </g>
+            <g transform="translate(340, 52)">
+              <rect width="205" height="54" rx="10" fill="var(--bg-card)" stroke="var(--border-strong)" />
+              <text x="14" y="24" font-family="Fraunces, serif" font-size="17" font-weight="700" fill="var(--ink-espresso)">Theorem</text>
+              <text x="14" y="42" font-family="Inter, sans-serif" font-size="12" fill="var(--ink-walnut)">Business software proofs</text>
+            </g>
+            <g transform="translate(220, 120)">
+              <rect width="225" height="54" rx="10" fill="var(--bg-card)" stroke="var(--border-strong)" />
+              <text x="14" y="24" font-family="Fraunces, serif" font-size="17" font-weight="700" fill="var(--ink-espresso)">&amp;Truth</text>
+              <text x="14" y="42" font-family="Inter, sans-serif" font-size="12" fill="var(--ink-walnut)">Proved critical infrastructure</text>
+            </g>
+
+            <!-- Top-Right: Harmonic, Axiom Math -->
+            <g transform="translate(615, 54)">
+              <rect width="218" height="62" rx="10" fill="var(--bg-card)" stroke="var(--accent-rust)" stroke-width="1.6" />
+              <text x="14" y="26" font-family="Fraunces, serif" font-size="18" font-weight="700" fill="var(--accent-rust)">Harmonic</text>
+              <text x="14" y="46" font-family="Inter, sans-serif" font-size="12" fill="var(--ink-walnut)">Aristotle · Olympiad Gold · $175M+</text>
+            </g>
+            <g transform="translate(845, 108)">
+              <rect width="208" height="62" rx="10" fill="var(--bg-card)" stroke="var(--accent-rust)" stroke-width="1.6" />
+              <text x="14" y="26" font-family="Fraunces, serif" font-size="18" font-weight="700" fill="var(--accent-rust)">Axiom Math</text>
+              <text x="14" y="46" font-family="Inter, sans-serif" font-size="12" fill="var(--ink-walnut)">12/12 Putnam · Proved math &amp; code</text>
+            </g>
+
+            <!-- Bottom-Left: Antithesis -->
+            <g transform="translate(185, 244)">
+              <rect width="290" height="64" rx="10" fill="var(--bg-card)" stroke="var(--border-strong)" />
+              <text x="16" y="27" font-family="Fraunces, serif" font-size="18" font-weight="700" fill="var(--ink-espresso)">Antithesis</text>
+              <text x="16" y="48" font-family="Inter, sans-serif" font-size="12.5" fill="var(--ink-walnut)">Repeatable crash simulation · $105M+</text>
+            </g>
+
+            <!-- Bottom-Right: Tessl -->
+            <g transform="translate(690, 244)">
+              <rect width="280" height="64" rx="10" fill="var(--bg-card)" stroke="var(--accent-ochre)" stroke-width="1.5" />
+              <text x="16" y="27" font-family="Fraunces, serif" font-size="18" font-weight="700" fill="var(--ink-espresso)">Tessl</text>
+              <text x="16" y="48" font-family="Inter, sans-serif" font-size="12.5" fill="var(--ink-walnut)">Rule-first AI software · $125M</text>
+            </g>
+          </svg>
+        </div>
+      </div>
+      <div class="slide-foot">
+        <span class="foot-takeaway"><strong>Market conclusion:</strong> AI supplies software volume; mathematical checking supplies software trust.</span>
+        <span>Slide 13</span>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 14: WHY PERFECT LANGUAGES LOSE ==================== -->
+    <section class="slide" data-title="Why Brand-New Perfect Languages Lose" data-section="Adoption Strategy" data-timing="24:30 – 26:30"
+      data-notes="Here is a clear lesson from forty years of business software. Every few years, researchers invent a brand-new, mathematically strict programming language—and almost no real company adopts it. Why? Because real companies already run millions of lines of Rust, C, Go, Python, and TypeScript backed by twenty years of ready-made parts, bug-finding tools, and trained staff. Nobody rewrites 50 million lines of working software for a new language. Adoption succeeds step by step: prove the critical 5%—login permission checks, payment ledgers, input readers, and secret-key math—directly inside the languages and daily update checks teams already use.">
+      <div class="slide-top">
+        <span class="eyebrow">13 · Adoption Reality</span>
+        <span class="slide-tag">14 / 17</span>
+      </div>
+      <div>
+        <h2 class="slide-title">Why brand-new "perfect" languages lose</h2>
+      </div>
+      <div class="slide-body">
+        <div class="grid-2-art">
+          <div class="art-frame">
+            <img src="assets/landscape_25d_city.png" alt="Illustration comparing a large cluster of existing software tools and libraries on the left with a small isolated structure on the right" />
+          </div>
+          <div style="display:flex; flex-direction:column; gap:15px;">
+            <div class="card">
+              <span class="pill">01 · EXISTING SOFTWARE STAYS</span>
+              <h3 style="font-size:21px; margin:8px 0 6px;">Nobody rewrites 50M lines for a new language</h3>
+              <p style="font-size:15.5px; color:var(--ink-walnut); margin:0; line-height:1.45;">
+                Companies will not abandon decades of ready-made Rust, C, Go, Python, and TypeScript tools, bug finders, and trained staff.
+              </p>
+            </div>
+            <div class="card">
+              <span class="pill pill-ochre">02 · THE CRITICAL 5%</span>
+              <h3 style="font-size:21px; margin:8px 0 6px;">Prove the highest-risk parts first</h3>
+              <p style="font-size:15.5px; color:var(--ink-walnut); margin:0; line-height:1.45;">
+                Login permission checks, payment ledgers, input readers, and secret-key math are ~5% of the instructions—and ~95% of catastrophic failure risk.
+              </p>
+            </div>
+            <div class="card-accent">
+              <span class="pill">03 · CHECK EVERY SUBMITTED CHANGE</span>
+              <h3 style="font-size:21px; margin:8px 0 6px;">Low friction beats theoretical perfection</h3>
+              <p style="font-size:15.5px; color:var(--ink-walnut); margin:0; line-height:1.45;">
+                If proof checking requires a full rewrite, teams skip it. If it runs automatically on every submitted change, teams adopt it daily.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="slide-foot">
+        <span class="foot-takeaway"><strong>Strategy:</strong> Run the math checker on existing Rust, C, Go, Python, and TypeScript instead of demanding rewrites.</span>
+        <span>Slide 14</span>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 15: THE FOUR-STAGE PIPELINE ==================== -->
+    <section class="slide" data-title="The Four-Step Checking Process" data-section="System Design" data-timing="26:30 – 28:30"
+      data-notes="Here is the four-step process that makes automatic math checking practical for everyday teams. Step 1: a human or AI submits a normal software change in Rust, C, Python, or TypeScript. Step 2: the auto-fix loop runs—if the math checker finds a failing 64-switch input, it hands that exact failing input back to the AI, which repairs the instructions or loop rule and re-checks it before a human ever reads the update. Step 3: parallel computers run 64-switch equation checks, translator output matching, and 50,000 repeatable crash simulations in seconds. Step 4: a tamper-evident signed receipt file attaches to the release check. No proof, no release.">
+      <div class="slide-top">
+        <span class="eyebrow">14 · System Design</span>
+        <span class="slide-tag">15 / 17</span>
+      </div>
+      <div>
+        <h2 class="slide-title">Automatic release checks, auto-fix loops, and parallel checkers</h2>
+        <p class="slide-subtitle">How mathematical checking runs on every submitted software change without slowing down delivery.</p>
+      </div>
+      <div class="slide-body">
+        <div class="card" style="padding:26px 24px;">
+          <svg class="svg-box" viewBox="0 0 1120 270" role="img" aria-label="Four-step process from Submitted Change to Auto-Fix Loop to Parallel Checkers to Signed Receipt">
+            <!-- Step 1 -->
+            <rect x="16" y="42" width="232" height="172" rx="14" fill="var(--bg-sand)" stroke="var(--border-strong)" stroke-width="1.5" />
+            <text x="34" y="72" font-family="JetBrains Mono, monospace" font-size="12" font-weight="700" fill="var(--accent-rust)">01 · SUBMITTED CHANGE</text>
+            <text x="34" y="102" font-family="Fraunces, serif" font-size="21" font-weight="600" fill="var(--ink-espresso)">Normal Update</text>
+            <text x="34" y="132" font-family="Inter, sans-serif" font-size="14" fill="var(--ink-walnut)">Human or AI submits a</text>
+            <text x="34" y="152" font-family="Inter, sans-serif" font-size="14" fill="var(--ink-walnut)">change in Rust, C,</text>
+            <text x="34" y="172" font-family="Inter, sans-serif" font-size="14" fill="var(--ink-walnut)">Python, or TypeScript.</text>
+
+            <!-- Arrow 1->2 -->
+            <line x1="252" y1="128" x2="292" y2="128" stroke="var(--accent-rust)" stroke-width="2.5" />
+            <polygon points="296,128 286,122 286,134" fill="var(--accent-rust)" />
+
+            <!-- Step 2 (Auto-Fix Loop) -->
+            <rect x="300" y="42" width="252" height="172" rx="14" fill="var(--accent-rust-soft)" stroke="var(--accent-rust)" stroke-width="2" />
+            <text x="318" y="72" font-family="JetBrains Mono, monospace" font-size="12" font-weight="700" fill="var(--accent-rust)">02 · AUTO-FIX LOOP</text>
+            <text x="318" y="102" font-family="Fraunces, serif" font-size="21" font-weight="600" fill="var(--ink-espresso)">Automatic Repair</text>
+            <text x="318" y="132" font-family="Inter, sans-serif" font-size="14" fill="var(--ink-walnut)">Math checker finds failing input</text>
+            <text x="318" y="152" font-family="Inter, sans-serif" font-size="14" fill="var(--ink-walnut)">→ AI repairs &amp; re-checks</text>
+            <text x="318" y="172" font-family="Inter, sans-serif" font-size="14" fill="var(--ink-walnut)">before human reading.</text>
+            <!-- Loopback arc -->
+            <path d="M 480 214 C 480 250, 372 250, 372 218" fill="none" stroke="var(--accent-rust)" stroke-width="2" stroke-dasharray="5 4" />
+            <polygon points="372,213 367,223 377,223" fill="var(--accent-rust)" />
+            <text x="426" y="258" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600" fill="var(--accent-rust)">FAILING INPUT FEEDBACK</text>
+
+            <!-- Arrow 2->3 -->
+            <line x1="556" y1="128" x2="596" y2="128" stroke="var(--accent-rust)" stroke-width="2.5" />
+            <polygon points="600,128 590,122 590,134" fill="var(--accent-rust)" />
+
+            <!-- Step 3 -->
+            <rect x="604" y="42" width="232" height="172" rx="14" fill="var(--bg-sand)" stroke="var(--border-strong)" stroke-width="1.5" />
+            <text x="622" y="72" font-family="JetBrains Mono, monospace" font-size="12" font-weight="700" fill="var(--accent-ochre)">03 · PROOF CHECKERS</text>
+            <text x="622" y="102" font-family="Fraunces, serif" font-size="21" font-weight="600" fill="var(--ink-espresso)">Parallel Checks</text>
+            <text x="622" y="132" font-family="Inter, sans-serif" font-size="14" fill="var(--ink-walnut)">• 64-switch equation math</text>
+            <text x="622" y="154" font-family="Inter, sans-serif" font-size="14" fill="var(--ink-walnut)">• Translator output match</text>
+            <text x="622" y="176" font-family="Inter, sans-serif" font-size="14" fill="var(--ink-walnut)">• 50,000 crash runs</text>
+
+            <!-- Arrow 3->4 -->
+            <line x1="840" y1="128" x2="880" y2="128" stroke="var(--accent-rust)" stroke-width="2.5" />
+            <polygon points="884,128 874,122 874,134" fill="var(--accent-rust)" />
+
+            <!-- Step 4 -->
+            <rect x="888" y="42" width="216" height="172" rx="14" fill="var(--bg-card)" stroke="var(--ink-espresso)" stroke-width="2" />
+            <text x="906" y="72" font-family="JetBrains Mono, monospace" font-size="12" font-weight="700" fill="var(--accent-rust)">04 · RELEASE CHECK</text>
+            <text x="906" y="102" font-family="Fraunces, serif" font-size="21" font-weight="600" fill="var(--ink-espresso)">Signed Receipt</text>
+            <text x="906" y="132" font-family="Inter, sans-serif" font-size="14" fill="var(--ink-walnut)">Tamper-evident signed</text>
+            <text x="906" y="152" font-family="Inter, sans-serif" font-size="14" fill="var(--ink-walnut)">receipt for every release.</text>
+            <text x="906" y="178" font-family="JetBrains Mono, monospace" font-size="12" font-weight="700" fill="var(--accent-rust)">No proof → No release.</text>
+          </svg>
+        </div>
+      </div>
+      <div class="slide-foot">
+        <span class="foot-takeaway"><strong>The practical goal:</strong> Humans review the 10-line rule sheet; automatic checkers handle the math.</span>
+        <span>Slide 15</span>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 16: LIVE DEMO PROOF POINTS ==================== -->
+    <section class="slide" data-title="What Runs Live on This Laptop Today" data-section="Live Demo" data-timing="28:30 – 32:00"
+      data-notes="Everything described in this talk runs live on this laptop today. Walk through the five working parts: 1) Five-Language Checker verifying Rust, C, Python, TypeScript, and Rattle rules with 64-switch Z3 equation proofs, loop rules, and an auto-fix loop. 2) Proved Speed Rewriting shrinking translated processor steps by up to 92% while Z3 proves the smaller runnable file behaves identically to the original. 3) 50,000-Run Repeatable Crash Simulator catching rival-leader and lost-message failures with one-click starting-number replay. 4) Signed Receipt File linking the written instructions, rule sheet, runnable file, and proof with a tamper-evident mathematical signature that breaks if a single character changes. 5) Direct Agent Connection letting AI writers call the math checker and auto-fix loop before a human ever inspects the change.">
+      <div class="slide-top">
+        <span class="eyebrow">15 · Live Proof Points</span>
+        <span class="slide-tag">16 / 17</span>
+      </div>
+      <div>
+        <h2 class="slide-title">Not theory: what runs live on this laptop today</h2>
+        <p class="slide-subtitle">Five working pieces inside our end-to-end Rattle and Z3 checking workbench.</p>
+      </div>
+      <div class="slide-body">
+        <div class="bento-5">
+          <div class="card bento-span-3">
+            <span class="pill">MULTI-LANGUAGE CHECKER</span>
+            <div class="kpi-num" style="margin-top:8px;">5 Languages</div>
+            <p class="kpi-label" style="margin-top:6px;">
+              <strong>Rust, C, Python, TypeScript &amp; <code class="code-inline">.rt</code></strong> — 64-switch Z3 equation proofs, loop rules, and auto-fix loops on real software.
+            </p>
+          </div>
+          <div class="card-accent bento-span-3">
+            <span class="pill">PROVED SPEED REWRITING</span>
+            <div class="kpi-num" style="margin-top:8px;">-92% <span style="font-size:0.48em; color:var(--ink-walnut);">program size</span></div>
+            <p class="kpi-label" style="margin-top:6px;">
+              <strong>Translator Output Check</strong> uses Z3 to prove our speed rewriter keeps exact behavior down to standalone Linux runnable files.
+            </p>
+          </div>
+          <div class="card bento-span-2">
+            <span class="pill pill-ochre">MULTI-COMPUTER FAULTS</span>
+            <div class="kpi-num" style="margin-top:8px; font-size:32px;">50,000 Runs</div>
+            <p class="kpi-label" style="font-size:14.5px;">Repeatable crash simulator catching rival-leader and lost-message failures with 1-click replay.</p>
+          </div>
+          <div class="card bento-span-2">
+            <span class="pill pill-muted">RELEASE RECEIPT</span>
+            <div class="kpi-num" style="margin-top:8px; font-size:32px;">Signed File</div>
+            <p class="kpi-label" style="font-size:14.5px;">Tamper-evident receipt file linking instructions, rule sheet, runnable steps, and math proof.</p>
+          </div>
+          <div class="card bento-span-2">
+            <span class="pill pill-muted">DIRECT AI TOOL</span>
+            <div class="kpi-num" style="margin-top:8px; font-size:32px;">Auto Loop</div>
+            <p class="kpi-label" style="font-size:14.5px;">AI software writers call the math checker and auto-fix loop directly before human reading.</p>
+          </div>
+        </div>
+      </div>
+      <div class="slide-foot">
+        <span class="foot-takeaway"><strong>Proof over promises:</strong> Every stage—from rule sheet to fast processor steps to 50,000 crash runs—executes reproducibly.</span>
+        <span>Slide 16</span>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 17: CLOSING + QUESTIONS ==================== -->
+    <section class="slide" data-title="Automatic Proof Checks on Every Release" data-section="Closing" data-timing="32:00 – 35:00"
+      data-notes="Let us close with a concrete standard any organization can start adopting on Monday. Every submitted change touching critical software runs a fast, automatic math check before release. If the math checker finds a failing input, the auto-fix loop repairs the instructions and re-checks them. When the proof passes, the system issues a signed receipt file that allows release; without that receipt, unproved software cannot reach customers. Three steps for Monday morning: stop relying on manual line-by-line reading to catch rare inputs in high-volume AI software; write exact 10-line rule sheets for your critical 5% and test them with deliberate error injection; and place auto-fix loops plus signed receipts directly inside your existing release process. Thank you—I am happy to answer your questions.">
+      <div class="slide-top">
+        <span class="eyebrow">16 · The Standard</span>
+        <span class="slide-tag">17 / 17</span>
+      </div>
+      <div class="slide-body" style="justify-content:center;">
+        <span class="pill" style="align-self:flex-start; margin-bottom:14px;">CLOSING STANDARD</span>
+        <h2 class="slide-title" style="font-size:clamp(36px, 4.2vw, 58px);">Automatic Proof Checks on Every Release</h2>
+        <blockquote class="closing-statement">
+          Every submitted change touching critical software runs a fast, automatic math check before release—repairing failing inputs in an auto-fix loop and issuing a signed receipt file that blocks unproved software from reaching customers.
+        </blockquote>
+        <div class="grid-3">
+          <div class="card">
+            <div style="font-family:var(--font-mono); font-size:12px; font-weight:700; color:var(--accent-rust);">01 · STOP MANUAL GUESSING</div>
+            <p style="font-size:16px; color:var(--ink-espresso); margin:8px 0 0; line-height:1.45;">Human reading cannot keep pace with AI software volume. Move correctness checks from reading to exact equations.</p>
+          </div>
+          <div class="card">
+            <div style="font-family:var(--font-mono); font-size:12px; font-weight:700; color:var(--accent-rust);">02 · OWN THE 10-LINE RULES</div>
+            <p style="font-size:16px; color:var(--ink-espresso); margin:8px 0 0; line-height:1.45;">Write exact starting rules and required outcomes for your critical 5%—and test every rule with deliberate error injection.</p>
+          </div>
+          <div class="card-accent">
+            <div style="font-family:var(--font-mono); font-size:12px; font-weight:700; color:var(--accent-rust);">03 · CHECK EVERY RELEASE</div>
+            <p style="font-size:16px; color:var(--ink-espresso); margin:8px 0 0; line-height:1.45;">Run auto-fix loops and signed receipt files directly inside the release process you already use.</p>
+          </div>
+        </div>
+      </div>
+      <div class="slide-foot">
+        <span class="foot-takeaway"><strong>Thank you · Questions &amp; Discussion</strong></span>
+        <span>Press G for Slide Grid · N for Speaker Notes · Print for Handout</span>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Speaker Notes Drawer -->
+  <aside class="notes-drawer" id="notesDrawer" aria-label="Speaker notes">
+    <div class="notes-header">
+      <span id="notesMeta">SPEAKER NOTES · SLIDE 01</span>
+      <span id="notesTiming">0:00 – 1:30</span>
+    </div>
+    <div class="notes-body" id="notesBody"></div>
+  </aside>
+
+  <!-- Floating Presentation Controls -->
+  <nav class="controls-bar" aria-label="Presentation controls">
+    <button class="ctrl-btn" id="btnPrev" title="Previous Slide (←)">← Prev</button>
+    <span class="slide-counter" id="slideCounter">01 / 17</span>
+    <button class="ctrl-btn" id="btnNext" title="Next Slide (→ / Space)">Next →</button>
+    <span class="ctrl-divider"></span>
+    <button class="ctrl-btn" id="btnNotes" title="Toggle Speaker Notes (N)">Notes (N)</button>
+    <button class="ctrl-btn" id="btnGrid" title="Slide Grid Overview (G)">Grid (G)</button>
+    <button class="ctrl-btn" id="btnTheme" title="Toggle Dark Stage Mode (D)">Dark Stage (D)</button>
+    <button class="ctrl-btn" id="btnFull" title="Toggle Fullscreen (F)">Full (F)</button>
+    <button class="ctrl-btn" id="btnPrint" title="Print / Export Handout">Print</button>
+  </nav>
+
+  <!-- Slide Grid Overview Modal -->
+  <div class="grid-overlay" id="gridOverlay" role="dialog" aria-modal="true" aria-label="Slide overview grid">
+    <div class="grid-top">
+      <div>
+        <div style="font-family:var(--font-mono); font-size:12px; letter-spacing:0.12em; color:#d87a4a;">SLIDE OVERVIEW · 17 SLIDES</div>
+        <h2 style="color:#f3ede2; font-size:28px; margin-top:4px;">Proving Software in the Age of AI</h2>
+      </div>
+      <button class="ctrl-btn active" id="btnCloseGrid">Close (Esc)</button>
+    </div>
+    <div class="grid-cards" id="gridCards"></div>
+  </div>
+
+  <script>
+    (function () {
+      const slides = Array.from(document.querySelectorAll('.slide'));
+      const total = slides.length;
+      let current = 0;
+
+      const progressFill = document.getElementById('progressFill');
+      const slideCounter = document.getElementById('slideCounter');
+      const notesMeta = document.getElementById('notesMeta');
+      const notesTiming = document.getElementById('notesTiming');
+      const notesBody = document.getElementById('notesBody');
+      const btnPrev = document.getElementById('btnPrev');
+      const btnNext = document.getElementById('btnNext');
+      const btnNotes = document.getElementById('btnNotes');
+      const btnGrid = document.getElementById('btnGrid');
+      const btnTheme = document.getElementById('btnTheme');
+      const btnFull = document.getElementById('btnFull');
+      const btnPrint = document.getElementById('btnPrint');
+      const gridOverlay = document.getElementById('gridOverlay');
+      const gridCards = document.getElementById('gridCards');
+      const btnCloseGrid = document.getElementById('btnCloseGrid');
+
+      function pad(n) {
+        return String(n).padStart(2, '0');
+      }
+
+      function buildGrid() {
+        gridCards.innerHTML = '';
+        slides.forEach((s, idx) => {
+          const btn = document.createElement('button');
+          btn.className = 'thumb-card' + (idx === current ? ' current' : '');
+          btn.innerHTML =
+            '<span class="thumb-num">' + pad(idx + 1) + ' / ' + pad(total) + '</span>' +
+            '<div class="thumb-title">' + (s.dataset.title || 'Slide ' + (idx + 1)) + '</div>' +
+            '<div class="thumb-cat">' + (s.dataset.section || '') + ' · ' + (s.dataset.timing || '') + '</div>';
+          btn.addEventListener('click', () => {
+            goTo(idx);
+            closeGrid();
+          });
+          gridCards.appendChild(btn);
+        });
+      }
+
+      function goTo(index, updateHash = true) {
+        const clamped = Math.max(0, Math.min(total - 1, index));
+        slides[current].classList.remove('active');
+        current = clamped;
+        slides[current].classList.add('active');
+
+        const pct = ((current + 1) / total) * 100;
+        progressFill.style.width = pct + '%';
+        slideCounter.textContent = pad(current + 1) + ' / ' + pad(total);
+
+        const activeSlide = slides[current];
+        notesMeta.textContent = 'SPEAKER NOTES · SLIDE ' + pad(current + 1) + ' — ' + (activeSlide.dataset.title || '');
+        notesTiming.textContent = activeSlide.dataset.timing || '';
+        notesBody.textContent = activeSlide.dataset.notes || '';
+
+        if (updateHash) {
+          history.replaceState(null, '', '#slide-' + (current + 1));
+        }
+
+        if (gridOverlay.classList.contains('open')) {
+          buildGrid();
+        }
+      }
+
+      function toggleNotes() {
+        const isOpen = document.body.classList.toggle('notes-open');
+        btnNotes.classList.toggle('active', isOpen);
+      }
+
+      function openGrid() {
+        buildGrid();
+        gridOverlay.classList.add('open');
+        btnGrid.classList.add('active');
+      }
+
+      function closeGrid() {
+        gridOverlay.classList.remove('open');
+        btnGrid.classList.remove('active');
+      }
+
+      function toggleGrid() {
+        if (gridOverlay.classList.contains('open')) {
+          closeGrid();
+        } else {
+          openGrid();
+        }
+      }
+
+      function toggleDarkStage() {
+        const isDark = document.body.classList.toggle('dark-stage');
+        btnTheme.classList.toggle('active', isDark);
+        btnTheme.textContent = isDark ? 'Cream Paper (D)' : 'Dark Stage (D)';
+      }
+
+      function toggleFullscreen() {
+        if (!document.fullscreenElement) {
+          document.documentElement.requestFullscreen().catch(() => {});
+        } else {
+          document.exitFullscreen().catch(() => {});
+        }
+      }
+
+      btnPrev.addEventListener('click', () => goTo(current - 1));
+      btnNext.addEventListener('click', () => goTo(current + 1));
+      btnNotes.addEventListener('click', toggleNotes);
+      btnGrid.addEventListener('click', toggleGrid);
+      btnCloseGrid.addEventListener('click', closeGrid);
+      btnTheme.addEventListener('click', toggleDarkStage);
+      btnFull.addEventListener('click', toggleFullscreen);
+      btnPrint.addEventListener('click', () => window.print());
+
+      document.addEventListener('fullscreenchange', () => {
+        btnFull.classList.toggle('active', Boolean(document.fullscreenElement));
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (e.target && (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA')) return;
+        const key = e.key;
+
+        if (key === 'Escape') {
+          if (gridOverlay.classList.contains('open')) {
+            closeGrid();
+          } else if (document.body.classList.contains('notes-open')) {
+            toggleNotes();
+          }
+          return;
+        }
+
+        if (gridOverlay.classList.contains('open')) {
+          if (key === 'g' || key === 'G') toggleGrid();
+          return;
+        }
+
+        if (key === 'ArrowRight' || key === ' ' || key === 'PageDown') {
+          e.preventDefault();
+          goTo(current + 1);
+        } else if (key === 'ArrowLeft' || key === 'PageUp') {
+          e.preventDefault();
+          goTo(current - 1);
+        } else if (key === 'Home') {
+          e.preventDefault();
+          goTo(0);
+        } else if (key === 'End') {
+          e.preventDefault();
+          goTo(total - 1);
+        } else if (key === 'n' || key === 'N') {
+          toggleNotes();
+        } else if (key === 'g' || key === 'G') {
+          toggleGrid();
+        } else if (key === 'd' || key === 'D') {
+          toggleDarkStage();
+        } else if (key === 'f' || key === 'F') {
+          toggleFullscreen();
+        }
+      });
+
+      // Touch swipe support
+      let touchStartX = null;
+      document.addEventListener('touchstart', (e) => {
+        if (e.touches.length === 1) touchStartX = e.touches[0].clientX;
+      }, { passive: true });
+      document.addEventListener('touchend', (e) => {
+        if (touchStartX === null) return;
+        const dx = e.changedTouches[0].clientX - touchStartX;
+        touchStartX = null;
+        if (Math.abs(dx) > 50) {
+          goTo(dx < 0 ? current + 1 : current - 1);
+        }
+      }, { passive: true });
+
+      // Initialize from URL hash if present
+      const hashMatch = window.location.hash.match(/^#slide-(\d+)$/);
+      const initialSlide = hashMatch ? parseInt(hashMatch[1], 10) - 1 : 0;
+      goTo(initialSlide, false);
+    })();
+  </script>
+<script src="/academy/assets/basics_helper.js"></script>
+</body>
+</html>

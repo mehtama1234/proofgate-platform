@@ -1,0 +1,373 @@
+{
+  "compiled_functions": [
+    {
+      "function": "midpoint_safe",
+      "abi": "x86-64 System V (rdi, rsi, rdx, rcx -> rax)",
+      "source_vc_verdict": "PROVED",
+      "x86_refinement_verdict": "PROVED (\u2200 2^64)",
+      "end_to_end_verified": true,
+      "byte_count": 23,
+      "machine_bytes_hex": "49 89 f3 49 89 fa 4d 29 d3 48 89 f8 4d 89 da 49 c1 ea 01 4c 01 d0 c3",
+      "disassembly": [
+        {
+          "offset": "0x00",
+          "hex": "49 89 f3",
+          "insn": "mov r11, rsi"
+        },
+        {
+          "offset": "0x03",
+          "hex": "49 89 fa",
+          "insn": "mov r10, rdi"
+        },
+        {
+          "offset": "0x06",
+          "hex": "4d 29 d3",
+          "insn": "sub r11, r10"
+        },
+        {
+          "offset": "0x09",
+          "hex": "48 89 f8",
+          "insn": "mov rax, rdi"
+        },
+        {
+          "offset": "0x0c",
+          "hex": "4d 89 da",
+          "insn": "mov r10, r11"
+        },
+        {
+          "offset": "0x0f",
+          "hex": "49 c1 ea 01",
+          "insn": "shr r10, 1"
+        },
+        {
+          "offset": "0x13",
+          "hex": "4c 01 d0",
+          "insn": "add rax, r10"
+        },
+        {
+          "offset": "0x16",
+          "hex": "c3",
+          "insn": "ret"
+        }
+      ],
+      "corrupted_note": null,
+      "counterexample": null,
+      "duration_ms": 1328.25
+    },
+    {
+      "function": "saturating_sub",
+      "abi": "x86-64 System V (rdi, rsi, rdx, rcx -> rax)",
+      "source_vc_verdict": "PROVED",
+      "x86_refinement_verdict": "PROVED (\u2200 2^64)",
+      "end_to_end_verified": true,
+      "byte_count": 33,
+      "machine_bytes_hex": "48 89 f8 49 89 f2 4c 29 d0 49 bb 00 00 00 00 00 00 00 00 49 89 fa 49 89 f1 4d 39 ca 49 0f 42 c3 c3",
+      "disassembly": [
+        {
+          "offset": "0x00",
+          "hex": "48 89 f8",
+          "insn": "mov rax, rdi"
+        },
+        {
+          "offset": "0x03",
+          "hex": "49 89 f2",
+          "insn": "mov r10, rsi"
+        },
+        {
+          "offset": "0x06",
+          "hex": "4c 29 d0",
+          "insn": "sub rax, r10"
+        },
+        {
+          "offset": "0x09",
+          "hex": "49 bb 00 00 00 00 00 00 00 00",
+          "insn": "mov r11, 0x0"
+        },
+        {
+          "offset": "0x13",
+          "hex": "49 89 fa",
+          "insn": "mov r10, rdi"
+        },
+        {
+          "offset": "0x16",
+          "hex": "49 89 f1",
+          "insn": "mov r9, rsi"
+        },
+        {
+          "offset": "0x19",
+          "hex": "4d 39 ca",
+          "insn": "cmp r10, r9"
+        },
+        {
+          "offset": "0x1c",
+          "hex": "49 0f 42 c3",
+          "insn": "cmovb rax, r11"
+        },
+        {
+          "offset": "0x20",
+          "hex": "c3",
+          "insn": "ret"
+        }
+      ],
+      "corrupted_note": null,
+      "counterexample": null,
+      "duration_ms": 859.38
+    },
+    {
+      "function": "escrow_release_seller",
+      "abi": "x86-64 System V (rdi, rsi, rdx, rcx -> rax)",
+      "source_vc_verdict": "PROVED",
+      "x86_refinement_verdict": "PROVED (\u2200 2^64)",
+      "end_to_end_verified": true,
+      "byte_count": 10,
+      "machine_bytes_hex": "48 89 f0 49 89 d3 4c 01 d8 c3",
+      "disassembly": [
+        {
+          "offset": "0x00",
+          "hex": "48 89 f0",
+          "insn": "mov rax, rsi"
+        },
+        {
+          "offset": "0x03",
+          "hex": "49 89 d3",
+          "insn": "mov r11, rdx"
+        },
+        {
+          "offset": "0x06",
+          "hex": "4c 01 d8",
+          "insn": "add rax, r11"
+        },
+        {
+          "offset": "0x09",
+          "hex": "c3",
+          "insn": "ret"
+        }
+      ],
+      "corrupted_note": null,
+      "counterexample": null,
+      "duration_ms": 68.81
+    },
+    {
+      "function": "codec_u16_roundtrip",
+      "abi": "x86-64 System V (rdi, rsi, rdx, rcx -> rax)",
+      "source_vc_verdict": "PROVED",
+      "x86_refinement_verdict": "PROVED (\u2200 2^64)",
+      "end_to_end_verified": true,
+      "byte_count": 50,
+      "machine_bytes_hex": "49 89 fb 49 c1 eb 08 49 ba ff 00 00 00 00 00 00 00 4d 21 d3 49 89 fa 49 b9 ff 00 00 00 00 00 00 00 4d 21 ca 4c 89 d8 48 c1 e0 08 4d 89 d1 4c 09 c8 c3",
+      "disassembly": [
+        {
+          "offset": "0x00",
+          "hex": "49 89 fb",
+          "insn": "mov r11, rdi"
+        },
+        {
+          "offset": "0x03",
+          "hex": "49 c1 eb 08",
+          "insn": "shr r11, 8"
+        },
+        {
+          "offset": "0x07",
+          "hex": "49 ba ff 00 00 00 00 00 00 00",
+          "insn": "mov r10, 0xff"
+        },
+        {
+          "offset": "0x11",
+          "hex": "4d 21 d3",
+          "insn": "and r11, r10"
+        },
+        {
+          "offset": "0x14",
+          "hex": "49 89 fa",
+          "insn": "mov r10, rdi"
+        },
+        {
+          "offset": "0x17",
+          "hex": "49 b9 ff 00 00 00 00 00 00 00",
+          "insn": "mov r9, 0xff"
+        },
+        {
+          "offset": "0x21",
+          "hex": "4d 21 ca",
+          "insn": "and r10, r9"
+        },
+        {
+          "offset": "0x24",
+          "hex": "4c 89 d8",
+          "insn": "mov rax, r11"
+        },
+        {
+          "offset": "0x27",
+          "hex": "48 c1 e0 08",
+          "insn": "shl rax, 8"
+        },
+        {
+          "offset": "0x2b",
+          "hex": "4d 89 d1",
+          "insn": "mov r9, r10"
+        },
+        {
+          "offset": "0x2e",
+          "hex": "4c 09 c8",
+          "insn": "or rax, r9"
+        },
+        {
+          "offset": "0x31",
+          "hex": "c3",
+          "insn": "ret"
+        }
+      ],
+      "corrupted_note": null,
+      "counterexample": null,
+      "duration_ms": 824.78
+    },
+    {
+      "function": "ringbuf_tail",
+      "abi": "x86-64 System V (rdi, rsi, rdx, rcx -> rax)",
+      "source_vc_verdict": "PROVED",
+      "x86_refinement_verdict": "PROVED (\u2200 2^64)",
+      "end_to_end_verified": true,
+      "byte_count": 44,
+      "machine_bytes_hex": "48 89 f0 49 89 d2 4c 01 d0 49 89 f3 49 89 fa 49 89 d1 4d 29 ca 4d 29 d3 49 89 f2 49 89 f9 49 89 d0 4d 29 c1 4d 39 ca 49 0f 43 c3 c3",
+      "disassembly": [
+        {
+          "offset": "0x00",
+          "hex": "48 89 f0",
+          "insn": "mov rax, rsi"
+        },
+        {
+          "offset": "0x03",
+          "hex": "49 89 d2",
+          "insn": "mov r10, rdx"
+        },
+        {
+          "offset": "0x06",
+          "hex": "4c 01 d0",
+          "insn": "add rax, r10"
+        },
+        {
+          "offset": "0x09",
+          "hex": "49 89 f3",
+          "insn": "mov r11, rsi"
+        },
+        {
+          "offset": "0x0c",
+          "hex": "49 89 fa",
+          "insn": "mov r10, rdi"
+        },
+        {
+          "offset": "0x0f",
+          "hex": "49 89 d1",
+          "insn": "mov r9, rdx"
+        },
+        {
+          "offset": "0x12",
+          "hex": "4d 29 ca",
+          "insn": "sub r10, r9"
+        },
+        {
+          "offset": "0x15",
+          "hex": "4d 29 d3",
+          "insn": "sub r11, r10"
+        },
+        {
+          "offset": "0x18",
+          "hex": "49 89 f2",
+          "insn": "mov r10, rsi"
+        },
+        {
+          "offset": "0x1b",
+          "hex": "49 89 f9",
+          "insn": "mov r9, rdi"
+        },
+        {
+          "offset": "0x1e",
+          "hex": "49 89 d0",
+          "insn": "mov r8, rdx"
+        },
+        {
+          "offset": "0x21",
+          "hex": "4d 29 c1",
+          "insn": "sub r9, r8"
+        },
+        {
+          "offset": "0x24",
+          "hex": "4d 39 ca",
+          "insn": "cmp r10, r9"
+        },
+        {
+          "offset": "0x27",
+          "hex": "49 0f 43 c3",
+          "insn": "cmovae rax, r11"
+        },
+        {
+          "offset": "0x2b",
+          "hex": "c3",
+          "insn": "ret"
+        }
+      ],
+      "corrupted_note": null,
+      "counterexample": null,
+      "duration_ms": 2420.62
+    }
+  ],
+  "miscompilation_test": {
+    "function": "midpoint_safe",
+    "abi": "x86-64 System V (rdi, rsi, rdx, rcx -> rax)",
+    "source_vc_verdict": "PROVED",
+    "x86_refinement_verdict": "MISCOMPILATION DETECTED",
+    "end_to_end_verified": false,
+    "byte_count": 23,
+    "machine_bytes_hex": "49 89 f3 49 89 fa 4d 01 d3 48 89 f8 4d 89 da 49 c1 ea 01 4c 01 d0 c3",
+    "disassembly": [
+      {
+        "offset": "0x00",
+        "hex": "49 89 f3",
+        "insn": "mov r11, rsi"
+      },
+      {
+        "offset": "0x03",
+        "hex": "49 89 fa",
+        "insn": "mov r10, rdi"
+      },
+      {
+        "offset": "0x06",
+        "hex": "4d 29 d3",
+        "insn": "sub r11, r10"
+      },
+      {
+        "offset": "0x09",
+        "hex": "48 89 f8",
+        "insn": "mov rax, rdi"
+      },
+      {
+        "offset": "0x0c",
+        "hex": "4d 89 da",
+        "insn": "mov r10, r11"
+      },
+      {
+        "offset": "0x0f",
+        "hex": "49 c1 ea 01",
+        "insn": "shr r10, 1"
+      },
+      {
+        "offset": "0x13",
+        "hex": "4c 01 d0",
+        "insn": "add rax, r10"
+      },
+      {
+        "offset": "0x16",
+        "hex": "c3",
+        "insn": "ret"
+      }
+    ],
+    "corrupted_note": "Flipped opcode at byte 7: 0x29 -> 0x01 (ADD<->SUB)",
+    "counterexample": {
+      "lo": "1",
+      "hi": "18446744073709551615",
+      "mir_expected": "9223372036854775808",
+      "x86_rax_actual": "1"
+    },
+    "duration_ms": 319.34
+  }
+}

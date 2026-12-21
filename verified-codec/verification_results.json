@@ -1,0 +1,59 @@
+{
+  "crate": "verified_codec",
+  "frames_checked": 50000,
+  "tamper_checks": 292,
+  "clean_pass": true,
+  "clean_duration_ms": 2806.23,
+  "mutations_tested": 8,
+  "mutations_refused": 8,
+  "mutations": [
+    {
+      "id": "adler_init_zero",
+      "description": "Initialize Adler-32 s1=0 instead of 1 (breaks RFC 1950 spec)",
+      "refused_by_contract": true,
+      "witness": "ensures adler32 FAILED: got 0xb7e32ae3, expected 0xb90f2ae4"
+    },
+    {
+      "id": "adler_wrong_mod",
+      "description": "Use mod 65536 instead of prime 65521 in Adler-32",
+      "refused_by_contract": true,
+      "witness": "ensures adler32 FAILED: got 0xaece2ad5, expected 0xb90f2ae4"
+    },
+    {
+      "id": "little_endian_len",
+      "description": "Encode u16 length in little-endian instead of big-endian",
+      "refused_by_contract": true,
+      "witness": "ensures round_trip FAILED: decode returned Err(LengthMismatch) on encoded len=5"
+    },
+    {
+      "id": "checksum_payload_only",
+      "description": "Checksum payload only (leaving header unprotected)",
+      "refused_by_contract": true,
+      "witness": "ensures wire FAILED: header excluded from Adler-32 -> Err(ChecksumMismatch)"
+    },
+    {
+      "id": "skip_magic_check",
+      "description": "Skip MAGIC_0 / MAGIC_1 check in decode",
+      "refused_by_contract": true,
+      "witness": "ensures decode FAILED: accepted bad magic 0x0054 as Ok(b'hi')"
+    },
+    {
+      "id": "skip_flags_check",
+      "description": "Ignore reserved flags byte != 0 in decode",
+      "refused_by_contract": true,
+      "witness": "ensures decode FAILED: accepted reserved flags=0x7f as Ok(b'hi')"
+    },
+    {
+      "id": "allow_trailing_garbage",
+      "description": "Allow extra trailing bytes after trailer",
+      "refused_by_contract": true,
+      "witness": "ensures decode FAILED: accepted 2 trailing garbage bytes as Ok(b'hi')"
+    },
+    {
+      "id": "skip_checksum",
+      "description": "Skip Adler-32 trailer verification in decode",
+      "refused_by_contract": true,
+      "witness": "ensures tamper_detected FAILED: silently decoded corrupted payload b'ii'"
+    }
+  ]
+}

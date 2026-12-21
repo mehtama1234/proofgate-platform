@@ -1,0 +1,80 @@
+{
+  "elf64_binaries_ct_proved": "5/5",
+  "isa_timing_trap_caught": true,
+  "safe_non_interference_proved": true,
+  "leaky_secret_caught": true,
+  "all_passed": true,
+  "duration_ms": 146.1,
+  "elf_audits": [
+    {
+      "binary": "codec_u16_roundtrip.elf",
+      "constant_time_proved": true,
+      "fixed_insn_count": 2,
+      "concrete_steps_equal": true,
+      "steps": 6
+    },
+    {
+      "binary": "escrow_release_seller.elf",
+      "constant_time_proved": true,
+      "fixed_insn_count": 3,
+      "concrete_steps_equal": true,
+      "steps": 7
+    },
+    {
+      "binary": "midpoint_safe.elf",
+      "constant_time_proved": true,
+      "fixed_insn_count": 7,
+      "concrete_steps_equal": true,
+      "steps": 11
+    },
+    {
+      "binary": "ringbuf_tail.elf",
+      "constant_time_proved": true,
+      "fixed_insn_count": 12,
+      "concrete_steps_equal": true,
+      "steps": 16
+    },
+    {
+      "binary": "saturating_sub.elf",
+      "constant_time_proved": true,
+      "fixed_insn_count": 7,
+      "concrete_steps_equal": true,
+      "steps": 11
+    }
+  ],
+  "isa_trap": {
+    "constant_time_proved": false,
+    "fixed_insn_count": 1,
+    "byte_count": 6,
+    "violations": [
+      "Timing leak at 0x00: conditional jump Jcc (0x75)",
+      "Timing leak at 0x02: variable-latency DIV/IDIV (0xF7)"
+    ]
+  },
+  "relational_checks": [
+    {
+      "function": "mask_secret_zero",
+      "constant_time_isa": true,
+      "fixed_insn_count": 8,
+      "non_interference_verdict": "PROVED (0-BIT SECRET LEAK \u2200 2^64)",
+      "non_interferent": true,
+      "witness": null,
+      "duration_ms": 14.66
+    },
+    {
+      "function": "leaky_add_secret",
+      "constant_time_isa": true,
+      "fixed_insn_count": 4,
+      "non_interference_verdict": "SECRET LEAK DETECTED (2-TRACE WITNESS)",
+      "non_interferent": false,
+      "witness": {
+        "pub_in": "0",
+        "secret_1": "18446744073709551615",
+        "secret_2": "0",
+        "rax_trace_1": "18446744073709551615",
+        "rax_trace_2": "0"
+      },
+      "duration_ms": 126.35
+    }
+  ]
+}

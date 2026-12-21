@@ -1,0 +1,17 @@
+-- Formal Specification for verified_escrow (AnTT)
+from Prim.Native.Nat use suc, zero
+from RattleGenerated.Prelude use ℕ, ⊤, ◌+◌, ◌<◌, ◌≡◌, ◌≤◌
+
+abbrev pub U64_MAX : ℕ
+U64_MAX = 18446744073709551615
+
+-- Total value across buyer, seller, and locked escrow vault
+abbrev pub total_value_raw : ℕ → ℕ → ℕ → ℕ
+total_value_raw buyer seller locked = buyer + seller + locked
+
+-- Well-formedness invariant: total supply fits in u64 without overflow,
+-- and locked is zero unless state is Funded (modeled as is_funded = 1).
+abbrev pub wf_raw : ℕ → ℕ → ℕ → ℕ → Type 0
+wf_raw buyer seller locked is_funded =
+    (buyer + seller + locked ≤ U64_MAX) ×
+    ((is_funded ≡ 0) → locked ≡ 0)

@@ -1,0 +1,296 @@
+[
+  {
+    "target": "verified-ringbuf",
+    "verdict": "CLEAN",
+    "stats": {
+      "files": 6,
+      "pub_fns": 6,
+      "ensures": 14,
+      "requires": 6,
+      "total_attrs": 6,
+      "unsafe_blocks": 0
+    },
+    "severity_counts": {
+      "HIGH": 0,
+      "MEDIUM": 0,
+      "LOW": 0
+    },
+    "findings": [],
+    "total_findings": 0
+  },
+  {
+    "target": "verified-codec",
+    "verdict": "CLEAN",
+    "stats": {
+      "files": 5,
+      "pub_fns": 4,
+      "ensures": 5,
+      "requires": 2,
+      "total_attrs": 4,
+      "unsafe_blocks": 0
+    },
+    "severity_counts": {
+      "HIGH": 0,
+      "MEDIUM": 0,
+      "LOW": 0
+    },
+    "findings": [],
+    "total_findings": 0
+  },
+  {
+    "target": "rattle/examples/exprc",
+    "verdict": "BLOCKED",
+    "stats": {
+      "files": 71,
+      "pub_fns": 11,
+      "ensures": 37,
+      "requires": 8,
+      "total_attrs": 1,
+      "unsafe_blocks": 0
+    },
+    "severity_counts": {
+      "HIGH": 3,
+      "MEDIUM": 2,
+      "LOW": 2
+    },
+    "findings": [
+      {
+        "rule": "RG001",
+        "severity": "HIGH",
+        "file": "rattle/examples/exprc/cli/src/main.rt",
+        "line": 20,
+        "message": "`#[unconfined]` allows unchecked IO/side effects; function cannot promise pure output.",
+        "snippet": "#[unconfined]"
+      },
+      {
+        "rule": "RG001",
+        "severity": "HIGH",
+        "file": "rattle/examples/exprc/cli/src/main.rt",
+        "line": 39,
+        "message": "`#[unconfined]` allows unchecked IO/side effects; function cannot promise pure output.",
+        "snippet": "#[unconfined]"
+      },
+      {
+        "rule": "RG001",
+        "severity": "HIGH",
+        "file": "rattle/examples/exprc/cli/src/main.rt",
+        "line": 53,
+        "message": "`#[unconfined]` allows unchecked IO/side effects; function cannot promise pure output.",
+        "snippet": "#[unconfined]"
+      },
+      {
+        "rule": "RG006",
+        "severity": "LOW",
+        "file": "rattle/examples/exprc/cli/src/main.rt",
+        "line": 1,
+        "message": "Crate root omits `#![targets(\"x86_64-linux\")]` (proofs must also hold on 32-bit `usize`).",
+        "snippet": "// Copyright 2026 Anthropic PBC"
+      },
+      {
+        "rule": "RG004",
+        "severity": "MEDIUM",
+        "file": "rattle/examples/exprc/cli/src/parse.rt",
+        "line": 9,
+        "message": "`pub fn parse` has no `ensures` contract (callers see no postcondition).",
+        "snippet": "pub fn parse(mut text: &[u8]) -> Option<Expr> {"
+      },
+      {
+        "rule": "RG004",
+        "severity": "MEDIUM",
+        "file": "rattle/examples/exprc/src/expr.rt",
+        "line": 75,
+        "message": "`pub fn free` has no `ensures` contract (callers see no postcondition).",
+        "snippet": "pub fn free(mut exprs: Vec<Expr>) {"
+      },
+      {
+        "rule": "RG006",
+        "severity": "LOW",
+        "file": "rattle/examples/exprc/src/lib.rt",
+        "line": 1,
+        "message": "Crate root omits `#![targets(\"x86_64-linux\")]` (proofs must also hold on 32-bit `usize`).",
+        "snippet": "// Copyright 2026 Anthropic PBC"
+      }
+    ],
+    "total_findings": 7
+  },
+  {
+    "target": "rattle/examples/zlib",
+    "verdict": "BLOCKED",
+    "stats": {
+      "files": 286,
+      "pub_fns": 80,
+      "ensures": 258,
+      "requires": 218,
+      "total_attrs": 13,
+      "unsafe_blocks": 0
+    },
+    "severity_counts": {
+      "HIGH": 1,
+      "MEDIUM": 1,
+      "LOW": 18
+    },
+    "findings": [
+      {
+        "rule": "RG001",
+        "severity": "HIGH",
+        "file": "rattle/examples/zlib/benchmark/drivers/rattle/src/main.rt",
+        "line": 25,
+        "message": "`#[unconfined]` allows unchecked IO/side effects; function cannot promise pure output.",
+        "snippet": "#[unconfined]"
+      },
+      {
+        "rule": "RG006",
+        "severity": "LOW",
+        "file": "rattle/examples/zlib/benchmark/drivers/rattle/src/main.rt",
+        "line": 1,
+        "message": "Crate root omits `#![targets(\"x86_64-linux\")]` (proofs must also hold on 32-bit `usize`).",
+        "snippet": "// Copyright 2026 Anthropic PBC"
+      },
+      {
+        "rule": "RG004",
+        "severity": "MEDIUM",
+        "file": "rattle/examples/zlib/blocks/src/cuts.rt",
+        "line": 26,
+        "message": "`pub fn log` has no `ensures` contract (callers see no postcondition).",
+        "snippet": "pub fn log(x: u32) -> u32 {"
+      },
+      {
+        "rule": "RG006",
+        "severity": "LOW",
+        "file": "rattle/examples/zlib/blocks/src/lib.rt",
+        "line": 1,
+        "message": "Crate root omits `#![targets(\"x86_64-linux\")]` (proofs must also hold on 32-bit `usize`).",
+        "snippet": "// Copyright 2026 Anthropic PBC"
+      },
+      {
+        "rule": "RG006",
+        "severity": "LOW",
+        "file": "rattle/examples/zlib/bytes/src/lib.rt",
+        "line": 1,
+        "message": "Crate root omits `#![targets(\"x86_64-linux\")]` (proofs must also hold on 32-bit `usize`).",
+        "snippet": "// Copyright 2026 Anthropic PBC"
+      },
+      {
+        "rule": "RG006",
+        "severity": "LOW",
+        "file": "rattle/examples/zlib/cli/src/lib.rt",
+        "line": 1,
+        "message": "Crate root omits `#![targets(\"x86_64-linux\")]` (proofs must also hold on 32-bit `usize`).",
+        "snippet": "// Copyright 2026 Anthropic PBC"
+      },
+      {
+        "rule": "RG006",
+        "severity": "LOW",
+        "file": "rattle/examples/zlib/common/src/lib.rt",
+        "line": 1,
+        "message": "Crate root omits `#![targets(\"x86_64-linux\")]` (proofs must also hold on 32-bit `usize`).",
+        "snippet": "// Copyright 2026 Anthropic PBC"
+      },
+      {
+        "rule": "RG006",
+        "severity": "LOW",
+        "file": "rattle/examples/zlib/compress/src/main.rt",
+        "line": 1,
+        "message": "Crate root omits `#![targets(\"x86_64-linux\")]` (proofs must also hold on 32-bit `usize`).",
+        "snippet": "// Copyright 2026 Anthropic PBC"
+      },
+      {
+        "rule": "RG006",
+        "severity": "LOW",
+        "file": "rattle/examples/zlib/decompress/src/main.rt",
+        "line": 1,
+        "message": "Crate root omits `#![targets(\"x86_64-linux\")]` (proofs must also hold on 32-bit `usize`).",
+        "snippet": "// Copyright 2026 Anthropic PBC"
+      },
+      {
+        "rule": "RG006",
+        "severity": "LOW",
+        "file": "rattle/examples/zlib/deflate/src/lib.rt",
+        "line": 1,
+        "message": "Crate root omits `#![targets(\"x86_64-linux\")]` (proofs must also hold on 32-bit `usize`).",
+        "snippet": "// Copyright 2026 Anthropic PBC"
+      },
+      {
+        "rule": "RG006",
+        "severity": "LOW",
+        "file": "rattle/examples/zlib/format/src/lib.rt",
+        "line": 1,
+        "message": "Crate root omits `#![targets(\"x86_64-linux\")]` (proofs must also hold on 32-bit `usize`).",
+        "snippet": "// Copyright 2026 Anthropic PBC"
+      },
+      {
+        "rule": "RG006",
+        "severity": "LOW",
+        "file": "rattle/examples/zlib/inflate/src/lib.rt",
+        "line": 1,
+        "message": "Crate root omits `#![targets(\"x86_64-linux\")]` (proofs must also hold on 32-bit `usize`).",
+        "snippet": "// Copyright 2026 Anthropic PBC"
+      },
+      {
+        "rule": "RG006",
+        "severity": "LOW",
+        "file": "rattle/examples/zlib/lemmas/src/lib.rt",
+        "line": 1,
+        "message": "Crate root omits `#![targets(\"x86_64-linux\")]` (proofs must also hold on 32-bit `usize`).",
+        "snippet": "// Copyright 2026 Anthropic PBC"
+      },
+      {
+        "rule": "RG006",
+        "severity": "LOW",
+        "file": "rattle/examples/zlib/reference/src/main.rt",
+        "line": 1,
+        "message": "Crate root omits `#![targets(\"x86_64-linux\")]` (proofs must also hold on 32-bit `usize`).",
+        "snippet": "// Copyright 2026 Anthropic PBC"
+      },
+      {
+        "rule": "RG006",
+        "severity": "LOW",
+        "file": "rattle/examples/zlib/round_trip/src/main.rt",
+        "line": 1,
+        "message": "Crate root omits `#![targets(\"x86_64-linux\")]` (proofs must also hold on 32-bit `usize`).",
+        "snippet": "// Copyright 2026 Anthropic PBC"
+      },
+      {
+        "rule": "RG006",
+        "severity": "LOW",
+        "file": "rattle/examples/zlib/sized/src/main.rt",
+        "line": 1,
+        "message": "Crate root omits `#![targets(\"x86_64-linux\")]` (proofs must also hold on 32-bit `usize`).",
+        "snippet": "// Copyright 2026 Anthropic PBC"
+      },
+      {
+        "rule": "RG006",
+        "severity": "LOW",
+        "file": "rattle/examples/zlib/variants/assembly/src/lib.rt",
+        "line": 1,
+        "message": "Crate root omits `#![targets(\"x86_64-linux\")]` (proofs must also hold on 32-bit `usize`).",
+        "snippet": "// Copyright 2026 Anthropic PBC"
+      },
+      {
+        "rule": "RG006",
+        "severity": "LOW",
+        "file": "rattle/examples/zlib/variants/faster/src/lib.rt",
+        "line": 1,
+        "message": "Crate root omits `#![targets(\"x86_64-linux\")]` (proofs must also hold on 32-bit `usize`).",
+        "snippet": "// Copyright 2026 Anthropic PBC"
+      },
+      {
+        "rule": "RG006",
+        "severity": "LOW",
+        "file": "rattle/examples/zlib/variants/lean_zip/src/lib.rt",
+        "line": 1,
+        "message": "Crate root omits `#![targets(\"x86_64-linux\")]` (proofs must also hold on 32-bit `usize`).",
+        "snippet": "// Copyright 2026 Anthropic PBC"
+      },
+      {
+        "rule": "RG006",
+        "severity": "LOW",
+        "file": "rattle/examples/zlib/zip/src/lib.rt",
+        "line": 1,
+        "message": "Crate root omits `#![targets(\"x86_64-linux\")]` (proofs must also hold on 32-bit `usize`).",
+        "snippet": "// Copyright 2026 Anthropic PBC"
+      }
+    ],
+    "total_findings": 20
+  }
+]

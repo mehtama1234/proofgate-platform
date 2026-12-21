@@ -1,0 +1,26 @@
+-- Core AnTT proofs for verified_codec
+from Prim.Native.Nat use suc, zero
+from RattleGenerated.Prelude use
+    List, [], length, refl, ℕ, ◌%◌, ◌*◌, ◌++◌, ◌+◌, ◌/◌, ◌<◌, ◌∷◌, ◌≡◌, ◌≤◌
+from std.List use length-append
+from std.Path use rw, sym
+from Rattle.verified_codec.crate.specs.Codec use
+    ADLER_MOD, encode, encode_body, read_u16_be, u16_be, u32_be
+
+-- Lemma 1: Big-endian u16 round-trip for all n <= 65535
+pub u16_be_roundtrip : (n : ℕ) → n ≤ 65535 →
+    read_u16_be ((n / 256) % 256) (n % 256) ≡ n
+unfolding read_u16_be
+u16_be_roundtrip n h = omega
+
+-- Lemma 2: Encoded frame length is always exactly 10 + length payload
+pub encode_length : (payload : List ℕ) → length (encode payload) ≡ 10 + length payload
+unfolding encode encode_body u16_be u32_be
+encode_length payload = rw (length-append) omega
+
+-- Lemma 3: Single-byte perturbation sensitivity of Adler-32 s1 accumulator
+-- Because 65521 > 255, adding any non-zero byte delta (1 <= d <= 255) changes s1 mod 65521.
+pub adler_s1_sensitive : (s1 d : ℕ) → s1 < ADLER_MOD → 0 < d → d < 256 →
+    ((s1 + d) % ADLER_MOD ≡ s1) → ⊥
+unfolding ADLER_MOD
+adler_s1_sensitive s1 d hs hd1 hd2 heq = omega
