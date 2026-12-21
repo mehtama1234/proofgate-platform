@@ -451,7 +451,7 @@ def render_proof_permalink_html(record: dict | None, proof_id: str) -> bytes:
     <section class="card">
       <span class="pg-seal">PROOF LEDGER · 404</span>
       <h1>Proof receipt <code>{safe_id}</code> not found</h1>
-      <p>This permalink does not match any recorded verification run in the ProofGate ledger. Run a new check in the live sandbox to mint a permanent receipt and signed SOC 2 audit bundle.</p>
+      <p>This shareable link does not match any saved proof run in the ProofGate ledger. Run a new check in the live sandbox to create a permanent receipt and signed SOC 2 audit bundle.</p>
       <div class="actions">
         <a class="btn btn-primary" href="/launch#live-sandbox">Run Your Own Code in Sandbox</a>
         <a class="btn" href="/platform">Open Control Center</a>
@@ -467,20 +467,28 @@ def render_proof_permalink_html(record: dict | None, proof_id: str) -> bytes:
     status = str(record.get("status", "UNKNOWN")).upper()
     is_blocked = status == "BLOCKED"
     seal_class = "seal-blocked" if is_blocked else "seal-proved"
-    seal_label = "BLOCKED · COUNTEREXAMPLE FOUND" if is_blocked else "PROVED · ZERO COUNTEREXAMPLES"
+    seal_label = "BLOCKED · FAILING CASE FOUND" if is_blocked else "PROVED · ZERO FAILING CASES"
     created_at = esc(str(record.get("created_at", "")))
     language = esc(str(record.get("language", "python")).upper())
-    rule = esc(str(record.get("rule") or "Standard Safety & Overflow Verification"))
+    rule = esc(str(record.get("rule") or "Standard Safety & Overflow Check"))
     org_name = esc(str(record.get("org_name") or record.get("org_id") or "Community Playground"))
     elapsed_ms = esc(f"{float(record.get('elapsed_ms', 0.0)):.2f} ms")
     plain_summary = esc(str(record.get("plain_summary", "")))
     submitted_code = esc(str(record.get("code", "")))
     repaired_code = esc(str(record.get("repaired_code", "")))
     receipt_sha256 = esc(str(record.get("receipt_sha256", "")))
+    check_label_map = {
+        "shortcut_bypass_scan": "Shortcut & Bypass Scan",
+        "z3_u64_addition_overflow": "64-Bit Addition Overflow Check",
+        "z3_u64_midpoint_overflow": "Midpoint Overflow Check",
+        "z3_balance_underflow_and_negative_transfer": "Balance & Negative Transfer Check",
+        "z3_general_safety_check": "General Safety Check",
+    }
     checks_run = record.get("checks_run") or []
     checks_html = "".join(
-        f'<span class="check-pill">{esc(str(c))}</span>' for c in checks_run
-    ) or '<span class="check-pill">z3_verification</span>'
+        f'<span class="check-pill">{esc(check_label_map.get(str(c), str(c).replace("_", " ").title()))}</span>'
+        for c in checks_run
+    ) or '<span class="check-pill">Math Safety Check</span>'
 
     failing_example = record.get("failing_example")
     failing_html = ""
@@ -491,8 +499,8 @@ def render_proof_permalink_html(record: dict | None, proof_id: str) -> bytes:
         )
         failing_html = f"""
         <section class="panel counterexample-panel">
-          <div class="panel-kicker">EXACT FAILING NUMBERS (Z3 COUNTEREXAMPLE)</div>
-          <p class="panel-note">The SMT solver synthesized concrete values that violate the invariant:</p>
+          <div class="panel-kicker">EXACT FAILING NUMBERS FOUND BY THE MATH CHECKER</div>
+          <p class="panel-note">The math checker found exact numbers that break the safety rule:</p>
           <table class="kv-table">
             <tbody>{rows}</tbody>
           </table>
@@ -526,12 +534,13 @@ def render_proof_permalink_html(record: dict | None, proof_id: str) -> bytes:
     .topbar-inner {{
       max-width: 1080px;
       margin: 0 auto;
-      padding: 0.9rem 1.25rem;
+      padding: 0.85rem 1.25rem;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 1rem;
-      flex-wrap: wrap;
+      flex-wrap: nowrap;
+      overflow-x: auto;
     }}
     .brand {{
       font-family: "Newsreader", Georgia, serif;
@@ -540,6 +549,8 @@ def render_proof_permalink_html(record: dict | None, proof_id: str) -> bytes:
       color: var(--pg-ink, #2b2622);
       text-decoration: none;
       letter-spacing: -0.01em;
+      white-space: nowrap;
+      flex-shrink: 0;
     }}
     .brand span {{
       font-family: "IBM Plex Mono", ui-monospace, monospace;
@@ -551,8 +562,10 @@ def render_proof_permalink_html(record: dict | None, proof_id: str) -> bytes:
     }}
     .nav-links {{
       display: flex;
-      gap: 1rem;
-      flex-wrap: wrap;
+      align-items: center;
+      gap: 1.1rem;
+      flex-wrap: nowrap;
+      white-space: nowrap;
       font-size: 0.88rem;
     }}
     .nav-links a {{
@@ -610,6 +623,12 @@ def render_proof_permalink_html(record: dict | None, proof_id: str) -> bytes:
       border-radius: 50%;
       background: currentColor;
       flex-shrink: 0;
+    }}
+    .proof-id-group {{
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+      flex-wrap: wrap;
     }}
     .proof-id-tag {{
       font-family: "IBM Plex Mono", ui-monospace, monospace;
@@ -832,11 +851,12 @@ def render_proof_permalink_html(record: dict | None, proof_id: str) -> bytes:
 <body>
   <header class="topbar">
     <div class="topbar-inner">
-      <a class="brand" href="/launch">ProofGate <span>Archival Proof Ledger</span></a>
+      <a class="brand" href="/launch">ProofGate <span>Proof Ledger</span></a>
       <nav class="nav-links">
         <a href="/launch#live-sandbox">Live Sandbox</a>
         <a href="/platform">Control Center</a>
         <a href="/academy">Academy</a>
+        <a href="https://github.com/mehtama1234/proofgate-platform" target="_blank" rel="noopener noreferrer">GitHub</a>
       </nav>
     </div>
   </header>
@@ -845,14 +865,17 @@ def render_proof_permalink_html(record: dict | None, proof_id: str) -> bytes:
     <article class="ledger-header">
       <div class="seal-row">
         <span class="status-seal {seal_class}"><span class="seal-dot"></span>{seal_label}</span>
-        <span class="proof-id-tag">Proof ID: {pid}</span>
+        <div class="proof-id-group">
+          <span class="proof-id-tag">Proof ID: {pid}</span>
+          <button class="btn btn-sm" id="copy-share-link-btn" type="button" onclick="(function(btn){{var u=window.location.href;if(navigator.clipboard&&navigator.clipboard.writeText){{navigator.clipboard.writeText(u).then(function(){{btn.textContent='Link Copied';setTimeout(function(){{btn.textContent='Copy Shareable Link';}},2000);}});}}else{{var ta=document.createElement('textarea');ta.value=u;document.body.appendChild(ta);ta.select();try{{document.execCommand('copy');}}catch(e){{}}document.body.removeChild(ta);btn.textContent='Link Copied';setTimeout(function(){{btn.textContent='Copy Shareable Link';}},2000);}}}})(this)">Copy Shareable Link</button>
+        </div>
       </div>
-      <h1>Formal Verification Receipt</h1>
+      <h1>Mathematical Proof Receipt</h1>
       <p class="summary-text">{plain_summary}</p>
 
       <div class="meta-grid">
         <div class="meta-item">
-          <div class="meta-label">Verified At (UTC)</div>
+          <div class="meta-label">Checked At (UTC)</div>
           <div class="meta-val">{created_at}</div>
         </div>
         <div class="meta-item">
@@ -860,7 +883,7 @@ def render_proof_permalink_html(record: dict | None, proof_id: str) -> bytes:
           <div class="meta-val">{language}</div>
         </div>
         <div class="meta-item">
-          <div class="meta-label">Rule / Contract</div>
+          <div class="meta-label">Safety Rule</div>
           <div class="meta-val">{rule}</div>
         </div>
         <div class="meta-item">
@@ -868,7 +891,7 @@ def render_proof_permalink_html(record: dict | None, proof_id: str) -> bytes:
           <div class="meta-val">{org_name}</div>
         </div>
         <div class="meta-item">
-          <div class="meta-label">Solver Timing</div>
+          <div class="meta-label">Check Time</div>
           <div class="meta-val">{elapsed_ms}</div>
         </div>
       </div>
@@ -888,16 +911,16 @@ def render_proof_permalink_html(record: dict | None, proof_id: str) -> bytes:
       </div>
       <div class="code-card">
         <div class="code-card-head">
-          <span>Automatic Repaired Code</span>
-          <span>{"Auto-Patched" if is_blocked else "Unchanged (Verified)"}</span>
+          <span>Automatically Repaired Code</span>
+          <span>{"Auto-Fixed" if is_blocked else "Unchanged (Safe)"}</span>
         </div>
         <pre><code>{repaired_code}</code></pre>
       </div>
     </section>
 
     <section class="panel">
-      <div class="panel-kicker">TAMPER-EVIDENT CRYPTOGRAPHIC RECEIPT (SHA-256)</div>
-      <p class="panel-note">Mapped to <strong>SOC2-CC8.1 Change Management</strong> and <strong>ISO27001-A.8.28 Secure Coding</strong>. Any modification to the code, verdict, or counterexample invalidates this digest.</p>
+      <div class="panel-kicker">TAMPER-PROOF FINGERPRINT (SHA-256)</div>
+      <p class="panel-note">Mapped to <strong>SOC2-CC8.1 Change Management</strong> and <strong>ISO27001-A.8.28 Secure Coding</strong>. Any change to the code, result, or failing numbers breaks this fingerprint.</p>
       <div class="receipt-box">
         <span class="receipt-hash" id="receipt-hash">{receipt_sha256}</span>
         <button class="btn btn-sm" type="button" onclick="navigator.clipboard && navigator.clipboard.writeText(document.getElementById('receipt-hash').textContent).then(() => {{ this.textContent = 'Copied'; setTimeout(() => this.textContent = 'Copy SHA-256', 1500); }})">Copy SHA-256</button>
@@ -911,7 +934,7 @@ def render_proof_permalink_html(record: dict | None, proof_id: str) -> bytes:
     </section>
 
     <footer>
-      <span>ProofGate Persistent Proof Ledger · Deterministic Z3 SMT Verification</span>
+      <span>ProofGate Permanent Proof Ledger · Automated Math Checker</span>
       <span>JSON API: <a href="/api/proofs/{pid}" style="color:inherit;">/api/proofs/{pid}</a></span>
     </footer>
   </main>

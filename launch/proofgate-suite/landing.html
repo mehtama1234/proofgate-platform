@@ -1253,6 +1253,235 @@
       border-top: 1px dashed var(--border);
     }
 
+    /* Guided Demo Banner inside #live-sandbox */
+    .guided-tour-banner {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      padding: 12px 16px;
+      margin-bottom: 16px;
+      background: var(--accent-tint);
+      border: 1px solid var(--accent);
+      border-left: 4px solid var(--accent);
+      border-radius: var(--radius-sm);
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      color: var(--ink);
+    }
+    .guided-tour-banner.is-visible {
+      display: flex;
+    }
+    .guided-tour-banner.is-complete {
+      background: var(--sand);
+      border-color: var(--ink);
+      border-left-color: var(--ink);
+    }
+    .guided-tour-step {
+      font-weight: 600;
+      color: var(--ink);
+    }
+    .guided-tour-dismiss {
+      border: 1px solid var(--border-strong);
+      background: var(--card);
+      color: var(--ink-soft);
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 4px 9px;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+    }
+    .guided-tour-dismiss:hover {
+      border-color: var(--ink);
+      color: var(--ink);
+    }
+
+    .receipt-action-btn.is-highlighted {
+      box-shadow: 0 0 0 2px var(--paper), 0 0 0 4px var(--accent);
+      border-color: var(--accent);
+    }
+
+    /* Suite, Community & Print-Ready PDFs Card Strip */
+    .resources-strip {
+      background: var(--sand);
+      padding: 60px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .resources-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 16px;
+      margin-top: 24px;
+    }
+
+    .resource-card {
+      background: var(--card);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-md);
+      padding: 18px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      color: var(--ink);
+      text-decoration: none;
+      transition: border-color 0.15s ease, transform 0.15s ease;
+    }
+    .resource-card:hover {
+      border-color: var(--accent);
+      transform: translateY(-2px);
+      text-decoration: none;
+    }
+    .resource-kicker {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--accent);
+    }
+    .resource-title {
+      font-family: var(--font-serif);
+      font-size: 1.12rem;
+      font-weight: 600;
+      color: var(--ink);
+      line-height: 1.25;
+      margin: 0;
+    }
+    .resource-desc {
+      font-size: 0.84rem;
+      color: var(--ink-soft);
+      line-height: 1.48;
+      margin: 0;
+      flex: 1;
+    }
+    .resource-link-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding-top: 8px;
+      border-top: 1px dashed var(--border);
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      font-weight: 600;
+      color: var(--accent);
+    }
+    .resource-link-row a {
+      color: var(--accent);
+    }
+
+    /* Archival Checkout Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 90;
+      background: rgba(23, 20, 17, 0.62);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .modal-backdrop.is-open {
+      display: flex;
+    }
+    .modal-dialog {
+      width: 100%;
+      max-width: 520px;
+      background: var(--card);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-md);
+      overflow: hidden;
+      color: var(--ink);
+    }
+    .modal-header {
+      background: var(--sand);
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .modal-header h3 {
+      margin: 0;
+      font-size: 1.25rem;
+    }
+    .modal-close-btn {
+      border: 1px solid var(--border-strong);
+      background: var(--card);
+      color: var(--ink);
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+    }
+    .modal-close-btn:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+    .modal-body {
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .modal-kv-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .modal-kv-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+      padding-bottom: 8px;
+      border-bottom: 1px dashed var(--border);
+      font-size: 0.88rem;
+    }
+    .modal-kv-row:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+    .modal-kv-key {
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      color: var(--muted);
+    }
+    .modal-kv-val {
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--ink);
+      text-align: right;
+      word-break: break-all;
+    }
+    .modal-note {
+      padding: 12px 14px;
+      background: var(--paper);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--accent);
+      border-radius: var(--radius-sm);
+      font-size: 0.84rem;
+      line-height: 1.55;
+      color: var(--ink-soft);
+    }
+    .modal-footer {
+      padding: 14px 20px;
+      background: var(--sand);
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 10px;
+    }
+
     .receipt-action-btn {
       display: inline-flex;
       align-items: center;
@@ -1327,6 +1556,9 @@
       .platform-grid {
         grid-template-columns: repeat(2, 1fr);
       }
+      .resources-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
       .pricing-grid {
         grid-template-columns: 1fr;
       }
@@ -1388,6 +1620,9 @@
         border-bottom: 1px solid var(--border);
       }
       .platform-grid {
+        grid-template-columns: 1fr;
+      }
+      .resources-grid {
         grid-template-columns: 1fr;
       }
       .hero-metrics {
@@ -1462,9 +1697,9 @@
           </p>
 
           <div class="hero-actions">
-            <button type="button" id="btnLiveAutopilot" class="btn btn-primary">Run Live 3-Language Autopilot</button>
-            <a href="/compliance" class="btn btn-secondary">View Compliance Receipt</a>
-            <a href="#quickstart" class="btn btn-secondary">1-Line Automated Setup</a>
+            <button type="button" id="btnGuidedDemo" class="btn btn-primary" style="padding:10px 16px; font-size:0.88rem;">Run 60-Second Guided Demo</button>
+            <button type="button" id="btnLiveAutopilot" class="btn btn-secondary" style="padding:10px 16px; font-size:0.88rem;">3-Language Autopilot</button>
+            <a href="/compliance" class="btn btn-secondary" style="padding:10px 16px; font-size:0.88rem;">Compliance Receipt</a>
           </div>
           <div id="autopilotBanner" style="display:none; margin-top:14px; padding:12px 16px; border:1px solid var(--border-strong); background:var(--card); font-family:var(--font-mono); font-size:0.82rem; line-height:1.5;"></div>
 
@@ -1583,6 +1818,11 @@
           <button type="button" class="preset-btn" data-sandbox-preset="negative">2. Negative Transfer Bug</button>
           <button type="button" class="preset-btn" data-sandbox-preset="shortcut">3. AI Shortcut Bypass (# type: ignore)</button>
           <button type="button" class="preset-btn passing-preset" data-sandbox-preset="passing">Test a Passing Fix</button>
+        </div>
+
+        <div id="guidedTourBanner" class="guided-tour-banner" role="status" aria-live="polite">
+          <span id="guidedTourText" class="guided-tour-step"></span>
+          <button type="button" id="btnDismissTour" class="guided-tour-dismiss">Dismiss</button>
         </div>
 
         <div class="sandbox-shell">
@@ -1897,16 +2137,16 @@
               <li><span class="price-check">&check;</span> Shared <strong>Proof Cloud</strong> (&lt;5 ms repeat check cache)</li>
               <li><span class="price-check">&check;</span> <strong>Program Auditor</strong> GitHub Code Scanning security reports</li>
             </ul>
-            <a href="#quickstart" class="btn btn-primary">Start 14-Day Team Trial</a>
+            <button type="button" class="btn btn-primary" data-checkout-plan="team">Start Team Checkout ($49/seat)</button>
           </div>
 
           <!-- Enterprise -->
           <div class="price-card">
             <div class="price-tier">
               <h3>Enterprise</h3>
-              <span class="badge badge-ink">CUSTOM</span>
+              <span class="badge badge-ink">REGULATED</span>
             </div>
-            <div class="price-amount">Custom <span class="price-period">/ annual</span></div>
+            <div class="price-amount">$149 <span class="price-period">/ dev / month</span></div>
             <p class="product-desc plain-only">For financial, defense, and regulated teams needing dedicated servers and third-party audit records.</p>
             <p class="product-desc tech-only">Dedicated private-cloud or on-site Proof Cloud, Proved Core Blocks license, and SOC 2 / ISO 27001 / DORA / FIPS audit bundles.</p>
             <ul class="price-list">
@@ -1915,7 +2155,7 @@
               <li><span class="price-check">&check;</span> SOC 2 &amp; ISO 27001 security audit receipt archive</li>
               <li><span class="price-check">&check;</span> Custom proof backends and 99.9% uptime guarantee</li>
             </ul>
-            <a href="mailto:founders@proofgate.dev?subject=ProofGate%20Enterprise%20Pilot" class="btn btn-secondary">Book Architecture Review</a>
+            <button type="button" class="btn btn-secondary" data-checkout-plan="enterprise">Start Enterprise Checkout ($149/seat)</button>
           </div>
         </div>
       </div>
@@ -2017,6 +2257,80 @@
         </div>
       </div>
     </section>
+    <!-- EXPLORE THE FULL SUITE, COMMUNITY & PRINT-READY PDFs -->
+    <section id="suite-resources" class="resources-strip" aria-label="Explore the Full Suite, Community and Print-Ready PDFs">
+      <div class="container">
+        <div class="eyebrow">
+          <span class="eyebrow-dot"></span>
+          <span>Full Platform · Open-Source Documentation · Release Archive</span>
+        </div>
+        <h2>Explore the Full Suite, Community &amp; Print-Ready PDFs</h2>
+        <p class="lead" style="margin-bottom:0;">
+          Open the live control console, study the 6-module curriculum, read the technical whitepaper and slide decks, or download all four print-ready PDFs from the public v1.0.0 GitHub release.
+        </p>
+
+        <div class="resources-grid">
+          <a class="resource-card" href="/platform">
+            <span class="resource-kicker">Live Console</span>
+            <h3 class="resource-title">Control Center</h3>
+            <p class="resource-desc">Manage organizations, API keys, webhook policies, and live verification telemetry in one workspace.</p>
+            <span class="resource-link-row">Open /platform &rarr;</span>
+          </a>
+
+          <a class="resource-card" href="/academy">
+            <span class="resource-kicker">Curriculum</span>
+            <h3 class="resource-title">6-Module Academy</h3>
+            <p class="resource-desc">Step-by-step plain-English lessons covering mathematical code checks, auto-repair loops, and audit receipts.</p>
+            <span class="resource-link-row">Open /academy &rarr;</span>
+          </a>
+
+          <a class="resource-card" href="/academy/whitepaper">
+            <span class="resource-kicker">Technical Paper</span>
+            <h3 class="resource-title">Whitepaper</h3>
+            <p class="resource-desc">Full architecture specification for Z3 64-bit proofs, shortcut-bypass rules, and SHA-256 receipt signing.</p>
+            <span class="resource-link-row">Read Whitepaper &rarr;</span>
+          </a>
+
+          <a class="resource-card" href="/academy/slides">
+            <span class="resource-kicker">Presentation</span>
+            <h3 class="resource-title">17-Slide Keynote</h3>
+            <p class="resource-desc">Engineering and security overview deck explaining how ProofGate blocks AI-written defects before code review.</p>
+            <span class="resource-link-row">View Keynote &rarr;</span>
+          </a>
+
+          <a class="resource-card" href="/academy/pitch">
+            <span class="resource-kicker">Executive Deck</span>
+            <h3 class="resource-title">13-Slide Investor Pitch</h3>
+            <p class="resource-desc">Market scope, unit economics, enterprise compliance roadmap, and open-source adoption model.</p>
+            <span class="resource-link-row">View Pitch Deck &rarr;</span>
+          </a>
+
+          <a class="resource-card" href="https://github.com/mehtama1234/proofgate-platform" target="_blank" rel="noopener">
+            <span class="resource-kicker">Apache-2.0 Source</span>
+            <h3 class="resource-title">GitHub Repository</h3>
+            <p class="resource-desc">Inspect the complete source code, GitHub Action, CLI tools, and test suite on GitHub.</p>
+            <span class="resource-link-row">mehtama1234/proofgate-platform &rarr;</span>
+          </a>
+
+          <a class="resource-card" href="https://github.com/mehtama1234/proofgate-platform/releases/tag/v1.0.0" target="_blank" rel="noopener">
+            <span class="resource-kicker">Release v1.0.0</span>
+            <h3 class="resource-title">Download All 4 PDFs (v1.0.0)</h3>
+            <p class="resource-desc">Download print-ready PDF editions of the Whitepaper, Keynote, Investor Pitch, and Compliance Guide.</p>
+            <span class="resource-link-row">Open v1.0.0 Release &rarr;</span>
+          </a>
+
+          <div class="resource-card">
+            <span class="resource-kicker">Community Standards</span>
+            <h3 class="resource-title">Contributing &amp; Security Guides</h3>
+            <p class="resource-desc">Read how to submit pull requests, run local verification tests, and report security issues responsibly.</p>
+            <div class="resource-link-row">
+              <a href="https://github.com/mehtama1234/proofgate-platform/blob/main/CONTRIBUTING.md" target="_blank" rel="noopener">CONTRIBUTING.md &rarr;</a>
+              <a href="https://github.com/mehtama1234/proofgate-platform/blob/main/SECURITY.md" target="_blank" rel="noopener">SECURITY.md &rarr;</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
   </main>
 
   <footer>
@@ -2025,12 +2339,42 @@
         <strong>ProofGate Labs</strong> &mdash; Mathematical Code Gate &amp; Auto-Fix Loop for AI-Written Code.
       </div>
       <div class="footer-links">
-        <a href="./RELEASE_README.md">README</a>
-        <a href="./PITCH_DECK.md">Pitch Deck</a>
-        <a href="./action.yml">action.yml</a>
+        <a href="/platform">Control Center</a>
+        <a href="/academy">Academy</a>
+        <a href="/academy/whitepaper">Whitepaper</a>
+        <a href="https://github.com/mehtama1234/proofgate-platform" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://github.com/mehtama1234/proofgate-platform/releases/tag/v1.0.0" target="_blank" rel="noopener">v1.0.0 PDFs</a>
+        <a href="https://github.com/mehtama1234/proofgate-platform/blob/main/SECURITY.md" target="_blank" rel="noopener">Security</a>
       </div>
     </div>
   </footer>
+
+  <!-- Archival Stripe Checkout Modal -->
+  <div id="checkoutModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="checkoutModalTitle" aria-hidden="true">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h3 id="checkoutModalTitle">ProofGate Subscription Checkout</h3>
+        <button type="button" id="btnCloseCheckoutTop" class="modal-close-btn" aria-label="Close checkout dialog">Close (Esc)</button>
+      </div>
+      <div class="modal-body">
+        <div style="display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap;">
+          <span id="checkoutPlanHeading" style="font-weight:600; font-size:0.98rem;">Preparing checkout session...</span>
+          <span id="checkoutModeBadge" class="badge badge-sand">CONNECTING</span>
+        </div>
+
+        <div id="checkoutDetails" class="modal-kv-list"></div>
+
+        <div id="checkoutNote" class="modal-note">
+          Contacting <code>POST /api/billing/checkout</code> on this server...
+        </div>
+      </div>
+      <div class="modal-footer">
+        <a id="checkoutPrimaryAction" class="btn btn-primary" href="#" target="_blank" rel="noopener" style="display:none; padding:9px 16px; font-size:0.86rem;">Proceed to Stripe Checkout</a>
+        <a id="checkoutPreviewLink" class="btn btn-secondary" href="/platform" style="display:none; padding:9px 16px; font-size:0.86rem;">Open Control Center</a>
+        <button type="button" id="btnCloseCheckoutBottom" class="btn btn-secondary" style="padding:9px 16px; font-size:0.86rem;">Close</button>
+      </div>
+    </div>
+  </div>
 
   <script>
     (function () {
@@ -2493,11 +2837,13 @@
             lastShareFullUrl = window.location.origin + sharePath;
             sandboxReceiptActions.style.display = "flex";
           }
+          return data;
         } catch (err) {
           failStageProgress();
           sandboxBadge.className = "status-badge-blocked";
           sandboxBadge.textContent = "REQUEST ERROR";
           sandboxSummary.textContent = "Could not reach /api/sandbox/verify: " + String(err);
+          return null;
         } finally {
           btnRunSandbox.disabled = false;
           btnRunSandbox.textContent = "Run Mathematical Proof Live";
@@ -2547,6 +2893,226 @@
       }
 
       loadSandboxPreset("overflow");
+
+      // 6. One-Click "Run 60-Second Guided Demo"
+      const btnGuidedDemo = document.getElementById("btnGuidedDemo");
+      const guidedTourBanner = document.getElementById("guidedTourBanner");
+      const guidedTourText = document.getElementById("guidedTourText");
+      const btnDismissTour = document.getElementById("btnDismissTour");
+      const liveSandboxSection = document.getElementById("live-sandbox");
+      let guidedDemoRunning = false;
+
+      function clearReceiptHighlight() {
+        if (sandboxShareLink) sandboxShareLink.classList.remove("is-highlighted");
+        if (sandboxExportLink) sandboxExportLink.classList.remove("is-highlighted");
+      }
+
+      if (btnDismissTour && guidedTourBanner) {
+        btnDismissTour.addEventListener("click", () => {
+          guidedTourBanner.classList.remove("is-visible", "is-complete");
+          clearReceiptHighlight();
+        });
+      }
+
+      if (btnGuidedDemo) {
+        btnGuidedDemo.addEventListener("click", async () => {
+          if (guidedDemoRunning) return;
+          guidedDemoRunning = true;
+          btnGuidedDemo.disabled = true;
+          clearReceiptHighlight();
+
+          if (liveSandboxSection) {
+            liveSandboxSection.scrollIntoView({ behavior: "smooth", block: "start" });
+          }
+
+          if (guidedTourBanner && guidedTourText) {
+            guidedTourBanner.classList.remove("is-complete");
+            guidedTourBanner.classList.add("is-visible");
+            guidedTourText.textContent = "Step 1 of 3: Checking buggy 64-bit payment code...";
+          }
+
+          try {
+            loadSandboxPreset("overflow");
+            const firstResult = await runSandboxVerification();
+
+            if (!firstResult) {
+              if (guidedTourText) {
+                guidedTourText.textContent = "Guided demo stopped: could not reach /api/sandbox/verify.";
+              }
+              return;
+            }
+
+            if (guidedTourText) {
+              guidedTourText.textContent = "Step 2 of 3: Exact failing numbers found! Applying automatic repair...";
+            }
+
+            await new Promise((resolve) => setTimeout(resolve, 1400));
+
+            const repaired = firstResult.repaired_code || lastRepairedCode || sandboxPresets.passing.code;
+            if (sandboxCodeEl) {
+              sandboxCodeEl.value = repaired;
+            }
+            document.querySelectorAll("[data-sandbox-preset]").forEach((b) => b.classList.remove("active"));
+
+            const secondResult = await runSandboxVerification();
+            if (secondResult && secondResult.status === "PROVED") {
+              if (guidedTourBanner) guidedTourBanner.classList.add("is-complete");
+              if (guidedTourText) {
+                guidedTourText.textContent = "Step 3 of 3: Repaired code proved clean! Shareable link & SOC 2 receipt ready.";
+              }
+              if (sandboxShareLink) sandboxShareLink.classList.add("is-highlighted");
+              if (sandboxExportLink) sandboxExportLink.classList.add("is-highlighted");
+            } else if (guidedTourText) {
+              guidedTourText.textContent = "Step 3 of 3: Re-verification finished. Inspect the archival verdict panel below.";
+            }
+          } finally {
+            guidedDemoRunning = false;
+            btnGuidedDemo.disabled = false;
+          }
+        });
+      }
+
+      // 7. Live Stripe Billing Checkout Wiring (POST /api/billing/checkout)
+      const checkoutModal = document.getElementById("checkoutModal");
+      const checkoutPlanHeading = document.getElementById("checkoutPlanHeading");
+      const checkoutModeBadge = document.getElementById("checkoutModeBadge");
+      const checkoutDetails = document.getElementById("checkoutDetails");
+      const checkoutNote = document.getElementById("checkoutNote");
+      const checkoutPrimaryAction = document.getElementById("checkoutPrimaryAction");
+      const checkoutPreviewLink = document.getElementById("checkoutPreviewLink");
+      const btnCloseCheckoutTop = document.getElementById("btnCloseCheckoutTop");
+      const btnCloseCheckoutBottom = document.getElementById("btnCloseCheckoutBottom");
+
+      function openCheckoutModal() {
+        if (!checkoutModal) return;
+        checkoutModal.classList.add("is-open");
+        checkoutModal.setAttribute("aria-hidden", "false");
+        if (btnCloseCheckoutTop) btnCloseCheckoutTop.focus();
+      }
+
+      function closeCheckoutModal() {
+        if (!checkoutModal) return;
+        checkoutModal.classList.remove("is-open");
+        checkoutModal.setAttribute("aria-hidden", "true");
+      }
+
+      function appendModalRow(label, value) {
+        if (!checkoutDetails) return;
+        const row = document.createElement("div");
+        row.className = "modal-kv-row";
+        const k = document.createElement("span");
+        k.className = "modal-kv-key";
+        k.textContent = label;
+        const v = document.createElement("span");
+        v.className = "modal-kv-val";
+        v.textContent = value;
+        row.appendChild(k);
+        row.appendChild(v);
+        checkoutDetails.appendChild(row);
+      }
+
+      async function startBillingCheckout(plan) {
+        const planTitle = plan === "enterprise" ? "Enterprise Plan" : "Team Plan";
+        openCheckoutModal();
+        if (checkoutPlanHeading) checkoutPlanHeading.textContent = "Creating " + planTitle + " session...";
+        if (checkoutModeBadge) {
+          checkoutModeBadge.className = "badge badge-sand";
+          checkoutModeBadge.textContent = "LOADING";
+        }
+        if (checkoutDetails) checkoutDetails.innerHTML = "";
+        if (checkoutNote) checkoutNote.textContent = "Sending POST /api/billing/checkout for Your Team Workspace...";
+        if (checkoutPrimaryAction) checkoutPrimaryAction.style.display = "none";
+        if (checkoutPreviewLink) checkoutPreviewLink.style.display = "none";
+
+        try {
+          const res = await fetch("/api/billing/checkout", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              org_name: "Your Team Workspace",
+              plan: plan
+            })
+          });
+          const data = await res.json();
+          if (!res.ok) {
+            throw new Error(data && data.error ? data.error : ("HTTP " + res.status));
+          }
+
+          const isLiveStripe = data.mode === "live_stripe" && Boolean(data.checkout_url);
+          const displayPlan = data.product_name || planTitle;
+          const displayPrice = data.price_display || (plan === "enterprise" ? "$149 / dev / month" : "$49 / dev / month");
+
+          if (checkoutPlanHeading) checkoutPlanHeading.textContent = displayPlan;
+          if (checkoutModeBadge) {
+            checkoutModeBadge.className = isLiveStripe ? "badge badge-ink" : "badge badge-rust";
+            checkoutModeBadge.textContent = isLiveStripe ? "LIVE STRIPE" : "TEST PREVIEW MODE";
+          }
+
+          if (checkoutDetails) {
+            checkoutDetails.innerHTML = "";
+            appendModalRow("Workspace", data.org_name || "Your Team Workspace");
+            appendModalRow("Plan", displayPlan);
+            appendModalRow("Monthly Per-Seat Price", displayPrice);
+            appendModalRow("Mode", isLiveStripe ? "live_stripe" : (data.mode || "test_preview"));
+            if (data.rate_limit_per_min) {
+              appendModalRow("API Rate Limit", String(data.rate_limit_per_min) + " req / min");
+            }
+            if (data.session_id) {
+              appendModalRow("Session ID", data.session_id);
+            }
+          }
+
+          if (isLiveStripe) {
+            if (checkoutNote) {
+              checkoutNote.textContent = "Live Stripe Checkout session created. Click below to complete subscription payment on Stripe.";
+            }
+            if (checkoutPrimaryAction) {
+              checkoutPrimaryAction.href = data.checkout_url;
+              checkoutPrimaryAction.style.display = "inline-flex";
+            }
+          } else {
+            if (checkoutNote) {
+              checkoutNote.innerHTML =
+                "<strong>Test Preview Mode:</strong> " +
+                "This server returned a local preview checkout specification. " +
+                "Setting <code>STRIPE_SECRET_KEY</code> (and <code>STRIPE_WEBHOOK_SECRET</code> for subscription webhooks) switches this button to live Stripe Checkout immediately.";
+            }
+            if (checkoutPreviewLink) {
+              checkoutPreviewLink.href = data.checkout_url || "/platform";
+              checkoutPreviewLink.style.display = "inline-flex";
+            }
+          }
+        } catch (err) {
+          if (checkoutPlanHeading) checkoutPlanHeading.textContent = planTitle + " Checkout Error";
+          if (checkoutModeBadge) {
+            checkoutModeBadge.className = "badge badge-rust";
+            checkoutModeBadge.textContent = "ERROR";
+          }
+          if (checkoutNote) {
+            checkoutNote.textContent = "Could not create checkout session via /api/billing/checkout: " + String(err);
+          }
+        }
+      }
+
+      document.querySelectorAll("[data-checkout-plan]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const plan = btn.getAttribute("data-checkout-plan") || "team";
+          startBillingCheckout(plan);
+        });
+      });
+
+      if (btnCloseCheckoutTop) btnCloseCheckoutTop.addEventListener("click", closeCheckoutModal);
+      if (btnCloseCheckoutBottom) btnCloseCheckoutBottom.addEventListener("click", closeCheckoutModal);
+      if (checkoutModal) {
+        checkoutModal.addEventListener("click", (ev) => {
+          if (ev.target === checkoutModal) closeCheckoutModal();
+        });
+      }
+      document.addEventListener("keydown", (ev) => {
+        if (ev.key === "Escape" && checkoutModal && checkoutModal.classList.contains("is-open")) {
+          closeCheckoutModal();
+        }
+      });
     })();
   </script>
 <script src="/academy/assets/basics_helper.js"></script>

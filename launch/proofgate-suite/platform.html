@@ -348,6 +348,148 @@
       white-space: pre-wrap;
       overflow-wrap: anywhere;
     }
+    .enterprise-section { margin-top: 20px; }
+    .enterprise-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(245px, 1fr));
+      gap: 12px;
+      margin-top: 12px;
+    }
+    .ent-tile {
+      background: var(--sand);
+      border: 1px solid var(--rule-strong);
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      min-width: 0;
+    }
+    .ent-tile-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .ent-name {
+      font-family: var(--font-display);
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--ink);
+      line-height: 1.25;
+    }
+    .ent-badge {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      padding: 2px 7px;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+    .ent-badge.configured {
+      background: var(--ink);
+      color: var(--bg);
+      border: 1px solid var(--ink);
+    }
+    .ent-badge.local {
+      background: var(--sand);
+      color: var(--muted);
+      border: 1px dashed var(--rule-strong);
+    }
+    .ent-provider {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      color: var(--muted);
+      overflow-wrap: anywhere;
+    }
+    .ent-env {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--ink);
+      background: var(--card);
+      border: 1px solid var(--rule);
+      padding: 5px 7px;
+      margin-top: auto;
+      overflow-wrap: anywhere;
+    }
+    .ent-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .sso-note {
+      margin-top: 12px;
+      background: var(--sand);
+      border: 1px solid var(--accent);
+      border-left: 4px solid var(--accent);
+      padding: 11px 14px;
+      font-size: 13.5px;
+      color: var(--ink);
+      line-height: 1.5;
+      display: none;
+      overflow-wrap: anywhere;
+    }
+    .site-footer {
+      border-top: 1px solid var(--rule-strong);
+      background: var(--card);
+      margin-top: 24px;
+    }
+    .site-footer-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 20px 22px 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .footer-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .footer-title {
+      font-family: var(--font-ui);
+      font-size: 12px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+    }
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .footer-link {
+      display: inline-flex;
+      align-items: center;
+      padding: 6px 11px;
+      border: 1px solid var(--rule-strong);
+      background: var(--sand);
+      color: var(--ink);
+      font-family: var(--font-ui);
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      text-decoration: none;
+    }
+    .footer-link:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+    .footer-link-accent {
+      border-color: var(--accent);
+      background: var(--accent);
+      color: #fbf7f0;
+    }
+    .footer-link-accent:hover {
+      color: #fbf7f0;
+      opacity: 0.92;
+    }
     [data-mode="plain"] .tech-only { display: none; }
     [data-mode="tech"] .plain-only { display: none; }
     @media (max-width: 900px) { .grid-4, .grid-3, .start-paths, .workspace-grid { grid-template-columns: 1fr; } .nav { display: none; } }
@@ -570,8 +712,50 @@
       </div>
     </section>
 
+    <section class="enterprise-section" id="enterprise-readiness" aria-label="Enterprise Readiness and Integrations">
+      <div class="card" style="justify-content: flex-start;">
+        <div class="ws-header" style="margin-bottom: 6px;">
+          <div>
+            <span class="tag">GET /api/enterprise/status &middot; GET /api/auth/login</span>
+            <h2 style="margin: 6px 0 0; font-size: 19px;">Enterprise Readiness &amp; Integrations</h2>
+          </div>
+          <div class="ent-actions">
+            <button type="button" class="btn btn-accent" id="btnSsoLogin" style="margin-top: 0;">Sign In With GitHub / SSO</button>
+            <button type="button" class="btn" id="btnRefreshEnterprise" style="margin-top: 0;">Refresh Status</button>
+          </div>
+        </div>
+        <p class="card-sub" id="enterpriseSummaryLine">
+          Inspecting live server environment configuration across all 7 production integrations...
+        </p>
+
+        <div class="sso-note" id="ssoStatusNote" aria-live="polite"></div>
+
+        <div class="enterprise-grid" id="enterpriseGrid" aria-live="polite">
+          <div class="ledger-empty">Loading enterprise integration status from /api/enterprise/status...</div>
+        </div>
+      </div>
+    </section>
+
     <div class="console" id="liveOut">Click any live button above to run real math checker proofs, auto-fix loop repairs, signed file receipt checks, or 50,000-event repeatable crash simulations directly on the local server (the computer running this app)...</div>
   </main>
+
+  <footer class="site-footer" aria-label="Community and PDF Pack Links">
+    <div class="site-footer-inner">
+      <div class="footer-head">
+        <span class="footer-title">ProofGate Community, Documentation &amp; PDF Pack</span>
+        <span class="mono">Direct links to live sandbox, course modules, slide decks, source repository, and v1.0.0 PDF bundle</span>
+      </div>
+      <div class="footer-links">
+        <a class="footer-link" href="/launch#live-sandbox">Launch + Live Sandbox</a>
+        <a class="footer-link" href="/academy">6-Module Academy</a>
+        <a class="footer-link" href="/academy/whitepaper">Whitepaper</a>
+        <a class="footer-link" href="/academy/slides">17-Slide Keynote</a>
+        <a class="footer-link" href="/academy/pitch">13-Slide Investor Pitch</a>
+        <a class="footer-link" href="https://github.com/mehtama1234/proofgate-platform" target="_blank" rel="noopener">GitHub Repository</a>
+        <a class="footer-link footer-link-accent" href="https://github.com/mehtama1234/proofgate-platform/releases/tag/v1.0.0" target="_blank" rel="noopener">Download All 4 PDFs (v1.0.0)</a>
+      </div>
+    </div>
+  </footer>
 
   <script>
     const modeBtn = document.getElementById('modeBtn');
@@ -841,6 +1025,143 @@
         } finally {
           btnTestUsage.disabled = false;
           btnTestUsage.textContent = 'Test Authenticated Usage Check';
+        }
+      });
+    }
+
+    // Enterprise Readiness & Integrations (GET /api/enterprise/status + GET /api/auth/login)
+    const enterpriseGridEl = document.getElementById('enterpriseGrid');
+    const enterpriseSummaryEl = document.getElementById('enterpriseSummaryLine');
+    const btnRefreshEnterprise = document.getElementById('btnRefreshEnterprise');
+    const btnSsoLogin = document.getElementById('btnSsoLogin');
+    const ssoStatusNoteEl = document.getElementById('ssoStatusNote');
+
+    const ENTERPRISE_INTEGRATION_SPECS = [
+      { key: 'database', label: 'Database', fallbackEnv: ['DATABASE_URL'] },
+      { key: 'rate_limit_cache', label: 'Rate-Limit Cache', fallbackEnv: ['REDIS_URL'] },
+      { key: 'stripe_billing', label: 'Stripe Billing', fallbackEnv: ['STRIPE_SECRET_KEY', 'STRIPE_WEBHOOK_SECRET'] },
+      { key: 'identity_sso', label: 'Identity & SSO', fallbackEnv: ['GITHUB_CLIENT_ID', 'SSO_ISSUER_URL'] },
+      { key: 'receipt_signer', label: 'Receipt Signer', fallbackEnv: ['AWS_KMS_KEY_ID', 'PROOFGATE_SIGNING_SECRET'] },
+      { key: 'github_app', label: 'GitHub App', fallbackEnv: ['GITHUB_APP_ID', 'GITHUB_WEBHOOK_SECRET'] },
+      { key: 'subprocess_isolation_guard', label: 'Subprocess Isolation', fallbackEnv: [] }
+    ];
+
+    async function loadEnterpriseStatus() {
+      if (!enterpriseGridEl) return;
+      if (btnRefreshEnterprise) {
+        btnRefreshEnterprise.disabled = true;
+        btnRefreshEnterprise.textContent = 'Refreshing...';
+      }
+      try {
+        const res = await fetch('/api/enterprise/status');
+        const data = await res.json();
+        if (!res.ok || !data || !data.integrations) {
+          throw new Error((data && (data.error || data.detail)) || ('HTTP ' + res.status));
+        }
+        const integrations = data.integrations;
+        const summary = data.summary || {};
+        const envCount = typeof summary.configured_env_count === 'number' ? summary.configured_env_count : 0;
+        const envTotal = typeof summary.total_env_count === 'number' ? summary.total_env_count : 9;
+        const checkedAt = data.checked_at_utc ? (' · Checked ' + data.checked_at_utc) : '';
+
+        if (enterpriseSummaryEl) {
+          enterpriseSummaryEl.textContent =
+            'Cloud environment variables set: ' + envCount + '/' + envTotal +
+            (summary.production_ready ? ' (All cloud adapters configured)' : ' (Unset adapters run in local mode automatically)') +
+            checkedAt;
+        }
+
+        enterpriseGridEl.innerHTML = '';
+        ENTERPRISE_INTEGRATION_SPECS.forEach((spec) => {
+          const item = integrations[spec.key] || {};
+          const isConfigured = Boolean(item.configured);
+          const envVars = Array.isArray(item.env_vars) ? item.env_vars : spec.fallbackEnv;
+
+          const tile = document.createElement('div');
+          tile.className = 'ent-tile';
+
+          const top = document.createElement('div');
+          top.className = 'ent-tile-top';
+
+          const nameEl = document.createElement('div');
+          nameEl.className = 'ent-name';
+          nameEl.textContent = spec.label;
+
+          const badgeEl = document.createElement('span');
+          badgeEl.className = 'ent-badge ' + (isConfigured ? 'configured' : 'local');
+          badgeEl.textContent = isConfigured ? 'CONFIGURED' : 'LOCAL MODE';
+
+          top.appendChild(nameEl);
+          top.appendChild(badgeEl);
+
+          const providerEl = document.createElement('div');
+          providerEl.className = 'ent-provider';
+          providerEl.textContent = 'Active: ' + (item.provider || (isConfigured ? 'configured' : 'local_fallback'));
+
+          const envEl = document.createElement('div');
+          envEl.className = 'ent-env';
+          if (spec.key === 'subprocess_isolation_guard') {
+            const timeoutSec = item.default_timeout_sec || 15;
+            const maxBytes = item.max_output_bytes || 65536;
+            envEl.textContent = 'Built-in guard: ' + timeoutSec + 's timeout, ' + maxBytes + 'B cap (no env var needed)';
+          } else {
+            envEl.textContent = (isConfigured ? 'Set via: ' : 'Cloud env: ') + envVars.join(', ');
+          }
+
+          tile.appendChild(top);
+          tile.appendChild(providerEl);
+          tile.appendChild(envEl);
+          enterpriseGridEl.appendChild(tile);
+        });
+      } catch (err) {
+        if (enterpriseSummaryEl) {
+          enterpriseSummaryEl.textContent = 'Could not read /api/enterprise/status from this server.';
+        }
+        enterpriseGridEl.innerHTML = '';
+        const errBox = document.createElement('div');
+        errBox.className = 'ledger-empty';
+        errBox.textContent = 'Enterprise status check failed: ' + String(err);
+        enterpriseGridEl.appendChild(errBox);
+      } finally {
+        if (btnRefreshEnterprise) {
+          btnRefreshEnterprise.disabled = false;
+          btnRefreshEnterprise.textContent = 'Refresh Status';
+        }
+      }
+    }
+
+    if (btnRefreshEnterprise) {
+      btnRefreshEnterprise.addEventListener('click', loadEnterpriseStatus);
+    }
+    loadEnterpriseStatus();
+
+    if (btnSsoLogin) {
+      btnSsoLogin.addEventListener('click', async () => {
+        btnSsoLogin.disabled = true;
+        btnSsoLogin.textContent = 'Checking SSO...';
+        try {
+          const res = await fetch('/api/auth/login');
+          const data = await res.json();
+          if (res.ok && data && data.configured && data.authorize_url) {
+            window.location.assign(data.authorize_url);
+            return;
+          }
+          if (ssoStatusNoteEl) {
+            const callbackUri = (data && data.redirect_uri) ? data.redirect_uri : (window.location.origin + '/api/auth/callback');
+            const noteText = (data && data.setup_instructions)
+              ? data.setup_instructions
+              : ('Local mode active: set GITHUB_CLIENT_ID (or SSO_ISSUER_URL for OIDC single sign-on) and register ' + callbackUri + ' as the callback URL.');
+            ssoStatusNoteEl.textContent = 'GitHub / SSO Sign-In Setup: ' + noteText;
+            ssoStatusNoteEl.style.display = 'block';
+          }
+        } catch (err) {
+          if (ssoStatusNoteEl) {
+            ssoStatusNoteEl.textContent = 'Could not contact /api/auth/login: ' + String(err);
+            ssoStatusNoteEl.style.display = 'block';
+          }
+        } finally {
+          btnSsoLogin.disabled = false;
+          btnSsoLogin.textContent = 'Sign In With GitHub / SSO';
         }
       });
     }
