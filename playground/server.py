@@ -1018,6 +1018,10 @@ class WorkbenchHandler(http.server.SimpleHTTPRequestHandler):
             solp = LAB_ROOT / "academy" / "solution.html"
             if solp.exists():
                 return self._send_html(solp.read_bytes())
+        if path in ("/academy/architecture", "/academy/architecture/", "/academy/architecture_deck.html"):
+            archp = LAB_ROOT / "academy" / "architecture_deck.html"
+            if archp.exists():
+                return self._send_html(archp.read_bytes())
         if "/assets/" in path:
             rel_part = path.split("/assets/", 1)[1].lstrip("/")
             assets_root = (LAB_ROOT / "academy" / "assets").resolve()

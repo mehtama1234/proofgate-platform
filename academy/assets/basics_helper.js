@@ -89,7 +89,7 @@
     // Presentations
     {
       group: "Presentations",
-      title: "17-Slide Conference Keynote",
+      title: "18-Slide Conference Keynote",
       subtitle: "Interactive full-screen keynote presentation deck",
       keywords: "slides keynote talk conference deck presentation",
       badge: "/academy/slides",
@@ -103,11 +103,19 @@
       badge: "/academy/pitch",
       href: "/academy/pitch"
     },
+    {
+      group: "Presentations",
+      title: "14-Slide System Architecture Deck",
+      subtitle: "End-to-end architecture, system design decisions, and 6 design patterns",
+      keywords: "architecture system design patterns technical deck diagrams",
+      badge: "/academy/architecture",
+      href: "/academy/architecture"
+    },
     // Downloads & Community
     {
       group: "Downloads & Community",
       title: "Download Keynote PDF",
-      subtitle: "ProofGate_Keynote_18_Slides.pdf (v1.0.0 release)",
+      subtitle: "ProofGate_Keynote_18_Slides.pdf (v1.1.0 release)",
       keywords: "pdf download keynote slides print",
       badge: "PDF",
       href: "https://github.com/mehtama1234/proofgate-platform/releases/download/v1.1.0/ProofGate_Keynote_18_Slides.pdf",
@@ -116,7 +124,7 @@
     {
       group: "Downloads & Community",
       title: "Download Investor Pitch PDF",
-      subtitle: "ProofGate_Investor_Pitch_14_Slides.pdf (v1.0.0 release)",
+      subtitle: "ProofGate_Investor_Pitch_14_Slides.pdf (v1.1.0 release)",
       keywords: "pdf download pitch investor deck print",
       badge: "PDF",
       href: "https://github.com/mehtama1234/proofgate-platform/releases/download/v1.1.0/ProofGate_Investor_Pitch_14_Slides.pdf",
@@ -125,7 +133,7 @@
     {
       group: "Downloads & Community",
       title: "Download Whitepaper PDF",
-      subtitle: "ProofGate_Whitepaper.pdf (v1.0.0 release)",
+      subtitle: "ProofGate_Whitepaper.pdf (v1.1.0 release)",
       keywords: "pdf download whitepaper paper print",
       badge: "PDF",
       href: "https://github.com/mehtama1234/proofgate-platform/releases/download/v1.1.0/ProofGate_Whitepaper.pdf",
@@ -134,7 +142,7 @@
     {
       group: "Downloads & Community",
       title: "Download Solution Blueprint PDF",
-      subtitle: "ProofGate_Solution_Blueprint.pdf (v1.0.0 release)",
+      subtitle: "ProofGate_Solution_Blueprint.pdf (v1.1.0 release)",
       keywords: "pdf download solution blueprint print",
       badge: "PDF",
       href: "https://github.com/mehtama1234/proofgate-platform/releases/download/v1.1.0/ProofGate_Solution_Blueprint.pdf",
