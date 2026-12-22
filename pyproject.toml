@@ -4,14 +4,32 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "proofgate-platform"
-version = "1.0.0"
-description = "Universal Proof-Carrying Trust Layer for AI-Written Software (TypeScript, Python, Rust, x86-64 ELF64, AI Policy Firewall, Distributed DST & MCP Server)"
+version = "1.1.0"
+description = "Automatic mathematical proof, auto-repair, and tamper-evident compliance receipts for AI-written software (Python, TypeScript, Rust, Go, Solidity)"
 readme = "README.md"
 requires-python = ">=3.10"
 license = { text = "Apache-2.0" }
+keywords = ["verification", "z3", "security", "compliance", "ai-code", "soc2", "mcp"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: Apache Software License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Security",
+    "Topic :: Software Development :: Quality Assurance",
+]
 dependencies = [
     "z3-solver>=4.12.0",
 ]
+
+[project.urls]
+Homepage = "https://github.com/mehtama1234/proofgate-platform"
+Repository = "https://github.com/mehtama1234/proofgate-platform"
+Releases = "https://github.com/mehtama1234/proofgate-platform/releases"
+Issues = "https://github.com/mehtama1234/proofgate-platform/issues"
 
 [project.scripts]
 proofgate = "proofgate_cli:main"

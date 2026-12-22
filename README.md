@@ -26,14 +26,20 @@ Start the unified local server with `proofgate serve` (or `python rattle_lab.py 
 | `/academy` | `http://127.0.0.1:8765/academy` | Plain-English Academy hub—start here with zero technical background. |
 | `/academy/whitepaper` | `http://127.0.0.1:8765/academy/whitepaper` | Complete plain-English whitepaper explaining why math-checked software works. |
 | `/academy/solution` | `http://127.0.0.1:8765/academy/solution` | Plain-English architecture guide showing how all 10 ProofGate modules fit together. |
-| `/academy/slides` | `http://127.0.0.1:8765/academy/slides` | Visual presentation slide deck covering the problem, proofs, and live benchmarks. |
-| `/academy/pitch` | `http://127.0.0.1:8765/academy/pitch` | 12-slide investor pitch deck with 2025–2026 market data and product traction. |
-| `/platform` | `http://127.0.0.1:8765/platform` | Unified ProofGate web control panel for running live proofs, repairs, and crash tests. |
-| `/launch` | `http://127.0.0.1:8765/launch` | Public product launch page and interactive feature overview. |
+| `/academy/slides` | `http://127.0.0.1:8765/academy/slides` | 18-slide conference keynote deck with live on-slide math proof and 2027–2031 outlook. |
+| `/academy/pitch` | `http://127.0.0.1:8765/academy/pitch` | 14-slide investor and enterprise pitch deck with 2025–2026 market data and 2027–2031 expansion curve. |
+| `/academy/architecture` | `http://127.0.0.1:8765/academy/architecture` | 14-slide technical architecture and system design deck covering decisions, data structures, and 6 design patterns. |
+| `/platform` | `http://127.0.0.1:8765/platform` | Unified ProofGate control center with live proof ledger, organization API keys, and enterprise readiness checks. |
+| `/launch` | `http://127.0.0.1:8765/launch` | Product launch page with 60-second guided demo, live math proof sandbox, 2.5D showcase, and Stripe checkout preview. |
+| `/proof/<id>` | `http://127.0.0.1:8765/proof/<id>` | Shareable plain-English proof receipt permalink with exact failing numbers and downloadable SOC 2 JSON audit bundle. |
 
-**Offline PDFs & Research Reports:**
-- [`exports/`](exports/) — Printable, presentation-ready PDF exports of the Academy whitepaper, solution guide, slide deck, and investor pitch deck.
-- [`docs/SOTA_RESEARCH_AND_STARTUPS.md`](docs/SOTA_RESEARCH_AND_STARTUPS.md) — Plain-English 2025–2026 research and startup market report (includes a 5-point plain-English glossary at the top).
+**Agent-Ready Guides, Architecture & Offline PDFs:**
+- [`AGENTS.md`](AGENTS.md) — Agent-ready operating manual: 1-command workflows, full repository map, Sense-to-Silicon design guardrails, and live API contracts.
+- [`ARCHITECTURE.md`](ARCHITECTURE.md) — Plain-English end-to-end system architecture, design decisions, trade-offs, and 6 core design patterns.
+- [`exports/`](exports/) — All 5 print-ready PDF exports (18-Slide Keynote, 14-Slide Investor Pitch, 14-Slide System Architecture Deck, 8-Part Whitepaper, and Solution Blueprint) also attached to [GitHub Release `v1.1.0`](https://github.com/mehtama1234/proofgate-platform/releases/tag/v1.1.0).
+- [`docs/INVESTOR_DATA_ROOM.md`](docs/INVESTOR_DATA_ROOM.md) — Unit economics (`> 92%` gross margin), 18-month Seed operating plan, 3-minute live demo script, and 30-day design-partner pilot playbook.
+- [`docs/GITHUB_APP_AND_DEPLOY_GUIDE.md`](docs/GITHUB_APP_AND_DEPLOY_GUIDE.md) — 5-minute guide to deploying via Render, Fly.io, or Docker and wiring a live GitHub App webhook.
+- [`docs/SOTA_RESEARCH_AND_STARTUPS.md`](docs/SOTA_RESEARCH_AND_STARTUPS.md) — Plain-English 2025–2026 research and startup market report with 2027–2031 industry outlook.
 
 ---
 
