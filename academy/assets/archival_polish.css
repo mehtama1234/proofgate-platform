@@ -1,58 +1,148 @@
-/* ProofGate Archival Visual Polish Layer — Museum-Grade Ink-and-Paper Craft
-   Strict coffee-and-cream palette (#f3ede2, #fbf7f0, #ece4d5, #2b2622, #5a5047, #9a4a22).
-   ZERO green anywhere. Respects warm dark mode, 390px mobile, print, and prefers-reduced-motion. */
+/* ProofGate — Sense-to-Silicon House Design System & Archival Polish Layer
+   Borrowed directly from Sense-to-Silicon (ai-hardware-analysis):
+   - Self-hosted Fraunces (opsz 144 display serif + italic rust turns), Inter Tight, JetBrains Mono
+   - Light: Warm Paper (#f4ede1), Raised Card (#fbf8f2), Sand (#ece3d3), Ink (#211a16), Rust (#9b4019)
+   - Dark: Instrument Panel (#0f0b09), Card (#1a1411), Sand (#221a16), Ink (#f1e6d6), Rust (#ef8a57)
+   - Handcrafted isometric SVG drawing classes (svg.flw), ruled ledgers, and architectural bar charts.
+   ZERO green anywhere. Respects 390px mobile, print parity, and prefers-reduced-motion. */
+
+@font-face {
+  font-family: "Fraunces";
+  src: url("/academy/assets/fonts/fraunces-normal.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 300 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Fraunces";
+  src: url("/academy/assets/fonts/fraunces-italic.woff2") format("woff2");
+  font-style: italic;
+  font-weight: 300 500;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Inter Tight";
+  src: url("/academy/assets/fonts/inter-tight-normal.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: "JetBrains Mono";
+  src: url("/academy/assets/fonts/jetbrains-mono-normal.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 300 600;
+  font-display: swap;
+}
 
 :root {
-  --pg-paper: #f3ede2;
-  --pg-card: #fbf7f0;
-  --pg-sand: #ece4d5;
-  --pg-ink: #2b2622;
-  --pg-muted: #5a5047;
-  --pg-rust: #9a4a22;
-  --pg-rule: rgba(43, 38, 34, 0.14);
-  --pg-rule-strong: rgba(43, 38, 34, 0.28);
-  --pg-shadow-sm: 0 1px 2px rgba(43, 38, 34, 0.05), 0 4px 12px rgba(43, 38, 34, 0.04);
-  --pg-shadow-md: 0 2px 6px rgba(43, 38, 34, 0.06), 0 12px 28px rgba(43, 38, 34, 0.07);
+  /* Sense-to-Silicon Light = Warm Archival Paper */
+  --s2s-paper: #f4ede1;
+  --s2s-card: #fbf8f2;
+  --s2s-sand: #ece3d3;
+  --s2s-espresso: #2a1f19;
+  --s2s-ink: #211a16;
+  --s2s-mute: #54493f;
+  --s2s-quiet: #6b5f54;
+  --s2s-line: #dccfba;
+  --s2s-line-strong: #b9a98f;
+  --s2s-rust: #9b4019;
+  --s2s-rust-wash: #f6e9dc;
+  --s2s-hatch-line: #7d7268;
+  --s2s-hatch-ground: #efe7da;
+  --s2s-face-top: #fbf8f2;
+  --s2s-face-left: #ebe3d6;
+  --s2s-face-right: #ddd3c4;
+  --s2s-shadow-sheet: 0 1px 0 rgba(42, 31, 25, 0.05), 0 24px 48px -26px rgba(42, 31, 25, 0.38);
+
+  /* Typography */
+  --s2s-display: "Fraunces", "Iowan Old Style", Georgia, serif;
+  --s2s-sans: "Inter Tight", "Helvetica Neue", Arial, sans-serif;
+  --s2s-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  /* Map onto ProofGate shared tokens */
+  --pg-paper: var(--s2s-paper);
+  --pg-card: var(--s2s-card);
+  --pg-sand: var(--s2s-sand);
+  --pg-ink: var(--s2s-ink);
+  --pg-muted: var(--s2s-mute);
+  --pg-rust: var(--s2s-rust);
+  --pg-rule: color-mix(in srgb, var(--s2s-ink) 14%, transparent);
+  --pg-rule-strong: color-mix(in srgb, var(--s2s-ink) 28%, transparent);
+  --pg-shadow-sm: 0 1px 2px rgba(42, 31, 25, 0.05), 0 4px 12px rgba(42, 31, 25, 0.04);
+  --pg-shadow-md: var(--s2s-shadow-sheet);
 }
 
 [data-theme="dark"],
 body.dark,
 html.dark {
-  --pg-paper: #1c1815;
-  --pg-card: #26211d;
-  --pg-sand: #322b25;
-  --pg-ink: #f3ede2;
-  --pg-muted: #c2b6a8;
-  --pg-rust: #d47949;
-  --pg-rule: rgba(243, 237, 226, 0.14);
-  --pg-rule-strong: rgba(243, 237, 226, 0.28);
-  --pg-shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.28);
-  --pg-shadow-md: 0 8px 28px rgba(0, 0, 0, 0.42);
+  /* Sense-to-Silicon Dark = Instrument Panel */
+  --s2s-paper: #0f0b09;
+  --s2s-card: #1a1411;
+  --s2s-sand: #221a16;
+  --s2s-espresso: #2a211b;
+  --s2s-ink: #f1e6d6;
+  --s2s-mute: #cdbfad;
+  --s2s-quiet: #ab9d8b;
+  --s2s-line: #3b3029;
+  --s2s-line-strong: #5a4a3e;
+  --s2s-rust: #ef8a57;
+  --s2s-rust-wash: #3a2318;
+  --s2s-hatch-line: #8e8275;
+  --s2s-hatch-ground: #231b16;
+  --s2s-face-top: #41362c;
+  --s2s-face-left: #2e251e;
+  --s2s-face-right: #1f1814;
+  --s2s-shadow-sheet: 0 1px 0 rgba(255, 255, 255, 0.05) inset, 0 0 0 1px #000, 0 30px 70px -30px rgba(0, 0, 0, 0.9);
 }
 
-/* 1. Whisper-quiet archival reading progress bar (top hairline) */
+/* 1. Whisper-quiet Sense-to-Silicon hairline reading progress bar */
 #pg-read-progress {
   position: fixed;
   top: 0;
   left: 0;
   height: 2.5px;
   width: 0%;
-  background: var(--pg-rust);
+  background: var(--s2s-rust);
   z-index: 9999;
   pointer-events: none;
   transition: width 120ms linear;
 }
 
-/* 2. Fine archival paper grain & crisp typographic rendering */
+/* 2. Warm archival sheet & Sense-to-Silicon typography */
 body {
+  font-family: var(--s2s-sans);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   text-rendering: optimizeLegibility;
   background-image:
-    radial-gradient(rgba(43, 38, 34, 0.028) 1px, transparent 0),
-    radial-gradient(rgba(154, 74, 34, 0.018) 1px, transparent 0);
+    radial-gradient(rgba(33, 26, 22, 0.032) 1px, transparent 0),
+    radial-gradient(rgba(155, 64, 25, 0.018) 1px, transparent 0);
   background-size: 28px 28px, 44px 44px;
   background-position: 0 0, 14px 14px;
+}
+
+::selection {
+  background: var(--s2s-ink);
+  color: var(--s2s-paper);
+}
+
+h1, h2, h3 {
+  font-family: var(--s2s-display);
+  font-variation-settings: "opsz" 144;
+  text-wrap: balance;
+}
+
+h1 i, h1 em, .s2s-turn {
+  font-style: italic;
+  font-weight: 300;
+  color: var(--s2s-rust);
+  letter-spacing: -0.02em;
+}
+
+code, pre, .mono, .eyebrow, .kicker, .pg-seal {
+  font-family: var(--s2s-mono);
+  font-variant-numeric: tabular-nums;
 }
 
 /* 3. Editorial double-hairline section dividers */
@@ -67,7 +157,7 @@ hr,
   margin-bottom: 2rem;
 }
 
-/* 4. Elevated warm-ink cards, figures, and callouts */
+/* 4. Elevated Sense-to-Silicon sheets & framed illustrations */
 .card,
 .kpi-card,
 .start-here-glossary,
@@ -77,9 +167,10 @@ hr,
 .walkthrough-card,
 .tier-card,
 .product-card,
+.s2s-plate,
 figure {
-  transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1),
-              box-shadow 220ms cubic-bezier(0.22, 1, 0.36, 1),
+  transition: transform 220ms cubic-bezier(0.16, 1, 0.3, 1),
+              box-shadow 220ms cubic-bezier(0.16, 1, 0.3, 1),
               border-color 220ms ease;
 }
 
@@ -88,48 +179,178 @@ figure {
 .tier-card:hover,
 .product-card:hover {
   transform: translateY(-2px);
-  box-shadow: var(--pg-shadow-md);
-  border-color: var(--pg-rule-strong);
+  box-shadow: var(--s2s-shadow-sheet);
+  border-color: var(--s2s-line-strong);
 }
 
-/* Museum-frame bespoke 2.5D architectural illustrations */
 figure img,
 .hero-art img,
 .module-art img,
 .slide-art img,
 img[src*="25d_"] {
-  border-radius: 10px;
-  border: 1px solid var(--pg-rule);
-  box-shadow: var(--pg-shadow-md);
-  background: var(--pg-card);
+  border-radius: 8px;
+  border: 1px solid var(--s2s-line);
+  box-shadow: var(--s2s-shadow-sheet);
+  background: var(--s2s-card);
 }
 
-/* 5. Crisp focus rings & >= 44px mobile tap targets */
+/* 5. Handcrafted Sense-to-Silicon Isometric SVG Drawing Plate (svg.flw) */
+.s2s-plate {
+  background: var(--s2s-card);
+  border: 1px solid var(--s2s-line);
+  border-top: 2px solid var(--s2s-ink);
+  border-radius: 8px;
+  padding: 22px 24px 18px;
+  box-shadow: var(--s2s-shadow-sheet);
+}
+
+.s2s-plate-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  border-bottom: 1px solid var(--s2s-line);
+  padding-bottom: 10px;
+  margin-bottom: 16px;
+}
+
+.s2s-plate-kicker {
+  font: 500 0.76rem/1.3 var(--s2s-mono);
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+  color: var(--s2s-rust);
+}
+
+.s2s-plate-meta {
+  font: 400 0.76rem/1.3 var(--s2s-mono);
+  color: var(--s2s-quiet);
+  letter-spacing: 0.04em;
+}
+
+svg.s2s-flw {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+svg.s2s-flw text {
+  font-family: var(--s2s-sans);
+  font-variant-numeric: tabular-nums;
+}
+svg.s2s-flw .lbl {
+  font-weight: 600;
+  fill: var(--s2s-ink);
+}
+svg.s2s-flw .sub {
+  font-weight: 400;
+  fill: var(--s2s-mute);
+}
+svg.s2s-flw .mo {
+  font-family: var(--s2s-mono);
+  font-weight: 500;
+  fill: var(--s2s-quiet);
+  letter-spacing: 0.06em;
+}
+svg.s2s-flw .fo {
+  fill: var(--s2s-rust);
+  font-weight: 600;
+}
+svg.s2s-flw .f-top { fill: var(--s2s-face-top); stroke: var(--s2s-ink); stroke-width: 1.25; stroke-linejoin: round; }
+svg.s2s-flw .f-left { fill: var(--s2s-face-left); stroke: var(--s2s-ink); stroke-width: 1.25; stroke-linejoin: round; }
+svg.s2s-flw .f-right { fill: var(--s2s-face-right); stroke: var(--s2s-ink); stroke-width: 1.25; stroke-linejoin: round; }
+svg.s2s-flw .f-rust-top { fill: var(--s2s-rust-wash); stroke: var(--s2s-rust); stroke-width: 1.4; stroke-linejoin: round; }
+svg.s2s-flw .f-rust-left { fill: color-mix(in srgb, var(--s2s-rust) 18%, var(--s2s-rust-wash)); stroke: var(--s2s-rust); stroke-width: 1.4; stroke-linejoin: round; }
+svg.s2s-flw .f-rust-right { fill: color-mix(in srgb, var(--s2s-rust) 36%, var(--s2s-rust-wash)); stroke: var(--s2s-rust); stroke-width: 1.4; stroke-linejoin: round; }
+svg.s2s-flw .f-hatch { fill: var(--s2s-hatch-ground); stroke: var(--s2s-hatch-line); stroke-width: 1.2; stroke-dasharray: 4 3; stroke-linejoin: round; }
+svg.s2s-flw .wire { fill: none; stroke: var(--s2s-ink); stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; }
+svg.s2s-flw .wire-rust { fill: none; stroke: var(--s2s-rust); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+svg.s2s-flw .wire-dash { fill: none; stroke: var(--s2s-quiet); stroke-width: 1.2; stroke-dasharray: 4 3; }
+
+/* 6. Sense-to-Silicon Ruled Architectural Bar Chart (.s2s-bars) */
+.s2s-bars {
+  display: grid;
+  gap: 12px;
+  margin: 14px 0;
+}
+.s2s-bar-row {
+  display: grid;
+  grid-template-columns: minmax(150px, 28%) 1fr minmax(105px, 18%);
+  align-items: center;
+  gap: 14px;
+  border-bottom: 1px solid var(--s2s-line);
+  padding-bottom: 10px;
+}
+.s2s-bar-label {
+  font: 500 0.9rem/1.3 var(--s2s-sans);
+  color: var(--s2s-ink);
+}
+.s2s-bar-track {
+  background: var(--s2s-sand);
+  height: 20px;
+  position: relative;
+  border: 1px solid var(--s2s-line);
+}
+.s2s-bar-fill {
+  height: 100%;
+  background: var(--s2s-face-right);
+  box-shadow: inset 0 0 0 1px var(--s2s-ink);
+}
+.s2s-bar-fill.is-focus {
+  background: var(--s2s-rust-wash);
+  box-shadow: inset 0 0 0 1.5px var(--s2s-rust);
+}
+.s2s-bar-val {
+  font: 400 1.05rem/1 var(--s2s-display);
+  color: var(--s2s-ink);
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+.s2s-bar-val.is-focus {
+  color: var(--s2s-rust);
+  font-style: italic;
+}
+
+/* 7. Custom Handcrafted 1.5px Architectural Inline SVG Icons */
+.s2s-icon {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+  stroke: var(--s2s-ink);
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  fill: none;
+  vertical-align: -3px;
+}
+.s2s-icon.is-rust {
+  stroke: var(--s2s-rust);
+}
+
+/* 8. Focus rings & Editorial verification seal */
 a:focus-visible,
 button:focus-visible,
 summary:focus-visible,
 input:focus-visible,
 textarea:focus-visible,
 select:focus-visible {
-  outline: 2px solid var(--pg-rust);
+  outline: 2px solid var(--s2s-rust);
   outline-offset: 2px;
 }
 
-/* 6. Editorial verification seal badge (ink-and-rust, zero green) */
 .pg-seal {
   display: inline-flex;
   align-items: center;
   gap: 0.45rem;
-  font-family: "IBM Plex Mono", ui-monospace, monospace;
   font-size: 0.72rem;
   letter-spacing: 0.06em;
   text-transform: uppercase;
   padding: 0.28rem 0.65rem;
-  border: 1.5px solid var(--pg-ink);
+  border: 1.5px solid var(--s2s-ink);
   border-radius: 999px;
-  background: var(--pg-card);
-  color: var(--pg-ink);
-  box-shadow: inset 0 0 0 2px var(--pg-paper);
+  background: var(--s2s-card);
+  color: var(--s2s-ink);
+  box-shadow: inset 0 0 0 2px var(--s2s-paper);
 }
 
 .pg-seal::before {
@@ -137,24 +358,24 @@ select:focus-visible {
   width: 7px;
   height: 7px;
   border-radius: 50%;
-  background: var(--pg-rust);
+  background: var(--s2s-rust);
   flex-shrink: 0;
 }
 
-/* 7. Table archival polish */
+/* 9. Sense-to-Silicon Ruled Ledger Tables */
 table {
-  border-collapse: separate;
-  border-spacing: 0;
-  border-radius: 10px;
-  overflow: hidden;
-  border: 1px solid var(--pg-rule);
-  box-shadow: var(--pg-shadow-sm);
+  border-collapse: collapse;
+  border-top: 1.5px solid var(--s2s-ink);
+  border-bottom: 1px solid var(--s2s-line-strong);
+  box-shadow: none;
 }
 
 thead th {
-  letter-spacing: 0.04em;
+  font-family: var(--s2s-mono);
+  letter-spacing: 0.08em;
   text-transform: uppercase;
-  font-size: 0.78rem;
+  font-size: 0.75rem;
+  border-bottom: 1px solid var(--s2s-ink);
 }
 
 tbody tr {
@@ -162,15 +383,22 @@ tbody tr {
 }
 
 tbody tr:hover {
-  background-color: rgba(154, 74, 34, 0.045);
+  background-color: rgba(155, 64, 25, 0.048);
 }
 
-/* 8. Phone 390px safety — zero sideways overflow, >= 44px tap targets */
+/* 10. Phone 390px safety — zero sideways overflow, >= 44px tap targets */
 @media (max-width: 640px) {
   html,
   body {
     overflow-x: hidden;
     max-width: 100vw;
+  }
+  .s2s-bar-row {
+    grid-template-columns: 1fr;
+    gap: 6px;
+  }
+  .s2s-bar-val {
+    text-align: left;
   }
   pre,
   code,
@@ -198,7 +426,7 @@ tbody tr:hover {
   }
 }
 
-/* 9. Respect reduced motion */
+/* 11. Respect reduced motion */
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     animation-duration: 0.01ms !important;
@@ -207,19 +435,22 @@ tbody tr:hover {
   }
 }
 
-/* 10. Clean executive print parity */
+/* 12. Clean executive print parity */
 @media print {
   #pg-read-progress,
   #pg-basics-fab,
-  #pg-basics-backdrop {
+  #pg-cmdk-fab,
+  #pg-basics-backdrop,
+  #pg-cmdk-backdrop {
     display: none !important;
   }
   body {
     background-image: none !important;
     background: #ffffff !important;
-    color: #1f1b18 !important;
+    color: #211a16 !important;
   }
   .card,
+  .s2s-plate,
   figure img {
     box-shadow: none !important;
     break-inside: avoid;

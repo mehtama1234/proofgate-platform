@@ -9,28 +9,28 @@
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,400&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Condensed:wght@500;600&family=Source+Serif+4:wght@400;600&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #f3ede2;
-      --card: #fbf7f0;
-      --sand: #ece4d5;
-      --ink: #2b2622;
-      --muted: #5a5047;
-      --accent: #9a4a22;
-      --rule: rgba(43, 38, 34, 0.18);
-      --rule-strong: rgba(43, 38, 34, 0.42);
+      --bg: #f4ede1;
+      --card: #fbf8f2;
+      --sand: #ece3d3;
+      --ink: #211a16;
+      --muted: #54493f;
+      --accent: #9b4019;
+      --rule: rgba(33, 26, 22, 0.16);
+      --rule-strong: rgba(33, 26, 22, 0.36);
       --font-display: 'Fraunces', Georgia, serif;
-      --font-body: 'Source Serif 4', Georgia, serif;
-      --font-ui: 'IBM Plex Sans Condensed', 'Segoe UI', sans-serif;
-      --font-mono: 'IBM Plex Mono', Consolas, monospace;
+      --font-body: 'Inter Tight', 'Source Serif 4', Georgia, serif;
+      --font-ui: 'Inter Tight', 'IBM Plex Sans Condensed', 'Segoe UI', sans-serif;
+      --font-mono: 'JetBrains Mono', 'IBM Plex Mono', Consolas, monospace;
     }
     [data-theme="dark"] {
-      --bg: #1c1815;
-      --card: #26211d;
-      --sand: #322b25;
-      --ink: #f3ede2;
-      --muted: #bfb4a6;
-      --accent: #c96d3b;
-      --rule: rgba(243, 237, 226, 0.16);
-      --rule-strong: rgba(243, 237, 226, 0.42);
+      --bg: #0f0b09;
+      --card: #1a1411;
+      --sand: #221a16;
+      --ink: #f1e6d6;
+      --muted: #cdbfad;
+      --accent: #ef8a57;
+      --rule: rgba(241, 230, 214, 0.14);
+      --rule-strong: rgba(241, 230, 214, 0.34);
     }
     * { box-sizing: border-box; }
     body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--font-body); font-size: 15.5px; line-height: 1.55; }
@@ -53,6 +53,7 @@
     h1 { font-family: var(--font-display); font-weight: 500; font-size: clamp(28px, 3.2vw, 40px); margin: 4px 0 10px; line-height: 1.12; }
     h1 em { color: var(--accent); font-style: italic; font-weight: 400; }
     h2 { font-family: var(--font-display); font-weight: 500; font-size: 20px; margin: 0 0 8px; }
+    .h2-icon-row { display: inline-flex; align-items: center; gap: 9px; }
     h3 { font-family: var(--font-ui); font-size: 12px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); margin: 0 0 6px; }
     .double-rule { border: 0; height: 4px; border-top: 1px solid var(--rule-strong); border-bottom: 1px solid var(--rule); margin: 22px 0; }
     .grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
@@ -70,7 +71,7 @@
       padding: 8px 12px; cursor: pointer; margin-top: 12px;
     }
     .btn:hover { background: var(--sand); }
-    .btn-accent { border-color: var(--accent); background: var(--accent); color: #fbf7f0; }
+    .btn-accent { border-color: var(--accent); background: var(--accent); color: #fbf8f2; }
     .console {
       margin-top: 18px; background: var(--sand); border: 1px solid var(--rule-strong);
       padding: 16px; font-family: var(--font-mono); font-size: 12.5px; white-space: pre-wrap;
@@ -484,10 +485,10 @@
     .footer-link-accent {
       border-color: var(--accent);
       background: var(--accent);
-      color: #fbf7f0;
+      color: #fbf8f2;
     }
     .footer-link-accent:hover {
-      color: #fbf7f0;
+      color: #fbf8f2;
       opacity: 0.92;
     }
     [data-mode="plain"] .tech-only { display: none; }
@@ -587,7 +588,10 @@
       <div class="card">
         <div>
           <span class="tag">Stage 1 · Everyday Code Changes</span>
-          <h2 style="margin-top:8px;">ProofGate + Auto-Fix Loop</h2>
+          <h2 class="h2-icon-row" style="margin-top:8px;">
+            <svg class="s2s-icon is-rust" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2.5L16.5 5v4.8c0 3.7-2.6 6.6-6.5 7.7-3.9-1.1-6.5-4-6.5-7.7V5L10 2.5z"/><path d="M7.2 10.2l2 2 3.8-4.2"/></svg>
+            <span>ProofGate + Auto-Fix Loop</span>
+          </h2>
           <p class="card-sub plain-only">Plain-English summary: catches math wrap-around errors and AI shortcuts in three programming languages, then repairs the code automatically.</p>
           <p class="plain-only">Blocks buggy AI proposed code changes across TypeScript (web code, 53-bit numbers), Python (back-office code, 64-bit numbers), and Rust (fast system code, 64-bit numbers), fixes them automatically, and prints a 10-second sign-off sheet.</p>
           <p class="tech-only">Runs 53-bit and 64-bit math checker proofs plus automatic code repair on <code>demo-fintech-app</code>, removing <code>@ts-ignore</code> and <code>#[allow]</code> bypasses.</p>
@@ -599,7 +603,10 @@
       <div class="card">
         <div>
           <span class="tag">Stage 2 · Security &amp; Compiled Programs</span>
-          <h2 style="margin-top:8px;">Fixed-Time Chip Check &amp; Signed File Receipts</h2>
+          <h2 class="h2-icon-row" style="margin-top:8px;">
+            <svg class="s2s-icon is-rust" viewBox="0 0 20 20" aria-hidden="true"><rect x="4.5" y="4.5" width="11" height="11" rx="1.5"/><path d="M7.5 10h1.5l1-2.5 1.5 5 1-2.5H13"/><path d="M8 2v2.5M12 2v2.5M8 15.5V18M12 15.5V18M2 8h2.5M2 12h2.5M15.5 8H18M15.5 12H18"/></svg>
+            <span>Fixed-Time Chip Check &amp; Signed File Receipts</span>
+          </h2>
           <p class="card-sub plain-only">Plain-English summary: inspects the final machine-ready software files so secret keys cannot leak through timing clues and files cannot be swapped.</p>
           <p class="plain-only">Proves compiled machine programs do not leak secrets through timing and checks tamper-proof digital fingerprints across all 11 release files.</p>
           <p class="tech-only">Checks 5 compiled machine programs for zero secret-dependent jumps or slow division instructions, proves identical execution timing, and verifies signed file receipts.</p>
@@ -614,7 +621,10 @@
       <div class="card">
         <div>
           <span class="tag">Stage 3 · AI Controls &amp; Multi-Computer Safety</span>
-          <h2 style="margin-top:8px;">AgentGuard + ConsensusGuard</h2>
+          <h2 class="h2-icon-row" style="margin-top:8px;">
+            <svg class="s2s-icon is-rust" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="4" r="1.8"/><circle cx="4" cy="14.5" r="1.8"/><circle cx="16" cy="14.5" r="1.8"/><circle cx="10" cy="10.5" r="1.8"/><path d="M10 5.8v2.9M5.5 13.4l3-2M14.5 13.4l-3-2M5.8 14.5h8.4"/></svg>
+            <span>AgentGuard + ConsensusGuard</span>
+          </h2>
           <p class="card-sub plain-only">Plain-English summary: enforces hard dollar caps on autonomous AI agents and tests 5-computer networks (clusters) under 50,000 simulated crashes.</p>
           <p class="plain-only">Proves AI agent spending rules have zero loopholes and stress-tests groups of 5 coordinating computers (server clusters) across 50,000 simulated crashes and network drops.</p>
           <p class="tech-only">Runs math checker policy proofs plus a 1,000-action tamper-evident log (<code>AgentGuard</code>), and cluster agreement proofs plus 50,000 repeatable crash simulator events.</p>
@@ -630,7 +640,10 @@
 
     <section class="workspace-section" id="proof-ledger-workspace" aria-label="Live Proof Ledger and Organization Workspace">
       <h3>Persisted Proof History &amp; Tenant API Access</h3>
-      <h2>Live Proof Ledger &amp; Organization Workspace</h2>
+      <h2 class="h2-icon-row">
+        <svg class="s2s-icon is-rust" viewBox="0 0 20 20" aria-hidden="true"><rect x="3.5" y="2.5" width="13" height="15" rx="1.5"/><path d="M6.5 6.5h7M6.5 10h7M6.5 13.5h4.5"/></svg>
+        <span>Live Proof Ledger &amp; Organization Workspace</span>
+      </h2>
 
       <div class="workspace-grid">
         <!-- Left Panel: Live Persisted Proof History -->
@@ -717,7 +730,10 @@
         <div class="ws-header" style="margin-bottom: 6px;">
           <div>
             <span class="tag">GET /api/enterprise/status &middot; GET /api/auth/login</span>
-            <h2 style="margin: 6px 0 0; font-size: 19px;">Enterprise Readiness &amp; Integrations</h2>
+            <h2 class="h2-icon-row" style="margin: 6px 0 0; font-size: 19px;">
+              <svg class="s2s-icon is-rust" viewBox="0 0 20 20" aria-hidden="true"><rect x="3" y="4" width="14" height="12" rx="1.5"/><path d="M3 8.5h14M7.5 12h2M12.5 12h1.5"/></svg>
+              <span>Enterprise Readiness &amp; Integrations</span>
+            </h2>
           </div>
           <div class="ent-actions">
             <button type="button" class="btn btn-accent" id="btnSsoLogin" style="margin-top: 0;">Sign In With GitHub / SSO</button>

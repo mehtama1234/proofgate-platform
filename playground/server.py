@@ -1019,19 +1019,23 @@ class WorkbenchHandler(http.server.SimpleHTTPRequestHandler):
             if solp.exists():
                 return self._send_html(solp.read_bytes())
         if "/assets/" in path:
-            fname = Path(path).name
-            asset = LAB_ROOT / "academy" / "assets" / fname
-            if asset.exists():
+            rel_part = path.split("/assets/", 1)[1].lstrip("/")
+            assets_root = (LAB_ROOT / "academy" / "assets").resolve()
+            asset = (assets_root / rel_part).resolve()
+            if asset.is_file() and str(asset).startswith(str(assets_root)):
                 raw = asset.read_bytes()
                 ext = asset.suffix.lower()
                 ctype = (
                     "image/png" if ext == ".png"
                     else "application/javascript; charset=utf-8" if ext == ".js"
                     else "text/css; charset=utf-8" if ext == ".css"
+                    else "font/woff2" if ext == ".woff2"
+                    else "image/svg+xml" if ext == ".svg"
                     else "image/jpeg"
                 )
                 self.send_response(200)
                 self.send_header("Content-Type", ctype)
+                self.send_header("Cache-Control", "public, max-age=3600")
                 self.send_header("Content-Length", str(len(raw)))
                 self.end_headers()
                 self.wfile.write(raw)

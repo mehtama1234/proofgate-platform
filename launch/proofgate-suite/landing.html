@@ -10,55 +10,55 @@
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --paper: #f3ede2;
-      --card: #fbf7f0;
-      --sand: #ece4d5;
-      --ink: #2b2622;
-      --ink-soft: #594f46;
-      --muted: #786c60;
-      --border: #dcd2c0;
-      --border-strong: #c8bba6;
-      --accent: #9a4a22;
-      --accent-hover: #7f3b19;
-      --accent-tint: #f2e2d6;
-      --code-bg: #231f1b;
-      --code-ink: #efe8dc;
-      --code-muted: #a6998a;
-      --diff-del-bg: #f4e1d6;
-      --diff-del-border: #9a4a22;
-      --diff-add-bg: #efe8da;
-      --diff-add-border: #594f46;
-      --shadow-sm: 0 1px 2px rgba(43, 38, 34, 0.05);
-      --shadow-md: 0 10px 30px rgba(43, 38, 34, 0.07);
+      --paper: #f4ede1;
+      --card: #fbf8f2;
+      --sand: #ece3d3;
+      --ink: #211a16;
+      --ink-soft: #54493f;
+      --muted: #6b5f54;
+      --border: #dccfba;
+      --border-strong: #b9a98f;
+      --accent: #9b4019;
+      --accent-hover: #7d3212;
+      --accent-tint: #f6e9dc;
+      --code-bg: #1a1411;
+      --code-ink: #f1e6d6;
+      --code-muted: #ab9d8b;
+      --diff-del-bg: #f6e9dc;
+      --diff-del-border: #9b4019;
+      --diff-add-bg: #ece3d3;
+      --diff-add-border: #54493f;
+      --shadow-sm: 0 1px 2px rgba(33, 26, 22, 0.05);
+      --shadow-md: 0 10px 30px rgba(33, 26, 22, 0.07);
       --radius-sm: 6px;
       --radius-md: 12px;
       --radius-lg: 18px;
-      --font-serif: "Newsreader", Georgia, "Times New Roman", serif;
-      --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-      --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      --font-serif: "Fraunces", "Newsreader", Georgia, "Times New Roman", serif;
+      --font-sans: "Inter Tight", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --font-mono: "JetBrains Mono", "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
     }
 
     [data-theme="dark"] {
-      --paper: #171411;
-      --card: #211d19;
-      --sand: #2a241f;
-      --ink: #efe8dc;
-      --ink-soft: #c7bbb0;
-      --muted: #9c8f82;
-      --border: #362f28;
-      --border-strong: #4a4037;
-      --accent: #d47a4a;
-      --accent-hover: #e28d5e;
-      --accent-tint: #332218;
-      --code-bg: #12100d;
-      --code-ink: #efe8dc;
-      --code-muted: #9a8d80;
-      --diff-del-bg: #362118;
-      --diff-del-border: #d47a4a;
-      --diff-add-bg: #2b2620;
-      --diff-add-border: #b8a898;
-      --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.25);
-      --shadow-md: 0 14px 36px rgba(0, 0, 0, 0.35);
+      --paper: #0f0b09;
+      --card: #1a1411;
+      --sand: #221a16;
+      --ink: #f1e6d6;
+      --ink-soft: #cdbfad;
+      --muted: #ab9d8b;
+      --border: #3b3029;
+      --border-strong: #5a4a3e;
+      --accent: #ef8a57;
+      --accent-hover: #f5a074;
+      --accent-tint: #3a2318;
+      --code-bg: #0f0b09;
+      --code-ink: #f1e6d6;
+      --code-muted: #ab9d8b;
+      --diff-del-bg: #3a2318;
+      --diff-del-border: #ef8a57;
+      --diff-add-bg: #221a16;
+      --diff-add-border: #cdbfad;
+      --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.35);
+      --shadow-md: 0 14px 36px rgba(0, 0, 0, 0.55);
     }
 
     *, *::before, *::after {
@@ -792,6 +792,42 @@
     .product-card:hover {
       border-color: var(--accent);
       transform: translateY(-2px);
+    }
+
+    .product-card h3 {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .s2s-plate-scroll {
+      width: 100%;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .s2s-plate-stack {
+      margin-top: 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .s2s-bars-wide .s2s-bar-row {
+      grid-template-columns: minmax(175px, 26%) 1fr minmax(215px, 30%);
+    }
+
+    .s2s-bars-wide .s2s-bar-val {
+      font-size: 0.94rem;
+    }
+
+    @media (max-width: 640px) {
+      .s2s-plate-scroll svg.s2s-flw {
+        min-width: 640px;
+      }
+      .s2s-bars-wide .s2s-bar-row {
+        grid-template-columns: 1fr;
+      }
     }
 
     .product-num {
@@ -1915,8 +1951,8 @@
           </div>
 
           <h1>
-            <span class="plain-only">Catch AI bugs with math and fix them before review.</span>
-            <span class="tech-only">Exact Mathematical Proof &amp; Auto-Fix Loop for Python, TypeScript &amp; Rust.</span>
+            <span class="plain-only">Catch AI bugs with <em class="s2s-turn">math</em> and fix them before review.</span>
+            <span class="tech-only">Exact <em class="s2s-turn">Mathematical Proof</em> &amp; Auto-Fix Loop for Python, TypeScript &amp; Rust.</span>
           </h1>
 
           <!-- Crisp 3-sentence plain pitch -->
@@ -2078,6 +2114,152 @@
               <p class="arch-desc">Reviewers sign off on a short list of mathematically proved safety rules rather than reading raw AI code.</p>
             </figcaption>
           </figure>
+        </div>
+
+        <div class="s2s-plate-stack">
+          <!-- PLATE 01: Handcrafted Isometric SVG Cutaway -->
+          <div class="s2s-plate" role="region" aria-label="Plate 01: End-to-End Proof Pipeline isometric cutaway">
+            <div class="s2s-plate-head">
+              <span class="s2s-plate-kicker">PLATE 01 &middot; END-TO-END PROOF PIPELINE</span>
+              <span class="s2s-plate-meta">5-STAGE ISOMETRIC CUTAWAY &middot; AUTOMATED PROOF TO HUMAN BOUNDARY</span>
+            </div>
+            <div class="s2s-plate-scroll">
+              <svg class="s2s-flw" viewBox="0 0 960 260" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Isometric five-block pipeline from AI Code Change through Math Proof Gate, Auto-Repair Loop, SHA-256 Receipt, to hatched Human Sign-Off boundary">
+                <defs>
+                  <pattern id="s2sHumanHatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+                    <rect width="8" height="8" fill="var(--s2s-hatch-ground, #efe7da)" />
+                    <line x1="0" y1="0" x2="0" y2="8" stroke="var(--s2s-hatch-line, #7d7268)" stroke-width="1.2" opacity="0.55" />
+                  </pattern>
+                </defs>
+
+                <!-- Stage index leaders -->
+                <text x="100" y="24" text-anchor="middle" font-size="10.5" class="mo">01 &middot; INPUT</text>
+                <line x1="100" y1="30" x2="100" y2="74" class="wire-dash" />
+
+                <text x="290" y="24" text-anchor="middle" font-size="10.5" class="mo fo">02 &middot; PROOF GATE</text>
+                <line x1="290" y1="30" x2="290" y2="74" class="wire-dash" />
+
+                <text x="480" y="24" text-anchor="middle" font-size="10.5" class="mo">03 &middot; REPAIR</text>
+                <line x1="480" y1="30" x2="480" y2="74" class="wire-dash" />
+
+                <text x="670" y="24" text-anchor="middle" font-size="10.5" class="mo">04 &middot; RECEIPT</text>
+                <line x1="670" y1="30" x2="670" y2="74" class="wire-dash" />
+
+                <text x="860" y="24" text-anchor="middle" font-size="10.5" class="mo">05 &middot; HUMAN BOUNDARY</text>
+                <line x1="860" y1="30" x2="860" y2="74" class="wire-dash" />
+
+                <!-- Auto-Repair return loop to Math Proof Gate -->
+                <path d="M 480 74 L 480 48 L 290 48 L 290 68" class="wire-rust" />
+                <polygon points="285,64 290,74 295,64" fill="var(--s2s-rust, #9b4019)" />
+                <text x="385" y="42" text-anchor="middle" font-size="9.5" class="mo fo">COUNTEREXAMPLE RE-PROVE LOOP</text>
+
+                <!-- Block 1: AI Code Change (Paper/Sand) -->
+                <g>
+                  <polygon points="100,78 162,104 100,130 38,104" class="f-top" />
+                  <polygon points="38,104 100,130 100,168 38,142" class="f-left" />
+                  <polygon points="100,130 162,104 162,142 100,168" class="f-right" />
+                  <line x1="74" y1="104" x2="126" y2="104" class="wire-dash" />
+                  <line x1="100" y1="93" x2="100" y2="115" class="wire-dash" />
+                  <text x="100" y="196" text-anchor="middle" font-size="13.5" class="lbl">AI Code Change</text>
+                  <text x="100" y="214" text-anchor="middle" font-size="11.5" class="sub">Python &middot; TS &middot; Rust &middot; Go</text>
+                </g>
+
+                <!-- Wire 1 -> 2 -->
+                <line x1="164" y1="120" x2="220" y2="120" class="wire" />
+                <polygon points="218,115 227,120 218,125" fill="var(--s2s-ink, #211a16)" />
+
+                <!-- Block 2: Math Proof Gate (Rust Focal Highlight) -->
+                <g>
+                  <polygon points="290,78 352,104 290,130 228,104" class="f-rust-top" />
+                  <polygon points="228,104 290,130 290,168 228,142" class="f-rust-left" />
+                  <polygon points="290,130 352,104 352,142 290,168" class="f-rust-right" />
+                  <polygon points="290,91 318,104 290,117 262,104" fill="none" stroke="var(--s2s-rust, #9b4019)" stroke-width="1.2" />
+                  <text x="290" y="196" text-anchor="middle" font-size="13.5" class="lbl fo">Math Proof Gate</text>
+                  <text x="290" y="214" text-anchor="middle" font-size="11.5" class="sub">All 18 quintillion inputs</text>
+                </g>
+
+                <!-- Wire 2 -> 3 -->
+                <line x1="354" y1="120" x2="410" y2="120" class="wire-rust" />
+                <polygon points="408,115 417,120 408,125" fill="var(--s2s-rust, #9b4019)" />
+
+                <!-- Block 3: Auto-Repair Loop (Paper/Sand) -->
+                <g>
+                  <polygon points="480,78 542,104 480,130 418,104" class="f-top" />
+                  <polygon points="418,104 480,130 480,168 418,142" class="f-left" />
+                  <polygon points="480,130 542,104 542,142 480,168" class="f-right" />
+                  <path d="M 464 104 A 16 7 0 1 1 496 104" class="wire-rust" />
+                  <text x="480" y="196" text-anchor="middle" font-size="13.5" class="lbl">Auto-Repair Loop</text>
+                  <text x="480" y="214" text-anchor="middle" font-size="11.5" class="sub">Rewrites + re-proves 1.03s</text>
+                </g>
+
+                <!-- Wire 3 -> 4 -->
+                <line x1="544" y1="120" x2="600" y2="120" class="wire" />
+                <polygon points="598,115 607,120 598,125" fill="var(--s2s-ink, #211a16)" />
+
+                <!-- Block 4: SHA-256 Receipt (Paper/Sand) -->
+                <g>
+                  <polygon points="670,78 732,104 670,130 608,104" class="f-top" />
+                  <polygon points="608,104 670,130 670,168 608,142" class="f-left" />
+                  <polygon points="670,130 732,104 732,142 670,168" class="f-right" />
+                  <ellipse cx="670" cy="104" rx="18" ry="8" fill="none" stroke="var(--s2s-ink, #211a16)" stroke-width="1.2" />
+                  <text x="670" y="196" text-anchor="middle" font-size="13.5" class="lbl">SHA-256 Receipt</text>
+                  <text x="670" y="214" text-anchor="middle" font-size="11.5" class="sub">SOC 2 CC8.1 signed file</text>
+                </g>
+
+                <!-- Wire 4 -> 5 (Dashed handoff to human boundary) -->
+                <line x1="734" y1="120" x2="790" y2="120" class="wire-dash" />
+                <polygon points="788,115 797,120 788,125" fill="var(--s2s-quiet, #6b5f54)" />
+
+                <!-- Block 5: Human Sign-Off (Hatched Boundary) -->
+                <g>
+                  <polygon points="860,78 922,104 860,130 798,104" class="f-hatch" style="fill:url(#s2sHumanHatch);" />
+                  <polygon points="798,104 860,130 860,168 798,142" class="f-hatch" style="fill:url(#s2sHumanHatch);" />
+                  <polygon points="860,130 922,104 922,142 860,168" class="f-hatch" style="fill:url(#s2sHumanHatch);" />
+                  <text x="860" y="196" text-anchor="middle" font-size="13.5" class="lbl">Human Sign-Off</text>
+                  <text x="860" y="214" text-anchor="middle" font-size="11.5" class="sub">10-sec rule sheet</text>
+                  <text x="860" y="232" text-anchor="middle" font-size="10" class="mo">Waiting on Reviewer</text>
+                </g>
+              </svg>
+            </div>
+          </div>
+
+          <!-- PLATE 02: Ruled Benchmark Bar Chart -->
+          <div class="s2s-plate" role="region" aria-label="Plate 02: Input coverage and verification speed comparison">
+            <div class="s2s-plate-head">
+              <span class="s2s-plate-kicker">PLATE 02 &middot; INPUT COVERAGE &amp; SPEED BENCHMARK</span>
+              <span class="s2s-plate-meta">64-BIT SPACE (18.4 QUINTILLION STATES) &middot; MEASURED LOCAL RUNS</span>
+            </div>
+            <div class="s2s-bars s2s-bars-wide">
+              <div class="s2s-bar-row">
+                <div class="s2s-bar-label">ProofGate Full Math Proof</div>
+                <div class="s2s-bar-track" aria-hidden="true">
+                  <div class="s2s-bar-fill is-focus" style="width: 100%;"></div>
+                </div>
+                <div class="s2s-bar-val is-focus">100% of inputs &middot; 1.03 s</div>
+              </div>
+              <div class="s2s-bar-row">
+                <div class="s2s-bar-label">ProofGate Cached Repeat</div>
+                <div class="s2s-bar-track" aria-hidden="true">
+                  <div class="s2s-bar-fill is-focus" style="width: 100%;"></div>
+                </div>
+                <div class="s2s-bar-val is-focus">100% of inputs &middot; 0.014 ms</div>
+              </div>
+              <div class="s2s-bar-row">
+                <div class="s2s-bar-label">Standard Sample Tests</div>
+                <div class="s2s-bar-track" aria-hidden="true">
+                  <div class="s2s-bar-fill" style="width: 2%; min-width: 4px;"></div>
+                </div>
+                <div class="s2s-bar-val">~20 inputs &middot; 0.0000000000000001%</div>
+              </div>
+              <div class="s2s-bar-row" style="border-bottom: 0; padding-bottom: 0;">
+                <div class="s2s-bar-label">Manual Code Review</div>
+                <div class="s2s-bar-track" aria-hidden="true">
+                  <div class="s2s-bar-fill" style="width: 14%;"></div>
+                </div>
+                <div class="s2s-bar-val">15&ndash;45 min per AI change</div>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
     </section>
@@ -2364,7 +2546,10 @@
         <div class="platform-grid">
           <article class="product-card">
             <span class="product-num">01 · CODE GATE</span>
-            <h3>ProofGate</h3>
+            <h3>
+              <svg class="s2s-icon is-rust" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2.5L16.5 5v4.8c0 3.7-2.6 6.6-6.5 7.7-3.9-1.1-6.5-4-6.5-7.7V5L10 2.5z"/><path d="M7.2 10.2l2 2 3.8-4.2"/></svg>
+              <span>ProofGate</span>
+            </h3>
             <p class="product-desc plain-only">Blocks AI shortcut tricks, proves your business rules mathematically across all possible inputs, and posts a signed pass/fail receipt on every proposed code change.</p>
             <p class="product-desc tech-only">Scans <code>.py/.ts/.rs/.rt</code> for 8 shortcut bypasses, proves <code>@requires/@ensures</code> rules with the math checker, runs fake-bug checks, and writes signed file receipts.</p>
             <p class="product-plain-note plain-only">Protects: every daily code change before it merges into customer-facing software.</p>
@@ -2373,7 +2558,10 @@
 
           <article class="product-card">
             <span class="product-num">02 · AUTO-FIX</span>
-            <h3>Auto-Fix Loop</h3>
+            <h3>
+              <svg class="s2s-icon is-rust" viewBox="0 0 20 20" aria-hidden="true"><path d="M16 10a6 6 0 0 1-10.4 4.1"/><path d="M4 10a6 6 0 0 1 10.4-4.1"/><polyline points="14.5 3.5 14.8 6.3 12 6.6"/><polyline points="5.5 16.5 5.2 13.7 8 13.4"/></svg>
+              <span>Auto-Fix Loop</span>
+            </h3>
             <p class="product-desc plain-only">When a proof fails, it reads the exact breaking input, rewrites the broken line automatically, re-proves the fix, and explains the repair in plain English.</p>
             <p class="product-desc tech-only">Breaking example-driven auto-fix loop that rewrites unsafe expressions, adds minimal <code>@requires</code> rules, re-proves every input, and prints a 10-second rule sheet.</p>
             <p class="product-plain-note plain-only">Protects: developer review hours by fixing math and boundary errors automatically.</p>
@@ -2382,7 +2570,10 @@
 
           <article class="product-card">
             <span class="product-num">03 · READY-TO-USE BLOCKS</span>
-            <h3>Proved Core Blocks</h3>
+            <h3>
+              <svg class="s2s-icon is-rust" viewBox="0 0 20 20" aria-hidden="true"><polygon points="10 2.5 17 6.2 10 10 3 6.2 10 2.5"/><polyline points="3 10.2 10 14 17 10.2"/><polyline points="3 14.2 10 18 17 14.2"/></svg>
+              <span>Proved Core Blocks</span>
+            </h3>
             <p class="product-desc plain-only">Pre-proved building blocks for money-holding accounts (escrow), fixed-size waiting lines (ring buffers), and data-formatting message translators (codecs), ready to drop into existing software.</p>
             <p class="product-desc tech-only">Certified <code>DoubleEntryEscrow</code>, <code>BoundedRingBuffer</code>, and <code>Frame</code> message codec with machine-checked safety rules and compliance receipts.</p>
             <p class="product-plain-note plain-only">Protects: balances, message queues, and wire formats where one mistake loses money or data.</p>
@@ -2391,7 +2582,10 @@
 
           <article class="product-card">
             <span class="product-num">04 · SECURITY</span>
-            <h3>Program Auditor</h3>
+            <h3>
+              <svg class="s2s-icon is-rust" viewBox="0 0 20 20" aria-hidden="true"><rect x="4.5" y="4.5" width="11" height="11" rx="1.5"/><path d="M7.5 10h1.5l1-2.5 1.5 5 1-2.5H13"/><path d="M8 2v2.5M12 2v2.5M8 15.5V18M12 15.5V18M2 8h2.5M2 12h2.5M15.5 8H18M15.5 12H18"/></svg>
+              <span>Program Auditor</span>
+            </h3>
             <p class="product-desc plain-only">Inspects the final compiled machine program to prove passwords or keys cannot leak through tiny timing differences, and flags any unauthorized build file changes.</p>
             <p class="product-desc tech-only">Runs a fixed-time chip check on compiled machine programs to confirm zero secret-dependent timing branches, valid file headers, and matching build fingerprints.</p>
             <p class="product-plain-note plain-only">Protects: cryptographic keys and final release files shipped to customer machines.</p>
@@ -2400,7 +2594,10 @@
 
           <article class="product-card">
             <span class="product-num">05 · SPEED &amp; MEMORY</span>
-            <h3>Proof Cloud</h3>
+            <h3>
+              <svg class="s2s-icon is-rust" viewBox="0 0 20 20" aria-hidden="true"><ellipse cx="10" cy="5.5" rx="6.5" ry="2.5"/><path d="M3.5 5.5v4.5c0 1.4 2.9 2.5 6.5 2.5s6.5-1.1 6.5-2.5V5.5"/><path d="M3.5 10v4.5c0 1.4 2.9 2.5 6.5 2.5s6.5-1.1 6.5-2.5V10"/></svg>
+              <span>Proof Cloud</span>
+            </h3>
             <p class="product-desc plain-only">Stores a digital fingerprint of every proof your team has already passed so unchanged code verifies in under 5 milliseconds across all automated build checks.</p>
             <p class="product-desc tech-only">Fingerprint-indexed proof cache and HTTP service covering rule checks, machine-code checks, and auto-fix runs with per-key rate limits.</p>
             <p class="product-plain-note plain-only">Protects: build speed so mathematical verification never slows down software releases.</p>
