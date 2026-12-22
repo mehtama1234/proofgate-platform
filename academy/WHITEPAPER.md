@@ -16,7 +16,7 @@ A computer stores a standard whole number in a row of 64 tiny electrical on/off 
 
 In December 2026, Anthropic showed its Rattle proof system verifying **230,000 math proofs in 6 minutes**, all the way down to the raw switch patterns a chip executes. Separately, AI proof agents reached **93.9%** success on real programs written in the Rust language. Over **\$800M+** in startup funding followed.
 
-Yet mathematical proof fails in specific, measurable ways if you miss any link in the chain. This guide starts from zero technical background and explains every real computer, math, electricity, and business mechanism across seven parts, with a 5-Whys breakdown for each:
+Yet mathematical proof fails in specific, measurable ways if you miss any link in the chain. This guide starts from zero technical background and explains every real computer, math, electricity, and business mechanism across eight parts, with a 5-Whys breakdown for each:
 
 0. **Six Basics Explained From Scratch:** Numbers, code translators, proposed code changes, sample tests, memory slots, and networks of computers.
 1. **Why normal sample tests fail** when AI writes code 100 times faster than humans.
@@ -26,6 +26,7 @@ Yet mathematical proof fails in specific, measurable ways if you miss any link i
 5. **Why a mathematically right program can still leak secrets** through clock time.
 6. **Why five bug-free computers can still corrupt shared money** when a network cable unplugs.
 7. **Why brand-new "perfect" languages fail commercially**, and what the \$800M+ late-2026 market actually shows.
+8. **Where this field is headed (2027–2031)** and the commercial opportunities across six major industries.
 
 ---
 
@@ -364,6 +365,50 @@ Notice where real enterprise sales landed first: **Antithesis** (~\$10M in yearl
 
 ---
 
+## Part 8 — Where This Field Is Headed: The Next 3 to 5 Years (2027–2031) & Commercial Opportunities by Industry
+
+> **Words Used in This Part (Plain Definitions):**
+> - **Autonomous AI agent:** An AI software program authorized to execute real actions on its own—such as sending payments, editing customer records, or changing cloud server settings—without a human clicking approve on every step.
+> - **Underwriter:** The risk analyst at an insurance company who inspects a business's security practices and sets the yearly price (premium) of its cyber-insurance policy.
+> - **Continuous compliance:** Checking regulatory and security rules automatically on every single proposed code change throughout the year, instead of scrambling once a year before an external inspection.
+> - **Audit trail:** A tamper-evident, time-stamped record showing exactly which software version ran, which mathematical rules were proved for it, and which person signed off on those rules.
+
+### The 3-to-5-Year Timeline (2027 to 2031)
+
+- **2027 — Automatic Safety Gates Inside Everyday Code:** Math checks become standard on payment calculations, user permission checks, and data-limit functions in Python, TypeScript, Rust, Go, and Solidity. When an AI coding tool submits a proposed code change, the math checker runs automatically, prints any exact failing input, and triggers an automatic fix-and-recheck loop before a human reviews the change. Senior engineers sign 10-line proved rule sheets instead of reading thousands of AI-generated lines by hand.
+- **2028–2029 — Proved Boundaries for Autonomous AI Agents & Audit Receipts:** Companies allow autonomous AI agents to move funds, update customer records, and manage cloud servers only behind mathematically enforced spending caps, permission rules, and rate limits. Banks, payment processors, and hospitals begin accepting cryptographically signed math receipts during annual security audits, replacing once-a-year manual checklists with continuous compliance and a permanent audit trail.
+- **2030–2031 — End-to-End Proved Kernels & Insurance Pricing:** Proved code translators (building on Anthropic's Rattle and similar chip-level proof research) enter daily production for high-stakes payment settlement cores, encryption libraries, and cloud isolation layers. Cyber-insurance underwriters offer measurably lower yearly premiums to software backed by continuous mathematical proof receipts rather than self-reported security questionnaires.
+
+### Commercial Opportunities Across 6 Industries
+
+Across every high-liability industry, software buyers pay to prevent a single math, permission, timing, or multi-computer defect from causing a major outage, regulatory penalty, or loss of funds:
+
+| Industry | Typical Yearly Contract | What Buyers Pay to Prove | Primary Commercial Product |
+| :--- | :--- | :--- | :--- |
+| **1. Payments, Banking & Financial Ledgers** | \$50K–\$300K/yr | Zero negative balances, zero 64-switch wraparound in fee or interest math, and zero double-spending across five-computer settlement clusters. | Automated proposed-change math gates, majority-vote proof checks, and signed audit receipts for financial ledgers. |
+| **2. Autonomous AI Agent Controls** | \$40K–\$250K/yr | Hard dollar caps, refund limits, permission boundaries, and irreversible-action blocks enforced before an autonomous AI agent touches live money or customer data. | Mathematically proved action-policy gates sitting between AI agents and live company systems with tamper-evident audit trails. |
+| **3. Healthcare & Medical Device Software** | \$75K–\$400K/yr | Exact dosing limits on medical hardware, strict patient-record access isolation, and traceable proof records required by medical-device and hospital regulators. | Rule-sheet verification, intentional bug injection reports, and continuous compliance evidence packages. |
+| **4. Cloud Infrastructure, Databases & Multi-Computer Clusters** | \$100K–\$500K/yr | Customer-to-customer isolation on shared servers, timing-leak checks on encryption routines, and zero data loss during cable cuts, disk pauses, and restarts. | Repeatable crash simulators, chip-instruction timing auditors, and proved translator pipelines for core cloud kernels. |
+| **5. Digital Assets & Blockchain Contracts** | \$30K–\$150K/yr | Exact conservation of funds, withdrawal-cap math, and zero arithmetic overflow in irreversible public Solidity and Rust contracts before deployment. | Pre-deployment automated math checkers and automatic fix-and-recheck loops attached to contract repositories. |
+| **6. Cyber-Insurance & Continuous Security Auditing** | \$60K–\$250K/yr | Machine-checkable proof that every deployed software release satisfied its written safety rules—replacing manual annual checklists with continuous evidence. | Signed proof-receipt registries and automated underwriting feeds connecting verified code status directly to policy pricing. |
+
+### The 5 Whys — Part 8
+
+1. **Why will senior engineers shift from reading full code files to signing 10-line rule sheets in 2027?**
+   Because AI generates thousands of lines of code faster than humans can inspect line by line, while a 10-line rule sheet is short enough for a senior engineer to read, verify against business intent, and enforce mathematically across every input.
+2. **Why do companies refuse to let autonomous AI agents move money or change cloud servers without mathematically proved limits?**
+   Because a text prompt asking an AI agent to "stay under \$5,000" is only a suggestion that can fail on an unexpected input, whereas a math-checked boundary layer physically blocks any action outside the proved rule.
+3. **Why will banks and hospitals accept signed math receipts during security audits in 2028–2029?**
+   Because signed proof receipts tied to exact software versions provide a verifiable audit trail across every release of the year, cutting manual audit preparation while proving stronger guarantees than point-in-time questionnaires.
+4. **Why will proved code translators (such as Rattle's descendants) enter production cores first rather than replacing all company apps?**
+   Because end-to-end chip proofs require extra engineering discipline, so companies apply them first to the small 1% core—payment settlement, encryption, and server isolation—where a single translator bug causes total failure.
+5. **Why will cyber-insurance underwriters tie lower premiums to continuous mathematical proof receipts by 2030–2031?**
+   Because insurers price policies based on measured claim risk; companies that prove payment math, access rules, and agent limits on every release suffer fewer catastrophic breaches and outages than companies relying only on sample tests.
+
+> **Root Cause:** When software creation and execution both run at machine speed, human review and annual checklists cannot measure risk. Mathematical rule sheets, proved agent limits, and signed audit receipts become the economic standard because buyers, regulators, and insurers all price verified risk lower than unverified code.
+
+---
+
 ## Practical Four-Layer Plan for 2027 Engineering Teams
 
 You do not need to rewrite existing software to use mathematical proof. Match the level of rigor to the cost of a failure:
@@ -394,3 +439,7 @@ You do not need to rewrite existing software to use mathematical proof. Match th
 | **Split-group double spend** | A multi-computer failure where a cable cut isolates computers into groups that each approve conflicting payments. |
 | **Repeatable crash simulator** | A controlled simulation running multiple real server programs on a simulated clock, disk, and network driven by one starting random number so any failure replays identically. |
 | **Automatic fix-and-recheck loop** | A cycle where AI proposes code or proof steps, a math checker returns an exact failing input, and AI edits the code until zero failing inputs remain. |
+| **Autonomous AI agent** | An AI software program authorized to execute real actions—such as moving funds, editing customer records, or changing server settings—without human approval on every step. |
+| **Underwriter** | An insurance risk analyst who inspects a company's technical controls and sets the yearly price of its cyber-insurance policy. |
+| **Continuous compliance** | Verifying regulatory and security rules automatically on every proposed code change all year rather than preparing manual checklists once a year. |
+| **Audit trail** | A tamper-evident, time-stamped record tying an exact software version to its proved rules and human rule-sheet sign-offs. |

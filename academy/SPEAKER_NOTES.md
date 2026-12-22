@@ -1,7 +1,7 @@
 # Speaker Notes & Stage Talk Script
 
 **Talk Title:** *Proving Software in the Age of AI: Everyday First Principles, Two 5-Whys Chains, and Automatic Mathematical Checking*  
-**Deck File:** `academy/slides.html` (17 slides)  
+**Deck File:** `academy/slides.html` (18 slides)  
 **Target Runtime:** 35 minutes speaking + 10 minutes audience questions  
 **Audience Assumption:** Zero computer science or higher-math background required. Every mechanism is explained from scratch in direct everyday English.
 
@@ -261,7 +261,7 @@
 
 ---
 
-### Slide 16 — Not Theory: What Runs Live on This Laptop Today (`28:30 – 32:00`)
+### Slide 16 — Not Theory: What Runs Live on This Laptop Today (`28:30 – 31:30`)
 **Visual:** 5-tile Bento Grid (5 Languages, -92% Program Size, 50,000 Runs, Signed File, Auto Loop).  
 **Stage Cue:** If doing a live demo, switch briefly to the local workbench after introducing the 5 tiles; otherwise walk through the verified numbers directly.
 
@@ -272,11 +272,26 @@
 > - **Signed Receipt File:** A tamper-evident receipt file linking written instructions, rule sheet, runnable steps, and math proof with a signature that breaks if a single character changes.
 > - **Direct AI Tool:** AI software writers call the math checker and auto-fix loop directly before a human ever inspects the change."
 
+**Transition:** *"Now let us look three to five years ahead at where this field is headed and which industries are paying for it first."*
+
+---
+
+### Slide 17 — Where This Field Is Headed: 2027–2031 & Commercial Opportunities (`31:30 – 33:30`)
+**Visual:** 3-column 2027–2031 adoption timeline (`2027: Everyday Code Gates` → `2028–2029: Proved AI Agents & Audit Receipts` → `2030–2031: End-to-End Proved Cores & Insurance Pricing`) + 6-industry commercial opportunity strip.  
+**Stage Cue:** Walk left-to-right across the three timeline phases, then briefly point to the six industry cards underneath.
+
+> "Look three to five years ahead, from 2027 to 2031, at how automatic mathematical checking moves into everyday business use:
+> - **2027 — Everyday Code Gates:** Teams add fast math checks and auto-fix loops directly to existing Python, TypeScript, Rust, Go, and Solidity changes—catching 64-switch number resets and missing permission checks before human reading.
+> - **2028–2029 — Proved AI Agents & Audit Receipts:** Companies place mathematical rule checkers in front of live AI agents so autonomous tool calls cannot exceed spending or access limits, while regulators and enterprise buyers begin requiring tamper-evident signed proof receipts on critical software releases.
+> - **2030–2031 — End-to-End Proved Cores & Insurance Pricing:** Core payment, identity, and multi-computer agreement modules carry continuous proofs from written rules down to translated processor steps, and cyber-insurers price lower policy rates for mathematically proved software.
+>
+> Below the timeline are the six commercial sectors adopting this first: **Payments & Banking** (ledger and rounding rules), **AI Agent Controls** (strict spending and tool-call bounds), **Healthcare** (dosing limits and claims pricing), **Cloud Infrastructure** (customer data separation and quotas), **Blockchain Contracts** (pre-release vault math), and **Cyber-Insurance** (signed receipts backing lower premiums)."
+
 **Transition:** *"Let me close with the concrete standard any team can take back on Monday."*
 
 ---
 
-### Slide 17 — Automatic Proof Checks on Every Release (`32:00 – 35:00`)
+### Slide 18 — Automatic Proof Checks on Every Release (`33:30 – 35:00`)
 **Visual:** *Automatic Proof Checks on Every Release* + 3 closing action cards.  
 **Stage Cue:** Slow down, speak clearly, and finish cleanly.
 

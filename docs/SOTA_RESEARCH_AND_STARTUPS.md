@@ -81,3 +81,32 @@ Companies that win real budgets share four practical traits:
 - **50,000 simulated crash events:** Proves multi-server agreement rules and tests them across 50,000 repeatable simulated crashes and network faults.
 - **0.014 ms repeat lookups:** Caches proof results by exact file checksum so repeat checks finish almost instantly.
 - **10/10 verified product suites:** Every module—from the GitHub code-change gate and AI action firewall to the compiled timing auditor and signed release receipt tool—passes automated checks via `proofgate test-all` (runs all ten suites).
+
+---
+
+## 6. Part 8 — Where This Field Is Headed: The Next 3 to 5 Years (2027–2031) & Commercial Opportunities by Industry
+
+> **Words Used in This Section (Plain Definitions):**
+> - **Autonomous AI agent:** An AI software program authorized to execute real actions on its own—such as sending payments, editing customer records, or changing cloud server settings—without a human clicking approve on every step.
+> - **Underwriter:** The risk analyst at an insurance company who inspects a business's security practices and sets the yearly price (premium) of its cyber-insurance policy.
+> - **Continuous compliance:** Checking regulatory and security rules automatically on every single proposed code change throughout the year, instead of scrambling once a year before an external inspection.
+> - **Audit trail:** A tamper-evident, time-stamped record showing exactly which software version ran, which mathematical rules were proved for it, and which person signed off on those rules.
+
+### The 3-to-5-Year Timeline (2027 to 2031)
+
+1. **2027 — Automatic Safety Gates Inside Everyday Code:** Math checks become standard on payment calculations, user permission checks, and data-limit functions in **Python, TypeScript, Rust, Go, and Solidity**. When an AI coding tool submits a proposed code change, the math checker runs automatically, prints any exact failing input, and triggers an automatic fix-and-recheck loop before a human opens the review screen. Senior engineers sign 10-line proved rule sheets instead of reading thousands of AI-generated lines by hand.
+2. **2028–2029 — Proved Boundaries for Autonomous AI Agents & Audit Receipts:** Companies allow autonomous AI agents to move funds, update customer records, and manage cloud servers only behind mathematically enforced spending caps, permission rules, and rate limits. Banks, payment processors, and hospitals begin accepting cryptographically signed math receipts during annual security audits, replacing once-a-year manual checklists with continuous compliance and a permanent audit trail.
+3. **2030–2031 — End-to-End Proved Kernels & Insurance Pricing:** Proved code translators (building on Anthropic's **Rattle** and similar chip-level proof research) enter daily production for high-stakes payment settlement cores, encryption libraries, and cloud isolation layers. Cyber-insurance underwriters offer measurably lower yearly premiums to software backed by continuous mathematical proof receipts rather than self-reported security questionnaires.
+
+### Commercial Opportunities Across 6 Industries
+
+Across every high-liability industry, software buyers pay to prevent a single math, permission, timing, or multi-computer defect from causing a major outage, regulatory penalty, or loss of funds:
+
+| Industry | Typical Yearly Contract | What Buyers Pay to Prove | Primary Commercial Product |
+| :--- | :--- | :--- | :--- |
+| **1. Payments, Banking & Financial Ledgers** | $50K–$300K/yr | Zero negative balances, zero 64-switch wraparound in fee or interest math, and zero double-spending across five-computer settlement clusters. | Automated proposed-change math gates, majority-vote proof checks, and signed audit receipts for financial ledgers. |
+| **2. Autonomous AI Agent Controls** | $40K–$250K/yr | Hard dollar caps, refund limits, permission boundaries, and irreversible-action blocks enforced before an autonomous AI agent touches live money or customer data. | Mathematically proved action-policy gates sitting between AI agents and live company systems with tamper-evident audit trails. |
+| **3. Healthcare & Medical Device Software** | $75K–$400K/yr | Exact dosing limits on medical hardware, strict patient-record access isolation, and traceable proof records required by medical-device and hospital regulators. | Rule-sheet verification, intentional bug injection reports, and continuous compliance evidence packages. |
+| **4. Cloud Infrastructure, Databases & Multi-Computer Clusters** | $100K–$500K/yr | Customer-to-customer isolation on shared servers, timing-leak checks on encryption routines, and zero data loss during cable cuts, disk pauses, and restarts. | Repeatable crash simulators, chip-instruction timing auditors, and proved translator pipelines for core cloud kernels. |
+| **5. Digital Assets & Blockchain Contracts** | $30K–$150K/yr | Exact conservation of funds, withdrawal-cap math, and zero arithmetic overflow in irreversible public Solidity and Rust contracts before deployment. | Pre-deployment automated math checkers and automatic fix-and-recheck loops attached to contract repositories. |
+| **6. Cyber-Insurance & Continuous Security Auditing** | $60K–$250K/yr | Machine-checkable proof that every deployed software release satisfied its written safety rules—replacing manual annual checklists with continuous evidence. | Signed proof-receipt registries and automated underwriting feeds connecting verified code status directly to policy pricing. |

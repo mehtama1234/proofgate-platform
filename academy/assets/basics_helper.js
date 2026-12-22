@@ -97,7 +97,7 @@
     },
     {
       group: "Presentations",
-      title: "13-Slide Investor Pitch Deck",
+      title: "14-Slide Investor Pitch Deck",
       subtitle: "Executive market, moat, and traction deck",
       keywords: "pitch investor deck fundraising executive",
       badge: "/academy/pitch",
@@ -107,19 +107,19 @@
     {
       group: "Downloads & Community",
       title: "Download Keynote PDF",
-      subtitle: "ProofGate_Keynote_17_Slides.pdf (v1.0.0 release)",
+      subtitle: "ProofGate_Keynote_18_Slides.pdf (v1.0.0 release)",
       keywords: "pdf download keynote slides print",
       badge: "PDF",
-      href: "https://github.com/mehtama1234/proofgate-platform/releases/download/v1.0.0/ProofGate_Keynote_17_Slides.pdf",
+      href: "https://github.com/mehtama1234/proofgate-platform/releases/download/v1.1.0/ProofGate_Keynote_18_Slides.pdf",
       external: true
     },
     {
       group: "Downloads & Community",
       title: "Download Investor Pitch PDF",
-      subtitle: "ProofGate_Investor_Pitch_13_Slides.pdf (v1.0.0 release)",
+      subtitle: "ProofGate_Investor_Pitch_14_Slides.pdf (v1.0.0 release)",
       keywords: "pdf download pitch investor deck print",
       badge: "PDF",
-      href: "https://github.com/mehtama1234/proofgate-platform/releases/download/v1.0.0/ProofGate_Investor_Pitch_13_Slides.pdf",
+      href: "https://github.com/mehtama1234/proofgate-platform/releases/download/v1.1.0/ProofGate_Investor_Pitch_14_Slides.pdf",
       external: true
     },
     {
@@ -128,7 +128,7 @@
       subtitle: "ProofGate_Whitepaper.pdf (v1.0.0 release)",
       keywords: "pdf download whitepaper paper print",
       badge: "PDF",
-      href: "https://github.com/mehtama1234/proofgate-platform/releases/download/v1.0.0/ProofGate_Whitepaper.pdf",
+      href: "https://github.com/mehtama1234/proofgate-platform/releases/download/v1.1.0/ProofGate_Whitepaper.pdf",
       external: true
     },
     {
@@ -137,7 +137,7 @@
       subtitle: "ProofGate_Solution_Blueprint.pdf (v1.0.0 release)",
       keywords: "pdf download solution blueprint print",
       badge: "PDF",
-      href: "https://github.com/mehtama1234/proofgate-platform/releases/download/v1.0.0/ProofGate_Solution_Blueprint.pdf",
+      href: "https://github.com/mehtama1234/proofgate-platform/releases/download/v1.1.0/ProofGate_Solution_Blueprint.pdf",
       external: true
     },
     {

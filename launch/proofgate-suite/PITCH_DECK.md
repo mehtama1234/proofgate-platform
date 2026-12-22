@@ -196,7 +196,29 @@ Investors put more than **$800M** into AI-assisted math and software proof compa
 
 ---
 
-## Slide 13 — Vision and Next Step
+## Slide 13 — 3-to-5-Year Market Trajectory (2027–2031) & Industry Expansion
+
+### Multi-year revenue expansion from existing-code math gates to proved cores across six regulated industries.
+
+#### Three-Phase Expansion (2027–2031)
+1. **2027 — Existing-Code Math Gates ($30K–$120K/yr):** Per-change **Z3** mathematical checking and auto-fix loops inside existing **Python, TypeScript, Rust, Go, and Solidity** repositories.
+2. **2028–2029 — Autonomous AI Agent Firewalls & Compliance Receipts ($120K–$300K/yr):** Live rule-checked boundaries on autonomous AI tool calls plus tamper-evident signed release receipts for regulators and enterprise auditors.
+3. **2030–2031 — Proved Cores & Insurance-Backed Software ($250K–$500K/yr):** Continuous proofs from written safety rules down to compiled machine steps, qualifying for lower cyber-insurance premiums on mathematically proved software.
+
+#### Six-Industry Annual Contract Values ($30K–$500K / Year)
+
+| Industry | Primary Proved Workload | Budget Owner & Buying Trigger | Annual Contract Value |
+|---|---|---|---|
+| **Payments & Banking** | Ledger math, fee rounding, zero-wrap settlements | VP Engineering · Financial audit cycle | **$120K – $400K / yr** |
+| **AI Agent Controls** | Live spending caps & tool-call permission bounds | Head of AI · Autonomous agent rollout | **$60K – $250K / yr** |
+| **Healthcare** | Clinical dosing bounds & claims pricing tables | CTO · Safety & regulatory compliance | **$100K – $350K / yr** |
+| **Cloud Infrastructure** | Tenant data isolation, access rules & quota metering | Staff Infra Architect · Outage prevention | **$150K – $500K / yr** |
+| **Blockchain Contracts** | Vault withdrawal caps & multi-approval Solidity math | Protocol Lead · Pre-deployment security | **$30K – $180K / yr** |
+| **Cyber-Insurance** | Tamper-evident release receipts for policy pricing | Chief Risk Officer · Renewal underwriting | **$150K – $500K / yr** |
+
+---
+
+## Slide 14 — Vision and Next Step
 
 ### Making exact mathematical proof as normal as saving code.
 

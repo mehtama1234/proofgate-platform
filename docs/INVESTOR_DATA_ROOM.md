@@ -154,8 +154,8 @@ This 4-week rollout lets an engineering team measure real bug catches and saved 
 All supporting technical documents, exported Portable Document Format (`PDF`) decks, market research, and deployment guides are linked below.
 
 ### Exported Executive & Technical PDFs (`exports/`)
-- [ProofGate Investor Pitch Deck — 13 Slides (PDF)](../exports/ProofGate_Investor_Pitch_13_Slides.pdf)
-- [ProofGate Keynote Presentation — 17 Slides (PDF)](../exports/ProofGate_Keynote_17_Slides.pdf)
+- [ProofGate Investor Pitch Deck — 13 Slides (PDF)](../exports/ProofGate_Investor_Pitch_14_Slides.pdf)
+- [ProofGate Keynote Presentation — 17 Slides (PDF)](../exports/ProofGate_Keynote_18_Slides.pdf)
 - [ProofGate Platform & Production Solution Blueprint (PDF)](../exports/ProofGate_Solution_Blueprint.pdf)
 - [ProofGate Technical Whitepaper (PDF)](../exports/ProofGate_Whitepaper.pdf)
 

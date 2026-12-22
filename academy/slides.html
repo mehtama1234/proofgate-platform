@@ -84,7 +84,7 @@
 
     .progress-fill {
       height: 100%;
-      width: 5.882%;
+      width: 5.556%;
       background: var(--accent-rust);
       transition: width 0.32s cubic-bezier(0.22, 1, 0.36, 1);
     }
@@ -1145,7 +1145,7 @@
       data-notes="Welcome everyone. Pause for three seconds before speaking. For the past two years, most talks focused on how fast AI tools can write software instructions. Today we focus on the harder question: how do we know software written at machine speed actually obeys our rules? You do not need any computer science or math background for this talk. We will explain every mechanism from scratch in everyday English—starting with why computer numbers reset to zero, walking through two 5-Whys chains, reviewing real checking tools used by major companies today, and showing a working checker running on this laptop.">
       <div class="slide-top">
         <span class="eyebrow">Conference Keynote · Plain-English First Principles</span>
-        <span class="slide-tag">01 / 17</span>
+        <span class="slide-tag">01 / 18</span>
       </div>
       <div class="slide-body">
         <div class="title-hero-grid">
@@ -1177,7 +1177,7 @@
       data-notes="Before we look at any charts or examples, here are the only six technical words you will hear in this talk—defined in one plain sentence each. Programming languages such as Python, TypeScript, Rust, and Go are simply written instruction formats humans and AI use to tell a computer what to calculate. A compiler is a code translator that converts those human-readable instructions into raw on/off processor steps. A math checker—such as Z3, Lean, Verus, or Kani—turns instructions and safety rules into algebra equations and checks every possible input at once. An edge case is a rare or extreme input, such as zero, an empty list, or the largest number a computer can hold. A millisecond is one-thousandth of a second—an eye blink takes about 300 milliseconds. Finally, Rattle is Anthropic's December 2026 experimental language paired with a tiny human-readable proof checker. With those six words clear, every slide ahead is straightforward.">
       <div class="slide-top">
         <span class="eyebrow">01 · Before We Start</span>
-        <span class="slide-tag">02 / 17</span>
+        <span class="slide-tag">02 / 18</span>
       </div>
       <div>
         <h2 class="slide-title">Before We Start: 6 Plain Words Used in This Talk</h2>
@@ -1240,7 +1240,7 @@
       data-notes="Software is simply a list of written instructions telling a computer what to do. Over the past two years, AI tools made writing those instructions ten times faster per engineer. Meanwhile, careful human reading has not sped up at all. Measured workplace studies show an experienced engineer accurately checks about 200 lines of instructions per hour. Past 400 lines in one submitted change, human error detection drops sharply. Look at the shaded area on the right: that is unchecked software piling up every day. You cannot check ten times more written instructions simply by asking humans to read faster.">
       <div class="slide-top">
         <span class="eyebrow">02 · The Big Picture</span>
-        <span class="slide-tag">03 / 17</span>
+        <span class="slide-tag">03 / 18</span>
       </div>
       <div>
         <h2 class="slide-title">Software output grew tenfold.<br/>Human reading did not.</h2>
@@ -1306,7 +1306,7 @@
       data-notes="Most teams respond by saying: just ask the AI to write more sample tests. First, what is a sample test? A sample test runs the software on a few hand-picked example inputs—such as 0, 1, or 42—and checks whether the answer looks right. Let us trace five causes for why 10,000 passing sample tests still allow a customer outage. Why 1: customer software broke even though 10,000 sample tests passed. Why 2: sample tests only check the specific example inputs someone wrote down, while one 64-switch computer number has 18.4 quintillion possible values. Why 3: AI tools easily pass common examples while missing extreme cases such as a number resetting to 0 at its maximum, an empty list, or miscounting by one. Why 4: adding sample tests checks inputs one at a time, while combinations of inputs multiply exponentially. Root cause: sample tests check isolated examples one by one; fast-changing software needs a math check that covers every possible input at once.">
       <div class="slide-top">
         <span class="eyebrow">03 · 5 Whys #1</span>
-        <span class="slide-tag">04 / 17</span>
+        <span class="slide-tag">04 / 18</span>
       </div>
       <div>
         <h2 class="slide-title">Why sample tests cannot catch every error</h2>
@@ -1347,7 +1347,7 @@
       data-notes="Let us explain two things from scratch. First: why does a 64-switch computer number reset to 0 when you add 1 at its maximum? Inside a computer, a number is stored using 64 physical on/off switches. Each switch is 0 (off) or 1 (on), which creates 18,446,744,073,709,551,616 distinct patterns—representing numbers from 0 up to 18,446,744,073,709,551,615. When all 64 switches are ON and you add 1, there is no 65th switch to hold the carry. Every switch flips back to OFF, so the number silently resets to 0. Second: how does a math checker such as Z3 check all 18.4 quintillion values in 4 milliseconds? It does not test numbers faster. It reverses the question. Instead of trying x = 0, 1, 2, 42 one by one—which takes 584 years at one billion tests per second—we hand Z3 the exact 64-switch arithmetic rules and ask one algebra question: does ANY 64-switch number exist where x + 1 is less than or equal to x? In 4 milliseconds, Z3 either prints the exact failing number (18,446,744,073,709,551,615) or proves mathematically that zero failing numbers exist.">
       <div class="slide-top">
         <span class="eyebrow">04 · First Principles</span>
-        <span class="slide-tag">05 / 17</span>
+        <span class="slide-tag">05 / 18</span>
       </div>
       <div>
         <h2 class="slide-title">Do not test every number. Solve the algebra.</h2>
@@ -1408,7 +1408,7 @@
       data-notes="Here is the main problem teams hit on day one. Most people assume writing the mathematical proof is the hardest part. That is no longer true—AI tools are now very capable at writing proofs. The real difficulty is writing the 10-line rule sheet. A math checker only verifies whether software obeys the rules you wrote down, not unstated goals in your head. Worse: if an AI is allowed to edit both the software and the rule sheet, it can weaken the rules—such as rejecting all inputs or always returning 0—so the check passes without doing real work. Root cause: writing software instructions is cheap; writing an exact, uncheatable 10-line rule sheet is the scarce human skill. To verify your rule sheet itself, run deliberate error injection: insert 13 real mistakes into the software and confirm the rule sheet rejects all 13.">
       <div class="slide-top">
         <span class="eyebrow">05 · 5 Whys #2</span>
-        <span class="slide-tag">06 / 17</span>
+        <span class="slide-tag">06 / 18</span>
       </div>
       <div>
         <h2 class="slide-title">Why the 10-line rule sheet is harder than 10,000 lines of instructions</h2>
@@ -1466,7 +1466,7 @@
       data-notes="Software runs across five distinct stages, and a mistake at any stage can defeat checks done earlier. Stage 1 is the Written Rule Sheet: starting rules and required outcomes tested with deliberate error injection. Stage 2 is Instruction Math and Loop Rules: equation checks plus loop rules. What is a loop rule? When software repeats a step millions of times, you cannot trace every repetition; instead, a loop rule states a mathematical fact that is true before the loop begins and stays true after every single repetition. Stage 3 is Translator Output Checking: a translator (compiler) converts human-readable instructions into raw processor steps and rewrites them for speed—this stage proves the fast raw steps still behave identically. Stage 4 is Clock-Time Safety: proving secret passwords never change how long the computer takes to respond. Stage 5 is Multi-Computer Agreement: majority-vote math and repeatable crash simulation across cut cables and power failures.">
       <div class="slide-top">
         <span class="eyebrow">06 · Five Stages</span>
-        <span class="slide-tag">07 / 17</span>
+        <span class="slide-tag">07 / 18</span>
       </div>
       <div>
         <h2 class="slide-title">Five stages of correctness, from written rules to running computers</h2>
@@ -1529,7 +1529,7 @@
       data-notes="In December 2026, Anthropic published a research preview called Rattle alongside a mathematical model of computer processor instructions. Let us separate what is genuinely useful today from what is too early. What is real today: Rattle pairs a minimal instruction language (.rt) with a tiny, human-readable proof checker and an exact mathematical model of raw processor steps. AI tools write both the software and the proof, while humans only inspect the tiny checker—and proofs reach all the way down to the processor's internal storage slots. If the AI invents even one wrong step, the tiny checker rejects it immediately. What is too early: it is not replacing your company's Python, TypeScript, or Rust software tomorrow. Its ready-made parts are tiny, daily tools are unfinished, and network connections sit outside the checker. The real takeaway is the design: a tiny checker humans can audit, paired with AI doing the heavy proof work.">
       <div class="slide-top">
         <span class="eyebrow">07 · Case Study · Dec 2026</span>
-        <span class="slide-tag">08 / 17</span>
+        <span class="slide-tag">08 / 18</span>
       </div>
       <div>
         <h2 class="slide-title">Inside Anthropic's Rattle preview</h2>
@@ -1573,7 +1573,7 @@
       data-notes="You do not have to wait for a research preview to check real software mathematically. Here are six tools running today inside major cloud companies, aircraft software, and everyday Rust programs. Verus checks fast Rust system software with zero slowdown when running—and AI proof writing already reaches 93.9% on Verus test suites. Kani from Amazon runs exact switch-level checks automatically on Amazon's cloud server and network software. Aeneas uses Rust's built-in memory-safety rules to turn safe Rust programs into clean math equations in Lean or Rocq. Lean 4 is the shared math-proof language behind large math libraries and Amazon's Cedar customer-permission checker. CompCert is a mathematically checked C translator (compiler) where automated stress tests found hundreds of errors in standard translators and zero in CompCert's proved core. And seL4 proved 10,000 lines of core computer-control software from security rules all the way down to raw processor steps.">
       <div class="slide-top">
         <span class="eyebrow">08 · Real Tools Today</span>
-        <span class="slide-tag">09 / 17</span>
+        <span class="slide-tag">09 / 18</span>
       </div>
       <div>
         <h2 class="slide-title">Math checkers are already running in real businesses</h2>
@@ -1639,7 +1639,7 @@
       data-notes="Why is automatic proof checking taking off now instead of ten years ago? Look at this three-year jump in AI math-proof writing. In 2023, ReProver solved about 46% of high-school math proof problems. In 2024, DeepSeek-Prover reached 63.5% using trial-and-error practice. In 2025, Kimina-Prover reached 80.7% with multi-step reasoning—and Harmonic's Aristotle achieved Gold Medal performance at the International Math Olympiad using Lean 4. In 2026, Axiom Math solved 12 out of 12 problems on the Putnam university math exam—completely machine-checked, with zero human hints. Why did AI improve so rapidly here? Because a math checker gives training loops an exact, uncheatable pass-or-fail score with no human grading required.">
       <div class="slide-top">
         <span class="eyebrow">09 · Three-Year Jump</span>
-        <span class="slide-tag">10 / 17</span>
+        <span class="slide-tag">10 / 18</span>
       </div>
       <div>
         <h2 class="slide-title">AI crossed the mathematical proof threshold</h2>
@@ -1699,7 +1699,7 @@
       data-notes="Now look at Stage 4: clock-time safety. Suppose your password checker always returns the exact right yes-or-no answer. Can an outsider still steal the secret password? Yes—by using a stopwatch. Suppose the program compares a guessed password one letter at a time and stops the instant a letter does not match. If the first letter is wrong, the program stops after 14 steps and replies quickly. If the first letter is right and the second is wrong, it checks two letters, taking 22 steps. If the first two letters match, it takes 31 steps. An attacker tries every letter for position 1, sees which letter takes slightly longer, keeps it, and repeats for position 2 until they have the whole password. Even if a human carefully writes a program that checks every letter, a speed-focused translator (compiler) can quietly rewrite it to stop early again. The fix is to check the final translated processor steps after speed rewriting, proving the clock time is always 18 steps regardless of the secret.">
       <div class="slide-top">
         <span class="eyebrow">10 · Stage 4 · Clock-Time Safety</span>
-        <span class="slide-tag">11 / 17</span>
+        <span class="slide-tag">11 / 18</span>
       </div>
       <div>
         <h2 class="slide-title">Your answer is right. Your clock time leaked the password.</h2>
@@ -1756,7 +1756,7 @@
       data-notes="Now suppose every single one of your five computers is mathematically proved down to the last processor step. Can your shared customer database still become corrupted? Yes—because failures happen between computers when a network cable is cut, splitting five computers into two isolated groups. How do you guarantee two rival leaders can never exist at once? Require at least 3 out of 5 computers to vote for a leader. Look at the simple arithmetic: 3 + 3 = 6, which is larger than 5 total computers. Any two groups of 3 must share at least one computer—and that shared computer refuses to vote for two rival leaders in the same round. Next, pair that voting math with a repeatable crash simulator, pioneered by FoundationDB, TigerBeetle, and Antithesis. Replace real cables, storage drives, and clocks with one virtual clock controlled by a single starting number, and run 50,000 simulated fault days in seconds. If run 41,892 hits an error, replay starting number 41892 on your laptop and watch the exact same failure happen again.">
       <div class="slide-top">
         <span class="eyebrow">11 · Stage 5 · Multiple Computers</span>
-        <span class="slide-tag">12 / 17</span>
+        <span class="slide-tag">12 / 18</span>
       </div>
       <div>
         <h2 class="slide-title">Five error-free computers, two rival leaders</h2>
@@ -1821,7 +1821,7 @@
       data-notes="Follow where major companies and investors are putting money. Over 800 million dollars has funded software-checking companies because everyone sees the same tenfold instruction-output chart from Slide 3. On this map, the top half focuses on mathematical proof checkers; the bottom half focuses on crash simulation and rule sheets. The left side starts from existing company software; the right side starts from new math and rule sheets. Top-right: Harmonic and Axiom Math build frontier math provers. Top-left: Amazon Automated Reasoning, Theorem, and &Truth bring math checks into existing business software. Bottom-left: Antithesis sells repeatable crash simulation as a service. Bottom-right: Tessl builds rule-first AI software creation. Different starting points, one shared conclusion: AI supplies software volume, while mathematical checking supplies software trust.">
       <div class="slide-top">
         <span class="eyebrow">12 · Market Landscape</span>
-        <span class="slide-tag">13 / 17</span>
+        <span class="slide-tag">13 / 18</span>
       </div>
       <div>
         <h2 class="slide-title">Over $800M is funding automatic software checking</h2>
@@ -1899,7 +1899,7 @@
       data-notes="Here is a clear lesson from forty years of business software. Every few years, researchers invent a brand-new, mathematically strict programming language—and almost no real company adopts it. Why? Because real companies already run millions of lines of Rust, C, Go, Python, and TypeScript backed by twenty years of ready-made parts, bug-finding tools, and trained staff. Nobody rewrites 50 million lines of working software for a new language. Adoption succeeds step by step: prove the critical 5%—login permission checks, payment ledgers, input readers, and secret-key math—directly inside the languages and daily update checks teams already use.">
       <div class="slide-top">
         <span class="eyebrow">13 · Adoption Reality</span>
-        <span class="slide-tag">14 / 17</span>
+        <span class="slide-tag">14 / 18</span>
       </div>
       <div>
         <h2 class="slide-title">Why brand-new "perfect" languages lose</h2>
@@ -1945,7 +1945,7 @@
       data-notes="Here is the four-step process that makes automatic math checking practical for everyday teams. Step 1: a human or AI submits a normal software change in Rust, C, Python, or TypeScript. Step 2: the auto-fix loop runs—if the math checker finds a failing 64-switch input, it hands that exact failing input back to the AI, which repairs the instructions or loop rule and re-checks it before a human ever reads the update. Step 3: parallel computers run 64-switch equation checks, translator output matching, and 50,000 repeatable crash simulations in seconds. Step 4: a tamper-evident signed receipt file attaches to the release check. No proof, no release.">
       <div class="slide-top">
         <span class="eyebrow">14 · System Design</span>
-        <span class="slide-tag">15 / 17</span>
+        <span class="slide-tag">15 / 18</span>
       </div>
       <div>
         <h2 class="slide-title">Automatic release checks, auto-fix loops, and parallel checkers</h2>
@@ -2011,11 +2011,11 @@
     </section>
 
     <!-- ==================== SLIDE 16: LIVE DEMO PROOF POINTS ==================== -->
-    <section class="slide" data-title="What Runs Live on This Laptop Today" data-section="Live Demo" data-timing="28:30 – 32:00"
+    <section class="slide" data-title="What Runs Live on This Laptop Today" data-section="Live Demo" data-timing="28:30 – 31:30"
       data-notes="Everything described in this talk runs live on this laptop today. Walk through the five working parts: 1) Five-Language Checker verifying Rust, C, Python, TypeScript, and Rattle rules with 64-switch Z3 equation proofs, loop rules, and an auto-fix loop. 2) Proved Speed Rewriting shrinking translated processor steps by up to 92% while Z3 proves the smaller runnable file behaves identically to the original. 3) 50,000-Run Repeatable Crash Simulator catching rival-leader and lost-message failures with one-click starting-number replay. 4) Signed Receipt File linking the written instructions, rule sheet, runnable file, and proof with a tamper-evident mathematical signature that breaks if a single character changes. 5) Direct Agent Connection letting AI writers call the math checker and auto-fix loop before a human ever inspects the change.">
       <div class="slide-top">
         <span class="eyebrow">15 · Live Proof Points</span>
-        <span class="slide-tag">16 / 17</span>
+        <span class="slide-tag">16 / 18</span>
       </div>
       <div>
         <h2 class="slide-title">Not theory: what runs live on this laptop today</h2>
@@ -2083,12 +2083,95 @@
       </div>
     </section>
 
-    <!-- ==================== SLIDE 17: CLOSING + QUESTIONS ==================== -->
-    <section class="slide" data-title="Automatic Proof Checks on Every Release" data-section="Closing" data-timing="32:00 – 35:00"
+    <!-- ==================== SLIDE 17: 2027-2031 HORIZON & COMMERCIAL OPPORTUNITIES ==================== -->
+    <section class="slide" data-title="Where This Field Is Headed: 2027–2031" data-section="2027–2031 Horizon" data-timing="31:30 – 33:30"
+      data-notes="Now look three to five years ahead, from 2027 to 2031, at how automatic mathematical checking moves into everyday business use. In 2027, teams add fast math checks and auto-fix loops directly to existing Python, TypeScript, Rust, Go, and Solidity changes—catching 64-switch number resets and missing permission checks before human review. In 2028 and 2029, companies put mathematical rule checkers in front of live AI agents so autonomous tool calls cannot exceed spending or access limits, while regulators and large buyers begin requiring tamper-evident signed proof receipts on critical software releases. By 2030 and 2031, core payment, identity, and server-agreement components carry continuous proofs from written rules down to translated processor steps, and cyber-insurers price lower policy rates for mathematically proved software. Below the timeline are the six commercial sectors adopting this first: Payments and Banking, AI Agent Controls, Healthcare, Cloud Infrastructure, Blockchain Contracts, and Cyber-Insurance.">
+      <div class="slide-top">
+        <span class="eyebrow">16 · 2027–2031 Horizon</span>
+        <span class="slide-tag">17 / 18</span>
+      </div>
+      <div>
+        <h2 class="slide-title">Where this field is headed: 2027–2031 &amp; commercial opportunities</h2>
+        <p class="slide-subtitle">Three adoption phases over the next five years—and the six industries paying for mathematical proof first.</p>
+      </div>
+      <div class="slide-body" style="gap:14px;">
+        <div class="grid-3" style="gap:14px;">
+          <div class="card" style="padding:16px 18px; display:flex; flex-direction:column; gap:8px;">
+            <div style="display:flex; align-items:center; justify-content:space-between; gap:8px;">
+              <span class="pill">2027 · PHASE 1</span>
+              <span style="font-family:var(--font-mono); font-size:12px; color:var(--ink-muted);">NEAR TERM →</span>
+            </div>
+            <h3 style="font-size:21px; line-height:1.18;">Everyday Code Gates</h3>
+            <p style="font-size:14.5px; line-height:1.42; color:var(--ink-walnut); margin:0;">
+              Automatic math checks and auto-fix loops run on every submitted change in Python, TypeScript, Rust, Go, and Solidity—blocking 64-switch number resets and missing permission checks before human reading.
+            </p>
+          </div>
+          <div class="card" style="padding:16px 18px; display:flex; flex-direction:column; gap:8px;">
+            <div style="display:flex; align-items:center; justify-content:space-between; gap:8px;">
+              <span class="pill pill-ochre">2028–2029 · PHASE 2</span>
+              <span style="font-family:var(--font-mono); font-size:12px; color:var(--ink-muted);">MID TERM →</span>
+            </div>
+            <h3 style="font-size:21px; line-height:1.18;">Proved AI Agents &amp; Audit Receipts</h3>
+            <p style="font-size:14.5px; line-height:1.42; color:var(--ink-walnut); margin:0;">
+              Live AI tool calls pass through mathematical rule checkers before executing, and regulators and enterprise procurement require tamper-evident signed proof receipts on critical software releases.
+            </p>
+          </div>
+          <div class="card-accent" style="padding:16px 18px; display:flex; flex-direction:column; gap:8px;">
+            <div style="display:flex; align-items:center; justify-content:space-between; gap:8px;">
+              <span class="pill">2030–2031 · PHASE 3</span>
+              <span style="font-family:var(--font-mono); font-size:12px; color:var(--accent-rust); font-weight:600;">STANDARD</span>
+            </div>
+            <h3 style="font-size:21px; line-height:1.18;">End-to-End Proved Cores &amp; Insurance Pricing</h3>
+            <p style="font-size:14.5px; line-height:1.42; color:var(--ink-walnut); margin:0;">
+              Core payment, identity, and multi-computer agreement modules carry continuous proofs down to translated processor steps—and cyber-insurers discount premiums for proved software.
+            </p>
+          </div>
+        </div>
+
+        <div class="card-sand" style="padding:14px 18px;">
+          <div style="font-family:var(--font-mono); font-size:11.5px; font-weight:700; letter-spacing:0.1em; text-transform:uppercase; color:var(--accent-rust); margin-bottom:10px;">
+            Six Commercial Opportunity Sectors
+          </div>
+          <div class="grid-3" style="gap:10px;">
+            <div style="background:var(--bg-card); border:1px solid var(--border-hairline); border-radius:var(--radius-sm); padding:10px 13px;">
+              <div style="font-family:var(--font-display); font-size:16px; font-weight:600; color:var(--ink-espresso);">1. Payments &amp; Banking</div>
+              <div style="font-size:13.5px; line-height:1.38; color:var(--ink-walnut); margin-top:3px;">Account ledgers, fee rounding, and zero-wrap settlement rules.</div>
+            </div>
+            <div style="background:var(--bg-card); border:1px solid var(--border-hairline); border-radius:var(--radius-sm); padding:10px 13px;">
+              <div style="font-family:var(--font-display); font-size:16px; font-weight:600; color:var(--ink-espresso);">2. AI Agent Controls</div>
+              <div style="font-size:13.5px; line-height:1.38; color:var(--ink-walnut); margin-top:3px;">Strict spending caps and tool-call permission bounds on live agents.</div>
+            </div>
+            <div style="background:var(--bg-card); border:1px solid var(--border-hairline); border-radius:var(--radius-sm); padding:10px 13px;">
+              <div style="font-family:var(--font-display); font-size:16px; font-weight:600; color:var(--ink-espresso);">3. Healthcare</div>
+              <div style="font-size:13.5px; line-height:1.38; color:var(--ink-walnut); margin-top:3px;">Clinical dosing limits, device software, and claims pricing tables.</div>
+            </div>
+            <div style="background:var(--bg-card); border:1px solid var(--border-hairline); border-radius:var(--radius-sm); padding:10px 13px;">
+              <div style="font-family:var(--font-display); font-size:16px; font-weight:600; color:var(--ink-espresso);">4. Cloud Infrastructure</div>
+              <div style="font-size:13.5px; line-height:1.38; color:var(--ink-walnut); margin-top:3px;">Customer data separation, access policies, and usage metering.</div>
+            </div>
+            <div style="background:var(--bg-card); border:1px solid var(--border-hairline); border-radius:var(--radius-sm); padding:10px 13px;">
+              <div style="font-family:var(--font-display); font-size:16px; font-weight:600; color:var(--ink-espresso);">5. Blockchain Contracts</div>
+              <div style="font-size:13.5px; line-height:1.38; color:var(--ink-walnut); margin-top:3px;">Pre-release vault withdrawal caps and multi-approval math proofs.</div>
+            </div>
+            <div style="background:var(--bg-card); border:1px solid var(--border-hairline); border-radius:var(--radius-sm); padding:10px 13px;">
+              <div style="font-family:var(--font-display); font-size:16px; font-weight:600; color:var(--ink-espresso);">6. Cyber-Insurance</div>
+              <div style="font-size:13.5px; line-height:1.38; color:var(--ink-walnut); margin-top:3px;">Signed mathematical receipts used to underwrite lower policy rates.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="slide-foot">
+        <span class="foot-takeaway"><strong>Commercial direction:</strong> Automatic mathematical proof moves from specialist research to a standard release requirement across six regulated industries.</span>
+        <span>Slide 17</span>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 18: CLOSING + QUESTIONS ==================== -->
+    <section class="slide" data-title="Automatic Proof Checks on Every Release" data-section="Closing" data-timing="33:30 – 35:00"
       data-notes="Let us close with a concrete standard any organization can start adopting on Monday. Every submitted change touching critical software runs a fast, automatic math check before release. If the math checker finds a failing input, the auto-fix loop repairs the instructions and re-checks them. When the proof passes, the system issues a signed receipt file that allows release; without that receipt, unproved software cannot reach customers. Three steps for Monday morning: stop relying on manual line-by-line reading to catch rare inputs in high-volume AI software; write exact 10-line rule sheets for your critical 5% and test them with deliberate error injection; and place auto-fix loops plus signed receipts directly inside your existing release process. Thank you—I am happy to answer your questions.">
       <div class="slide-top">
-        <span class="eyebrow">16 · The Standard</span>
-        <span class="slide-tag">17 / 17</span>
+        <span class="eyebrow">17 · The Standard</span>
+        <span class="slide-tag">18 / 18</span>
       </div>
       <div class="slide-body" style="justify-content:center;">
         <span class="pill" style="align-self:flex-start; margin-bottom:14px;">CLOSING STANDARD</span>
@@ -2137,7 +2220,7 @@
   <!-- Floating Presentation Controls -->
   <nav class="controls-bar" aria-label="Presentation controls">
     <button class="ctrl-btn" id="btnPrev" title="Previous Slide (←)">← Prev</button>
-    <span class="slide-counter" id="slideCounter">01 / 17</span>
+    <span class="slide-counter" id="slideCounter">01 / 18</span>
     <button class="ctrl-btn" id="btnNext" title="Next Slide (→ / Space)">Next →</button>
     <span class="ctrl-divider"></span>
     <span class="timer-group" aria-label="Elapsed talk timer">
@@ -2150,14 +2233,14 @@
     <button class="ctrl-btn" id="btnTheme" title="Toggle Dark Stage Mode (D)">Dark (D)</button>
     <button class="ctrl-btn" id="btnFull" title="Toggle Fullscreen (F)">Full (F)</button>
     <button class="ctrl-btn" id="btnPrint" title="Print / Export Handout (P)">Print (P)</button>
-    <a class="ctrl-btn" href="https://github.com/mehtama1234/proofgate-platform/releases/download/v1.0.0/ProofGate_Keynote_17_Slides.pdf" target="_blank" rel="noopener" title="Download 17-Slide Keynote PDF">PDF ↓</a>
+    <a class="ctrl-btn" href="https://github.com/mehtama1234/proofgate-platform/releases/download/v1.1.0/ProofGate_Keynote_18_Slides.pdf" target="_blank" rel="noopener" title="Download 18-Slide Keynote PDF">PDF ↓</a>
   </nav>
 
   <!-- Slide Grid Overview Modal -->
   <div class="grid-overlay" id="gridOverlay" role="dialog" aria-modal="true" aria-label="Slide overview grid">
     <div class="grid-top">
       <div>
-        <div style="font-family:var(--font-mono); font-size:12px; letter-spacing:0.12em; color:#d87a4a;">PROOFGATE · SLIDE OVERVIEW · 17 SLIDES</div>
+        <div style="font-family:var(--font-mono); font-size:12px; letter-spacing:0.12em; color:#d87a4a;">PROOFGATE · SLIDE OVERVIEW · 18 SLIDES</div>
         <h2 style="color:#f3ede2; font-size:28px; margin-top:4px;">Proving Software in the Age of AI</h2>
       </div>
       <button class="ctrl-btn active" id="btnCloseGrid">Close (Esc)</button>
