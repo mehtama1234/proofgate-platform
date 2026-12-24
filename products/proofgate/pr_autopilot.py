@@ -30,50 +30,99 @@ import solidity_cegis
 import cegis_copilot
 
 
+_LANGS = (
+    ("ts", "TypeScript", "53-bit"),
+    ("py", "Python", "64-bit"),
+    ("rs", "Rust", "64-bit"),
+    ("go", "Go", "uint64"),
+    ("sol", "Solidity", "uint256"),
+)
+
+
+def _squares(n: int, cls: str) -> str:
+    """One square per function, so the chart is drawn to scale."""
+    return "".join(f'<span class="sq {cls}" aria-hidden="true"></span>' for _ in range(n))
+
+
 def _render_compliance_html(receipt: dict, patch_text: str) -> str:
+    esc = html.escape
     rows = "".join(
-        f"<tr><td><code>{html.escape(k)}</code></td><td><code>{html.escape(v[:24])}…</code></td><td>PROVED (0 cheats)</td></tr>"
+        f"<tr><td><code>{esc(k)}</code></td><td><code>{esc(v[:24])}…</code></td><td>Proved, 0 shortcuts</td></tr>"
         for k, v in receipt["repaired_file_sha256"].items()
     )
     a = receipt["after"]
+    b = receipt["before"]
+    chart_rows = []
+    for key, name, width in _LANGS:
+        failed = int(b.get(f"{key}_functions_failed", 0))
+        proved_txt = a.get(f"{key}_functions_proved", "0/0")
+        proved = int(proved_txt.split("/")[0])
+        chart_rows.append(
+            f'<tr><th scope="row">{esc(name)} <span class="w">{esc(width)}</span></th>'
+            f'<td><span class="sqs">{_squares(failed, "fail")}</span><span class="n">{failed} failed</span></td>'
+            f'<td><span class="sqs">{_squares(proved, "ok")}</span><span class="n">{esc(proved_txt.replace("/", " of "))} proved</span></td></tr>'
+        )
+    chart = "".join(chart_rows)
     return f"""<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>ProofGate 5-Language Compliance Receipt — {html.escape(receipt['repo'])}</title>
+<title>ProofGate 5-Language Compliance Receipt — {esc(receipt['repo'])}</title>
+<link rel="stylesheet" href="/academy/assets/house/house.css">
 <style>
-  body{{margin:0;background:#f3ede2;color:#2b2622;font-family:Georgia,serif;line-height:1.55;padding:32px 20px;}}
-  .wrap{{max-width:1000px;margin:0 auto;background:#fbf7f0;border:1px solid rgba(43,38,34,.42);padding:28px 32px;}}
-  h1{{margin:0 0 8px;font-size:30px;font-weight:500;}}
-  h1 em{{color:#9a4a22;font-style:italic;}}
-  .meta{{font-family:Consolas,monospace;font-size:12.5px;color:#5a5047;margin-bottom:18px;}}
-  .rule{{border:0;height:4px;border-top:1px solid rgba(43,38,34,.4);border-bottom:1px solid rgba(43,38,34,.18);margin:18px 0;}}
-  .grid{{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin:16px 0;}}
-  .box{{background:#ece4d5;border:1px solid rgba(43,38,34,.35);padding:10px 12px;}}
-  .box-k{{font-size:10.5px;text-transform:uppercase;letter-spacing:.07em;color:#5a5047;font-family:sans-serif;}}
-  .box-v{{font-size:20px;margin-top:4px;}}
-  table{{width:100%;border-collapse:collapse;margin:14px 0;font-size:14px;}}
-  th,td{{text-align:left;padding:8px 10px;border-bottom:1px solid rgba(43,38,34,.2);}}
-  pre{{background:#ece4d5;border:1px solid rgba(43,38,34,.35);padding:14px;overflow-x:auto;font-family:Consolas,monospace;font-size:12px;}}
+  :root{{--paper:#f4ede1;--card:#fbf8f2;--sand:#ece3d3;--ink:#211a16;--mute:#54493f;--line:#dccfba;--rust:#9b4019;color-scheme:light;}}
+  @media (prefers-color-scheme:dark){{:root{{--paper:#0f0b09;--card:#1a1411;--sand:#221a16;--ink:#f1e6d6;--mute:#cdbfad;--line:#3b3029;--rust:#e07a45;color-scheme:dark;}}}}
+  *{{box-sizing:border-box;}}
+  body{{margin:0;background:var(--paper);color:var(--ink);font:400 16px/1.6 "Inter Tight","Helvetica Neue",Arial,sans-serif;padding:32px 16px;}}
+  .wrap{{max-width:1000px;margin:0 auto;background:var(--card);border:1px solid var(--line);border-radius:6px;padding:28px 32px;}}
+  h1{{margin:0 0 8px;font:500 clamp(28px,1.4rem + 1.6vw,38px)/1.12 "Fraunces",Georgia,serif;letter-spacing:-.02em;text-wrap:balance;overflow-wrap:anywhere;}}
+  h1 em{{color:var(--rust);font-style:italic;font-weight:400;}}
+  h2{{margin:28px 0 8px;font:500 22px/1.25 "Fraunces",Georgia,serif;}}
+  .meta{{font:400 14px/1.6 "JetBrains Mono",Consolas,monospace;color:var(--mute);margin-bottom:18px;overflow-wrap:anywhere;}}
+  .rule{{border:0;height:4px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin:18px 0;}}
+  .kicker{{font:500 14px/1.4 "JetBrains Mono",Consolas,monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--mute);margin:0 0 6px;}}
+  .chart{{width:100%;border-collapse:collapse;margin:8px 0 4px;}}
+  .chart th,.chart td{{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:middle;font-size:15px;}}
+  .chart thead th{{font:500 14px/1.3 "JetBrains Mono",Consolas,monospace;color:var(--mute);letter-spacing:.06em;text-transform:uppercase;}}
+  .chart .w{{display:block;font:400 14px/1.3 "JetBrains Mono",Consolas,monospace;color:var(--mute);}}
+  .sqs{{display:inline-flex;gap:4px;vertical-align:middle;margin-right:10px;}}
+  .sq{{width:16px;height:16px;border:1.5px solid var(--ink);display:inline-block;}}
+  .sq.fail{{background:repeating-linear-gradient(135deg,transparent 0 3px,var(--mute) 3px 4px);border-style:dashed;}}
+  .sq.ok{{background:var(--ink);}}
+  .n{{font:500 14px/1.3 "JetBrains Mono",Consolas,monospace;white-space:nowrap;}}
+  .plate{{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin:12px 0 0;color:var(--mute);font-size:15px;}}
+  .plate b{{font:500 14px/1 "JetBrains Mono",Consolas,monospace;letter-spacing:.16em;color:var(--ink);border:1.25px solid var(--ink);padding:4px 8px;}}
+  .plate .hk-pill{{margin-left:auto;border-color:currentColor;color:var(--ink);background:transparent;}}
+  .scroll{{overflow-x:auto;}}
+  table.files{{width:100%;border-collapse:collapse;margin:14px 0;font-size:15px;}}
+  table.files th,table.files td{{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);}}
+  code{{font:400 14px/1.5 "JetBrains Mono",Consolas,monospace;}}
+  pre{{background:var(--sand);border:1px solid var(--line);padding:14px;overflow-x:auto;font:400 14px/1.5 "JetBrains Mono",Consolas,monospace;}}
+  @media (max-width:640px){{.wrap{{padding:20px 16px;}} .sq{{width:14px;height:14px;}} .chart th,.chart td{{padding:8px 4px;}}}}
 </style>
 </head>
 <body>
-<div class="wrap">
-  <h1>5-Language Proof-Carrying PR Receipt: <em>{html.escape(receipt['transition'])}</em></h1>
-  <div class="meta">Repo: {html.escape(receipt['repo'])} · Generated: {html.escape(receipt['generated_at_utc'])} · Total: <strong>{a['total_proved']}</strong> · Receipt SHA-256: <strong>{html.escape(receipt['receipt_sha256'][:24])}…</strong></div>
+<main class="wrap">
+  <p class="kicker">Compliance receipt · 5 languages</p>
+  <h1>Proof-carrying change: <em>{esc(receipt['transition']).replace('_', '_<wbr>').replace(' -&gt; ', ' -&gt;<wbr> ')}</em></h1>
+  <div class="meta">Repo: {esc(receipt['repo'])} · Generated: {esc(receipt['generated_at_utc'])} · Total: <strong>{esc(a['total_proved'])}</strong> · Receipt SHA-256: <strong>{esc(receipt['receipt_sha256'][:24])}…</strong></div>
   <hr class="rule">
-  <div class="grid">
-    <div class="box"><div class="box-k">TypeScript (53b)</div><div class="box-v">{a['ts_functions_proved']}</div></div>
-    <div class="box"><div class="box-k">Python (64b)</div><div class="box-v">{a['py_functions_proved']}</div></div>
-    <div class="box"><div class="box-k">Rust (64b)</div><div class="box-v">{a['rs_functions_proved']}</div></div>
-    <div class="box"><div class="box-k">Go (uint64)</div><div class="box-v">{a['go_functions_proved']}</div></div>
-    <div class="box"><div class="box-k">Solidity (u256)</div><div class="box-v">{a['sol_functions_proved']}</div></div>
-  </div>
-  <h2>Certified File Digests (SHA-256)</h2>
-  <table><thead><tr><th>File</th><th>SHA-256 Digest</th><th>Status</th></tr></thead><tbody>{rows}</tbody></table>
-  <h2>Unified Auto-Repair Diff (All 5 Languages)</h2>
-  <pre>{html.escape(patch_text.strip())}</pre>
-</div>
+  <figure style="margin:0">
+    <div class="scroll">
+      <table class="chart">
+        <caption class="hk-sr">Functions per language: failed before the repair, proved after it. One square is one function.</caption>
+        <thead><tr><th scope="col">Language</th><th scope="col">Before the repair</th><th scope="col">After the repair</th></tr></thead>
+        <tbody>{chart}</tbody>
+      </table>
+    </div>
+    <figcaption class="plate"><b>FIG. 1</b><span>One square is one function. Hatched squares failed a check; solid squares were proved after the repair.</span><span class="hk-pill">Measured here</span></figcaption>
+  </figure>
+  <h2>Certified file digests (SHA-256)</h2>
+  <p>SHA-256 turns each file into a short fingerprint. If one character in the file changes, the fingerprint changes.</p>
+  <div class="scroll"><table class="files"><thead><tr><th scope="col">File</th><th scope="col">SHA-256 digest</th><th scope="col">Status</th></tr></thead><tbody>{rows}</tbody></table></div>
+  <h2>The repair, as a diff (all 5 languages)</h2>
+  <pre>{esc(patch_text.strip())}</pre>
+</main>
 </body></html>"""
 
 

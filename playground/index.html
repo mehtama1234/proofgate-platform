@@ -4,49 +4,50 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Rattle + AnTT — Formal Verification Lab</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,400&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Condensed:wght@500;600&family=Source+Serif+4:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/academy/assets/house/house.css" />
+  <link rel="stylesheet" href="/academy/assets/house/drawkit.css" />
   <style>
     :root {
-      --bg: #f3ede2;
-      --card: #fbf7f0;
-      --sand: #ece4d5;
-      --ink: #2b2622;
-      --muted: #5a5047;
+      --bg: #f4ede1;
+      --card: #fbf8f2;
+      --sand: #ece3d3;
+      --ink: #211a16;
+      --muted: #54493f;
       --espresso: #3a2e26;
-      --accent: #9a4a22;
-      --rule: rgba(43, 38, 34, 0.18);
-      --rule-strong: rgba(43, 38, 34, 0.42);
+      --accent: #9b4019;
+      --on-accent: #fbf8f2;
+      --rule: rgba(33, 26, 22, 0.18);
+      --rule-strong: rgba(33, 26, 22, 0.42);
       --hatch: repeating-linear-gradient(
         -45deg,
         transparent,
         transparent 6px,
-        rgba(43, 38, 34, 0.08) 6px,
-        rgba(43, 38, 34, 0.08) 8px
+        rgba(33, 26, 22, 0.08) 6px,
+        rgba(33, 26, 22, 0.08) 8px
       );
-      --font-display: 'Fraunces', Georgia, serif;
-      --font-body: 'Source Serif 4', Georgia, serif;
-      --font-ui: 'IBM Plex Sans Condensed', 'Segoe UI', sans-serif;
-      --font-mono: 'IBM Plex Mono', Consolas, monospace;
+      --font-display: "Fraunces", Georgia, serif;
+      --font-body: "Inter Tight", "Helvetica Neue", Arial, sans-serif;
+      --font-ui: "Inter Tight", "Helvetica Neue", Arial, sans-serif;
+      --font-mono: "JetBrains Mono", ui-monospace, Consolas, monospace;
     }
 
     [data-theme="dark"] {
-      --bg: #1c1815;
-      --card: #26211d;
-      --sand: #322b25;
-      --ink: #f3ede2;
-      --muted: #bfb4a6;
+      --bg: #0f0b09;
+      --card: #1a1411;
+      --sand: #221a16;
+      --ink: #f1e6d6;
+      --muted: #cdbfad;
       --espresso: #e2d7c7;
-      --accent: #c96d3b;
-      --rule: rgba(243, 237, 226, 0.16);
-      --rule-strong: rgba(243, 237, 226, 0.42);
+      --accent: #e07a45;
+      --on-accent: #0f0b09;
+      --rule: rgba(241, 230, 214, 0.16);
+      --rule-strong: rgba(241, 230, 214, 0.42);
       --hatch: repeating-linear-gradient(
         -45deg,
         transparent,
         transparent 6px,
-        rgba(243, 237, 226, 0.08) 6px,
-        rgba(243, 237, 226, 0.08) 8px
+        rgba(241, 230, 214, 0.08) 6px,
+        rgba(241, 230, 214, 0.08) 8px
       );
     }
 
@@ -91,7 +92,7 @@
     }
     .brand-sub {
       font-family: var(--font-ui);
-      font-size: 12px;
+      font-size: 14px;
       text-transform: uppercase;
       letter-spacing: 0.08em;
       color: var(--muted);
@@ -109,10 +110,11 @@
       background: transparent;
       color: var(--muted);
       font-family: var(--font-ui);
-      font-size: 13px;
+      font-size: 14px;
       letter-spacing: 0.04em;
       text-transform: uppercase;
       padding: 6px 11px;
+      min-height: 44px;
       cursor: pointer;
       transition: border-color 140ms ease, color 140ms ease, background 140ms ease;
     }
@@ -135,14 +137,15 @@
       background: var(--sand);
       color: var(--ink);
       font-family: var(--font-ui);
-      font-size: 12px;
+      font-size: 14px;
       letter-spacing: 0.05em;
       text-transform: uppercase;
       padding: 5px 10px;
       cursor: pointer;
-      min-height: 32px;
+      min-height: 44px;
     }
     .pill-toggle:hover { border-color: var(--accent); }
+    #revealSlider { min-height: 44px; }
 
     /* Step Strip */
     .step-strip {
@@ -153,7 +156,7 @@
       justify-content: space-between;
       align-items: center;
       font-family: var(--font-ui);
-      font-size: 12px;
+      font-size: 14px;
       letter-spacing: 0.08em;
       text-transform: uppercase;
       color: var(--muted);
@@ -177,7 +180,7 @@
       margin: 22px 0;
     }
 
-    h1 {
+    h1, .step-title {
       font-family: var(--font-display);
       font-weight: 500;
       font-size: clamp(28px, 3.4vw, 42px);
@@ -185,7 +188,7 @@
       margin: 6px 0 12px;
       letter-spacing: -0.02em;
     }
-    h1 em {
+    h1 em, .step-title em {
       font-style: italic;
       font-weight: 400;
       color: var(--accent);
@@ -199,7 +202,7 @@
     }
     h3 {
       font-family: var(--font-ui);
-      font-size: 13px;
+      font-size: 14px;
       text-transform: uppercase;
       letter-spacing: 0.08em;
       color: var(--muted);
@@ -246,14 +249,14 @@
     }
     .kpi-sub {
       font-family: var(--font-mono);
-      font-size: 12px;
+      font-size: 14px;
       color: var(--muted);
     }
 
     .state-tag {
       display: inline-block;
       font-family: var(--font-ui);
-      font-size: 11px;
+      font-size: 14px;
       text-transform: uppercase;
       letter-spacing: 0.08em;
       padding: 2px 8px;
@@ -280,7 +283,7 @@
       background: var(--sand);
       border-bottom: 1px solid var(--rule);
       font-family: var(--font-ui);
-      font-size: 13px;
+      font-size: 14px;
       text-transform: uppercase;
       letter-spacing: 0.06em;
       gap: 12px;
@@ -313,7 +316,7 @@
       background: var(--sand);
       color: var(--ink);
       font-family: var(--font-mono);
-      font-size: 12.5px;
+      font-size: 14px;
       padding: 7px 12px;
       cursor: pointer;
       min-height: 36px;
@@ -329,7 +332,7 @@
       background: var(--sand);
       border: 1px solid var(--rule-strong);
       font-family: var(--font-mono);
-      font-size: 13px;
+      font-size: 14px;
       line-height: 1.55;
       overflow-x: auto;
       white-space: pre;
@@ -354,9 +357,9 @@
     }
     .slot-cell.occupied { background: var(--card); border-width: 2px; }
     .slot-cell.head-slot { outline: 2px solid var(--accent); outline-offset: 2px; }
-    .slot-idx { font-size: 11px; color: var(--muted); }
+    .slot-idx { font-size: 14px; color: var(--muted); }
     .slot-val { font-size: 17px; font-weight: 500; margin: 2px 0; }
-    .slot-ptr { font-size: 10px; font-family: var(--font-ui); text-transform: uppercase; letter-spacing: 0.06em; color: var(--accent); min-height: 14px; }
+    .slot-ptr { font-size: 14px; font-family: var(--font-ui); text-transform: uppercase; letter-spacing: 0.06em; color: var(--accent); min-height: 14px; }
 
     .btn-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
     .btn {
@@ -365,7 +368,7 @@
       background: var(--card);
       color: var(--ink);
       font-family: var(--font-ui);
-      font-size: 13px;
+      font-size: 14px;
       text-transform: uppercase;
       letter-spacing: 0.06em;
       padding: 8px 14px;
@@ -376,7 +379,7 @@
     .btn-accent {
       border-color: var(--accent);
       background: var(--accent);
-      color: #fbf7f0;
+      color: var(--on-accent);
     }
     .btn-accent:hover { opacity: 0.92; background: var(--accent); }
     .btn-fail {
@@ -387,7 +390,7 @@
     }
     .btn-fail.active {
       background: var(--accent);
-      color: #fbf7f0;
+      color: var(--on-accent);
     }
 
     /* Circular Stamp Seals */
@@ -399,7 +402,7 @@
       background: var(--sand);
       color: var(--ink);
       font-family: var(--font-ui);
-      font-size: 11px;
+      font-size: 14px;
       text-transform: uppercase;
       letter-spacing: 0.08em;
       cursor: pointer;
@@ -437,7 +440,7 @@
       background: transparent;
       color: var(--muted);
       font-family: var(--font-ui);
-      font-size: 12px;
+      font-size: 14px;
       text-transform: uppercase;
       min-height: 48px;
       cursor: pointer;
@@ -451,7 +454,7 @@
     .boundary-note {
       margin-top: 12px;
       padding: 10px 14px;
-      border-left: 3px solid var(--rule-strong);
+      border-top: 4px solid var(--rule-strong);
       background: var(--sand);
       font-size: 14px;
       color: var(--muted);
@@ -534,6 +537,7 @@
           <div class="kpi-sub">Docker Desktop stopped · 15.7 GB host</div>
         </div>
       </div>
+      <p class="hk-source"><span class="hk-pill">Assumed</span> The file counts were taken from the upstream anthropics/rattle repository, which is not stored in this repository.</p>
 
       <hr class="double-rule" />
 
@@ -562,10 +566,14 @@
 
       <hr class="double-rule" />
 
+      <!-- house-fig:pipeline --><div class="hk-figure-scope" data-house-fig="pipeline"><svg class="hk-defs" width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><pattern id="dk-hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" style="fill:var(--dk-hatch-bg)"/><line x1="0" y1="0" x2="0" y2="6" style="stroke:var(--dk-hatch)" stroke-width="1"/></pattern><pattern id="dk-shade" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(-30)"><line x1="0" y1="0" x2="0" y2="5" style="stroke:var(--dk-shadow)" stroke-width=".8" opacity=".6"/></pattern><pattern id="dk-focus" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="5" height="5" style="fill:var(--dk-focus-bg)"/><line x1="0" y1="0" x2="0" y2="5" style="stroke:var(--dk-focus)" stroke-width="1.3"/></pattern><pattern id="dk-side" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(60)"><line x1="0" y1="0" x2="0" y2="7" style="stroke:var(--dk-hatch);stroke-width:var(--hatch-w,1.25px)"/></pattern></defs></svg><figure class="hk-figure hk-drawn " data-hk-loupe><div class="hk-stage" style="--ar:1.448"><svg class="dk" viewBox="-135.90 -86.75 492.64 340.25" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Three stages: Rattle source with its rules, the AnTT checker that proves them, and the x86-64 bytes it hands on"><title>Three stages: Rattle source with its rules, the AnTT checker that proves them, and the x86-64 bytes it hands on</title><polygon class="gp" points="0.0,-30.0 350.7,172.5 220.8,247.5 -129.9,45.0"/><polygon class="ft e" points="0.0,-24.0 324.8,163.5 220.8,223.5 -103.9,36.0"/><polygon class="fl e" points="-103.9,45.0 220.8,232.5 220.8,223.5 -103.9,36.0"/><polygon class="fr e" points="324.8,172.5 220.8,232.5 220.8,223.5 324.8,163.5"/><polygon class="side-h" points="-103.9,45.0 220.8,232.5 220.8,223.5 -103.9,36.0"/><path class="gl" d="M26.0 -9.0L-77.9 51.0M52.0 6.0L-52.0 66.0M77.9 21.0L-26.0 81.0M103.9 36.0L0.0 96.0M129.9 51.0L26.0 111.0M155.9 66.0L52.0 126.0M181.9 81.0L77.9 141.0M207.8 96.0L103.9 156.0M233.8 111.0L129.9 171.0M259.8 126.0L155.9 186.0M285.8 141.0L181.9 201.0M311.8 156.0L207.8 216.0M-26.0 -9.0L298.8 178.5M-52.0 6.0L272.8 193.5M-77.9 21.0L246.8 208.5"/><g data-sp="source"><polygon class="ft e" points="-6.5,4.5 45.5,34.5 6.5,57.0 -45.5,27.0"/><polygon class="fl e" points="-45.5,32.2 6.5,62.2 6.5,57.0 -45.5,27.0"/><polygon class="fr e" points="45.5,39.8 6.5,62.2 6.5,57.0 45.5,34.5"/></g><g data-sp="source"><polygon class="ft e" points="-6.5,-3.8 45.5,26.2 6.5,48.8 -45.5,18.8"/><polygon class="fl e" points="-45.5,24.0 6.5,54.0 6.5,48.8 -45.5,18.8"/><polygon class="fr e" points="45.5,31.5 6.5,54.0 6.5,48.8 45.5,26.2"/></g><g data-sp="source"><polygon class="ft e" points="-6.5,-12.0 45.5,18.0 6.5,40.5 -45.5,10.5"/><polygon class="fl e" points="-45.5,15.7 6.5,45.8 6.5,40.5 -45.5,10.5"/><polygon class="fr e" points="45.5,23.2 6.5,45.8 6.5,40.5 45.5,18.0"/></g><path class="dash" d="M31.2 53.7L81.8 83.0"/><g data-sp="checker"><g class="focus"><polygon class="ft e" points="110.4,30.8 162.4,60.8 110.4,90.8 58.5,60.8"/><polygon class="fl e" points="58.5,99.8 110.4,129.8 110.4,90.8 58.5,60.8"/><polygon class="fr e" points="162.4,99.8 110.4,129.8 110.4,90.8 162.4,60.8"/></g></g><path class="dash" d="M139.0 116.0L192.3 146.7"/><g data-sp="chip"><polygon class="ft e" points="224.7,133.5 229.3,136.1 224.1,139.1 219.5,136.5"/><polygon class="fl e" points="219.5,140.2 224.1,142.9 224.1,139.1 219.5,136.5"/><polygon class="fr e" points="229.3,139.9 224.1,142.9 224.1,139.1 229.3,136.1"/></g><g data-sp="chip"><polygon class="ft e" points="237.7,141.0 242.3,143.6 237.1,146.6 232.5,144.0"/><polygon class="fl e" points="232.5,147.8 237.1,150.4 237.1,146.6 232.5,144.0"/><polygon class="fr e" points="242.3,147.4 237.1,150.4 237.1,146.6 242.3,143.6"/></g><g data-sp="chip"><polygon class="ft e" points="250.7,148.5 255.3,151.1 250.1,154.1 245.5,151.5"/><polygon class="fl e" points="245.5,155.2 250.1,157.9 250.1,154.1 245.5,151.5"/><polygon class="fr e" points="255.3,154.9 250.1,157.9 250.1,154.1 255.3,151.1"/></g><g data-sp="chip"><polygon class="ft e" points="263.7,156.0 268.3,158.6 263.1,161.6 258.5,159.0"/><polygon class="fl e" points="258.5,162.8 263.1,165.4 263.1,161.6 258.5,159.0"/><polygon class="fr e" points="268.3,162.4 263.1,165.4 263.1,161.6 268.3,158.6"/></g><g data-sp="chip"><polygon class="ft e" points="214.3,128.2 266.3,158.2 227.3,180.8 175.4,150.8"/><polygon class="fl e" points="175.4,159.8 227.3,189.8 227.3,180.8 175.4,150.8"/><polygon class="fr e" points="266.3,167.2 227.3,189.8 227.3,180.8 266.3,158.2"/></g><g data-sp="chip"><polygon class="ft e" points="180.6,159.0 185.1,161.6 179.9,164.6 175.4,162.0"/><polygon class="fl e" points="175.4,165.7 179.9,168.4 179.9,164.6 175.4,162.0"/><polygon class="fr e" points="185.1,165.4 179.9,168.4 179.9,164.6 185.1,161.6"/></g><g data-sp="chip"><polygon class="ft e" points="193.6,166.5 198.1,169.1 192.9,172.1 188.4,169.5"/><polygon class="fl e" points="188.4,173.2 192.9,175.9 192.9,172.1 188.4,169.5"/><polygon class="fr e" points="198.1,172.9 192.9,175.9 192.9,172.1 198.1,169.1"/></g><g data-sp="chip"><polygon class="ft e" points="206.5,174.0 211.1,176.6 205.9,179.6 201.4,177.0"/><polygon class="fl e" points="201.4,180.7 205.9,183.4 205.9,179.6 201.4,177.0"/><polygon class="fr e" points="211.1,180.4 205.9,183.4 205.9,179.6 211.1,176.6"/></g><g data-sp="chip"><polygon class="ft e" points="219.5,181.5 224.1,184.1 218.9,187.1 214.3,184.5"/><polygon class="fl e" points="214.3,188.2 218.9,190.9 218.9,187.1 214.3,184.5"/><polygon class="fr e" points="224.1,187.9 218.9,190.9 218.9,187.1 224.1,184.1"/></g><path class="co-l" d="M19.5 -0.8L-10.5 -50.8"/><circle class="co-d" cx="19.5" cy="-0.8" r="2.6"/><path class="co-l co-f" d="M136.4 45.8L146.4 -14.2"/><circle class="co-d co-f" cx="136.4" cy="45.8" r="2.6"/><path class="co-l" d="M220.8 154.5L250.8 204.5"/><circle class="co-d" cx="220.8" cy="154.5" r="2.6"/></svg><div class="hk-cos" aria-hidden="true"><span class="hk-co" data-side="above" style="--x:25.45%;--y:10.58%"><span class="hk-co__k" aria-hidden="true">1</span><b>Rattle source</b><span class="hk-co__v">rules + code</span></span><span class="hk-co" data-side="above" data-state="focus" style="--x:57.30%;--y:21.31%"><span class="hk-co__k" aria-hidden="true">2</span><b>AnTT checker</b><span class="hk-co__v">proves every rule</span></span><span class="hk-co" data-side="below" style="--x:78.50%;--y:85.60%"><span class="hk-co__k" aria-hidden="true">3</span><b>x86-64 bytes</b><span class="hk-co__v">what the processor runs</span></span></div></div><ul class="hk-sr"><li>1: Rattle source, rules + code</li><li>2: AnTT checker, proves every rule</li><li>3: x86-64 bytes, what the processor runs</li></ul><figcaption class="hk-figplate"><b class="hk-figplate__n">FIG. 1</b><span class="hk-figplate__t">A program passes through three stages. Only the middle one decides whether every rule holds.</span><span class="hk-pill hk-label" data-hk-label>Illustrative</span></figcaption></figure></div><!-- /house-fig:pipeline -->
+
+      <hr class="double-rule" />
+
       <!-- Architectural Cutaway SVG -->
       <div class="card">
         <h3><span class="plain-only">How a program becomes a proved executable (3-stage architecture)</span><span class="tech-only">End-to-End Verification Pipeline (anthropics/rattle)</span></h3>
-        <svg viewBox="0 0 960 210" width="100%" style="display:block; margin-top:10px;" role="img" aria-label="Rattle, AnTT, and x86-model verification architecture">
+        <div class="hk-wide" tabindex="0" role="group" aria-label="Drawing: how a program becomes a proved executable. Scroll sideways inside it on narrow screens." style="--min-w:1169px"><svg viewBox="0 0 960 210" width="100%" style="display:block; margin-top:10px;" role="img" aria-label="Rattle, AnTT, and x86-model verification architecture">
           <defs>
             <pattern id="svgHatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
               <line x1="0" y1="0" x2="0" y2="8" stroke="currentColor" stroke-opacity="0.22" stroke-width="1.5" />
@@ -573,11 +581,11 @@
           </defs>
           <!-- Stage 1 -->
           <rect x="12" y="24" width="275" height="150" fill="none" stroke="currentColor" stroke-width="1.5" stroke-dasharray="6 4" />
-          <text x="26" y="48" font-family="IBM Plex Sans Condensed, sans-serif" font-size="13" fill="currentColor" font-weight="600">1. RATTLE SOURCE &amp; MIR (33,727 FILES)</text>
-          <text x="26" y="72" font-family="Source Serif 4, serif" font-size="14" fill="currentColor">Rust-like .rt code + requires/ensures</text>
-          <text x="26" y="96" font-family="IBM Plex Mono, monospace" font-size="12" fill="currentColor" opacity="0.75">src/lib.rt → MIR obligations</text>
+          <text x="26" y="48" font-family="Inter Tight, sans-serif" font-size="13" fill="currentColor" font-weight="600">1. RATTLE SOURCE &amp; MIR (33,727 FILES)</text>
+          <text x="26" y="72" font-family="Inter Tight, sans-serif" font-size="14" fill="currentColor">Rust-like .rt code + requires/ensures</text>
+          <text x="26" y="96" font-family="JetBrains Mono, monospace" font-size="12" fill="currentColor" opacity="0.75">src/lib.rt → MIR obligations</text>
           <rect x="26" y="114" width="246" height="44" fill="url(#svgHatch)" stroke="currentColor" stroke-dasharray="4 3" />
-          <text x="36" y="140" font-family="IBM Plex Mono, monospace" font-size="11.5" fill="currentColor">Frontend lowering: TRUSTED (not proved)</text>
+          <text x="36" y="140" font-family="JetBrains Mono, monospace" font-size="11.5" fill="currentColor">Frontend lowering: TRUSTED (not proved)</text>
 
           <!-- Arrow 1 -->
           <line x1="287" y1="99" x2="335" y2="99" stroke="currentColor" stroke-width="1.8" />
@@ -585,11 +593,11 @@
 
           <!-- Stage 2 -->
           <rect x="348" y="24" width="275" height="150" fill="none" stroke="#9a4a22" stroke-width="2.2" />
-          <text x="362" y="48" font-family="IBM Plex Sans Condensed, sans-serif" font-size="13" fill="#9a4a22" font-weight="600">2. ANTT CUBICAL CHECKER (24,030 FILES)</text>
-          <text x="362" y="72" font-family="Source Serif 4, serif" font-size="14" fill="currentColor">Checks every contract &amp; O3 backend pass</text>
-          <text x="362" y="96" font-family="IBM Plex Mono, monospace" font-size="12" fill="currentColor" opacity="0.75">omega · grind · rw · simp · 4 Rust deps</text>
+          <text x="362" y="48" font-family="Inter Tight, sans-serif" font-size="13" fill="#9a4a22" font-weight="600">2. ANTT CUBICAL CHECKER (24,030 FILES)</text>
+          <text x="362" y="72" font-family="Inter Tight, sans-serif" font-size="14" fill="currentColor">Checks every contract &amp; O3 backend pass</text>
+          <text x="362" y="96" font-family="JetBrains Mono, monospace" font-size="12" fill="currentColor" opacity="0.75">omega · grind · rw · simp · 4 Rust deps</text>
           <rect x="362" y="114" width="246" height="44" fill="none" stroke="currentColor" stroke-width="1.2" />
-          <text x="372" y="140" font-family="IBM Plex Mono, monospace" font-size="11.5" fill="currentColor">Parallel, declaration-cached kernel</text>
+          <text x="372" y="140" font-family="JetBrains Mono, monospace" font-size="11.5" fill="currentColor">Parallel, declaration-cached kernel</text>
 
           <!-- Arrow 2 -->
           <line x1="623" y1="99" x2="671" y2="99" stroke="currentColor" stroke-width="1.8" />
@@ -597,12 +605,12 @@
 
           <!-- Stage 3 -->
           <rect x="684" y="24" width="264" height="150" fill="none" stroke="currentColor" stroke-width="1.5" />
-          <text x="698" y="48" font-family="IBM Plex Sans Condensed, sans-serif" font-size="13" fill="currentColor" font-weight="600">3. X86-64 MODEL (1,384 FILES)</text>
-          <text x="698" y="72" font-family="Source Serif 4, serif" font-size="14" fill="currentColor">Formal x86-TSO CPU &amp; Linux syscalls</text>
-          <text x="698" y="96" font-family="IBM Plex Mono, monospace" font-size="12" fill="currentColor" opacity="0.75">Boots Linux · Runs GCC, Python, Doom</text>
+          <text x="698" y="48" font-family="Inter Tight, sans-serif" font-size="13" fill="currentColor" font-weight="600">3. X86-64 MODEL (1,384 FILES)</text>
+          <text x="698" y="72" font-family="Inter Tight, sans-serif" font-size="14" fill="currentColor">Formal x86-TSO CPU &amp; Linux syscalls</text>
+          <text x="698" y="96" font-family="JetBrains Mono, monospace" font-size="12" fill="currentColor" opacity="0.75">Boots Linux · Runs GCC, Python, Doom</text>
           <rect x="698" y="114" width="236" height="44" fill="none" stroke="currentColor" stroke-dasharray="4 3" />
-          <text x="708" y="140" font-family="IBM Plex Mono, monospace" font-size="11.5" fill="currentColor">Target: x86-64-v3 Linux 6.18 only</text>
-        </svg>
+          <text x="708" y="140" font-family="JetBrains Mono, monospace" font-size="11.5" fill="currentColor">Target: x86-64-v3 Linux 6.18 only</text>
+        </svg></div>
         <div class="boundary-note">
           <strong>What this does not show:</strong> Rattle is an unmaintained research preview (not security-audited). Bootstrapping the full self-hosted compiler requires 32 GiB RAM and 4–6 hours on 12 Linux cores; standalone AnTT builds in ~15 min (or ~2 min with thin LTO).
         </div>
@@ -611,10 +619,10 @@
 
     <!-- STEP 2: CODE & PROOF LAB -->
     <section class="step-panel" id="step-2">
-      <h1>
+      <h2 class="step-title">
         <span class="plain-only">Inside our <em>verified ring buffer</em> &amp; Anthropic's demos</span>
         <span class="tech-only"><code>verified_ringbuf</code> crate &amp; <code>anthropics/rattle</code> examples</span>
-      </h1>
+      </h2>
       <p class="lead">
         <span class="plain-only">Every verified project separates three things: the fast code you run, the short rule sheet a human reads, and the mathematical proof the machine checks.</span>
         <span class="tech-only">Inspect our newly authored <code>verified_ringbuf</code> crate (<code>.rt</code>, <code>specs/</code>, <code>proofs/</code>, standalone <code>antt-project.json</code>) alongside upstream <code>exprc</code> and <code>zlib</code> contracts.</span>
@@ -647,10 +655,10 @@
 
     <!-- STEP 3: TEST A FAILURE & BENCHMARKS -->
     <section class="step-panel" id="step-3">
-      <h1>
+      <h2 class="step-title">
         <span class="plain-only">Test it live — then <em>break it on purpose</em></span>
         <span class="tech-only">Interactive RingBuf twin, <em>adversarial mutations</em> &amp; benchmarks</span>
-      </h1>
+      </h2>
       <p class="lead">
         <span class="plain-only">A weak rule can pass even when the code is broken. Push and pop values below, then trigger real bugs to see the contract reject every single one.</span>
         <span class="tech-only">Mirrors <code>verified-ringbuf/verify_twin.py</code> (14,000 transitions, 5/5 mutations refused) plus upstream <code>zlib</code>, <code>ray_tracer</code>, and <code>Mathlib</code> benchmarks.</span>
@@ -706,13 +714,13 @@
             <span class="state-tag solid" id="codecTag">50,000 Frames Proved</span>
           </div>
           <p style="margin:8px 0; font-size:14.5px;">Type a payload, encode it via <code>/api/codec/encode</code>, then flip any byte in the wire hex to watch <code>decode</code> reject tampering:</p>
-          <input id="codecInput" type="text" value="Rattle+AnTT verified frame!" style="width:100%; padding:8px 10px; font-family:var(--font-mono); font-size:13px; border:1px solid var(--rule-strong); background:var(--sand); color:var(--ink);" />
+          <input id="codecInput" type="text" value="Rattle+AnTT verified frame!" style="width:100%; padding:8px 10px; font-family:var(--font-mono); font-size:14px; border:1px solid var(--rule-strong); background:var(--sand); color:var(--ink);" />
           <div class="btn-row">
             <button class="btn btn-accent" id="btnEncode">Encode Frame</button>
             <button class="btn btn-fail" id="btnFlipBit">Flip 1 Bit in Wire</button>
             <button class="btn" id="btnDecode">Decode &amp; Verify</button>
           </div>
-          <textarea id="codecWire" rows="2" style="width:100%; margin-top:10px; padding:8px 10px; font-family:var(--font-mono); font-size:12px; border:1px solid var(--rule-strong); background:var(--sand); color:var(--ink);"></textarea>
+          <textarea id="codecWire" rows="2" style="width:100%; margin-top:10px; padding:8px 10px; font-family:var(--font-mono); font-size:14px; border:1px solid var(--rule-strong); background:var(--sand); color:var(--ink);"></textarea>
           <div id="codecResult" class="boundary-note" style="margin-top:10px;">Click <strong>Encode Frame</strong> to inspect exact <code>[MAGIC | VER | FLAGS | LEN | PAYLOAD | ADLER32]</code> bytes.</div>
         </div>
 
@@ -727,7 +735,7 @@
             <button class="btn btn-fail" id="presetTrap">Preset: Threat-Model Traps</button>
             <button class="btn btn-accent" id="btnRunAudit">Run Audit</button>
           </div>
-          <textarea id="auditCode" rows="5" style="width:100%; padding:8px 10px; font-family:var(--font-mono); font-size:12px; border:1px solid var(--rule-strong); background:var(--sand); color:var(--ink);">#![targets("x86_64-linux")]
+          <textarea id="auditCode" rows="5" style="width:100%; padding:8px 10px; font-family:var(--font-mono); font-size:14px; border:1px solid var(--rule-strong); background:var(--sand); color:var(--ink);">#![targets("x86_64-linux")]
 #[total]
 pub fn safe_add(a: u32, b: u32) -> u32
     requires { a + b < 4294967296 }
@@ -768,7 +776,7 @@ pub fn safe_add(a: u32, b: u32) -> u32
           <button class="btn btn-accent" id="btnCegisRepair">4. Auto-Repair Bug (CEGIS)</button>
           <button class="btn btn-fail" id="btnMiscompileX86">Test Miscompilation</button>
         </div>
-        <textarea id="vcgenCode" rows="7" style="width:100%; padding:8px 10px; font-family:var(--font-mono); font-size:12.5px; border:1px solid var(--rule-strong); background:var(--sand); color:var(--ink);">#[total]
+        <textarea id="vcgenCode" rows="7" style="width:100%; padding:8px 10px; font-family:var(--font-mono); font-size:14px; border:1px solid var(--rule-strong); background:var(--sand); color:var(--ink);">#[total]
 pub fn midpoint_safe(lo: u64, hi: u64) -> u64
     requires { lo <= hi }
     ensures bounds { lo <= result && result <= hi }
@@ -788,39 +796,39 @@ pub fn midpoint_safe(lo: u64, hi: u64) -> u64
           <div>
             <div class="kpi-sub">VERIFIED ZLIB DECOMPRESSION (AMD Zen 5, 42 held-out files)</div>
             <svg viewBox="0 0 320 120" width="100%" style="margin-top:8px;">
-              <text x="0" y="18" font-family="IBM Plex Sans Condensed, sans-serif" font-size="12" fill="currentColor">Rattle verified (AVX-512)</text>
+              <text x="0" y="18" font-family="Inter Tight, sans-serif" font-size="12" fill="currentColor">Rattle verified (AVX-512)</text>
               <rect x="0" y="24" width="285" height="22" fill="#9a4a22" />
-              <text x="290" y="40" font-family="IBM Plex Mono, monospace" font-size="12" fill="currentColor">1.5×</text>
+              <text x="290" y="40" font-family="JetBrains Mono, monospace" font-size="12" fill="currentColor">1.5×</text>
 
-              <text x="0" y="72" font-family="IBM Plex Sans Condensed, sans-serif" font-size="12" fill="currentColor">libdeflate (fastest unverified C)</text>
+              <text x="0" y="72" font-family="Inter Tight, sans-serif" font-size="12" fill="currentColor">libdeflate (fastest unverified C)</text>
               <rect x="0" y="78" width="190" height="22" fill="currentColor" opacity="0.65" />
-              <text x="196" y="94" font-family="IBM Plex Mono, monospace" font-size="12" fill="currentColor">1.0×</text>
+              <text x="196" y="94" font-family="JetBrains Mono, monospace" font-size="12" fill="currentColor">1.0×</text>
             </svg>
           </div>
 
           <div>
             <div class="kpi-sub">VERIFIED RAY TRACER (5.2M–11.4M shapes, 12 vCPUs)</div>
             <svg viewBox="0 0 320 120" width="100%" style="margin-top:8px;">
-              <text x="0" y="18" font-family="IBM Plex Sans Condensed, sans-serif" font-size="12" fill="currentColor">Rattle verified (fast + SIMD)</text>
+              <text x="0" y="18" font-family="Inter Tight, sans-serif" font-size="12" fill="currentColor">Rattle verified (fast + SIMD)</text>
               <rect x="0" y="24" width="228" height="22" fill="#9a4a22" />
-              <text x="234" y="40" font-family="IBM Plex Mono, monospace" font-size="12" fill="currentColor">0.9–1.0×</text>
+              <text x="234" y="40" font-family="JetBrains Mono, monospace" font-size="12" fill="currentColor">0.9–1.0×</text>
 
-              <text x="0" y="72" font-family="IBM Plex Sans Condensed, sans-serif" font-size="12" fill="currentColor">Intel Embree 4.4 (unverified C++)</text>
+              <text x="0" y="72" font-family="Inter Tight, sans-serif" font-size="12" fill="currentColor">Intel Embree 4.4 (unverified C++)</text>
               <rect x="0" y="78" width="240" height="22" fill="currentColor" opacity="0.65" />
-              <text x="246" y="94" font-family="IBM Plex Mono, monospace" font-size="12" fill="currentColor">1.0×</text>
+              <text x="246" y="94" font-family="JetBrains Mono, monospace" font-size="12" fill="currentColor">1.0×</text>
             </svg>
           </div>
 
           <div>
             <div class="kpi-sub">ANTT PROOF CHECKER SCALE &amp; LOCAL VERIFIER</div>
             <svg viewBox="0 0 320 120" width="100%" style="margin-top:8px;">
-              <text x="0" y="18" font-family="IBM Plex Sans Condensed, sans-serif" font-size="12" fill="currentColor">Lean Mathlib port (230,000+ theorems)</text>
+              <text x="0" y="18" font-family="Inter Tight, sans-serif" font-size="12" fill="currentColor">Lean Mathlib port (230,000+ theorems)</text>
               <rect x="0" y="24" width="250" height="22" fill="currentColor" opacity="0.8" />
-              <text x="256" y="40" font-family="IBM Plex Mono, monospace" font-size="12" fill="currentColor">~6 min</text>
+              <text x="256" y="40" font-family="JetBrains Mono, monospace" font-size="12" fill="currentColor">~6 min</text>
 
-              <text x="0" y="72" font-family="IBM Plex Sans Condensed, sans-serif" font-size="12" fill="currentColor">Local RingBuf Twin (14,000 ops)</text>
+              <text x="0" y="72" font-family="Inter Tight, sans-serif" font-size="12" fill="currentColor">Local RingBuf Twin (14,000 ops)</text>
               <rect x="0" y="78" width="90" height="22" fill="#9a4a22" />
-              <text x="96" y="94" font-family="IBM Plex Mono, monospace" font-size="12" fill="currentColor">180 ms</text>
+              <text x="96" y="94" font-family="JetBrains Mono, monospace" font-size="12" fill="currentColor">180 ms</text>
             </svg>
           </div>
         </div>
@@ -832,10 +840,10 @@ pub fn midpoint_safe(lo: u64, hi: u64) -> u64
 
     <!-- STEP 4: TRUST, LIMITS & FILES -->
     <section class="step-panel" id="step-4">
-      <h1>
+      <h2 class="step-title">
         <span class="plain-only">What is proved, what is trusted, and <em>what still needs a human</em></span>
         <span class="tech-only">Trusted Computing Base (TCB), <em>Threat Model</em> &amp; Artifact Manifest</span>
-      </h1>
+      </h2>
       <p class="lead">
         <span class="plain-only">Even with mathematical proofs, trust never disappears—it shrinks to a small, named boundary. Review the three buckets below before relying on any verified build.</span>
         <span class="tech-only">Directly mapped from <code>rattle/docs/THREAT_MODEL.md</code> plus our host environment status and generated deliverables.</span>
@@ -866,7 +874,7 @@ pub fn midpoint_safe(lo: u64, hi: u64) -> u64
           <span class="state-tag dashed">Hatched · Waiting on Linux</span>
           <h2 style="margin-top:10px;">Host Docker Status</h2>
           <p style="font-size:15px; margin:6px 0;">Docker Desktop is installed on this Windows host (15.7 GB RAM), but the engine is currently stopped. Start Docker Desktop, then run:</p>
-          <pre class="code-block" style="padding:10px; font-size:12px;">.\docker\run-lab.ps1</pre>
+          <pre class="code-block" style="padding:10px; font-size:14px;">.\docker\run-lab.ps1</pre>
           <p class="kpi-sub" style="margin-top:6px;">Builds AnTT (thin LTO) and runs <code>antt check --no-cache src</code> on our RingBuf proofs.</p>
         </div>
       </div>
@@ -878,9 +886,9 @@ pub fn midpoint_safe(lo: u64, hi: u64) -> u64
           <h3>Human Specialist Sign-Off (Click to Stamp)</h3>
           <p style="font-size:15px; margin:0 0 14px;">Computers check proofs; humans remain accountable for whether the <em>specification</em> says the right thing.</p>
           <div style="display:flex; gap:18px; flex-wrap:wrap; align-items:center;">
-            <button class="seal-btn" data-seal="spec">Spec Author<br/><span style="font-size:10px;opacity:0.75;">Not stamped</span></button>
-            <button class="seal-btn" data-seal="sec">Security Audit<br/><span style="font-size:10px;opacity:0.75;">Not stamped</span></button>
-            <button class="seal-btn" data-seal="ops">Runtime Owner<br/><span style="font-size:10px;opacity:0.75;">Not stamped</span></button>
+            <button class="seal-btn" data-seal="spec">Spec Author<br/><span style="font-size:14px;opacity:0.75;">Not stamped</span></button>
+            <button class="seal-btn" data-seal="sec">Security Audit<br/><span style="font-size:14px;opacity:0.75;">Not stamped</span></button>
+            <button class="seal-btn" data-seal="ops">Runtime Owner<br/><span style="font-size:14px;opacity:0.75;">Not stamped</span></button>
           </div>
           <div class="kpi-sub" id="sealCount" style="margin-top:14px;">0 of 3 human specialist reviews stamped</div>
         </div>
@@ -941,8 +949,12 @@ pub fn midpoint_safe(lo: u64, hi: u64) -> u64
       modeBtn.textContent = next === 'plain' ? 'Plain words' : 'Technical codes';
     });
 
-    // --- Light / Warm Dark Toggle ---
+    // --- Light / Warm Dark Toggle (opens in the reader's system setting) ---
     const themeBtn = document.getElementById('themeToggle');
+    if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+      document.documentElement.dataset.theme = 'dark';
+      themeBtn.textContent = 'Paper';
+    }
     themeBtn.addEventListener('click', () => {
       const root = document.documentElement;
       const next = root.dataset.theme === 'light' ? 'dark' : 'light';
@@ -1480,7 +1492,7 @@ encode payload =
       outEl.innerHTML =
         `<div><strong>ABI:</strong> ${data.abi} · <strong>Source VC:</strong> ${data.source_vc_verdict} · <strong>x86-64 Refinement:</strong> ${data.x86_refinement_verdict}</div>` +
         `<div style="margin-top:4px;"><strong>Emitted Bytes (${data.byte_count}B):</strong> <code>${data.machine_bytes_hex}</code></div>` +
-        `<pre class="code-block" style="margin-top:8px; padding:10px; font-size:12px;">${dis}</pre>` + ceHtml;
+        `<pre class="code-block" style="margin-top:8px; padding:10px; font-size:14px;">${dis}</pre>` + ceHtml;
     }
     document.getElementById('btnCompileX86').addEventListener('click', () => runX86Compile(false));
     document.getElementById('btnMiscompileX86').addEventListener('click', () => runX86Compile(true));
@@ -1510,7 +1522,7 @@ encode payload =
       outEl.innerHTML =
         `<div><strong>Translation Validation:</strong> ${d.translation_validation} · <strong>ELF64:</strong> ${d.elf64.total_bytes}B (${d.elf64.machine}, entry ${d.elf64.entry_vaddr}, SHA-256 <code>${d.elf64.sha256.slice(0,16)}…</code>)</div>` +
         `<div style="margin-top:4px;"><strong>O3 Passes:</strong> ${passes}</div>` +
-        `<pre class="code-block" style="margin-top:8px; padding:10px; font-size:12px;">${dis}</pre>`;
+        `<pre class="code-block" style="margin-top:8px; padding:10px; font-size:14px;">${dis}</pre>`;
     });
     document.getElementById('btnCegisRepair').addEventListener('click', async () => {
       const code = document.getElementById('vcgenCode').value;
