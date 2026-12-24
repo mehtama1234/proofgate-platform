@@ -1,5 +1,4 @@
-/* ProofGate — Sense-to-Silicon House Design System & Archival Polish Layer
-   Borrowed directly from Sense-to-Silicon (ai-hardware-analysis):
+/* ProofGate — House Style Archival Polish Layer (the house-style palette named in AGENTS.md):
    - Self-hosted Fraunces (opsz 144 display serif + italic rust turns), Inter Tight, JetBrains Mono
    - Light: Warm Paper (#f4ede1), Raised Card (#fbf8f2), Sand (#ece3d3), Ink (#211a16), Rust (#9b4019)
    - Dark: Instrument Panel (#0f0b09), Card (#1a1411), Sand (#221a16), Ink (#f1e6d6), Rust (#ef8a57)
@@ -36,82 +35,82 @@
 }
 
 :root {
-  /* Sense-to-Silicon Light = Warm Archival Paper */
-  --s2s-paper: #f4ede1;
-  --s2s-card: #fbf8f2;
-  --s2s-sand: #ece3d3;
-  --s2s-espresso: #2a1f19;
-  --s2s-ink: #211a16;
-  --s2s-mute: #54493f;
-  --s2s-quiet: #6b5f54;
-  --s2s-line: #dccfba;
-  --s2s-line-strong: #b9a98f;
-  --s2s-rust: #9b4019;
-  --s2s-rust-wash: #f6e9dc;
-  --s2s-hatch-line: #7d7268;
-  --s2s-hatch-ground: #efe7da;
-  --s2s-face-top: #fbf8f2;
-  --s2s-face-left: #ebe3d6;
-  --s2s-face-right: #ddd3c4;
-  --s2s-shadow-sheet: 0 1px 0 rgba(42, 31, 25, 0.05), 0 24px 48px -26px rgba(42, 31, 25, 0.38);
+  /* house-style Light = Warm Archival Paper */
+  --hk-paper: #f4ede1;
+  --hk-card: #fbf8f2;
+  --hk-sand: #ece3d3;
+  --hk-espresso: #2a1f19;
+  --hk-ink: #211a16;
+  --hk-mute: #54493f;
+  --hk-quiet: #6b5f54;
+  --hk-line: #dccfba;
+  --hk-line-strong: #b9a98f;
+  --hk-rust: #9b4019;
+  --hk-rust-wash: #f6e9dc;
+  --hk-hatch-line: #7d7268;
+  --hk-hatch-ground: #efe7da;
+  --hk-face-top: #fbf8f2;
+  --hk-face-left: #ebe3d6;
+  --hk-face-right: #ddd3c4;
+  --hk-shadow-sheet: 0 1px 0 rgba(42, 31, 25, 0.05), 0 24px 48px -26px rgba(42, 31, 25, 0.38);
 
   /* Typography */
-  --s2s-display: "Fraunces", "Iowan Old Style", Georgia, serif;
-  --s2s-sans: "Inter Tight", "Helvetica Neue", Arial, sans-serif;
-  --s2s-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --hk-display: "Fraunces", "Iowan Old Style", Georgia, serif;
+  --hk-sans: "Inter Tight", "Helvetica Neue", Arial, sans-serif;
+  --hk-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 
   /* Map onto ProofGate shared tokens */
-  --pg-paper: var(--s2s-paper);
-  --pg-card: var(--s2s-card);
-  --pg-sand: var(--s2s-sand);
-  --pg-ink: var(--s2s-ink);
-  --pg-muted: var(--s2s-mute);
-  --pg-rust: var(--s2s-rust);
-  --pg-rule: color-mix(in srgb, var(--s2s-ink) 14%, transparent);
-  --pg-rule-strong: color-mix(in srgb, var(--s2s-ink) 28%, transparent);
+  --pg-paper: var(--hk-paper);
+  --pg-card: var(--hk-card);
+  --pg-sand: var(--hk-sand);
+  --pg-ink: var(--hk-ink);
+  --pg-muted: var(--hk-mute);
+  --pg-rust: var(--hk-rust);
+  --pg-rule: color-mix(in srgb, var(--hk-ink) 14%, transparent);
+  --pg-rule-strong: color-mix(in srgb, var(--hk-ink) 28%, transparent);
   --pg-shadow-sm: 0 1px 2px rgba(42, 31, 25, 0.05), 0 4px 12px rgba(42, 31, 25, 0.04);
-  --pg-shadow-md: var(--s2s-shadow-sheet);
+  --pg-shadow-md: var(--hk-shadow-sheet);
 }
 
 [data-theme="dark"],
 body.dark,
 html.dark {
-  /* Sense-to-Silicon Dark = Instrument Panel */
-  --s2s-paper: #0f0b09;
-  --s2s-card: #1a1411;
-  --s2s-sand: #221a16;
-  --s2s-espresso: #2a211b;
-  --s2s-ink: #f1e6d6;
-  --s2s-mute: #cdbfad;
-  --s2s-quiet: #ab9d8b;
-  --s2s-line: #3b3029;
-  --s2s-line-strong: #5a4a3e;
-  --s2s-rust: #ef8a57;
-  --s2s-rust-wash: #3a2318;
-  --s2s-hatch-line: #8e8275;
-  --s2s-hatch-ground: #231b16;
-  --s2s-face-top: #41362c;
-  --s2s-face-left: #2e251e;
-  --s2s-face-right: #1f1814;
-  --s2s-shadow-sheet: 0 1px 0 rgba(255, 255, 255, 0.05) inset, 0 0 0 1px #000, 0 30px 70px -30px rgba(0, 0, 0, 0.9);
+  /* house-style Dark = Instrument Panel */
+  --hk-paper: #0f0b09;
+  --hk-card: #1a1411;
+  --hk-sand: #221a16;
+  --hk-espresso: #2a211b;
+  --hk-ink: #f1e6d6;
+  --hk-mute: #cdbfad;
+  --hk-quiet: #ab9d8b;
+  --hk-line: #3b3029;
+  --hk-line-strong: #5a4a3e;
+  --hk-rust: #ef8a57;
+  --hk-rust-wash: #3a2318;
+  --hk-hatch-line: #8e8275;
+  --hk-hatch-ground: #231b16;
+  --hk-face-top: #41362c;
+  --hk-face-left: #2e251e;
+  --hk-face-right: #1f1814;
+  --hk-shadow-sheet: 0 1px 0 rgba(255, 255, 255, 0.05) inset, 0 0 0 1px #000, 0 30px 70px -30px rgba(0, 0, 0, 0.9);
 }
 
-/* 1. Whisper-quiet Sense-to-Silicon hairline reading progress bar */
+/* 1. Whisper-quiet house-style hairline reading progress bar */
 #pg-read-progress {
   position: fixed;
   top: 0;
   left: 0;
   height: 2.5px;
   width: 0%;
-  background: var(--s2s-rust);
+  background: var(--hk-rust);
   z-index: 9999;
   pointer-events: none;
   transition: width 120ms linear;
 }
 
-/* 2. Warm archival sheet & Sense-to-Silicon typography */
+/* 2. Warm archival sheet & house-style typography */
 body {
-  font-family: var(--s2s-sans);
+  font-family: var(--hk-sans);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   text-rendering: optimizeLegibility;
@@ -123,25 +122,25 @@ body {
 }
 
 ::selection {
-  background: var(--s2s-ink);
-  color: var(--s2s-paper);
+  background: var(--hk-ink);
+  color: var(--hk-paper);
 }
 
 h1, h2, h3 {
-  font-family: var(--s2s-display);
+  font-family: var(--hk-display);
   font-variation-settings: "opsz" 144;
   text-wrap: balance;
 }
 
-h1 i, h1 em, .s2s-turn {
+h1 i, h1 em, .hk-turn {
   font-style: italic;
   font-weight: 300;
-  color: var(--s2s-rust);
+  color: var(--hk-rust);
   letter-spacing: -0.02em;
 }
 
 code, pre, .mono, .eyebrow, .kicker, .pg-seal {
-  font-family: var(--s2s-mono);
+  font-family: var(--hk-mono);
   font-variant-numeric: tabular-nums;
 }
 
@@ -157,7 +156,7 @@ hr,
   margin-bottom: 2rem;
 }
 
-/* 4. Elevated Sense-to-Silicon sheets & framed illustrations */
+/* 4. Elevated house-style sheets & framed illustrations */
 .card,
 .kpi-card,
 .start-here-glossary,
@@ -167,7 +166,7 @@ hr,
 .walkthrough-card,
 .tier-card,
 .product-card,
-.s2s-plate,
+.hk-plate,
 figure {
   transition: transform 220ms cubic-bezier(0.16, 1, 0.3, 1),
               box-shadow 220ms cubic-bezier(0.16, 1, 0.3, 1),
@@ -179,8 +178,8 @@ figure {
 .tier-card:hover,
 .product-card:hover {
   transform: translateY(-2px);
-  box-shadow: var(--s2s-shadow-sheet);
-  border-color: var(--s2s-line-strong);
+  box-shadow: var(--hk-shadow-sheet);
+  border-color: var(--hk-line-strong);
 }
 
 figure img,
@@ -189,142 +188,142 @@ figure img,
 .slide-art img,
 img[src*="25d_"] {
   border-radius: 8px;
-  border: 1px solid var(--s2s-line);
-  box-shadow: var(--s2s-shadow-sheet);
-  background: var(--s2s-card);
+  border: 1px solid var(--hk-line);
+  box-shadow: var(--hk-shadow-sheet);
+  background: var(--hk-card);
 }
 
-/* 5. Handcrafted Sense-to-Silicon Isometric SVG Drawing Plate (svg.flw) */
-.s2s-plate {
-  background: var(--s2s-card);
-  border: 1px solid var(--s2s-line);
-  border-top: 2px solid var(--s2s-ink);
+/* 5. Handcrafted house-style Isometric SVG Drawing Plate (svg.flw) */
+.hk-plate {
+  background: var(--hk-card);
+  border: 1px solid var(--hk-line);
+  border-top: 2px solid var(--hk-ink);
   border-radius: 8px;
   padding: 22px 24px 18px;
-  box-shadow: var(--s2s-shadow-sheet);
+  box-shadow: var(--hk-shadow-sheet);
 }
 
-.s2s-plate-head {
+.hk-plate-head {
   display: flex;
   flex-wrap: wrap;
   align-items: baseline;
   justify-content: space-between;
   gap: 10px;
-  border-bottom: 1px solid var(--s2s-line);
+  border-bottom: 1px solid var(--hk-line);
   padding-bottom: 10px;
   margin-bottom: 16px;
 }
 
-.s2s-plate-kicker {
-  font: 500 0.875rem/1.3 var(--s2s-mono);
+.hk-plate-kicker {
+  font: 500 0.875rem/1.3 var(--hk-mono);
   letter-spacing: 0.11em;
   text-transform: uppercase;
-  color: var(--s2s-rust);
+  color: var(--hk-rust);
 }
 
-.s2s-plate-meta {
-  font: 400 0.875rem/1.3 var(--s2s-mono);
-  color: var(--s2s-quiet);
+.hk-plate-meta {
+  font: 400 0.875rem/1.3 var(--hk-mono);
+  color: var(--hk-quiet);
   letter-spacing: 0.04em;
 }
 
-svg.s2s-flw {
+svg.hk-flw {
   display: block;
   width: 100%;
   height: auto;
   overflow: visible;
 }
-svg.s2s-flw text {
-  font-family: var(--s2s-sans);
+svg.hk-flw text {
+  font-family: var(--hk-sans);
   font-variant-numeric: tabular-nums;
 }
-svg.s2s-flw .lbl {
+svg.hk-flw .lbl {
   font-weight: 600;
-  fill: var(--s2s-ink);
+  fill: var(--hk-ink);
 }
-svg.s2s-flw .sub {
+svg.hk-flw .sub {
   font-weight: 400;
-  fill: var(--s2s-mute);
+  fill: var(--hk-mute);
 }
-svg.s2s-flw .mo {
-  font-family: var(--s2s-mono);
+svg.hk-flw .mo {
+  font-family: var(--hk-mono);
   font-weight: 500;
-  fill: var(--s2s-quiet);
+  fill: var(--hk-quiet);
   letter-spacing: 0.06em;
 }
-svg.s2s-flw .fo {
-  fill: var(--s2s-rust);
+svg.hk-flw .fo {
+  fill: var(--hk-rust);
   font-weight: 600;
 }
-svg.s2s-flw .f-top { fill: var(--s2s-face-top); stroke: var(--s2s-ink); stroke-width: 1.25; stroke-linejoin: round; }
-svg.s2s-flw .f-left { fill: var(--s2s-face-left); stroke: var(--s2s-ink); stroke-width: 1.25; stroke-linejoin: round; }
-svg.s2s-flw .f-right { fill: var(--s2s-face-right); stroke: var(--s2s-ink); stroke-width: 1.25; stroke-linejoin: round; }
-svg.s2s-flw .f-rust-top { fill: var(--s2s-rust-wash); stroke: var(--s2s-rust); stroke-width: 1.4; stroke-linejoin: round; }
-svg.s2s-flw .f-rust-left { fill: color-mix(in srgb, var(--s2s-rust) 18%, var(--s2s-rust-wash)); stroke: var(--s2s-rust); stroke-width: 1.4; stroke-linejoin: round; }
-svg.s2s-flw .f-rust-right { fill: color-mix(in srgb, var(--s2s-rust) 36%, var(--s2s-rust-wash)); stroke: var(--s2s-rust); stroke-width: 1.4; stroke-linejoin: round; }
-svg.s2s-flw .f-hatch { fill: var(--s2s-hatch-ground); stroke: var(--s2s-hatch-line); stroke-width: 1.2; stroke-dasharray: 4 3; stroke-linejoin: round; }
-svg.s2s-flw .wire { fill: none; stroke: var(--s2s-ink); stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; }
-svg.s2s-flw .wire-rust { fill: none; stroke: var(--s2s-rust); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
-svg.s2s-flw .wire-dash { fill: none; stroke: var(--s2s-quiet); stroke-width: 1.2; stroke-dasharray: 4 3; }
+svg.hk-flw .f-top { fill: var(--hk-face-top); stroke: var(--hk-ink); stroke-width: 1.25; stroke-linejoin: round; }
+svg.hk-flw .f-left { fill: var(--hk-face-left); stroke: var(--hk-ink); stroke-width: 1.25; stroke-linejoin: round; }
+svg.hk-flw .f-right { fill: var(--hk-face-right); stroke: var(--hk-ink); stroke-width: 1.25; stroke-linejoin: round; }
+svg.hk-flw .f-rust-top { fill: var(--hk-rust-wash); stroke: var(--hk-rust); stroke-width: 1.4; stroke-linejoin: round; }
+svg.hk-flw .f-rust-left { fill: color-mix(in srgb, var(--hk-rust) 18%, var(--hk-rust-wash)); stroke: var(--hk-rust); stroke-width: 1.4; stroke-linejoin: round; }
+svg.hk-flw .f-rust-right { fill: color-mix(in srgb, var(--hk-rust) 36%, var(--hk-rust-wash)); stroke: var(--hk-rust); stroke-width: 1.4; stroke-linejoin: round; }
+svg.hk-flw .f-hatch { fill: var(--hk-hatch-ground); stroke: var(--hk-hatch-line); stroke-width: 1.2; stroke-dasharray: 4 3; stroke-linejoin: round; }
+svg.hk-flw .wire { fill: none; stroke: var(--hk-ink); stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; }
+svg.hk-flw .wire-rust { fill: none; stroke: var(--hk-rust); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+svg.hk-flw .wire-dash { fill: none; stroke: var(--hk-quiet); stroke-width: 1.2; stroke-dasharray: 4 3; }
 
-/* 6. Sense-to-Silicon Ruled Architectural Bar Chart (.s2s-bars) */
-.s2s-bars {
+/* 6. house-style Ruled Architectural Bar Chart (.hk-bars) */
+.hk-bars {
   display: grid;
   gap: 12px;
   margin: 14px 0;
 }
-.s2s-bar-row {
+.hk-bar-row {
   display: grid;
   grid-template-columns: minmax(150px, 28%) 1fr minmax(105px, 18%);
   align-items: center;
   gap: 14px;
-  border-bottom: 1px solid var(--s2s-line);
+  border-bottom: 1px solid var(--hk-line);
   padding-bottom: 10px;
 }
-.s2s-bar-label {
-  font: 500 0.9rem/1.3 var(--s2s-sans);
-  color: var(--s2s-ink);
+.hk-bar-label {
+  font: 500 0.9rem/1.3 var(--hk-sans);
+  color: var(--hk-ink);
 }
-.s2s-bar-track {
-  background: var(--s2s-sand);
+.hk-bar-track {
+  background: var(--hk-sand);
   height: 20px;
   position: relative;
-  border: 1px solid var(--s2s-line);
+  border: 1px solid var(--hk-line);
 }
-.s2s-bar-fill {
+.hk-bar-fill {
   height: 100%;
-  background: var(--s2s-face-right);
-  box-shadow: inset 0 0 0 1px var(--s2s-ink);
+  background: var(--hk-face-right);
+  box-shadow: inset 0 0 0 1px var(--hk-ink);
 }
-.s2s-bar-fill.is-focus {
-  background: var(--s2s-rust-wash);
-  box-shadow: inset 0 0 0 1.5px var(--s2s-rust);
+.hk-bar-fill.is-focus {
+  background: var(--hk-rust-wash);
+  box-shadow: inset 0 0 0 1.5px var(--hk-rust);
 }
-.s2s-bar-val {
-  font: 400 1.05rem/1 var(--s2s-display);
-  color: var(--s2s-ink);
+.hk-bar-val {
+  font: 400 1.05rem/1 var(--hk-display);
+  color: var(--hk-ink);
   text-align: right;
   font-variant-numeric: tabular-nums;
 }
-.s2s-bar-val.is-focus {
-  color: var(--s2s-rust);
+.hk-bar-val.is-focus {
+  color: var(--hk-rust);
   font-style: italic;
 }
 
 /* 7. Custom Handcrafted 1.5px Architectural Inline SVG Icons */
-.s2s-icon {
+.hk-icon {
   width: 20px;
   height: 20px;
   flex-shrink: 0;
-  stroke: var(--s2s-ink);
+  stroke: var(--hk-ink);
   stroke-width: 1.5;
   stroke-linecap: round;
   stroke-linejoin: round;
   fill: none;
   vertical-align: -3px;
 }
-.s2s-icon.is-rust {
-  stroke: var(--s2s-rust);
+.hk-icon.is-rust {
+  stroke: var(--hk-rust);
 }
 
 /* 8. Focus rings & Editorial verification seal */
@@ -334,7 +333,7 @@ summary:focus-visible,
 input:focus-visible,
 textarea:focus-visible,
 select:focus-visible {
-  outline: 2px solid var(--s2s-rust);
+  outline: 2px solid var(--hk-rust);
   outline-offset: 2px;
 }
 
@@ -346,11 +345,11 @@ select:focus-visible {
   letter-spacing: 0.06em;
   text-transform: uppercase;
   padding: 0.28rem 0.65rem;
-  border: 1.5px solid var(--s2s-ink);
+  border: 1.5px solid var(--hk-ink);
   border-radius: 999px;
-  background: var(--s2s-card);
-  color: var(--s2s-ink);
-  box-shadow: inset 0 0 0 2px var(--s2s-paper);
+  background: var(--hk-card);
+  color: var(--hk-ink);
+  box-shadow: inset 0 0 0 2px var(--hk-paper);
 }
 
 .pg-seal::before {
@@ -358,24 +357,24 @@ select:focus-visible {
   width: 7px;
   height: 7px;
   border-radius: 50%;
-  background: var(--s2s-rust);
+  background: var(--hk-rust);
   flex-shrink: 0;
 }
 
-/* 9. Sense-to-Silicon Ruled Ledger Tables */
+/* 9. house-style Ruled Ledger Tables */
 table {
   border-collapse: collapse;
-  border-top: 1.5px solid var(--s2s-ink);
-  border-bottom: 1px solid var(--s2s-line-strong);
+  border-top: 1.5px solid var(--hk-ink);
+  border-bottom: 1px solid var(--hk-line-strong);
   box-shadow: none;
 }
 
 thead th {
-  font-family: var(--s2s-mono);
+  font-family: var(--hk-mono);
   letter-spacing: 0.08em;
   text-transform: uppercase;
   font-size: 0.875rem;
-  border-bottom: 1px solid var(--s2s-ink);
+  border-bottom: 1px solid var(--hk-ink);
 }
 
 tbody tr {
@@ -393,11 +392,11 @@ tbody tr:hover {
     overflow-x: hidden;
     max-width: 100vw;
   }
-  .s2s-bar-row {
+  .hk-bar-row {
     grid-template-columns: 1fr;
     gap: 6px;
   }
-  .s2s-bar-val {
+  .hk-bar-val {
     text-align: left;
   }
   pre,
@@ -450,7 +449,7 @@ tbody tr:hover {
     color: #211a16 !important;
   }
   .card,
-  .s2s-plate,
+  .hk-plate,
   figure img {
     box-shadow: none !important;
     break-inside: avoid;

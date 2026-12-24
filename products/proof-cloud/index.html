@@ -4,39 +4,39 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Proof Cloud — Rattle + AnTT Content-Addressed Proof Sandbox</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,400&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Condensed:wght@500;600&family=Source+Serif+4:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/academy/assets/house/house.css" />
   <style>
     :root {
-      --bg: #f3ede2;
-      --card: #fbf7f0;
-      --sand: #ece4d5;
-      --ink: #2b2622;
-      --muted: #5a5047;
+      --on-accent: #fbf8f2;
+      --bg: #f4ede1;
+      --card: #fbf8f2;
+      --sand: #ece3d3;
+      --ink: #211a16;
+      --muted: #54493f;
       --espresso: #3a2e26;
-      --accent: #9a4a22;
-      --ok: #2f6b48;
-      --warn: #8c5a18;
+      --accent: #9b4019;
+      --ok: #211a16;
+      --warn: #54493f;
       --err: #9c2b23;
-      --rule: rgba(43, 38, 34, 0.18);
-      --rule-strong: rgba(43, 38, 34, 0.42);
+      --rule: rgba(33, 26, 22, 0.18);
+      --rule-strong: rgba(33, 26, 22, 0.42);
       --font-display: 'Fraunces', Georgia, serif;
-      --font-body: 'Source Serif 4', Georgia, serif;
-      --font-ui: 'IBM Plex Sans Condensed', 'Segoe UI', sans-serif;
-      --font-mono: 'IBM Plex Mono', Consolas, monospace;
+      --font-body: "Inter Tight", Georgia, serif;
+      --font-ui: "Inter Tight", 'Segoe UI', sans-serif;
+      --font-mono: "JetBrains Mono", Consolas, monospace;
     }
 
     [data-theme="dark"] {
-      --bg: #1c1815;
-      --card: #26211d;
+      --on-accent: #0f0b09;
+      --bg: #0f0b09;
+      --card: #1a1411;
       --sand: #322b25;
-      --ink: #f3ede2;
+      --ink: #f4ede1;
       --muted: #bfb4a6;
       --espresso: #e2d7c7;
-      --accent: #c96d3b;
-      --ok: #59a87a;
-      --warn: #d89e47;
+      --accent: #e07a45;
+      --ok: #f1e6d6;
+      --warn: #cdbfad;
       --err: #e06c65;
       --rule: rgba(243, 237, 226, 0.16);
       --rule-strong: rgba(243, 237, 226, 0.42);
@@ -84,7 +84,7 @@
 
     .brand-sub {
       font-family: var(--font-ui);
-      font-size: 12px;
+      font-size: 14px;
       text-transform: uppercase;
       letter-spacing: 0.08em;
       color: var(--muted);
@@ -98,7 +98,7 @@
 
     .pill {
       font-family: var(--font-mono);
-      font-size: 12px;
+      font-size: 14px;
       padding: 3px 9px;
       border: 1px solid var(--rule-strong);
       background: var(--sand);
@@ -114,7 +114,7 @@
       background: transparent;
       color: var(--ink);
       font-family: var(--font-ui);
-      font-size: 12px;
+      font-size: 14px;
       text-transform: uppercase;
       letter-spacing: 0.06em;
       padding: 5px 10px;
@@ -136,7 +136,7 @@
 
     .kicker {
       font-family: var(--font-ui);
-      font-size: 12px;
+      font-size: 14px;
       text-transform: uppercase;
       letter-spacing: 0.1em;
       color: var(--accent);
@@ -172,7 +172,7 @@
 
     .stat-label {
       font-family: var(--font-ui);
-      font-size: 11px;
+      font-size: 14px;
       text-transform: uppercase;
       letter-spacing: 0.08em;
       color: var(--muted);
@@ -211,7 +211,7 @@
 
     .panel-title {
       font-family: var(--font-ui);
-      font-size: 13px;
+      font-size: 14px;
       font-weight: 600;
       text-transform: uppercase;
       letter-spacing: 0.08em;
@@ -228,7 +228,7 @@
 
     label.field-label {
       font-family: var(--font-ui);
-      font-size: 12px;
+      font-size: 14px;
       text-transform: uppercase;
       letter-spacing: 0.06em;
       color: var(--muted);
@@ -242,7 +242,7 @@
       color: var(--ink);
       border: 1px solid var(--rule-strong);
       font-family: var(--font-mono);
-      font-size: 13px;
+      font-size: 14px;
       padding: 6px 9px;
     }
 
@@ -253,7 +253,7 @@
       color: var(--ink);
       border: 1px solid var(--rule-strong);
       font-family: var(--font-mono);
-      font-size: 13px;
+      font-size: 14px;
       line-height: 1.5;
       padding: 12px;
       resize: vertical;
@@ -270,9 +270,9 @@
       appearance: none;
       border: 1px solid var(--accent);
       background: var(--accent);
-      color: #fbf7f0;
+      color: var(--on-accent);
       font-family: var(--font-ui);
-      font-size: 13px;
+      font-size: 14px;
       font-weight: 600;
       text-transform: uppercase;
       letter-spacing: 0.06em;
@@ -287,7 +287,7 @@
       background: var(--sand);
       color: var(--ink);
       font-family: var(--font-ui);
-      font-size: 13px;
+      font-size: 14px;
       text-transform: uppercase;
       letter-spacing: 0.06em;
       padding: 8px 14px;
@@ -307,13 +307,13 @@
       border: 1px solid var(--rule);
       padding: 8px 10px;
       font-family: var(--font-mono);
-      font-size: 12px;
+      font-size: 14px;
     }
 
     .meta-box span {
       display: block;
       font-family: var(--font-ui);
-      font-size: 10px;
+      font-size: 14px;
       text-transform: uppercase;
       letter-spacing: 0.07em;
       color: var(--muted);
@@ -321,7 +321,7 @@
 
     .hash-line {
       font-family: var(--font-mono);
-      font-size: 11px;
+      font-size: 14px;
       color: var(--muted);
       word-break: break-all;
       margin-bottom: 10px;
@@ -333,7 +333,7 @@
       border: 1px solid var(--rule);
       padding: 12px;
       font-family: var(--font-mono);
-      font-size: 12px;
+      font-size: 14px;
       line-height: 1.45;
       max-height: 360px;
       overflow: auto;
@@ -350,7 +350,7 @@
 
     .api-ref code {
       font-family: var(--font-mono);
-      font-size: 12.5px;
+      font-size: 14px;
       background: var(--sand);
       padding: 2px 5px;
     }
@@ -358,6 +358,24 @@
     @media (max-width: 860px) {
       .telemetry { grid-template-columns: repeat(2, 1fr); }
       .grid { grid-template-columns: 1fr; }
+    }
+    /* House floor: 44px tap targets for controls and menu links (inline links in sentences are exempt); code text at 14px or more */
+    a.brand, nav a, header a, .topbar a, .top-link, .mini-link, .active-pill, .footer-links a, .footer-link, button, select, summary,
+    input:not([type="checkbox"]):not([type="radio"]):not([type="hidden"]) {
+      min-height: 44px;
+    }
+    a.brand, nav a, header a, .topbar a, .top-link, .mini-link, .active-pill, .footer-links a, .footer-link { display: inline-flex; align-items: center; }
+    nav a, .footer-links a { min-width: 44px; justify-content: center; }
+    button { min-width: 44px; }
+    code, kbd, samp { font-size: max(14px, 0.9em); }
+    sup, sub { font-size: max(14px, 0.75em); }
+    .grid > * { min-width: 0; }
+    select, input, textarea { max-width: 100%; }
+    .topbar { height: auto; min-height: 56px; }
+    @media (max-width: 560px) {
+      .meta-strip { grid-template-columns: 1fr; }
+      .brand-sub { display: none; }
+      .topbar-right { gap: 8px; }
     }
   </style>
 </head>
@@ -610,6 +628,10 @@ pub fn safe_ratio(total: u64, parts: u64) -> u64
     document.getElementById("refresh-stats-btn").addEventListener("click", refreshStats);
 
     const themeBtn = document.getElementById("theme-toggle");
+    if (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches) {
+      document.documentElement.setAttribute("data-theme", "dark");
+      themeBtn.textContent = "Light Mode";
+    }
     themeBtn.addEventListener("click", () => {
       const root = document.documentElement;
       const dark = root.getAttribute("data-theme") === "dark";

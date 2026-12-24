@@ -31,11 +31,11 @@ import cegis_copilot
 
 
 _LANGS = (
-    ("ts", "TypeScript", "53-bit"),
-    ("py", "Python", "64-bit"),
-    ("rs", "Rust", "64-bit"),
-    ("go", "Go", "uint64"),
-    ("sol", "Solidity", "uint256"),
+    ("ts", "TypeScript (53b)"),
+    ("py", "Python (64b)"),
+    ("rs", "Rust (64b)"),
+    ("go", "Go (uint64)"),
+    ("sol", "Solidity (u256)"),
 )
 
 
@@ -47,20 +47,20 @@ def _squares(n: int, cls: str) -> str:
 def _render_compliance_html(receipt: dict, patch_text: str) -> str:
     esc = html.escape
     rows = "".join(
-        f"<tr><td><code>{esc(k)}</code></td><td><code>{esc(v[:24])}…</code></td><td>Proved, 0 shortcuts</td></tr>"
+        f"<tr><td><code>{esc(k)}</code></td><td><code>{esc(v[:24])}…</code></td><td>PROVED (0 cheats)</td></tr>"
         for k, v in receipt["repaired_file_sha256"].items()
     )
     a = receipt["after"]
     b = receipt["before"]
     chart_rows = []
-    for key, name, width in _LANGS:
+    for key, name in _LANGS:
         failed = int(b.get(f"{key}_functions_failed", 0))
         proved_txt = a.get(f"{key}_functions_proved", "0/0")
         proved = int(proved_txt.split("/")[0])
         chart_rows.append(
-            f'<tr><th scope="row">{esc(name)} <span class="w">{esc(width)}</span></th>'
+            f'<tr><th scope="row">{esc(name)}</th>'
             f'<td><span class="sqs">{_squares(failed, "fail")}</span><span class="n">{failed} failed</span></td>'
-            f'<td><span class="sqs">{_squares(proved, "ok")}</span><span class="n">{esc(proved_txt.replace("/", " of "))} proved</span></td></tr>'
+            f'<td><span class="sqs">{_squares(proved, "ok")}</span><span class="n">{esc(proved_txt)}</span></td></tr>'
         )
     chart = "".join(chart_rows)
     return f"""<!DOCTYPE html>
@@ -80,11 +80,9 @@ def _render_compliance_html(receipt: dict, patch_text: str) -> str:
   h2{{margin:28px 0 8px;font:500 22px/1.25 "Fraunces",Georgia,serif;}}
   .meta{{font:400 14px/1.6 "JetBrains Mono",Consolas,monospace;color:var(--mute);margin-bottom:18px;overflow-wrap:anywhere;}}
   .rule{{border:0;height:4px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin:18px 0;}}
-  .kicker{{font:500 14px/1.4 "JetBrains Mono",Consolas,monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--mute);margin:0 0 6px;}}
   .chart{{width:100%;border-collapse:collapse;margin:8px 0 4px;}}
   .chart th,.chart td{{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:middle;font-size:15px;}}
   .chart thead th{{font:500 14px/1.3 "JetBrains Mono",Consolas,monospace;color:var(--mute);letter-spacing:.06em;text-transform:uppercase;}}
-  .chart .w{{display:block;font:400 14px/1.3 "JetBrains Mono",Consolas,monospace;color:var(--mute);}}
   .sqs{{display:inline-flex;gap:4px;vertical-align:middle;margin-right:10px;}}
   .sq{{width:16px;height:16px;border:1.5px solid var(--ink);display:inline-block;}}
   .sq.fail{{background:repeating-linear-gradient(135deg,transparent 0 3px,var(--mute) 3px 4px);border-style:dashed;}}
@@ -103,8 +101,7 @@ def _render_compliance_html(receipt: dict, patch_text: str) -> str:
 </head>
 <body>
 <main class="wrap">
-  <p class="kicker">Compliance receipt · 5 languages</p>
-  <h1>Proof-carrying change: <em>{esc(receipt['transition']).replace('_', '_<wbr>').replace(' -&gt; ', ' -&gt;<wbr> ')}</em></h1>
+  <h1>5-Language Proof-Carrying PR Receipt: <em>{esc(receipt['transition']).replace('_', '_<wbr>').replace(' -&gt; ', ' -&gt;<wbr> ')}</em></h1>
   <div class="meta">Repo: {esc(receipt['repo'])} · Generated: {esc(receipt['generated_at_utc'])} · Total: <strong>{esc(a['total_proved'])}</strong> · Receipt SHA-256: <strong>{esc(receipt['receipt_sha256'][:24])}…</strong></div>
   <hr class="rule">
   <figure style="margin:0">
@@ -115,12 +112,12 @@ def _render_compliance_html(receipt: dict, patch_text: str) -> str:
         <tbody>{chart}</tbody>
       </table>
     </div>
-    <figcaption class="plate"><b>FIG. 1</b><span>One square is one function. Hatched squares failed a check; solid squares were proved after the repair.</span><span class="hk-pill">Measured here</span></figcaption>
+    <figcaption class="plate"><b>FIG. 1</b><span>One square is one function. Hatched squares failed a check; solid squares were proved after the repair.</span><span class="hk-pill">Measured</span></figcaption>
   </figure>
-  <h2>Certified file digests (SHA-256)</h2>
+  <h2>Certified File Digests (SHA-256)</h2>
   <p>SHA-256 turns each file into a short fingerprint. If one character in the file changes, the fingerprint changes.</p>
-  <div class="scroll"><table class="files"><thead><tr><th scope="col">File</th><th scope="col">SHA-256 digest</th><th scope="col">Status</th></tr></thead><tbody>{rows}</tbody></table></div>
-  <h2>The repair, as a diff (all 5 languages)</h2>
+  <div class="scroll"><table class="files"><thead><tr><th scope="col">File</th><th scope="col">SHA-256 Digest</th><th scope="col">Status</th></tr></thead><tbody>{rows}</tbody></table></div>
+  <h2>Unified Auto-Repair Diff (All 5 Languages)</h2>
   <pre>{esc(patch_text.strip())}</pre>
 </main>
 </body></html>"""

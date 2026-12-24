@@ -168,6 +168,13 @@
 /* an older drawing whose labels would shrink under 14px: it keeps its width and scrolls inside its own box */
 .hk-wide { overflow-x: auto; overscroll-behavior-x: contain; }
 .hk-wide > svg { min-width: var(--min-w, 100%) !important; }
+/* a wide drawing may extend past its text column, centred on it, as far as the window allows */
+.hk-bleed {
+  --bw: min(var(--min-w, 100%), calc(100vw - 48px));
+  width: var(--bw);
+  max-width: none;
+  margin-left: calc((100% - var(--bw)) / 2);
+}
 
 /* ---- the shared floor ---- */
 :focus-visible { outline: 3px solid currentColor; outline-offset: 2px; }

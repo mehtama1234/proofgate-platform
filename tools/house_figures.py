@@ -26,13 +26,16 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 from drawkit import Scene, defs  # noqa: E402
 
-# The evidence labels a figure may carry. One per figure, nothing appended.
+# The evidence labels a figure may carry: one per figure, nothing appended. A claim is never upgraded.
 LABELS = (
-    "Measured here",   # read from an output file this repository's own tools wrote
-    "Illustrative",    # shows how a thing works; carries no measured number
-    "Assumed",         # stated on the page, but the source is not in this repository
-    "Not known",       # no source at all; drawn as a gap
+    "Measured",           # read from an output file this repository's own tools wrote
+    "Simulated",          # produced by a simulation, not by running the real thing
+    "Planning estimate",  # a number someone plans with, not a measurement
+    "Assumed",            # stated on the page, but the source is not in this repository
+    "Not known",          # no source at all; drawn as a gap
 )
+# A drawing that carries no number at all (it only shows how a thing works) is labelled "Illustrative".
+DRAWING_LABEL = "Illustrative"
 
 
 def _receipt() -> dict:
@@ -73,7 +76,7 @@ def fig_pipeline() -> str:
         "Three stages: Rattle source with its rules, the AnTT checker that proves them, and the x86-64 bytes it hands on",
         "Illustrative", n=1,
         caption="A program passes through three stages. Only the middle one decides whether every rule holds.",
-        first=False, labels_ok=LABELS))
+        first=False, labels_ok=LABELS + (DRAWING_LABEL,)))
 
 
 def fig_gate() -> str:
@@ -111,9 +114,9 @@ def fig_gate() -> str:
     S.callout((21, 4, 0.9), 30, 55, key="C", name="Signed receipt", value="one fingerprint per file", side="below")
     return _wrap("gate", S.figure(
         f"The demo change: {n_lang} source files go through the math proof gate and leave a signed receipt",
-        "Measured here", n=1,
+        "Measured", n=1,
         caption="The demo change in demo-fintech-app. Numbers come from its pr_verdict_receipt.json.",
-        first=False, labels_ok=LABELS))
+        first=False, labels_ok=LABELS + (DRAWING_LABEL,)))
 
 
 def fig_wrap() -> str:
@@ -141,7 +144,7 @@ def fig_wrap() -> str:
         "A full 64-switch number: every switch is on, and adding one makes a carry with no 65th switch to go to",
         "Illustrative", n=1,
         caption="Add 1 to the largest 64-switch number. The carry falls off the end and the number wraps to 0.",
-        first=False, labels_ok=LABELS))
+        first=False, labels_ok=LABELS + (DRAWING_LABEL,)))
 
 
 TARGETS = {

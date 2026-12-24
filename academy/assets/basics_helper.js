@@ -482,7 +482,7 @@
   fab.id = "pg-basics-fab";
   fab.className = "pg-basics-fab";
   fab.setAttribute("aria-label", "Open 6 Plain Facts zero-background guide");
-  fab.innerHTML = `<span style="display:inline-block;width:7px;height:7px;border-radius:50%;background:#d47444;flex-shrink:0;"></span><span>New to Tech? 6 Plain Facts</span>`;
+  fab.innerHTML = `<span style="display:inline-block;width:7px;height:7px;border-radius:50%;background:#f4ede1;flex-shrink:0;"></span><span>New to Tech? 6 Plain Facts</span>`;
 
   const cmdkFab = document.createElement("button");
   cmdkFab.type = "button";
