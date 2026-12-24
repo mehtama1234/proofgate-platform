@@ -17,15 +17,16 @@
       --muted: #6b5f54;
       --border: #dccfba;
       --border-strong: #b9a98f;
-      --accent: #9b4019;
-      --accent-hover: #7d3212;
-      --accent-tint: #f6e9dc;
+      /* One rust mark per page: the gate drawing's focus part. Everything that used the accent is ink. */
+      --accent: #211a16;
+      --accent-hover: #3a2e26;
+      --accent-tint: #ece3d3;
       --on-accent: #fbf8f2;
       --code-bg: #1a1411;
       --code-ink: #f1e6d6;
       --code-muted: #ab9d8b;
-      --diff-del-bg: #f6e9dc;
-      --diff-del-border: #9b4019;
+      --diff-del-bg: #efe7da;
+      --diff-del-border: #211a16;
       --diff-add-bg: #ece3d3;
       --diff-add-border: #54493f;
       --shadow-sm: 0 1px 2px rgba(33, 26, 22, 0.05);
@@ -47,15 +48,15 @@
       --muted: #ab9d8b;
       --border: #3b3029;
       --border-strong: #5a4a3e;
-      --accent: #e07a45;
-      --accent-hover: #ea8e5f;
-      --accent-tint: #3a2318;
+      --accent: #f1e6d6;
+      --accent-hover: #cdbfad;
+      --accent-tint: #221a16;
       --on-accent: #0f0b09;
       --code-bg: #0f0b09;
       --code-ink: #f1e6d6;
       --code-muted: #ab9d8b;
-      --diff-del-bg: #3a2318;
-      --diff-del-border: #ef8a57;
+      --diff-del-bg: #1f1813;
+      --diff-del-border: #f1e6d6;
       --diff-add-bg: #221a16;
       --diff-add-border: #cdbfad;
       --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.35);
@@ -711,7 +712,7 @@
       border-left: 3px solid transparent;
     }
     .code-line.del {
-      background: rgba(154, 74, 34, 0.24);
+      background: rgba(33, 26, 22, 0.12);
       border-left-color: var(--accent);
     }
     .code-line.add {
@@ -1917,6 +1918,8 @@
       align-items: center;
     }
     .nav-links a, .footer-links a { min-width: 44px; justify-content: center; }
+    /* the shared polish layer's rust is ink here too, so the drawing keeps the one rust mark */
+    html:root, html[data-theme="dark"] { --hk-rust: var(--ink); --hk-rust-wash: var(--sand); }
     .hero-figure { margin-top: 48px; }
     .receipt-note { margin: 0; padding: 10px 20px 14px; border-top: 1px dashed var(--border); }
   </style>
