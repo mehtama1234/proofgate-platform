@@ -185,38 +185,40 @@
     }
     .pg-basics-fab {
       position: static;
-      background: #2b2622; color: #fbf7f0; border: 1.5px solid #9a4a22;
+      background: #211a16; color: #fbf8f2; border: 1.5px solid #6b5f54;
+      min-height: 44px;
       border-radius: 999px; padding: 9px 15px; cursor: pointer;
-      font-family: 'IBM Plex Sans Condensed', 'Segoe UI', sans-serif;
-      font-size: 13px; letter-spacing: 0.05em; text-transform: uppercase;
-      box-shadow: 0 6px 20px rgba(43, 38, 34, 0.22);
+      font-family: 'Inter Tight', 'Segoe UI', sans-serif;
+      font-size: 14px; letter-spacing: 0.05em; text-transform: uppercase;
+      box-shadow: 0 6px 20px rgba(33, 26, 22, 0.22);
       display: inline-flex; align-items: center; gap: 7px;
       white-space: nowrap; transition: background 160ms ease, transform 160ms ease;
     }
-    .pg-basics-fab:hover { background: #9a4a22; }
+    .pg-basics-fab:hover { background: #3a2e26; }
     .pg-cmdk-fab {
-      background: #fbf7f0; color: #2b2622; border: 1.5px solid rgba(43, 38, 34, 0.34);
+      background: #fbf8f2; color: #211a16; border: 1.5px solid rgba(33, 26, 22, 0.34);
       border-radius: 999px; padding: 9px 12px; cursor: pointer;
-      font-family: 'IBM Plex Mono', Consolas, monospace;
-      font-size: 12px; font-weight: 600; letter-spacing: 0.04em;
-      box-shadow: 0 6px 20px rgba(43, 38, 34, 0.16);
+      font-family: 'JetBrains Mono', Consolas, monospace;
+      font-size: 14px; font-weight: 600; letter-spacing: 0.04em;
+      box-shadow: 0 6px 20px rgba(33, 26, 22, 0.16);
       display: inline-flex; align-items: center; justify-content: center; gap: 4px;
       white-space: nowrap; flex-shrink: 0;
+      min-height: 44px; min-width: 44px;
       transition: background 160ms ease, border-color 160ms ease, color 160ms ease;
     }
     .pg-cmdk-fab:hover {
-      background: #ece4d5; border-color: #9a4a22; color: #9a4a22;
+      background: #ece3d3; border-color: #9b4019; color: #9b4019;
     }
     [data-theme="dark"] .pg-cmdk-fab,
     body.dark .pg-cmdk-fab,
     html.dark .pg-cmdk-fab {
-      background: #26211d; color: #f3ede2; border-color: rgba(243, 237, 226, 0.28);
+      background: #1a1411; color: #f4ede1; border-color: rgba(243, 237, 226, 0.28);
       box-shadow: 0 6px 20px rgba(0, 0, 0, 0.36);
     }
     [data-theme="dark"] .pg-cmdk-fab:hover,
     body.dark .pg-cmdk-fab:hover,
     html.dark .pg-cmdk-fab:hover {
-      background: #322b25; border-color: #d47949; color: #d47949;
+      background: #221a16; border-color: #d47949; color: #d47949;
     }
     @media (max-width: 640px) {
       .pg-fab-dock {
@@ -225,12 +227,12 @@
       }
       .pg-basics-fab {
         padding: 8px 11px !important;
-        font-size: 11.5px !important;
+        font-size: 14px !important;
         letter-spacing: 0.03em;
       }
       .pg-cmdk-fab {
         padding: 8px 10px !important;
-        font-size: 11px !important;
+        font-size: 14px !important;
       }
     }
     .pg-basics-overlay {
@@ -241,19 +243,19 @@
     .pg-basics-overlay.open { display: flex; }
     .pg-basics-panel {
       width: 100%; max-width: 760px; max-height: 86vh; overflow-y: auto;
-      background: #fbf7f0; color: #2b2622;
-      border: 1.5px solid #9a4a22; border-radius: 10px; padding: 24px 26px;
-      font-family: 'Source Serif 4', Georgia, serif;
+      background: #fbf8f2; color: #211a16;
+      border: 1.5px solid #9b4019; border-radius: 10px; padding: 24px 26px;
+      font-family: 'Inter Tight', 'Segoe UI', sans-serif;
       box-shadow: 0 18px 48px rgba(28, 24, 21, 0.35);
     }
     [data-theme="dark"] .pg-basics-panel,
     body.dark .pg-basics-panel,
     html.dark .pg-basics-panel {
-      background: #26211d; color: #f3ede2; border-color: #c96d3b;
+      background: #1a1411; color: #f4ede1; border-color: #c96d3b;
     }
     .pg-basics-head {
       display: flex; justify-content: space-between; align-items: baseline; gap: 12px;
-      border-bottom: 1px solid rgba(43, 38, 34, 0.22); padding-bottom: 12px; margin-bottom: 16px;
+      border-bottom: 1px solid rgba(33, 26, 22, 0.22); padding-bottom: 12px; margin-bottom: 16px;
     }
     [data-theme="dark"] .pg-basics-head,
     body.dark .pg-basics-head,
@@ -262,19 +264,19 @@
       font-family: 'Fraunces', Georgia, serif; font-size: 22px; font-weight: 600; margin: 0;
     }
     .pg-basics-close {
-      background: #ece4d5; color: #2b2622; border: 1px solid rgba(43, 38, 34, 0.35);
+      background: #ece3d3; color: #211a16; border: 1px solid rgba(33, 26, 22, 0.35);
       padding: 5px 11px; border-radius: 6px; cursor: pointer;
-      font-family: 'IBM Plex Mono', Consolas, monospace; font-size: 12px;
+      font-family: 'JetBrains Mono', Consolas, monospace; font-size: 14px;
     }
     [data-theme="dark"] .pg-basics-close,
     body.dark .pg-basics-close,
-    html.dark .pg-basics-close { background: #322b25; color: #f3ede2; }
+    html.dark .pg-basics-close { background: #221a16; color: #f4ede1; }
     .pg-basics-grid {
       display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px;
     }
     @media (max-width: 680px) { .pg-basics-grid { grid-template-columns: 1fr; } }
     .pg-basics-card {
-      background: #f3ede2; border: 1px solid rgba(43, 38, 34, 0.18);
+      background: #f4ede1; border: 1px solid rgba(33, 26, 22, 0.18);
       border-radius: 8px; padding: 13px 14px;
     }
     [data-theme="dark"] .pg-basics-card,
@@ -283,8 +285,8 @@
       background: #1c1815; border-color: rgba(243, 237, 226, 0.18);
     }
     .pg-basics-num {
-      font-family: 'IBM Plex Mono', Consolas, monospace; font-size: 11px;
-      color: #9a4a22; font-weight: 600; letter-spacing: 0.08em;
+      font-family: 'JetBrains Mono', Consolas, monospace; font-size: 14px;
+      color: #9b4019; font-weight: 600; letter-spacing: 0.08em;
     }
     [data-theme="dark"] .pg-basics-num,
     body.dark .pg-basics-num,
@@ -308,22 +310,22 @@
     .pg-cmdk-dialog {
       width: 100%; max-width: 620px; max-height: 76vh;
       display: flex; flex-direction: column; overflow: hidden;
-      background: #fbf7f0; color: #2b2622;
-      border: 1.5px solid #9a4a22; border-radius: 12px;
+      background: #fbf8f2; color: #211a16;
+      border: 1.5px solid #9b4019; border-radius: 12px;
       box-shadow: 0 24px 60px rgba(28, 24, 21, 0.34), 0 2px 8px rgba(28, 24, 21, 0.14);
-      font-family: 'Source Serif 4', Georgia, serif;
+      font-family: 'Inter Tight', 'Segoe UI', sans-serif;
     }
     [data-theme="dark"] .pg-cmdk-dialog,
     body.dark .pg-cmdk-dialog,
     html.dark .pg-cmdk-dialog {
-      background: #26211d; color: #f3ede2; border-color: #c96d3b;
+      background: #1a1411; color: #f4ede1; border-color: #c96d3b;
       box-shadow: 0 24px 64px rgba(0, 0, 0, 0.58);
     }
     .pg-cmdk-search-row {
       display: flex; align-items: center; gap: 10px;
       padding: 14px 16px;
-      background: #f3ede2;
-      border-bottom: 1px solid rgba(43, 38, 34, 0.18);
+      background: #f4ede1;
+      border-bottom: 1px solid rgba(33, 26, 22, 0.18);
     }
     [data-theme="dark"] .pg-cmdk-search-row,
     body.dark .pg-cmdk-search-row,
@@ -332,47 +334,47 @@
       border-bottom-color: rgba(243, 237, 226, 0.16);
     }
     .pg-cmdk-search-icon {
-      font-family: 'IBM Plex Mono', Consolas, monospace;
-      font-size: 12px; font-weight: 600; color: #9a4a22;
+      font-family: 'JetBrains Mono', Consolas, monospace;
+      font-size: 14px; font-weight: 600; color: #9b4019;
       letter-spacing: 0.04em; flex-shrink: 0;
       padding: 3px 7px; border-radius: 5px;
       border: 1px solid rgba(154, 74, 34, 0.35);
-      background: #fbf7f0;
+      background: #fbf8f2;
     }
     [data-theme="dark"] .pg-cmdk-search-icon,
     body.dark .pg-cmdk-search-icon,
     html.dark .pg-cmdk-search-icon {
-      color: #d47949; background: #26211d; border-color: rgba(212, 121, 73, 0.4);
+      color: #d47949; background: #1a1411; border-color: rgba(212, 121, 73, 0.4);
     }
     .pg-cmdk-input {
       flex: 1; min-width: 0; border: 0; outline: none !important;
       background: transparent; color: inherit;
-      font-family: 'Source Serif 4', Georgia, serif;
+      font-family: 'Inter Tight', 'Segoe UI', sans-serif;
       font-size: 16px; line-height: 1.4;
     }
-    .pg-cmdk-input::placeholder { color: #5a5047; opacity: 0.78; }
+    .pg-cmdk-input::placeholder { color: #54493f; opacity: 0.78; }
     [data-theme="dark"] .pg-cmdk-input::placeholder,
     body.dark .pg-cmdk-input::placeholder,
     html.dark .pg-cmdk-input::placeholder { color: #c2b6a8; opacity: 0.72; }
     .pg-cmdk-esc {
-      background: #ece4d5; color: #5a5047;
-      border: 1px solid rgba(43, 38, 34, 0.22);
+      background: #ece3d3; color: #54493f;
+      border: 1px solid rgba(33, 26, 22, 0.22);
       border-radius: 5px; padding: 3px 8px; cursor: pointer;
-      font-family: 'IBM Plex Mono', Consolas, monospace; font-size: 11px;
+      font-family: 'JetBrains Mono', Consolas, monospace; font-size: 14px;
       flex-shrink: 0;
     }
     [data-theme="dark"] .pg-cmdk-esc,
     body.dark .pg-cmdk-esc,
     html.dark .pg-cmdk-esc {
-      background: #322b25; color: #c2b6a8; border-color: rgba(243, 237, 226, 0.2);
+      background: #221a16; color: #c2b6a8; border-color: rgba(243, 237, 226, 0.2);
     }
     .pg-cmdk-list {
       overflow-y: auto; padding: 8px 10px 10px; flex: 1;
     }
     .pg-cmdk-group-label {
-      font-family: 'IBM Plex Mono', Consolas, monospace;
-      font-size: 10.5px; font-weight: 600; letter-spacing: 0.1em;
-      text-transform: uppercase; color: #9a4a22;
+      font-family: 'JetBrains Mono', Consolas, monospace;
+      font-size: 14px; font-weight: 600; letter-spacing: 0.1em;
+      text-transform: uppercase; color: #9b4019;
       padding: 10px 10px 5px;
     }
     [data-theme="dark"] .pg-cmdk-group-label,
@@ -389,8 +391,8 @@
     }
     .pg-cmdk-item.active,
     .pg-cmdk-item:hover {
-      background: #ece4d5;
-      border-left-color: #9a4a22;
+      background: #ece3d3;
+      border-left-color: #9b4019;
     }
     [data-theme="dark"] .pg-cmdk-item.active,
     [data-theme="dark"] .pg-cmdk-item:hover,
@@ -398,7 +400,7 @@
     body.dark .pg-cmdk-item:hover,
     html.dark .pg-cmdk-item.active,
     html.dark .pg-cmdk-item:hover {
-      background: #322b25;
+      background: #221a16;
       border-left-color: #d47949;
     }
     .pg-cmdk-item-main {
@@ -410,25 +412,25 @@
       display: flex; align-items: center; gap: 7px;
     }
     .pg-cmdk-here {
-      font-family: 'IBM Plex Mono', Consolas, monospace;
-      font-size: 9.5px; font-weight: 600; letter-spacing: 0.08em;
-      text-transform: uppercase; color: #fbf7f0; background: #9a4a22;
+      font-family: 'JetBrains Mono', Consolas, monospace;
+      font-size: 14px; font-weight: 600; letter-spacing: 0.08em;
+      text-transform: uppercase; color: #fbf8f2; background: #9b4019;
       padding: 1px 6px; border-radius: 999px;
     }
     [data-theme="dark"] .pg-cmdk-here,
     body.dark .pg-cmdk-here,
     html.dark .pg-cmdk-here { background: #c96d3b; color: #1c1815; }
     .pg-cmdk-item-sub {
-      font-size: 12.5px; line-height: 1.35; color: #5a5047;
+      font-size: 14px; line-height: 1.35; color: #54493f;
       white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
     }
     [data-theme="dark"] .pg-cmdk-item-sub,
     body.dark .pg-cmdk-item-sub,
     html.dark .pg-cmdk-item-sub { color: #c2b6a8; }
     .pg-cmdk-badge {
-      font-family: 'IBM Plex Mono', Consolas, monospace;
-      font-size: 11px; color: #5a5047;
-      background: #f3ede2; border: 1px solid rgba(43, 38, 34, 0.16);
+      font-family: 'JetBrains Mono', Consolas, monospace;
+      font-size: 14px; color: #54493f;
+      background: #f4ede1; border: 1px solid rgba(33, 26, 22, 0.16);
       border-radius: 5px; padding: 2px 7px; flex-shrink: 0;
     }
     [data-theme="dark"] .pg-cmdk-badge,
@@ -438,7 +440,7 @@
     }
     .pg-cmdk-empty {
       padding: 28px 16px; text-align: center;
-      color: #5a5047; font-size: 14px; font-style: italic;
+      color: #54493f; font-size: 14px; font-style: italic;
     }
     [data-theme="dark"] .pg-cmdk-empty,
     body.dark .pg-cmdk-empty,
@@ -446,10 +448,10 @@
     .pg-cmdk-foot {
       display: flex; align-items: center; justify-content: space-between; gap: 10px;
       padding: 9px 16px;
-      background: #f3ede2;
-      border-top: 1px solid rgba(43, 38, 34, 0.16);
-      font-family: 'IBM Plex Mono', Consolas, monospace;
-      font-size: 11px; color: #5a5047;
+      background: #f4ede1;
+      border-top: 1px solid rgba(33, 26, 22, 0.16);
+      font-family: 'JetBrains Mono', Consolas, monospace;
+      font-size: 14px; color: #54493f;
     }
     [data-theme="dark"] .pg-cmdk-foot,
     body.dark .pg-cmdk-foot,

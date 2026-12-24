@@ -5,9 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>ProofGate — Mathematical Code Gate &amp; Auto-Fix Loop for AI-Written Code</title>
   <meta name="description" content="ProofGate catches AI-written bugs, shortcut bypasses, and number overflows on every proposed code change, then repairs them with exact mathematical proof before human review." />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/academy/assets/house/house.css" />
+  <link rel="stylesheet" href="/academy/assets/house/drawkit.css" />
   <style>
     :root {
       --paper: #f4ede1;
@@ -21,6 +20,7 @@
       --accent: #9b4019;
       --accent-hover: #7d3212;
       --accent-tint: #f6e9dc;
+      --on-accent: #fbf8f2;
       --code-bg: #1a1411;
       --code-ink: #f1e6d6;
       --code-muted: #ab9d8b;
@@ -33,9 +33,9 @@
       --radius-sm: 6px;
       --radius-md: 12px;
       --radius-lg: 18px;
-      --font-serif: "Fraunces", "Newsreader", Georgia, "Times New Roman", serif;
-      --font-sans: "Inter Tight", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-      --font-mono: "JetBrains Mono", "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      --font-serif: "Fraunces", Georgia, "Times New Roman", serif;
+      --font-sans: "Inter Tight", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
     }
 
     [data-theme="dark"] {
@@ -47,9 +47,10 @@
       --muted: #ab9d8b;
       --border: #3b3029;
       --border-strong: #5a4a3e;
-      --accent: #ef8a57;
-      --accent-hover: #f5a074;
+      --accent: #e07a45;
+      --accent-hover: #ea8e5f;
       --accent-tint: #3a2318;
+      --on-accent: #0f0b09;
       --code-bg: #0f0b09;
       --code-ink: #f1e6d6;
       --code-muted: #ab9d8b;
@@ -143,7 +144,7 @@
       align-items: center;
       justify-content: center;
       font-family: var(--font-mono);
-      font-size: 0.85rem;
+      font-size: 0.875rem;
       font-weight: 600;
       border: 1px solid var(--border-strong);
     }
@@ -152,7 +153,7 @@
       display: flex;
       align-items: center;
       gap: 16px;
-      font-size: 0.85rem;
+      font-size: 0.875rem;
       font-weight: 500;
       white-space: nowrap;
     }
@@ -185,7 +186,7 @@
       background: transparent;
       color: var(--muted);
       font-family: var(--font-sans);
-      font-size: 0.78rem;
+      font-size: 0.875rem;
       font-weight: 600;
       padding: 5px 11px;
       border-radius: 999px;
@@ -203,7 +204,7 @@
       background: var(--card);
       color: var(--ink);
       font-family: var(--font-sans);
-      font-size: 0.78rem;
+      font-size: 0.875rem;
       font-weight: 600;
       padding: 7px 12px;
       border-radius: 999px;
@@ -228,7 +229,7 @@
       align-items: center;
       gap: 8px;
       font-family: var(--font-mono);
-      font-size: 0.76rem;
+      font-size: 0.875rem;
       font-weight: 600;
       text-transform: uppercase;
       letter-spacing: 0.08em;
@@ -317,7 +318,7 @@
 
     .btn-primary {
       background: var(--accent);
-      color: #fbf7f0;
+      color: var(--on-accent);
       border-color: var(--accent);
     }
     .btn-primary:hover {
@@ -352,7 +353,7 @@
     }
 
     .metric-lbl {
-      font-size: 0.8rem;
+      font-size: 0.875rem;
       color: var(--muted);
       margin-top: 4px;
     }
@@ -374,7 +375,7 @@
       align-items: center;
       justify-content: space-between;
       font-family: var(--font-mono);
-      font-size: 0.78rem;
+      font-size: 0.875rem;
       color: var(--ink-soft);
     }
 
@@ -383,7 +384,7 @@
       align-items: center;
       gap: 6px;
       font-family: var(--font-mono);
-      font-size: 0.72rem;
+      font-size: 0.875rem;
       font-weight: 600;
       padding: 3px 9px;
       border-radius: 999px;
@@ -431,14 +432,14 @@
     .receipt-key {
       color: var(--muted);
       font-family: var(--font-mono);
-      font-size: 0.78rem;
+      font-size: 0.875rem;
     }
     .receipt-val {
       color: var(--ink);
       font-weight: 600;
       text-align: right;
       font-family: var(--font-mono);
-      font-size: 0.82rem;
+      font-size: 0.875rem;
     }
 
     /* Interactive Before <-> After PR Diff */
@@ -466,7 +467,7 @@
       background: transparent;
       color: var(--ink-soft);
       font-family: var(--font-sans);
-      font-size: 0.84rem;
+      font-size: 0.875rem;
       font-weight: 600;
       padding: 7px 14px;
       border-radius: 4px;
@@ -497,7 +498,7 @@
       justify-content: space-between;
       gap: 10px;
       font-family: var(--font-mono);
-      font-size: 0.8rem;
+      font-size: 0.875rem;
     }
 
     .diff-columns {
@@ -554,7 +555,7 @@
 
     .diff-wipe-pct {
       font-family: var(--font-mono);
-      font-size: 0.76rem;
+      font-size: 0.875rem;
       font-weight: 600;
       color: var(--ink);
       min-width: 72px;
@@ -654,14 +655,14 @@
       height: 34px;
       border-radius: 50%;
       background: var(--accent);
-      color: #fbf7f0;
+      color: var(--on-accent);
       border: 2px solid var(--card);
       box-shadow: var(--shadow-md);
       display: flex;
       align-items: center;
       justify-content: center;
       font-family: var(--font-mono);
-      font-size: 0.72rem;
+      font-size: 0.875rem;
       font-weight: 700;
       letter-spacing: -0.04em;
     }
@@ -686,7 +687,7 @@
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      font-size: 0.86rem;
+      font-size: 0.875rem;
       font-weight: 600;
     }
 
@@ -697,7 +698,7 @@
       background: var(--code-bg);
       color: var(--code-ink);
       font-family: var(--font-mono);
-      font-size: 0.82rem;
+      font-size: 0.875rem;
       line-height: 1.65;
       overflow-x: auto;
       border: 1px solid var(--border);
@@ -723,7 +724,7 @@
       border-radius: var(--radius-sm);
       font-size: 0.88rem;
       line-height: 1.55;
-      border-left: 3px solid var(--accent);
+      border-top: 4px solid var(--ink);
       background: var(--diff-del-bg);
       color: var(--ink);
     }
@@ -736,7 +737,7 @@
     .callout strong {
       display: block;
       margin-bottom: 4px;
-      font-size: 0.82rem;
+      font-size: 0.875rem;
       font-family: var(--font-mono);
       text-transform: uppercase;
       letter-spacing: 0.04em;
@@ -752,7 +753,7 @@
       justify-content: space-between;
       gap: 12px;
       font-family: var(--font-mono);
-      font-size: 0.78rem;
+      font-size: 0.875rem;
       color: var(--ink-soft);
     }
 
@@ -832,7 +833,7 @@
 
     .product-num {
       font-family: var(--font-mono);
-      font-size: 0.72rem;
+      font-size: 0.875rem;
       font-weight: 600;
       color: var(--accent);
       letter-spacing: 0.06em;
@@ -847,7 +848,7 @@
 
     .product-tag {
       font-family: var(--font-mono);
-      font-size: 0.72rem;
+      font-size: 0.875rem;
       color: var(--muted);
       padding-top: 10px;
       border-top: 1px dashed var(--border);
@@ -950,7 +951,7 @@
       background: var(--card);
       color: var(--ink);
       font-family: var(--font-mono);
-      font-size: 0.78rem;
+      font-size: 0.875rem;
       font-weight: 600;
       padding: 7px 14px;
       border-radius: var(--radius-sm);
@@ -964,7 +965,7 @@
     .copy-btn.copied {
       background: var(--accent);
       border-color: var(--accent);
-      color: #fbf7f0;
+      color: var(--on-accent);
     }
 
     .snippet-pre {
@@ -1027,7 +1028,7 @@
       align-items: center;
       gap: 8px;
       font-family: var(--font-mono);
-      font-size: 0.74rem;
+      font-size: 0.875rem;
       font-weight: 600;
       color: var(--accent);
       letter-spacing: 0.06em;
@@ -1044,7 +1045,7 @@
     }
 
     .step-desc {
-      font-size: 0.86rem;
+      font-size: 0.875rem;
       color: var(--ink-soft);
       line-height: 1.5;
       margin: 0;
@@ -1106,7 +1107,7 @@
 
     .arch-kicker {
       font-family: var(--font-mono);
-      font-size: 0.72rem;
+      font-size: 0.875rem;
       font-weight: 600;
       text-transform: uppercase;
       letter-spacing: 0.06em;
@@ -1155,7 +1156,7 @@
       justify-content: space-between;
       gap: 12px;
       font-family: var(--font-mono);
-      font-size: 0.82rem;
+      font-size: 0.875rem;
       font-weight: 600;
       color: var(--ink);
       letter-spacing: 0.03em;
@@ -1181,7 +1182,7 @@
 
     .glossary-term {
       font-family: var(--font-mono);
-      font-size: 0.82rem;
+      font-size: 0.875rem;
       font-weight: 600;
       color: var(--accent);
       margin-bottom: 5px;
@@ -1195,7 +1196,7 @@
     }
 
     .product-plain-note {
-      font-size: 0.8rem;
+      font-size: 0.875rem;
       color: var(--muted);
       margin: 0;
       line-height: 1.45;
@@ -1214,7 +1215,7 @@
       background: var(--card);
       color: var(--ink);
       font-family: var(--font-sans);
-      font-size: 0.84rem;
+      font-size: 0.875rem;
       font-weight: 600;
       padding: 8px 14px;
       border-radius: var(--radius-sm);
@@ -1273,7 +1274,7 @@
 
     .sandbox-lang-select {
       font-family: var(--font-mono);
-      font-size: 0.78rem;
+      font-size: 0.875rem;
       padding: 5px 10px;
       border-radius: var(--radius-sm);
       border: 1px solid var(--border-strong);
@@ -1290,7 +1291,7 @@
       background: var(--code-bg);
       color: var(--code-ink);
       font-family: var(--font-mono);
-      font-size: 0.84rem;
+      font-size: 0.875rem;
       line-height: 1.6;
       resize: vertical;
       tab-size: 4;
@@ -1311,7 +1312,7 @@
       display: inline-flex;
       align-items: center;
       font-family: var(--font-mono);
-      font-size: 0.76rem;
+      font-size: 0.875rem;
       font-weight: 600;
       letter-spacing: 0.05em;
       padding: 5px 12px;
@@ -1325,7 +1326,7 @@
       display: inline-flex;
       align-items: center;
       font-family: var(--font-mono);
-      font-size: 0.76rem;
+      font-size: 0.875rem;
       font-weight: 600;
       letter-spacing: 0.05em;
       padding: 5px 12px;
@@ -1339,7 +1340,7 @@
       display: inline-flex;
       align-items: center;
       font-family: var(--font-mono);
-      font-size: 0.76rem;
+      font-size: 0.875rem;
       font-weight: 600;
       letter-spacing: 0.05em;
       padding: 5px 12px;
@@ -1358,7 +1359,7 @@
 
     .sandbox-box-label {
       font-family: var(--font-mono);
-      font-size: 0.72rem;
+      font-size: 0.875rem;
       font-weight: 600;
       text-transform: uppercase;
       letter-spacing: 0.06em;
@@ -1386,7 +1387,7 @@
       border-radius: 4px;
       padding: 8px 10px;
       font-family: var(--font-mono);
-      font-size: 0.78rem;
+      font-size: 0.875rem;
       word-break: break-all;
     }
 
@@ -1394,7 +1395,7 @@
       color: var(--accent);
       font-weight: 600;
       display: block;
-      font-size: 0.7rem;
+      font-size: 0.875rem;
       margin-bottom: 2px;
     }
 
@@ -1408,7 +1409,7 @@
       justify-content: space-between;
       gap: 12px;
       font-family: var(--font-mono);
-      font-size: 0.76rem;
+      font-size: 0.875rem;
       color: var(--ink-soft);
     }
 
@@ -1460,7 +1461,7 @@
       justify-content: space-between;
       gap: 6px;
       font-family: var(--font-mono);
-      font-size: 0.72rem;
+      font-size: 0.875rem;
       font-weight: 600;
       color: var(--ink);
     }
@@ -1489,7 +1490,7 @@
 
     .stage-time {
       font-family: var(--font-mono);
-      font-size: 0.72rem;
+      font-size: 0.875rem;
       color: var(--muted);
     }
 
@@ -1532,10 +1533,10 @@
       margin-bottom: 16px;
       background: var(--accent-tint);
       border: 1px solid var(--accent);
-      border-left: 4px solid var(--accent);
+      border-top: 4px solid var(--ink);
       border-radius: var(--radius-sm);
       font-family: var(--font-mono);
-      font-size: 0.8rem;
+      font-size: 0.875rem;
       color: var(--ink);
     }
     .guided-tour-banner.is-visible {
@@ -1555,7 +1556,7 @@
       background: var(--card);
       color: var(--ink-soft);
       font-family: var(--font-mono);
-      font-size: 0.72rem;
+      font-size: 0.875rem;
       font-weight: 600;
       padding: 4px 9px;
       border-radius: var(--radius-sm);
@@ -1604,7 +1605,7 @@
     }
     .resource-kicker {
       font-family: var(--font-mono);
-      font-size: 0.7rem;
+      font-size: 0.875rem;
       font-weight: 600;
       text-transform: uppercase;
       letter-spacing: 0.06em;
@@ -1619,7 +1620,7 @@
       margin: 0;
     }
     .resource-desc {
-      font-size: 0.84rem;
+      font-size: 0.875rem;
       color: var(--ink-soft);
       line-height: 1.48;
       margin: 0;
@@ -1632,7 +1633,7 @@
       padding-top: 8px;
       border-top: 1px dashed var(--border);
       font-family: var(--font-mono);
-      font-size: 0.74rem;
+      font-size: 0.875rem;
       font-weight: 600;
       color: var(--accent);
     }
@@ -1682,7 +1683,7 @@
       background: var(--card);
       color: var(--ink);
       font-family: var(--font-mono);
-      font-size: 0.82rem;
+      font-size: 0.875rem;
       font-weight: 600;
       padding: 4px 10px;
       border-radius: var(--radius-sm);
@@ -1718,12 +1719,12 @@
     }
     .modal-kv-key {
       font-family: var(--font-mono);
-      font-size: 0.76rem;
+      font-size: 0.875rem;
       color: var(--muted);
     }
     .modal-kv-val {
       font-family: var(--font-mono);
-      font-size: 0.82rem;
+      font-size: 0.875rem;
       font-weight: 600;
       color: var(--ink);
       text-align: right;
@@ -1733,9 +1734,9 @@
       padding: 12px 14px;
       background: var(--paper);
       border: 1px solid var(--border);
-      border-left: 3px solid var(--accent);
+      border-top: 4px solid var(--ink);
       border-radius: var(--radius-sm);
-      font-size: 0.84rem;
+      font-size: 0.875rem;
       line-height: 1.55;
       color: var(--ink-soft);
     }
@@ -1756,7 +1757,7 @@
       justify-content: center;
       gap: 6px;
       font-family: var(--font-mono);
-      font-size: 0.74rem;
+      font-size: 0.875rem;
       font-weight: 600;
       padding: 6px 12px;
       border-radius: var(--radius-sm);
@@ -1783,19 +1784,19 @@
     .receipt-action-btn.primary:hover {
       background: var(--accent);
       border-color: var(--accent);
-      color: #fbf7f0;
+      color: var(--on-accent);
     }
 
     .receipt-action-btn.copied {
       background: var(--accent);
       border-color: var(--accent);
-      color: #fbf7f0;
+      color: var(--on-accent);
     }
 
     /* Footer */
     footer {
       padding: 40px 0 56px;
-      font-size: 0.86rem;
+      font-size: 0.875rem;
       color: var(--muted);
     }
 
@@ -1907,6 +1908,17 @@
         padding: 12px 14px;
       }
     }
+
+    /* House floor: 44px tap targets for every control and menu link (inline links in sentences are exempt) */
+    .nav-links a, .mode-btn, .theme-btn, .btn, .brand, select, .hk-tap,
+    .preset-btn, .tab-btn, .copy-btn, .resource-link-row a, .footer-links a {
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+    }
+    .nav-links a, .footer-links a { min-width: 44px; justify-content: center; }
+    .hero-figure { margin-top: 48px; }
+    .receipt-note { margin: 0; padding: 10px 20px 14px; border-top: 1px dashed var(--border); }
   </style>
 </head>
 <body>
@@ -1969,7 +1981,7 @@
             <button type="button" id="btnLiveAutopilot" class="btn btn-secondary" style="padding:10px 16px; font-size:0.88rem;">3-Language Autopilot</button>
             <a href="/compliance" class="btn btn-secondary" style="padding:10px 16px; font-size:0.88rem;">Compliance Receipt</a>
           </div>
-          <div id="autopilotBanner" style="display:none; margin-top:14px; padding:12px 16px; border:1px solid var(--border-strong); background:var(--card); font-family:var(--font-mono); font-size:0.82rem; line-height:1.5;"></div>
+          <div id="autopilotBanner" style="display:none; margin-top:14px; padding:12px 16px; border:1px solid var(--border-strong); background:var(--card); font-family:var(--font-mono); font-size:0.875rem; line-height:1.5;"></div>
 
           <div class="hero-metrics">
             <div>
@@ -2023,7 +2035,11 @@
               <span class="receipt-val">8f4c19a2e017b3d1</span>
             </div>
           </div>
+          <p class="hk-source receipt-note"><span class="hk-pill">Illustrative</span> A sample receipt that shows the layout. It is not a real run.</p>
         </aside>
+      </div>
+      <div class="container hero-figure">
+        <!-- house-fig:gate --><div class="hk-figure-scope" data-house-fig="gate"><svg class="hk-defs" width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><pattern id="dk-hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" style="fill:var(--dk-hatch-bg)"/><line x1="0" y1="0" x2="0" y2="6" style="stroke:var(--dk-hatch)" stroke-width="1"/></pattern><pattern id="dk-shade" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(-30)"><line x1="0" y1="0" x2="0" y2="5" style="stroke:var(--dk-shadow)" stroke-width=".8" opacity=".6"/></pattern><pattern id="dk-focus" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="5" height="5" style="fill:var(--dk-focus-bg)"/><line x1="0" y1="0" x2="0" y2="5" style="stroke:var(--dk-focus)" stroke-width="1.3"/></pattern><pattern id="dk-side" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(60)"><line x1="0" y1="0" x2="0" y2="7" style="stroke:var(--dk-hatch);stroke-width:var(--hatch-w,1.25px)"/></pattern></defs></svg><figure class="hk-figure hk-drawn " data-hk-loupe><div class="hk-stage" style="--ar:1.459"><svg class="dk" viewBox="-161.88 -89.75 544.61 373.25" preserveAspectRatio="xMidYMid meet" role="img" aria-label="The demo change: 5 source files go through the math proof gate and leave a signed receipt"><title>The demo change: 5 source files go through the math proof gate and leave a signed receipt</title><polygon class="gp" points="0.0,-30.0 376.7,187.5 220.8,277.5 -155.9,60.0"/><polygon class="ft e" points="0.0,-24.0 350.7,178.5 220.8,253.5 -129.9,51.0"/><polygon class="fl e" points="-129.9,60.0 220.8,262.5 220.8,253.5 -129.9,51.0"/><polygon class="fr e" points="350.7,187.5 220.8,262.5 220.8,253.5 350.7,178.5"/><polygon class="side-h" points="-129.9,60.0 220.8,262.5 220.8,253.5 -129.9,51.0"/><path class="gl" d="M26.0 -9.0L-103.9 66.0M52.0 6.0L-77.9 81.0M77.9 21.0L-52.0 96.0M103.9 36.0L-26.0 111.0M129.9 51.0L0.0 126.0M155.9 66.0L26.0 141.0M181.9 81.0L52.0 156.0M207.8 96.0L77.9 171.0M233.8 111.0L103.9 186.0M259.8 126.0L129.9 201.0M285.8 141.0L155.9 216.0M311.8 156.0L181.9 231.0M337.7 171.0L207.8 246.0M-26.0 -9.0L324.8 193.5M-52.0 6.0L298.8 208.5M-77.9 21.0L272.8 223.5M-103.9 36.0L246.8 238.5"/><g data-sp="files"><polygon class="ft e" points="-19.5,12.5 32.5,42.5 -6.5,65.0 -58.5,35.0"/><polygon class="fl e" points="-58.5,39.8 -6.5,69.8 -6.5,65.0 -58.5,35.0"/><polygon class="fr e" points="32.5,47.2 -6.5,69.8 -6.5,65.0 32.5,42.5"/></g><g data-sp="files"><polygon class="ft e" points="-19.5,4.9 32.5,35.0 -6.5,57.5 -58.5,27.4"/><polygon class="fl e" points="-58.5,32.2 -6.5,62.2 -6.5,57.5 -58.5,27.4"/><polygon class="fr e" points="32.5,39.8 -6.5,62.2 -6.5,57.5 32.5,35.0"/></g><g data-sp="files"><polygon class="ft e" points="-19.5,-2.6 32.5,27.4 -6.5,50.0 -58.5,19.9"/><polygon class="fl e" points="-58.5,24.8 -6.5,54.8 -6.5,50.0 -58.5,19.9"/><polygon class="fr e" points="32.5,32.2 -6.5,54.8 -6.5,50.0 32.5,27.4"/></g><g data-sp="files"><polygon class="ft e" points="-19.5,-10.0 32.5,20.0 -6.5,42.5 -58.5,12.5"/><polygon class="fl e" points="-58.5,17.2 -6.5,47.2 -6.5,42.5 -58.5,12.5"/><polygon class="fr e" points="32.5,24.8 -6.5,47.2 -6.5,42.5 32.5,20.0"/></g><g data-sp="files"><polygon class="ft e" points="-19.5,-17.5 32.5,12.5 -6.5,35.0 -58.5,5.0"/><polygon class="fl e" points="-58.5,9.8 -6.5,39.8 -6.5,35.0 -58.5,5.0"/><polygon class="fr e" points="32.5,17.2 -6.5,39.8 -6.5,35.0 32.5,12.5"/></g><path class="dash" d="M16.9 60.5L88.3 101.7"/><g data-sp="gate"><g class="focus"><polygon class="ft e" points="129.9,18.0 150.7,30.0 135.1,39.0 114.3,27.0"/><polygon class="fl e" points="114.3,90.0 135.1,102.0 135.1,39.0 114.3,27.0"/><polygon class="fr e" points="150.7,93.0 135.1,102.0 135.1,39.0 150.7,30.0"/></g></g><path class="dash" d="M114.3 116.7L192.3 161.7"/><g data-sp="gate"><g class="focus"><polygon class="ft e" points="67.5,54.0 88.3,66.0 72.7,75.0 52.0,63.0"/><polygon class="fl e" points="52.0,126.0 72.7,138.0 72.7,75.0 52.0,63.0"/><polygon class="fr e" points="88.3,129.0 72.7,138.0 72.7,75.0 88.3,66.0"/></g></g><g data-sp="gate"><g class="focus"><polygon class="ft e" points="129.9,3.0 150.7,15.0 72.7,60.0 52.0,48.0"/><polygon class="fl e" points="52.0,63.0 72.7,75.0 72.7,60.0 52.0,48.0"/><polygon class="fr e" points="150.7,30.0 72.7,75.0 72.7,60.0 150.7,15.0"/></g></g><g data-sp="receipt"><polygon class="ft e" points="214.3,148.5 266.3,178.5 227.3,201.0 175.4,171.0"/><polygon class="fl e" points="175.4,174.8 227.3,204.8 227.3,201.0 175.4,171.0"/><polygon class="fr e" points="266.3,182.2 227.3,204.8 227.3,201.0 266.3,178.5"/></g><g data-sp="receipt"><polygon class="wax" points="232.5,190.3 231.0,191.1 229.3,191.7 227.4,192.2 225.4,192.4 223.4,192.5 221.4,192.4 219.5,192.2 217.6,191.7 215.9,191.1 214.3,190.3 213.0,189.5 212.0,188.5 211.2,187.4 210.7,186.3 210.6,185.1 210.7,183.9 211.2,182.8 212.0,181.7 213.0,180.7 214.3,179.9 215.9,179.1 217.6,178.5 219.5,178.0 221.4,177.8 223.4,177.7 225.4,177.8 227.4,178.0 229.3,178.5 231.0,179.1 232.5,179.8 233.8,180.7 234.9,181.7 235.7,182.8 236.1,183.9 236.3,185.1 236.1,186.3 235.7,187.4 234.9,188.5 233.8,189.5"/></g><path class="co-l" d="M6.5 -3.8L-23.5 -53.8"/><circle class="co-d" cx="6.5" cy="-3.8" r="2.6"/><path class="co-l co-f" d="M101.3 31.5L111.3 -18.5"/><circle class="co-d co-f" cx="101.3" cy="31.5" r="2.6"/><path class="co-l" d="M220.8 174.0L250.8 229.0"/><circle class="co-d" cx="220.8" cy="174.0" r="2.6"/></svg><div class="hk-cos" aria-hidden="true"><span class="hk-co" data-side="above" style="--x:25.41%;--y:9.65%"><span class="hk-co__k" aria-hidden="true">A</span><b>5 files, 5 languages</b><span class="hk-co__v">11 functions failed</span></span><span class="hk-co" data-side="above" data-state="focus" style="--x:50.17%;--y:19.09%"><span class="hk-co__k" aria-hidden="true">B</span><b>Math proof gate</b><span class="hk-co__v">11 / 11 proved after repair</span></span><span class="hk-co" data-side="below" style="--x:75.78%;--y:85.40%"><span class="hk-co__k" aria-hidden="true">C</span><b>Signed receipt</b><span class="hk-co__v">SHA-256 759c9bed…</span></span></div></div><ul class="hk-sr"><li>A: 5 files, 5 languages, 11 functions failed</li><li>B: Math proof gate, 11 / 11 proved after repair</li><li>C: Signed receipt, SHA-256 759c9bed…</li></ul><figcaption class="hk-figplate"><b class="hk-figplate__n">FIG. 1</b><span class="hk-figplate__t">The demo change in demo-fintech-app. Numbers come from its pr_verdict_receipt.json.</span><span class="hk-pill hk-label" data-hk-label>Measured here</span></figcaption></figure></div><!-- /house-fig:gate -->
       </div>
     </section>
 
@@ -2124,7 +2140,7 @@
               <span class="s2s-plate-meta">5-STAGE ISOMETRIC CUTAWAY &middot; AUTOMATED PROOF TO HUMAN BOUNDARY</span>
             </div>
             <div class="s2s-plate-scroll">
-              <svg class="s2s-flw" viewBox="0 0 960 260" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Isometric five-block pipeline from AI Code Change through Math Proof Gate, Auto-Repair Loop, SHA-256 Receipt, to hatched Human Sign-Off boundary">
+              <div class="hk-wide" tabindex="0" role="group" aria-label="Drawing: the proof pipeline. Scroll sideways inside it on narrow screens." style="--min-w:1034px"><svg class="s2s-flw" viewBox="0 0 960 260" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Isometric five-block pipeline from AI Code Change through Math Proof Gate, Auto-Repair Loop, SHA-256 Receipt, to hatched Human Sign-Off boundary">
                 <defs>
                   <pattern id="s2sHumanHatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
                     <rect width="8" height="8" fill="var(--s2s-hatch-ground, #efe7da)" />
@@ -2133,25 +2149,25 @@
                 </defs>
 
                 <!-- Stage index leaders -->
-                <text x="100" y="24" text-anchor="middle" font-size="10.5" class="mo">01 &middot; INPUT</text>
+                <text x="100" y="24" text-anchor="middle" font-size="13" class="mo">01 &middot; INPUT</text>
                 <line x1="100" y1="30" x2="100" y2="74" class="wire-dash" />
 
-                <text x="290" y="24" text-anchor="middle" font-size="10.5" class="mo fo">02 &middot; PROOF GATE</text>
+                <text x="290" y="24" text-anchor="middle" font-size="13" class="mo fo">02 &middot; PROOF GATE</text>
                 <line x1="290" y1="30" x2="290" y2="74" class="wire-dash" />
 
-                <text x="480" y="24" text-anchor="middle" font-size="10.5" class="mo">03 &middot; REPAIR</text>
+                <text x="480" y="24" text-anchor="middle" font-size="13" class="mo">03 &middot; REPAIR</text>
                 <line x1="480" y1="30" x2="480" y2="74" class="wire-dash" />
 
-                <text x="670" y="24" text-anchor="middle" font-size="10.5" class="mo">04 &middot; RECEIPT</text>
+                <text x="670" y="24" text-anchor="middle" font-size="13" class="mo">04 &middot; RECEIPT</text>
                 <line x1="670" y1="30" x2="670" y2="74" class="wire-dash" />
 
-                <text x="860" y="24" text-anchor="middle" font-size="10.5" class="mo">05 &middot; HUMAN BOUNDARY</text>
+                <text x="860" y="24" text-anchor="middle" font-size="13" class="mo">05 &middot; HUMAN BOUNDARY</text>
                 <line x1="860" y1="30" x2="860" y2="74" class="wire-dash" />
 
                 <!-- Auto-Repair return loop to Math Proof Gate -->
                 <path d="M 480 74 L 480 48 L 290 48 L 290 68" class="wire-rust" />
                 <polygon points="285,64 290,74 295,64" fill="var(--s2s-rust, #9b4019)" />
-                <text x="385" y="42" text-anchor="middle" font-size="9.5" class="mo fo">COUNTEREXAMPLE RE-PROVE LOOP</text>
+                <text x="385" y="42" text-anchor="middle" font-size="13" class="mo fo">COUNTEREXAMPLE RE-PROVE LOOP</text>
 
                 <!-- Block 1: AI Code Change (Paper/Sand) -->
                 <g>
@@ -2161,7 +2177,7 @@
                   <line x1="74" y1="104" x2="126" y2="104" class="wire-dash" />
                   <line x1="100" y1="93" x2="100" y2="115" class="wire-dash" />
                   <text x="100" y="196" text-anchor="middle" font-size="13.5" class="lbl">AI Code Change</text>
-                  <text x="100" y="214" text-anchor="middle" font-size="11.5" class="sub">Python &middot; TS &middot; Rust &middot; Go</text>
+                  <text x="100" y="214" text-anchor="middle" font-size="13" class="sub">Python &middot; TS &middot; Rust &middot; Go</text>
                 </g>
 
                 <!-- Wire 1 -> 2 -->
@@ -2175,7 +2191,7 @@
                   <polygon points="290,130 352,104 352,142 290,168" class="f-rust-right" />
                   <polygon points="290,91 318,104 290,117 262,104" fill="none" stroke="var(--s2s-rust, #9b4019)" stroke-width="1.2" />
                   <text x="290" y="196" text-anchor="middle" font-size="13.5" class="lbl fo">Math Proof Gate</text>
-                  <text x="290" y="214" text-anchor="middle" font-size="11.5" class="sub">All 18 quintillion inputs</text>
+                  <text x="290" y="214" text-anchor="middle" font-size="13" class="sub">All 18 quintillion inputs</text>
                 </g>
 
                 <!-- Wire 2 -> 3 -->
@@ -2189,7 +2205,7 @@
                   <polygon points="480,130 542,104 542,142 480,168" class="f-right" />
                   <path d="M 464 104 A 16 7 0 1 1 496 104" class="wire-rust" />
                   <text x="480" y="196" text-anchor="middle" font-size="13.5" class="lbl">Auto-Repair Loop</text>
-                  <text x="480" y="214" text-anchor="middle" font-size="11.5" class="sub">Rewrites + re-proves 1.03s</text>
+                  <text x="480" y="214" text-anchor="middle" font-size="13" class="sub">Rewrites + re-proves 1.03s</text>
                 </g>
 
                 <!-- Wire 3 -> 4 -->
@@ -2203,7 +2219,7 @@
                   <polygon points="670,130 732,104 732,142 670,168" class="f-right" />
                   <ellipse cx="670" cy="104" rx="18" ry="8" fill="none" stroke="var(--s2s-ink, #211a16)" stroke-width="1.2" />
                   <text x="670" y="196" text-anchor="middle" font-size="13.5" class="lbl">SHA-256 Receipt</text>
-                  <text x="670" y="214" text-anchor="middle" font-size="11.5" class="sub">SOC 2 CC8.1 signed file</text>
+                  <text x="670" y="214" text-anchor="middle" font-size="13" class="sub">SOC 2 CC8.1 signed file</text>
                 </g>
 
                 <!-- Wire 4 -> 5 (Dashed handoff to human boundary) -->
@@ -2216,10 +2232,10 @@
                   <polygon points="798,104 860,130 860,168 798,142" class="f-hatch" style="fill:url(#s2sHumanHatch);" />
                   <polygon points="860,130 922,104 922,142 860,168" class="f-hatch" style="fill:url(#s2sHumanHatch);" />
                   <text x="860" y="196" text-anchor="middle" font-size="13.5" class="lbl">Human Sign-Off</text>
-                  <text x="860" y="214" text-anchor="middle" font-size="11.5" class="sub">10-sec rule sheet</text>
-                  <text x="860" y="232" text-anchor="middle" font-size="10" class="mo">Waiting on Reviewer</text>
+                  <text x="860" y="214" text-anchor="middle" font-size="13" class="sub">10-sec rule sheet</text>
+                  <text x="860" y="232" text-anchor="middle" font-size="13" class="mo">Waiting on Reviewer</text>
                 </g>
-              </svg>
+              </svg></div>
             </div>
           </div>
 
@@ -2325,7 +2341,7 @@
             <div class="sandbox-editor-pane">
               <div class="sandbox-pane-head">
                 <span style="font-weight:600; font-size:0.9rem;">Submitted Code</span>
-                <label style="display:inline-flex; align-items:center; gap:6px; font-size:0.8rem; color:var(--muted);">
+                <label style="display:inline-flex; align-items:center; gap:6px; font-size:0.875rem; color:var(--muted);">
                   Language
                   <select id="sandboxLang" class="sandbox-lang-select">
                     <option value="python" selected>Python</option>
@@ -2336,7 +2352,7 @@
               <textarea id="sandboxCode" class="sandbox-textarea" spellcheck="false" aria-label="Code to verify with ProofGate"></textarea>
               <div class="sandbox-actions">
                 <button type="button" id="btnRunSandbox" class="btn btn-primary">Run Mathematical Proof Live</button>
-                <span id="sandboxStatusHint" style="font-family:var(--font-mono); font-size:0.78rem; color:var(--muted);">POST /api/sandbox/verify</span>
+                <span id="sandboxStatusHint" style="font-family:var(--font-mono); font-size:0.875rem; color:var(--muted);">POST /api/sandbox/verify</span>
               </div>
             </div>
 
@@ -2360,9 +2376,9 @@
               <div id="sandboxRepairWrap" class="sandbox-box" style="display:none;">
                 <div class="sandbox-pane-head" style="margin-bottom:8px;">
                   <div class="sandbox-box-label" style="margin-bottom:0;">Automatic Repaired Code</div>
-                  <button type="button" id="btnLoadRepaired" class="btn btn-secondary" style="padding:6px 12px; font-size:0.78rem;">Load Repaired Code &amp; Re-Prove</button>
+                  <button type="button" id="btnLoadRepaired" class="btn btn-secondary" style="padding:6px 12px; font-size:0.875rem;">Load Repaired Code &amp; Re-Prove</button>
                 </div>
-                <pre id="sandboxRepairedCode" class="code-block" style="font-size:0.78rem; padding:12px;"></pre>
+                <pre id="sandboxRepairedCode" class="code-block" style="font-size:0.875rem; padding:12px;"></pre>
               </div>
             </div>
           </div>
@@ -2506,27 +2522,27 @@
 
         <!-- Archival SVG Pipeline (zero green: uses CSS variables only) -->
         <div class="pipeline-wrap" aria-label="ProofGate 5-Tool Architecture Flow">
-          <svg class="pipeline-svg" viewBox="0 0 980 128" fill="none" xmlns="http://www.w3.org/2000/svg" role="img">
+          <div class="hk-wide" tabindex="0" role="group" aria-label="Drawing: the five platform parts. Scroll sideways inside it on narrow screens." style="--min-w:1056px"><svg class="pipeline-svg" viewBox="0 0 980 128" fill="none" xmlns="http://www.w3.org/2000/svg" role="img">
             <!-- Boxes -->
             <rect x="8" y="24" width="168" height="76" rx="10" fill="var(--sand)" stroke="var(--accent)" stroke-width="2" />
-            <text x="92" y="54" text-anchor="middle" fill="var(--ink)" font-family="Newsreader, Georgia, serif" font-size="16" font-weight="600">1. ProofGate</text>
-            <text x="92" y="76" text-anchor="middle" fill="var(--muted)" font-family="IBM Plex Mono, monospace" font-size="11">Code Gate &amp; Math Scan</text>
+            <text x="92" y="54" text-anchor="middle" fill="var(--ink)" font-family="Fraunces, Georgia, serif" font-size="16" font-weight="600">1. ProofGate</text>
+            <text x="92" y="76" text-anchor="middle" fill="var(--muted)" font-family="JetBrains Mono, monospace" font-size="13">Code Gate &amp; Math Scan</text>
 
             <rect x="206" y="24" width="168" height="76" rx="10" fill="var(--sand)" stroke="var(--border-strong)" stroke-width="1.5" />
-            <text x="290" y="54" text-anchor="middle" fill="var(--ink)" font-family="Newsreader, Georgia, serif" font-size="16" font-weight="600">2. Auto-Fix Loop</text>
-            <text x="290" y="76" text-anchor="middle" fill="var(--muted)" font-family="IBM Plex Mono, monospace" font-size="11">Automatic Code Repair</text>
+            <text x="290" y="54" text-anchor="middle" fill="var(--ink)" font-family="Fraunces, Georgia, serif" font-size="16" font-weight="600">2. Auto-Fix Loop</text>
+            <text x="290" y="76" text-anchor="middle" fill="var(--muted)" font-family="JetBrains Mono, monospace" font-size="13">Automatic Code Repair</text>
 
             <rect x="404" y="24" width="172" height="76" rx="10" fill="var(--sand)" stroke="var(--border-strong)" stroke-width="1.5" />
-            <text x="490" y="54" text-anchor="middle" fill="var(--ink)" font-family="Newsreader, Georgia, serif" font-size="16" font-weight="600">3. Core Blocks</text>
-            <text x="490" y="76" text-anchor="middle" fill="var(--muted)" font-family="IBM Plex Mono, monospace" font-size="11">Escrow · Ring Buffer</text>
+            <text x="490" y="54" text-anchor="middle" fill="var(--ink)" font-family="Fraunces, Georgia, serif" font-size="16" font-weight="600">3. Core Blocks</text>
+            <text x="490" y="76" text-anchor="middle" fill="var(--muted)" font-family="JetBrains Mono, monospace" font-size="13">Escrow · Ring Buffer</text>
 
             <rect x="606" y="24" width="168" height="76" rx="10" fill="var(--sand)" stroke="var(--border-strong)" stroke-width="1.5" />
-            <text x="690" y="54" text-anchor="middle" fill="var(--ink)" font-family="Newsreader, Georgia, serif" font-size="16" font-weight="600">4. Program Auditor</text>
-            <text x="690" y="76" text-anchor="middle" fill="var(--muted)" font-family="IBM Plex Mono, monospace" font-size="11">Fixed-Time Chip Check</text>
+            <text x="690" y="54" text-anchor="middle" fill="var(--ink)" font-family="Fraunces, Georgia, serif" font-size="16" font-weight="600">4. Program Auditor</text>
+            <text x="690" y="76" text-anchor="middle" fill="var(--muted)" font-family="JetBrains Mono, monospace" font-size="13">Fixed-Time Chip Check</text>
 
             <rect x="804" y="24" width="168" height="76" rx="10" fill="var(--ink)" stroke="var(--ink)" stroke-width="1.5" />
-            <text x="888" y="54" text-anchor="middle" fill="var(--paper)" font-family="Newsreader, Georgia, serif" font-size="16" font-weight="600">5. Proof Cloud</text>
-            <text x="888" y="76" text-anchor="middle" fill="var(--sand)" font-family="IBM Plex Mono, monospace" font-size="11">Under 5ms Proof Cache</text>
+            <text x="888" y="54" text-anchor="middle" fill="var(--paper)" font-family="Fraunces, Georgia, serif" font-size="16" font-weight="600">5. Proof Cloud</text>
+            <text x="888" y="76" text-anchor="middle" fill="var(--sand)" font-family="JetBrains Mono, monospace" font-size="13">Under 5ms Proof Cache</text>
 
             <!-- Connectors -->
             <path d="M176 62 H200" stroke="var(--accent)" stroke-width="2" />
@@ -2540,7 +2556,7 @@
 
             <path d="M774 62 H798" stroke="var(--muted)" stroke-width="1.5" />
             <polygon points="798,57 804,62 798,67" fill="var(--muted)" />
-          </svg>
+          </svg></div>
         </div>
 
         <div class="platform-grid">
@@ -2889,9 +2905,9 @@
         </div>
       </div>
       <div class="modal-footer">
-        <a id="checkoutPrimaryAction" class="btn btn-primary" href="#" target="_blank" rel="noopener" style="display:none; padding:9px 16px; font-size:0.86rem;">Proceed to Stripe Checkout</a>
-        <a id="checkoutPreviewLink" class="btn btn-secondary" href="/platform" style="display:none; padding:9px 16px; font-size:0.86rem;">Open Control Center</a>
-        <button type="button" id="btnCloseCheckoutBottom" class="btn btn-secondary" style="padding:9px 16px; font-size:0.86rem;">Close</button>
+        <a id="checkoutPrimaryAction" class="btn btn-primary" href="#" target="_blank" rel="noopener" style="display:none; padding:9px 16px; font-size:0.875rem;">Proceed to Stripe Checkout</a>
+        <a id="checkoutPreviewLink" class="btn btn-secondary" href="/platform" style="display:none; padding:9px 16px; font-size:0.875rem;">Open Control Center</a>
+        <button type="button" id="btnCloseCheckoutBottom" class="btn btn-secondary" style="padding:9px 16px; font-size:0.875rem;">Close</button>
       </div>
     </div>
   </div>
@@ -2920,6 +2936,12 @@
       const btnTheme = document.getElementById("btnTheme");
       const themeIcon = document.getElementById("themeIcon");
       const themeLabel = document.getElementById("themeLabel");
+
+      if (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches) {
+        htmlEl.setAttribute("data-theme", "dark");
+        themeIcon.innerHTML = "&#9728;";
+        themeLabel.textContent = "Paper";
+      }
 
       btnTheme.addEventListener("click", () => {
         const next = htmlEl.getAttribute("data-theme") === "dark" ? "light" : "dark";
