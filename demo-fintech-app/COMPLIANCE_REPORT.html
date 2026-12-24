@@ -15,11 +15,9 @@
   h2{margin:28px 0 8px;font:500 22px/1.25 "Fraunces",Georgia,serif;}
   .meta{font:400 14px/1.6 "JetBrains Mono",Consolas,monospace;color:var(--mute);margin-bottom:18px;overflow-wrap:anywhere;}
   .rule{border:0;height:4px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin:18px 0;}
-  .kicker{font:500 14px/1.4 "JetBrains Mono",Consolas,monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--mute);margin:0 0 6px;}
   .chart{width:100%;border-collapse:collapse;margin:8px 0 4px;}
   .chart th,.chart td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:middle;font-size:15px;}
   .chart thead th{font:500 14px/1.3 "JetBrains Mono",Consolas,monospace;color:var(--mute);letter-spacing:.06em;text-transform:uppercase;}
-  .chart .w{display:block;font:400 14px/1.3 "JetBrains Mono",Consolas,monospace;color:var(--mute);}
   .sqs{display:inline-flex;gap:4px;vertical-align:middle;margin-right:10px;}
   .sq{width:16px;height:16px;border:1.5px solid var(--ink);display:inline-block;}
   .sq.fail{background:repeating-linear-gradient(135deg,transparent 0 3px,var(--mute) 3px 4px);border-style:dashed;}
@@ -38,8 +36,7 @@
 </head>
 <body>
 <main class="wrap">
-  <p class="kicker">Compliance receipt · 5 languages</p>
-  <h1>Proof-carrying change: <em>BLOCKED -&gt;<wbr> REPAIRED_<wbr>AND_<wbr>CERTIFIED</em></h1>
+  <h1>5-Language Proof-Carrying PR Receipt: <em>BLOCKED -&gt;<wbr> REPAIRED_<wbr>AND_<wbr>CERTIFIED</em></h1>
   <div class="meta">Repo: demo-fintech-app · Generated: 2026-12-20T19:08:40.848438+00:00 · Total: <strong>11/11</strong> · Receipt SHA-256: <strong>759c9bedb9629f799782401c…</strong></div>
   <hr class="rule">
   <figure style="margin:0">
@@ -47,15 +44,15 @@
       <table class="chart">
         <caption class="hk-sr">Functions per language: failed before the repair, proved after it. One square is one function.</caption>
         <thead><tr><th scope="col">Language</th><th scope="col">Before the repair</th><th scope="col">After the repair</th></tr></thead>
-        <tbody><tr><th scope="row">TypeScript <span class="w">53-bit</span></th><td><span class="sqs"><span class="sq fail" aria-hidden="true"></span><span class="sq fail" aria-hidden="true"></span><span class="sq fail" aria-hidden="true"></span></span><span class="n">3 failed</span></td><td><span class="sqs"><span class="sq ok" aria-hidden="true"></span><span class="sq ok" aria-hidden="true"></span><span class="sq ok" aria-hidden="true"></span></span><span class="n">3 of 3 proved</span></td></tr><tr><th scope="row">Python <span class="w">64-bit</span></th><td><span class="sqs"><span class="sq fail" aria-hidden="true"></span><span class="sq fail" aria-hidden="true"></span></span><span class="n">2 failed</span></td><td><span class="sqs"><span class="sq ok" aria-hidden="true"></span><span class="sq ok" aria-hidden="true"></span></span><span class="n">2 of 2 proved</span></td></tr><tr><th scope="row">Rust <span class="w">64-bit</span></th><td><span class="sqs"><span class="sq fail" aria-hidden="true"></span><span class="sq fail" aria-hidden="true"></span></span><span class="n">2 failed</span></td><td><span class="sqs"><span class="sq ok" aria-hidden="true"></span><span class="sq ok" aria-hidden="true"></span></span><span class="n">2 of 2 proved</span></td></tr><tr><th scope="row">Go <span class="w">uint64</span></th><td><span class="sqs"><span class="sq fail" aria-hidden="true"></span><span class="sq fail" aria-hidden="true"></span></span><span class="n">2 failed</span></td><td><span class="sqs"><span class="sq ok" aria-hidden="true"></span><span class="sq ok" aria-hidden="true"></span></span><span class="n">2 of 2 proved</span></td></tr><tr><th scope="row">Solidity <span class="w">uint256</span></th><td><span class="sqs"><span class="sq fail" aria-hidden="true"></span><span class="sq fail" aria-hidden="true"></span></span><span class="n">2 failed</span></td><td><span class="sqs"><span class="sq ok" aria-hidden="true"></span><span class="sq ok" aria-hidden="true"></span></span><span class="n">2 of 2 proved</span></td></tr></tbody>
+        <tbody><tr><th scope="row">TypeScript (53b)</th><td><span class="sqs"><span class="sq fail" aria-hidden="true"></span><span class="sq fail" aria-hidden="true"></span><span class="sq fail" aria-hidden="true"></span></span><span class="n">3 failed</span></td><td><span class="sqs"><span class="sq ok" aria-hidden="true"></span><span class="sq ok" aria-hidden="true"></span><span class="sq ok" aria-hidden="true"></span></span><span class="n">3/3</span></td></tr><tr><th scope="row">Python (64b)</th><td><span class="sqs"><span class="sq fail" aria-hidden="true"></span><span class="sq fail" aria-hidden="true"></span></span><span class="n">2 failed</span></td><td><span class="sqs"><span class="sq ok" aria-hidden="true"></span><span class="sq ok" aria-hidden="true"></span></span><span class="n">2/2</span></td></tr><tr><th scope="row">Rust (64b)</th><td><span class="sqs"><span class="sq fail" aria-hidden="true"></span><span class="sq fail" aria-hidden="true"></span></span><span class="n">2 failed</span></td><td><span class="sqs"><span class="sq ok" aria-hidden="true"></span><span class="sq ok" aria-hidden="true"></span></span><span class="n">2/2</span></td></tr><tr><th scope="row">Go (uint64)</th><td><span class="sqs"><span class="sq fail" aria-hidden="true"></span><span class="sq fail" aria-hidden="true"></span></span><span class="n">2 failed</span></td><td><span class="sqs"><span class="sq ok" aria-hidden="true"></span><span class="sq ok" aria-hidden="true"></span></span><span class="n">2/2</span></td></tr><tr><th scope="row">Solidity (u256)</th><td><span class="sqs"><span class="sq fail" aria-hidden="true"></span><span class="sq fail" aria-hidden="true"></span></span><span class="n">2 failed</span></td><td><span class="sqs"><span class="sq ok" aria-hidden="true"></span><span class="sq ok" aria-hidden="true"></span></span><span class="n">2/2</span></td></tr></tbody>
       </table>
     </div>
-    <figcaption class="plate"><b>FIG. 1</b><span>One square is one function. Hatched squares failed a check; solid squares were proved after the repair.</span><span class="hk-pill">Measured here</span></figcaption>
+    <figcaption class="plate"><b>FIG. 1</b><span>One square is one function. Hatched squares failed a check; solid squares were proved after the repair.</span><span class="hk-pill">Measured</span></figcaption>
   </figure>
-  <h2>Certified file digests (SHA-256)</h2>
+  <h2>Certified File Digests (SHA-256)</h2>
   <p>SHA-256 turns each file into a short fingerprint. If one character in the file changes, the fingerprint changes.</p>
-  <div class="scroll"><table class="files"><thead><tr><th scope="col">File</th><th scope="col">SHA-256 digest</th><th scope="col">Status</th></tr></thead><tbody><tr><td><code>repaired/src/settlement.ts</code></td><td><code>35d667791465353da54f5408…</code></td><td>Proved, 0 shortcuts</td></tr><tr><td><code>repaired/services/risk_engine.py</code></td><td><code>ed97f34a3bc6f2b83656edef…</code></td><td>Proved, 0 shortcuts</td></tr><tr><td><code>repaired/crates/vault.rs</code></td><td><code>3b61df06deee11ab05658946…</code></td><td>Proved, 0 shortcuts</td></tr><tr><td><code>repaired/pkg/treasury.go</code></td><td><code>410e92ca9a3cb198958689cc…</code></td><td>Proved, 0 shortcuts</td></tr><tr><td><code>repaired/contracts/EscrowVault.sol</code></td><td><code>f15f2136f69b627ada7ee264…</code></td><td>Proved, 0 shortcuts</td></tr></tbody></table></div>
-  <h2>The repair, as a diff (all 5 languages)</h2>
+  <div class="scroll"><table class="files"><thead><tr><th scope="col">File</th><th scope="col">SHA-256 Digest</th><th scope="col">Status</th></tr></thead><tbody><tr><td><code>repaired/src/settlement.ts</code></td><td><code>35d667791465353da54f5408…</code></td><td>PROVED (0 cheats)</td></tr><tr><td><code>repaired/services/risk_engine.py</code></td><td><code>ed97f34a3bc6f2b83656edef…</code></td><td>PROVED (0 cheats)</td></tr><tr><td><code>repaired/crates/vault.rs</code></td><td><code>3b61df06deee11ab05658946…</code></td><td>PROVED (0 cheats)</td></tr><tr><td><code>repaired/pkg/treasury.go</code></td><td><code>410e92ca9a3cb198958689cc…</code></td><td>PROVED (0 cheats)</td></tr><tr><td><code>repaired/contracts/EscrowVault.sol</code></td><td><code>f15f2136f69b627ada7ee264…</code></td><td>PROVED (0 cheats)</td></tr></tbody></table></div>
+  <h2>Unified Auto-Repair Diff (All 5 Languages)</h2>
   <pre>--- a/src/settlement.ts
 +++ b/src/settlement.ts
 @@ -1,9 +1,8 @@
