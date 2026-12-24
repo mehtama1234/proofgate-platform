@@ -386,7 +386,7 @@
     .pill-ochre {
       background: var(--accent-ochre-soft);
       color: var(--accent-ochre);
-      border-color: rgba(181, 122, 46, 0.32);
+      border-color: var(--border-strong);
     }
 
     .pill-muted {
@@ -1154,6 +1154,23 @@
     button { min-width: 44px; }
     code, kbd, samp { font-size: max(14px, 0.9em); }
     sup, sub { font-size: max(14px, 0.75em); }
+    /* One rust mark per page (house style). Accents are ink; only the mark below keeps rust. */
+    html:root { --hk-mark: #9b4019; --hk-on-mark: #fbf8f2; }
+    html body.dark-stage { --hk-mark: #d87a4a; --hk-on-mark: #0f0b09; }
+    html:root, html body.dark-stage {
+      --accent-rust: var(--ink-espresso); --accent-rust-deep: var(--ink-walnut);
+      --accent-rust-soft: var(--bg-sand); --accent-rust-mid: var(--border-strong);
+      --accent-ochre: var(--ink-walnut); --accent-ochre-soft: var(--bg-sand);
+      --hk-rust: var(--ink-espresso); --hk-rust-wash: var(--bg-sand); --on-accent: var(--bg-card);
+    }
+    .brand-dot { background: var(--hk-mark); color: var(--hk-on-mark); }
+    /* House floor: inline code in slides stays at 14px or more. */
+    .code-inline { font-size: max(14px, 0.88em); }
+    /* House floor: a slide whose content is taller than the screen scrolls inside its body
+       instead of running into the title or the controls. */
+    .slide-body { justify-content: safe center; overflow-y: auto; overscroll-behavior: contain; }
+    .slide-body > * { flex-shrink: 0; }
+    .card > .hk-wide { margin-top: 12px; margin-bottom: auto; }
   </style>
 </head>
 <body>
@@ -1282,11 +1299,11 @@
         <div class="grid-2-wide">
           <div class="card" style="display:flex; flex-direction:column; justify-content:space-between;">
             <div class="card-kicker">Measured Output vs. Human Reading Limit</div>
-            <svg class="svg-box" viewBox="0 0 640 315" role="img" aria-label="Chart comparing rapidly rising AI-written code volume against flat human review capacity">
+            <div class="hk-wide" tabindex="0" role="group" aria-label="Wide drawing. Scroll sideways inside it if it does not fit." style="--min-w:854px"><svg class="svg-box" viewBox="0 0 640 315" role="img" aria-label="Chart comparing rapidly rising AI-written code volume against flat human review capacity">
               <defs>
                 <linearGradient id="gapGrad" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="0%" stop-color="#9b4019" stop-opacity="0.28" />
-                  <stop offset="100%" stop-color="#b57a2e" stop-opacity="0.06" />
+                  <stop offset="0%" stop-color="#211a16" stop-opacity="0.28" />
+                  <stop offset="100%" stop-color="#54493f" stop-opacity="0.06" />
                 </linearGradient>
               </defs>
               <!-- Gridlines -->
@@ -1307,23 +1324,23 @@
               <text x="86" y="284" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" fill="currentColor" opacity="0.7">2023</text>
               <text x="256" y="284" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" fill="currentColor" opacity="0.7">2024</text>
               <text x="426" y="284" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" fill="currentColor" opacity="0.7">2025</text>
-              <text x="586" y="284" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" fill="#9b4019" font-weight="600">2026</text>
+              <text x="586" y="284" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" fill="#211a16" font-weight="600">2026</text>
               <!-- Shaded Unchecked Code Risk Area -->
               <path d="M 86 244 C 190 232, 310 175, 426 112 C 490 77, 540 54, 586 44 L 586 242 L 86 242 Z" fill="url(#gapGrad)" />
               <!-- AI Code Volume Curve -->
-              <path d="M 86 244 C 190 232, 310 175, 426 112 C 490 77, 540 54, 586 44" fill="none" stroke="#9b4019" stroke-width="3.5" stroke-linecap="round" />
-              <circle cx="586" cy="44" r="5.5" fill="#9b4019" />
+              <path d="M 86 244 C 190 232, 310 175, 426 112 C 490 77, 540 54, 586 44" fill="none" stroke="#211a16" stroke-width="3.5" stroke-linecap="round" />
+              <circle cx="586" cy="44" r="5.5" fill="#211a16" />
               <!-- Human Review Limit Flat Line -->
-              <line x1="86" y1="242" x2="586" y2="242" stroke="#b57a2e" stroke-width="3" stroke-dasharray="7 5" />
-              <circle cx="586" cy="242" r="5" fill="#b57a2e" />
+              <line x1="86" y1="242" x2="586" y2="242" stroke="#54493f" stroke-width="3" stroke-dasharray="7 5" />
+              <circle cx="586" cy="242" r="5" fill="#54493f" />
               <!-- Direct Annotations -->
-              <text x="428" y="64" font-family="Inter Tight, sans-serif" font-size="13" font-weight="600" fill="#9b4019">AI-Written Code Volume (10x)</text>
-              <text x="355" y="168" font-family="Fraunces, serif" font-size="16" font-weight="600" fill="#9b4019">Unchecked Code Gap</text>
+              <text x="428" y="64" font-family="Inter Tight, sans-serif" font-size="13" font-weight="600" fill="#211a16">AI-Written Code Volume (10x)</text>
+              <text x="355" y="168" font-family="Fraunces, serif" font-size="16" font-weight="600" fill="#211a16">Unchecked Code Gap</text>
               <text x="355" y="187" font-family="Inter Tight, sans-serif" font-size="12" fill="currentColor" opacity="0.75">Growing faster than teams can inspect</text>
-              <text x="348" y="232" font-family="Inter Tight, sans-serif" font-size="12.5" font-weight="600" fill="#b57a2e">Human Careful Reading Limit (200 lines / hour)</text>
+              <text x="348" y="232" font-family="Inter Tight, sans-serif" font-size="12.5" font-weight="600" fill="#54493f">Human Careful Reading Limit (200 lines / hour)</text>
               <!-- Footer Note -->
               <text x="68" y="306" font-family="JetBrains Mono, monospace" font-size="10.5" fill="currentColor" opacity="0.58">Source: Workplace code-inspection studies &amp; enterprise AI coding adoption benchmarks</text>
-            </svg>
+            </svg></div>
           </div>
           <div class="card-sand" style="display:flex; flex-direction:column; justify-content:space-between;">
             <div>
@@ -1417,50 +1434,50 @@
       <div class="slide-body">
         <div class="card" style="padding:16px 20px; margin-bottom:12px;">
           <div class="card-kicker">4-Step Automatic Proof &amp; Fix Loop</div>
-          <svg class="svg-box" viewBox="0 0 1120 225" role="img" aria-label="Four-step diagram: State Rules in Plain English, AI Writes Code, Math Checker Tests Every Number, Automatic Fix or Signed Proof Receipt">
+          <div class="hk-wide" tabindex="0" role="group" aria-label="Wide drawing. Scroll sideways inside it if it does not fit." style="--min-w:1364px"><svg class="svg-box" viewBox="0 0 1120 225" role="img" aria-label="Four-step diagram: State Rules in Plain English, AI Writes Code, Math Checker Tests Every Number, Automatic Fix or Signed Proof Receipt">
             <defs>
               <marker id="arrowRust" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-                <path d="M 0 1 L 10 5 L 0 9 z" fill="#9b4019" />
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#211a16" />
               </marker>
               <marker id="arrowOchre" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-                <path d="M 0 1 L 10 5 L 0 9 z" fill="#b57a2e" />
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#54493f" />
               </marker>
             </defs>
             <!-- Step 1 -->
-            <rect x="14" y="24" width="232" height="122" rx="14" fill="var(--bg-sand)" stroke="#9b4019" stroke-opacity="0.38" stroke-width="1.5" />
-            <text x="34" y="52" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="600" fill="#9b4019">STEP 01</text>
+            <rect x="14" y="24" width="232" height="122" rx="14" fill="var(--bg-sand)" stroke="#211a16" stroke-opacity="0.38" stroke-width="1.5" />
+            <text x="34" y="52" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="600" fill="#211a16">STEP 01</text>
             <text x="34" y="78" font-family="Fraunces, serif" font-size="19" font-weight="600" fill="currentColor">State Rules Clearly</text>
             <text x="34" y="102" font-family="Inter Tight, sans-serif" font-size="13" fill="currentColor" opacity="0.78">Write plain-English limits:</text>
             <text x="34" y="121" font-family="Inter Tight, sans-serif" font-size="13" fill="currentColor" opacity="0.78">never overdraw, never lose funds.</text>
             <!-- Arrow 1->2 -->
-            <line x1="248" y1="85" x2="294" y2="85" stroke="#9b4019" stroke-width="2.5" marker-end="url(#arrowRust)" />
+            <line x1="248" y1="85" x2="294" y2="85" stroke="#211a16" stroke-width="2.5" marker-end="url(#arrowRust)" />
             <!-- Step 2 -->
-            <rect x="300" y="24" width="232" height="122" rx="14" fill="var(--bg-sand)" stroke="#9b4019" stroke-opacity="0.38" stroke-width="1.5" />
-            <text x="320" y="52" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="600" fill="#9b4019">STEP 02</text>
+            <rect x="300" y="24" width="232" height="122" rx="14" fill="var(--bg-sand)" stroke="#211a16" stroke-opacity="0.38" stroke-width="1.5" />
+            <text x="320" y="52" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="600" fill="#211a16">STEP 02</text>
             <text x="320" y="78" font-family="Fraunces, serif" font-size="19" font-weight="600" fill="currentColor">AI Writes Code</text>
             <text x="320" y="102" font-family="Inter Tight, sans-serif" font-size="13" fill="currentColor" opacity="0.78">Engineers or AI tools draft</text>
             <text x="320" y="121" font-family="Inter Tight, sans-serif" font-size="13" fill="currentColor" opacity="0.78">working software at full speed.</text>
             <!-- Arrow 2->3 -->
-            <line x1="534" y1="85" x2="580" y2="85" stroke="#9b4019" stroke-width="2.5" marker-end="url(#arrowRust)" />
+            <line x1="534" y1="85" x2="580" y2="85" stroke="#211a16" stroke-width="2.5" marker-end="url(#arrowRust)" />
             <!-- Step 3 -->
-            <rect x="586" y="24" width="232" height="122" rx="14" fill="var(--bg-card)" stroke="#9b4019" stroke-width="2.2" />
-            <text x="606" y="52" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="600" fill="#9b4019">STEP 03 · RATTLE ENGINE</text>
+            <rect x="586" y="24" width="232" height="122" rx="14" fill="var(--bg-card)" stroke="#211a16" stroke-width="2.2" />
+            <text x="606" y="52" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="600" fill="#211a16">STEP 03 · RATTLE ENGINE</text>
             <text x="606" y="78" font-family="Fraunces, serif" font-size="19" font-weight="600" fill="currentColor">Check Every Number</text>
             <text x="606" y="102" font-family="Inter Tight, sans-serif" font-size="13" fill="currentColor" opacity="0.78">Math solver checks all possible</text>
             <text x="606" y="121" font-family="Inter Tight, sans-serif" font-size="13" fill="currentColor" opacity="0.78">inputs at once in under a second.</text>
             <!-- Arrow 3->4 -->
-            <line x1="820" y1="85" x2="866" y2="85" stroke="#9b4019" stroke-width="2.5" marker-end="url(#arrowRust)" />
+            <line x1="820" y1="85" x2="866" y2="85" stroke="#211a16" stroke-width="2.5" marker-end="url(#arrowRust)" />
             <!-- Step 4 -->
-            <rect x="872" y="24" width="234" height="122" rx="14" fill="var(--bg-sand)" stroke="#b57a2e" stroke-width="2" />
-            <text x="892" y="52" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="600" fill="#b57a2e">STEP 04 · VERIFIED</text>
+            <rect x="872" y="24" width="234" height="122" rx="14" fill="var(--bg-sand)" stroke="#54493f" stroke-width="2" />
+            <text x="892" y="52" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="600" fill="#54493f">STEP 04 · VERIFIED</text>
             <text x="892" y="78" font-family="Fraunces, serif" font-size="19" font-weight="600" fill="currentColor">Signed Proof Receipt</text>
             <text x="892" y="102" font-family="Inter Tight, sans-serif" font-size="13" fill="currentColor" opacity="0.78">Code ships with a tamper-evident</text>
             <text x="892" y="121" font-family="Inter Tight, sans-serif" font-size="13" fill="currentColor" opacity="0.78">record for auditors and leaders.</text>
             <!-- Feedback Loop from Step 3 back to Step 2 -->
-            <path d="M 702 148 L 702 198 L 416 198 L 416 152" fill="none" stroke="#b57a2e" stroke-width="2.4" stroke-dasharray="6 4" marker-end="url(#arrowOchre)" />
-            <rect x="466" y="182" width="186" height="30" rx="15" fill="var(--bg-card)" stroke="#b57a2e" stroke-width="1.4" />
-            <text x="559" y="201" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="600" fill="#b57a2e">Bug Found → Auto-Fix Loop</text>
-          </svg>
+            <path d="M 702 148 L 702 198 L 416 198 L 416 152" fill="none" stroke="#54493f" stroke-width="2.4" stroke-dasharray="6 4" marker-end="url(#arrowOchre)" />
+            <rect x="466" y="182" width="186" height="30" rx="15" fill="var(--bg-card)" stroke="#54493f" stroke-width="1.4" />
+            <text x="559" y="201" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="600" fill="#54493f">Bug Found → Auto-Fix Loop</text>
+          </svg></div>
         </div>
         <div class="grid-3" style="gap:12px;">
           <div class="card-sand" style="padding:12px 16px;">
@@ -1587,7 +1604,7 @@
         <div class="grid-2-wide">
           <div class="card">
             <div class="card-kicker">5-Language Proof Coverage &amp; Speed (Measured Suite)</div>
-            <svg class="svg-box" viewBox="0 0 650 308" role="img" aria-label="Horizontal bar chart showing 11 of 11 proofs verified in 1.03 seconds across TypeScript, Python, Rust, Go, and Solidity">
+            <div class="hk-wide" tabindex="0" role="group" aria-label="Wide drawing. Scroll sideways inside it if it does not fit." style="--min-w:828px"><svg class="svg-box" viewBox="0 0 650 308" role="img" aria-label="Horizontal bar chart showing 11 of 11 proofs verified in 1.03 seconds across TypeScript, Python, Rust, Go, and Solidity">
               <!-- Column Headers -->
               <text x="16" y="24" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600" fill="currentColor" opacity="0.6">LANGUAGE</text>
               <text x="152" y="24" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600" fill="currentColor" opacity="0.6">VERIFICATION TIME (FASTER = SHORTER)</text>
@@ -1597,38 +1614,38 @@
               <!-- Row 1: TypeScript -->
               <text x="16" y="70" font-family="Fraunces, serif" font-size="17" font-weight="600" fill="currentColor">TypeScript</text>
               <rect x="152" y="51" width="350" height="26" rx="6" fill="var(--bg-sand)" />
-              <rect x="152" y="51" width="188" height="26" rx="6" fill="#9b4019" />
-              <text x="350" y="69" font-family="JetBrains Mono, monospace" font-size="12" font-weight="600" fill="#9b4019">0.21s</text>
+              <rect x="152" y="51" width="188" height="26" rx="6" fill="#211a16" />
+              <text x="350" y="69" font-family="JetBrains Mono, monospace" font-size="12" font-weight="600" fill="#211a16">0.21s</text>
               <text x="634" y="69" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="12.5" font-weight="600" fill="currentColor">2 / 2 Proven</text>
 
               <!-- Row 2: Python -->
               <text x="16" y="122" font-family="Fraunces, serif" font-size="17" font-weight="600" fill="currentColor">Python</text>
               <rect x="152" y="103" width="350" height="26" rx="6" fill="var(--bg-sand)" />
-              <rect x="152" y="103" width="170" height="26" rx="6" fill="#9b4019" fill-opacity="0.88" />
-              <text x="332" y="121" font-family="JetBrains Mono, monospace" font-size="12" font-weight="600" fill="#9b4019">0.19s</text>
+              <rect x="152" y="103" width="170" height="26" rx="6" fill="#211a16" fill-opacity="0.88" />
+              <text x="332" y="121" font-family="JetBrains Mono, monospace" font-size="12" font-weight="600" fill="#211a16">0.19s</text>
               <text x="634" y="121" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="12.5" font-weight="600" fill="currentColor">2 / 2 Proven</text>
 
               <!-- Row 3: Rust -->
               <text x="16" y="174" font-family="Fraunces, serif" font-size="17" font-weight="600" fill="currentColor">Rust</text>
               <rect x="152" y="155" width="350" height="26" rx="6" fill="var(--bg-sand)" />
-              <rect x="152" y="155" width="214" height="26" rx="6" fill="#9b4019" fill-opacity="0.78" />
-              <text x="376" y="173" font-family="JetBrains Mono, monospace" font-size="12" font-weight="600" fill="#9b4019">0.24s</text>
+              <rect x="152" y="155" width="214" height="26" rx="6" fill="#211a16" fill-opacity="0.78" />
+              <text x="376" y="173" font-family="JetBrains Mono, monospace" font-size="12" font-weight="600" fill="#211a16">0.24s</text>
               <text x="634" y="173" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="12.5" font-weight="600" fill="currentColor">3 / 3 Proven</text>
 
               <!-- Row 4: Go -->
               <text x="16" y="226" font-family="Fraunces, serif" font-size="17" font-weight="600" fill="currentColor">Go</text>
               <rect x="152" y="207" width="350" height="26" rx="6" fill="var(--bg-sand)" />
-              <rect x="152" y="207" width="160" height="26" rx="6" fill="#b57a2e" />
-              <text x="322" y="225" font-family="JetBrains Mono, monospace" font-size="12" font-weight="600" fill="#b57a2e">0.18s</text>
+              <rect x="152" y="207" width="160" height="26" rx="6" fill="#54493f" />
+              <text x="322" y="225" font-family="JetBrains Mono, monospace" font-size="12" font-weight="600" fill="#54493f">0.18s</text>
               <text x="634" y="225" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="12.5" font-weight="600" fill="currentColor">2 / 2 Proven</text>
 
               <!-- Row 5: Solidity -->
               <text x="16" y="278" font-family="Fraunces, serif" font-size="17" font-weight="600" fill="currentColor">Solidity</text>
               <rect x="152" y="259" width="350" height="26" rx="6" fill="var(--bg-sand)" />
-              <rect x="152" y="259" width="188" height="26" rx="6" fill="#b57a2e" fill-opacity="0.86" />
-              <text x="350" y="277" font-family="JetBrains Mono, monospace" font-size="12" font-weight="600" fill="#b57a2e">0.21s</text>
+              <rect x="152" y="259" width="188" height="26" rx="6" fill="#54493f" fill-opacity="0.86" />
+              <text x="350" y="277" font-family="JetBrains Mono, monospace" font-size="12" font-weight="600" fill="#54493f">0.21s</text>
               <text x="634" y="277" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="12.5" font-weight="600" fill="currentColor">2 / 2 Proven</text>
-            </svg>
+            </svg></div>
           </div>
           <div style="display:flex; flex-direction:column; gap:14px; justify-content:space-between;">
             <div class="card-accent">
@@ -1727,7 +1744,7 @@
         <div class="grid-2-wide">
           <div class="card">
             <div class="card-kicker">Late-2026 Category Valuations ($ Billions / Millions)</div>
-            <svg class="svg-box" viewBox="0 0 650 315" role="img" aria-label="Bar chart of late-2026 valuations: Axiom Math $1.6B+, Harmonic $1.45B, Tessl $750M, Antithesis $525M, and &Truth $70M Seed">
+            <div class="hk-wide" tabindex="0" role="group" aria-label="Wide drawing. Scroll sideways inside it if it does not fit." style="--min-w:867px"><svg class="svg-box" viewBox="0 0 650 315" role="img" aria-label="Bar chart of late-2026 valuations: Axiom Math $1.6B+, Harmonic $1.45B, Tessl $750M, Antithesis $525M, and &Truth $70M Seed">
               <!-- Vertical Gridlines -->
               <line x1="158" y1="30" x2="158" y2="268" stroke="currentColor" stroke-opacity="0.30" stroke-width="1.5" />
               <line x1="278" y1="30" x2="278" y2="268" stroke="currentColor" stroke-opacity="0.12" stroke-dasharray="4 4" />
@@ -1743,23 +1760,23 @@
 
               <!-- Bar 1: Axiom Math $1.6B+ (384px) -->
               <text x="148" y="64" text-anchor="end" font-family="Fraunces, serif" font-size="16" font-weight="600" fill="currentColor">Axiom Math</text>
-              <rect x="158" y="44" width="384" height="30" rx="6" fill="#9b4019" />
-              <text x="552" y="64" font-family="JetBrains Mono, monospace" font-size="13" font-weight="600" fill="#9b4019">$1.6B+</text>
+              <rect x="158" y="44" width="384" height="30" rx="6" fill="#211a16" />
+              <text x="552" y="64" font-family="JetBrains Mono, monospace" font-size="13" font-weight="600" fill="#211a16">$1.6B+</text>
 
               <!-- Bar 2: Harmonic $1.45B (348px) -->
               <text x="148" y="112" text-anchor="end" font-family="Fraunces, serif" font-size="16" font-weight="600" fill="currentColor">Harmonic</text>
-              <rect x="158" y="92" width="348" height="30" rx="6" fill="#9b4019" fill-opacity="0.84" />
-              <text x="516" y="112" font-family="JetBrains Mono, monospace" font-size="13" font-weight="600" fill="#9b4019">$1.45B</text>
+              <rect x="158" y="92" width="348" height="30" rx="6" fill="#211a16" fill-opacity="0.84" />
+              <text x="516" y="112" font-family="JetBrains Mono, monospace" font-size="13" font-weight="600" fill="#211a16">$1.45B</text>
 
               <!-- Bar 3: Tessl $750M (180px) -->
               <text x="148" y="160" text-anchor="end" font-family="Fraunces, serif" font-size="16" font-weight="600" fill="currentColor">Tessl</text>
-              <rect x="158" y="140" width="180" height="30" rx="6" fill="#b57a2e" />
-              <text x="348" y="160" font-family="JetBrains Mono, monospace" font-size="13" font-weight="600" fill="#b57a2e">$750M</text>
+              <rect x="158" y="140" width="180" height="30" rx="6" fill="#54493f" />
+              <text x="348" y="160" font-family="JetBrains Mono, monospace" font-size="13" font-weight="600" fill="#54493f">$750M</text>
 
               <!-- Bar 4: Antithesis $525M (126px) -->
               <text x="148" y="208" text-anchor="end" font-family="Fraunces, serif" font-size="16" font-weight="600" fill="currentColor">Antithesis</text>
-              <rect x="158" y="188" width="126" height="30" rx="6" fill="#b57a2e" fill-opacity="0.82" />
-              <text x="294" y="208" font-family="JetBrains Mono, monospace" font-size="13" font-weight="600" fill="#b57a2e">$525M</text>
+              <rect x="158" y="188" width="126" height="30" rx="6" fill="#54493f" fill-opacity="0.82" />
+              <text x="294" y="208" font-family="JetBrains Mono, monospace" font-size="13" font-weight="600" fill="#54493f">$525M</text>
 
               <!-- Bar 5: &Truth $70M Seed (28px visual min) -->
               <text x="148" y="254" text-anchor="end" font-family="Fraunces, serif" font-size="16" font-weight="600" fill="currentColor">&amp;Truth</text>
@@ -1767,7 +1784,7 @@
               <text x="196" y="254" font-family="JetBrains Mono, monospace" font-size="13" font-weight="600" fill="currentColor">$70M Seed</text>
 
               <text x="158" y="308" font-family="JetBrains Mono, monospace" font-size="10.5" fill="currentColor" opacity="0.58">Reported late-2026 valuations and Seed (early-stage startup) financing across verification leaders</text>
-            </svg>
+            </svg></div>
           </div>
           <div style="display:flex; flex-direction:column; gap:14px; justify-content:space-between;">
             <div class="card-accent">
@@ -1884,39 +1901,39 @@
       <div class="slide-body">
         <div class="card" style="padding:20px 24px; margin-bottom:16px;">
           <div class="card-kicker">3-Horizon Growth &amp; Pricing Expansion</div>
-          <svg class="svg-box" viewBox="0 0 1100 245" role="img" aria-label="Three-horizon growth chart showing expansion from Team Proof Checks to Enterprise Audit Vault and Autonomous Fleet Assurance">
+          <div class="hk-wide" tabindex="0" role="group" aria-label="Wide drawing. Scroll sideways inside it if it does not fit." style="--min-w:1340px"><svg class="svg-box" viewBox="0 0 1100 245" role="img" aria-label="Three-horizon growth chart showing expansion from Team Proof Checks to Enterprise Audit Vault and Autonomous Fleet Assurance">
             <!-- Baseline -->
             <line x1="36" y1="220" x2="1064" y2="220" stroke="currentColor" stroke-opacity="0.25" stroke-width="1.5" />
 
             <!-- Horizon 1 -->
-            <rect x="52" y="138" width="290" height="82" rx="10" fill="var(--bg-sand)" stroke="#b57a2e" stroke-width="1.8" />
-            <text x="72" y="164" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="600" fill="#b57a2e">HORIZON 1 · LAND</text>
+            <rect x="52" y="138" width="290" height="82" rx="10" fill="var(--bg-sand)" stroke="#54493f" stroke-width="1.8" />
+            <text x="72" y="164" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="600" fill="#54493f">HORIZON 1 · LAND</text>
             <text x="72" y="188" font-family="Fraunces, serif" font-size="19" font-weight="600" fill="currentColor">Team Proof Checks</text>
             <text x="72" y="208" font-family="JetBrains Mono, monospace" font-size="12" fill="currentColor" opacity="0.75">$25K – $60K / year per team</text>
 
             <!-- Arrow 1->2 -->
-            <path d="M 346 172 L 386 142" fill="none" stroke="#9b4019" stroke-width="2.2" stroke-dasharray="5 4" />
+            <path d="M 346 172 L 386 142" fill="none" stroke="#211a16" stroke-width="2.2" stroke-dasharray="5 4" />
 
             <!-- Horizon 2 -->
-            <rect x="394" y="84" width="304" height="136" rx="10" fill="var(--bg-card)" stroke="#9b4019" stroke-width="2" />
-            <text x="414" y="112" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="600" fill="#9b4019">HORIZON 2 · EXPAND</text>
+            <rect x="394" y="84" width="304" height="136" rx="10" fill="var(--bg-card)" stroke="#211a16" stroke-width="2" />
+            <text x="414" y="112" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="600" fill="#211a16">HORIZON 2 · EXPAND</text>
             <text x="414" y="138" font-family="Fraunces, serif" font-size="20" font-weight="600" fill="currentColor">Enterprise Audit Vault</text>
             <text x="414" y="164" font-family="Inter Tight, sans-serif" font-size="13.5" fill="currentColor" opacity="0.82">Signed receipts, policy templates,</text>
             <text x="414" y="182" font-family="Inter Tight, sans-serif" font-size="13.5" fill="currentColor" opacity="0.82">and organization-wide release gates.</text>
-            <text x="414" y="206" font-family="JetBrains Mono, monospace" font-size="12.5" font-weight="600" fill="#9b4019">$150K – $400K / year</text>
+            <text x="414" y="206" font-family="JetBrains Mono, monospace" font-size="12.5" font-weight="600" fill="#211a16">$150K – $400K / year</text>
 
             <!-- Arrow 2->3 -->
-            <path d="M 702 124 L 742 88" fill="none" stroke="#9b4019" stroke-width="2.2" stroke-dasharray="5 4" />
+            <path d="M 702 124 L 742 88" fill="none" stroke="#211a16" stroke-width="2.2" stroke-dasharray="5 4" />
 
             <!-- Horizon 3 -->
-            <rect x="750" y="26" width="304" height="194" rx="10" fill="#9b4019" />
+            <rect x="750" y="26" width="304" height="194" rx="10" fill="#211a16" />
             <text x="770" y="56" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="600" fill="#f4ede1" opacity="0.88">HORIZON 3 · STANDARD</text>
             <text x="770" y="84" font-family="Fraunces, serif" font-size="21" font-weight="600" fill="#fbf8f2">Fleet Assurance</text>
             <text x="770" y="114" font-family="Inter Tight, sans-serif" font-size="13.5" fill="#fbf8f2" opacity="0.92">Continuous mathematical checking</text>
             <text x="770" y="133" font-family="Inter Tight, sans-serif" font-size="13.5" fill="#fbf8f2" opacity="0.92">for every autonomous AI coding agent</text>
             <text x="770" y="152" font-family="Inter Tight, sans-serif" font-size="13.5" fill="#fbf8f2" opacity="0.92">and insurer-backed release coverage.</text>
             <text x="770" y="198" font-family="JetBrains Mono, monospace" font-size="13.5" font-weight="600" fill="#fbf8f2">$500K – $1.5M+ / year</text>
-          </svg>
+          </svg></div>
         </div>
         <div class="grid-3">
           <div class="card-sand">
@@ -2048,7 +2065,7 @@
             <span class="hk-plate-kicker" style="font-size:0.875rem;">PLATE 13 · 3-HORIZON CONTRACT EXPANSION CURVE (2027–2031)</span>
             <span class="hk-plate-meta" style="font-size:0.875rem;">ANNUAL CONTRACT BAND · USD / YR</span>
           </div>
-          <svg class="hk-flw" viewBox="0 0 760 170" style="max-height:126px;" role="img" aria-label="Three-horizon expansion curve: 2027 Existing-Code Math Gates at $30K to $120K per year, 2028 to 2029 AI Agent Firewalls and Audit Receipts at $120K to $300K per year, 2030 to 2031 Proved Cores and Insurance Pricing at $250K to $500K per year" xmlns="http://www.w3.org/2000/svg">
+          <div class="hk-wide" tabindex="0" role="group" aria-label="Wide drawing. Scroll sideways inside it if it does not fit." style="--min-w:1121px"><svg class="hk-flw" viewBox="0 0 760 170" role="img" aria-label="Three-horizon expansion curve: 2027 Existing-Code Math Gates at $30K to $120K per year, 2028 to 2029 AI Agent Firewalls and Audit Receipts at $120K to $300K per year, 2030 to 2031 Proved Cores and Insurance Pricing at $250K to $500K per year" xmlns="http://www.w3.org/2000/svg">
             <!-- Horizontal hairline gridlines -->
             <line x1="68" y1="22" x2="736" y2="22" stroke="var(--hk-line)" stroke-width="1" />
             <line x1="68" y1="68" x2="736" y2="68" stroke="var(--hk-line)" stroke-width="1" />
@@ -2097,7 +2114,7 @@
 
             <text x="695" y="152" text-anchor="end" class="mo fo" font-size="9.5">2030–2031</text>
             <text x="736" y="165" text-anchor="end" class="sub" font-size="9.5">Proved Cores &amp; Insurance Pricing</text>
-          </svg>
+          </svg></div>
         </div>
 
         <div class="card" style="padding:10px 16px;">
@@ -2228,7 +2245,7 @@
   <div class="grid-overlay" id="gridOverlay" role="dialog" aria-modal="true" aria-label="Slide overview grid">
     <div class="grid-top">
       <div>
-        <div style="font-family:var(--font-mono); font-size:14px; letter-spacing:0.12em; color:#d87a4a;">PROOFGATE · SLIDE OVERVIEW · 14 SLIDES</div>
+        <div style="font-family:var(--font-mono); font-size:14px; letter-spacing:0.12em; color:#cdbfad;">PROOFGATE · SLIDE OVERVIEW · 14 SLIDES</div>
         <h2 style="color:#f4ede1; font-size:28px; margin-top:4px;">ProofGate — Investor &amp; Enterprise Pitch Deck</h2>
       </div>
       <button class="ctrl-btn active" id="btnCloseGrid">Close (Esc)</button>

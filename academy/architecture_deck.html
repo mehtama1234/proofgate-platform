@@ -625,7 +625,7 @@
       border-bottom: none;
     }
 
-    /* Compact S2S Plate Adjustments for Slide Viewport */
+    /* Compact House-Style Plate Adjustments for Slide Viewport */
     .hk-plate {
       padding: 14px 18px 12px;
     }
@@ -987,6 +987,23 @@
     button { min-width: 44px; }
     code, kbd, samp { font-size: max(14px, 0.9em); }
     sup, sub { font-size: max(14px, 0.75em); }
+    /* One rust mark per page (house style). Accents are ink; only the mark below keeps rust. */
+    html:root { --hk-mark: #9b4019; --hk-on-mark: #fbf8f2; }
+    html body.dark-stage { --hk-mark: #ef8a57; --hk-on-mark: #0f0b09; }
+    html:root, html body.dark-stage {
+      --accent-rust: var(--ink-espresso); --accent-rust-deep: var(--ink-walnut);
+      --accent-rust-soft: var(--bg-sand); --accent-rust-mid: var(--border-strong);
+      --accent-ochre: var(--ink-walnut); --accent-ochre-soft: var(--bg-sand);
+      --hk-rust: var(--ink-espresso); --hk-rust-wash: var(--bg-sand); --on-accent: var(--bg-card);
+    }
+    .brand-dot { background: var(--hk-mark); color: var(--hk-on-mark); }
+    /* House floor: inline code in slides stays at 14px or more. */
+    .code-inline { font-size: max(14px, 0.88em); }
+    /* House floor: a slide whose content is taller than the screen scrolls inside its body
+       instead of running into the title or the controls. */
+    .slide-body { justify-content: safe center; overflow-y: auto; overscroll-behavior: contain; }
+    .slide-body > * { flex-shrink: 0; }
+    .card > .hk-wide { margin-top: 12px; margin-bottom: auto; }
   </style>
 </head>
 <body>
@@ -1135,7 +1152,7 @@
             <span class="hk-plate-kicker">Plate 01 &middot; End-to-End Isometric Request Path</span>
             <span class="hk-plate-meta">4 Entry Channels &rarr; Gateway &rarr; Z3 Proof Gate &rarr; Auto-Repair &rarr; Signed Receipt</span>
           </div>
-          <svg class="hk-flw" viewBox="0 0 1120 345" role="img" aria-label="Isometric architecture diagram showing Web Sandbox, GitHub Pull Request, AI Coding Agent, and CLI flowing into Gateway and Auth, then Math Proof Gate, Auto-Repair Loop, and Audit Ledger with Signed Receipt">
+          <div class="hk-wide" tabindex="0" role="group" aria-label="Wide drawing. Scroll sideways inside it if it does not fit." style="--min-w:1569px"><svg class="hk-flw" viewBox="0 0 1120 345" role="img" aria-label="Isometric architecture diagram showing Web Sandbox, GitHub Pull Request, AI Coding Agent, and CLI flowing into Gateway and Auth, then Math Proof Gate, Auto-Repair Loop, and Audit Ledger with Signed Receipt">
             <defs>
               <marker id="arrInk3" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
                 <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--hk-ink)" />
@@ -1249,7 +1266,7 @@
             <text x="688" y="263" class="fo" font-size="10">BLOCKED + numbers</text>
             <path class="wire" d="M 594 272 L 594 248" marker-end="url(#arrInk3)" />
             <text x="584" y="263" text-anchor="end" class="mo" font-size="10">patched code</text>
-          </svg>
+          </svg></div>
         </div>
       </div>
       <div class="slide-foot">
@@ -1274,7 +1291,7 @@
             <span class="hk-plate-kicker">Plate 02 &middot; 5-to-1 Adapter Funnel</span>
             <span class="hk-plate-meta">Small Language Front-Ends &rarr; Unified Intermediate Math &rarr; Single Z3 Back-End</span>
           </div>
-          <svg class="hk-flw" viewBox="0 0 1120 236" role="img" aria-label="Architecture diagram showing Python, TypeScript, Rust, Go, and Solidity readers feeding one shared Intermediate Math Format and one Z3 Math Engine">
+          <div class="hk-wide" tabindex="0" role="group" aria-label="Wide drawing. Scroll sideways inside it if it does not fit." style="--min-w:1569px"><svg class="hk-flw" viewBox="0 0 1120 236" role="img" aria-label="Architecture diagram showing Python, TypeScript, Rust, Go, and Solidity readers feeding one shared Intermediate Math Format and one Z3 Math Engine">
             <defs>
               <marker id="arrInk4" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
                 <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--hk-ink)" />
@@ -1357,7 +1374,7 @@
               <text x="14" y="72" class="sub" font-size="11.5">&bull; Exact failing input</text>
               <text x="14" y="92" class="sub" font-size="11.5">&bull; SHA-256 receipt</text>
             </g>
-          </svg>
+          </svg></div>
         </div>
 
         <div class="grid-3">
@@ -1397,7 +1414,7 @@
             <span class="hk-plate-kicker">Plate 03 &middot; Counterexample-Guided Repair Cycle (CEGIS)</span>
             <span class="hk-plate-meta">Measured Benchmark: 11 / 11 Functions Proved in 1.03 Seconds</span>
           </div>
-          <svg class="hk-flw" viewBox="0 0 1120 212" role="img" aria-label="Flow diagram tracing Check Code, Find Exact Failing Numbers, Edit Broken Line, and Re-Check Until Proved">
+          <div class="hk-wide" tabindex="0" role="group" aria-label="Wide drawing. Scroll sideways inside it if it does not fit." style="--min-w:1494px"><svg class="hk-flw" viewBox="0 0 1120 212" role="img" aria-label="Flow diagram tracing Check Code, Find Exact Failing Numbers, Edit Broken Line, and Re-Check Until Proved">
             <defs>
               <marker id="arrInk5" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
                 <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--hk-ink)" />
@@ -1450,7 +1467,7 @@
             <path class="wire-rust" d="M 998 132 L 998 184 L 128 184 L 128 138" stroke-dasharray="5 4" marker-end="url(#arrRust5)" />
             <rect class="f-top" x="394" y="168" width="332" height="30" rx="15" />
             <text x="560" y="187" text-anchor="middle" class="fo" font-size="11.5">If any violation remains &rarr; repeat with new failing numbers</text>
-          </svg>
+          </svg></div>
         </div>
 
         <div class="grid-2">
@@ -1673,7 +1690,7 @@ unchecked { ... }   (Unchecked Solidity math)</pre>
             <span class="hk-plate-kicker">Plate 04 &middot; End-to-End Security &amp; Compliance Sequence</span>
             <span class="hk-plate-meta">HMAC-SHA256 &rarr; Hashed Key Lookup &rarr; Sliding Window &rarr; Signed Evidence Pack</span>
           </div>
-          <svg class="hk-flw" viewBox="0 0 1120 264" role="img" aria-label="Sequence diagram tracing Signed Webhook Check, Hashed API Key Lookup, Sliding-Window Rate Limit, and Signed SOC 2 CC8.1 and ISO 27001 Bundle">
+          <div class="hk-wide" tabindex="0" role="group" aria-label="Wide drawing. Scroll sideways inside it if it does not fit." style="--min-w:1494px"><svg class="hk-flw" viewBox="0 0 1120 264" role="img" aria-label="Sequence diagram tracing Signed Webhook Check, Hashed API Key Lookup, Sliding-Window Rate Limit, and Signed SOC 2 CC8.1 and ISO 27001 Bundle">
             <defs>
               <marker id="arrInk9" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
                 <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--hk-ink)" />
@@ -1733,7 +1750,7 @@ unchecked { ... }   (Unchecked Solidity math)</pre>
             <!-- Return Receipt -->
             <line class="wire" x1="1017" y1="238" x2="104" y2="238" stroke-dasharray="5 3" marker-end="url(#arrInk9)" />
             <text x="558" y="232" text-anchor="middle" class="mo" font-size="10.5">RETURN VERDICT + TAMPER-EVIDENT RECEIPT LINK (/r/&lt;id&gt;)</text>
-          </svg>
+          </svg></div>
         </div>
 
         <div class="grid-3">
@@ -2069,7 +2086,7 @@ unchecked { ... }   (Unchecked Solidity math)</pre>
   <div class="grid-overlay" id="gridOverlay" role="dialog" aria-modal="true" aria-label="Slide overview grid">
     <div class="grid-top">
       <div>
-        <div style="font-family:var(--font-mono); font-size:14px; letter-spacing:0.12em; color:#ef8a57;">PROOFGATE &middot; SLIDE OVERVIEW &middot; 14 SLIDES</div>
+        <div style="font-family:var(--font-mono); font-size:14px; letter-spacing:0.12em; color:#cdbfad;">PROOFGATE &middot; SLIDE OVERVIEW &middot; 14 SLIDES</div>
         <h2 style="color:#f1e6d6; font-size:28px; margin-top:4px;">ProofGate &mdash; System Architecture &amp; Design Decisions</h2>
       </div>
       <button class="ctrl-btn active" id="btnCloseGrid">Close (Esc)</button>

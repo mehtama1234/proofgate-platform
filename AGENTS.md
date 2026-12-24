@@ -60,7 +60,7 @@ Root entry points:
 
 Every HTML page (`playground/index.html`, `launch/proofgate-suite/*.html`, `academy/*.html`) and every piece of user-facing documentation must follow these rules without exception:
 
-1. **Coffee-and-Cream Palette Only (Sense-to-Silicon):**
+1. **Coffee-and-Cream Palette Only (house style):**
    - Page background: `#f4ede1`
    - Surface / card background: `#fbf8f2`
    - Primary ink / text: `#211a16`
