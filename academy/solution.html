@@ -5,39 +5,39 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>ProofGate Solution Blueprint — Mathematical Software Verification | by Rattle Lab</title>
   <meta name="description" content="A zero-background, presentation-ready guide to the ProofGate platform: how all production components work together, measured verification results, and enterprise rollout boundaries." />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&family=IBM+Plex+Mono:wght@400;500;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;0,8..60,600;0,8..60,700;1,8..60,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/academy/assets/house/house.css" />
   <style>
     :root {
-      --bg: #f3ede2;
-      --card: #fbf7f0;
-      --sand: #ece4d5;
+      --on-accent: #fbf8f2;
+      --bg: #f4ede1;
+      --card: #fbf8f2;
+      --sand: #ece3d3;
       --sand-deep: #dfd3bf;
-      --ink: #2b2622;
-      --muted: #5a5047;
-      --accent: #9a4a22;
+      --ink: #211a16;
+      --muted: #54493f;
+      --accent: #9b4019;
       --accent-hover: #7d3a18;
       --accent-soft: #f2e2d5;
-      --ochre: #b57a2e;
+      --ochre: #8a5626;
       --ochre-soft: #f4ead6;
       --border: #d9cebb;
       --code-bg: #ebe2d3;
-      --shadow: 0 12px 32px rgba(43, 38, 34, 0.06);
+      --shadow: 0 12px 32px rgba(33, 26, 22, 0.06);
       --radius: 12px;
       --font-display: 'Fraunces', Georgia, serif;
-      --font-body: 'Source Serif 4', Georgia, serif;
-      --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+      --font-body: "Inter Tight", Georgia, serif;
+      --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
     }
 
     [data-theme="dark"] {
-      --bg: #1c1815;
-      --card: #26211d;
+      --on-accent: #0f0b09;
+      --bg: #0f0b09;
+      --card: #1a1411;
       --sand: #2f2924;
       --sand-deep: #3b332c;
       --ink: #efe6d8;
       --muted: #b8a99a;
-      --accent: #d47a49;
+      --accent: #e8875a;
       --accent-hover: #e59365;
       --accent-soft: #3a271d;
       --ochre: #d9a052;
@@ -123,7 +123,7 @@
       height: 28px;
       border-radius: 6px;
       background: var(--accent);
-      color: #fbf7f0;
+      color: var(--on-accent);
       display: grid;
       place-items: center;
       font-family: var(--font-display);
@@ -148,7 +148,7 @@
 
     .brand-byline {
       font-family: var(--font-mono);
-      font-size: 0.65rem;
+      font-size: 0.875rem;
       font-weight: 500;
       letter-spacing: 0.06em;
       text-transform: uppercase;
@@ -158,7 +158,7 @@
 
     .brand-sub {
       font-family: var(--font-mono);
-      font-size: 0.66rem;
+      font-size: 0.875rem;
       font-weight: 500;
       letter-spacing: 0.07em;
       text-transform: uppercase;
@@ -177,7 +177,7 @@
       text-decoration: none;
       color: var(--muted);
       font-family: var(--font-mono);
-      font-size: 0.73rem;
+      font-size: 0.875rem;
       font-weight: 500;
       padding: 0.38rem 0.68rem;
       border-radius: 6px;
@@ -207,7 +207,7 @@
       background: var(--card);
       color: var(--ink);
       font-family: var(--font-mono);
-      font-size: 0.72rem;
+      font-size: 0.875rem;
       font-weight: 500;
       padding: 0.4rem 0.72rem;
       border-radius: 6px;
@@ -227,9 +227,9 @@
       text-decoration: none;
       border: 1px solid var(--accent);
       background: var(--accent);
-      color: #fbf7f0;
+      color: var(--on-accent);
       font-family: var(--font-mono);
-      font-size: 0.72rem;
+      font-size: 0.875rem;
       font-weight: 600;
       padding: 0.4rem 0.75rem;
       border-radius: 6px;
@@ -239,7 +239,7 @@
     .btn-pdf:hover {
       background: var(--accent-hover);
       border-color: var(--accent-hover);
-      color: #fbf7f0;
+      color: var(--on-accent);
     }
 
     /* Interactive Team Review-Hours & ROI Calculator */
@@ -274,7 +274,7 @@
 
     .roi-badge {
       font-family: var(--font-mono);
-      font-size: 0.69rem;
+      font-size: 0.875rem;
       font-weight: 600;
       letter-spacing: 0.08em;
       text-transform: uppercase;
@@ -305,7 +305,7 @@
       gap: 0.5rem;
       margin-bottom: 0.45rem;
       font-family: var(--font-mono);
-      font-size: 0.76rem;
+      font-size: 0.875rem;
       font-weight: 600;
       color: var(--ink);
     }
@@ -325,7 +325,7 @@
       display: flex;
       justify-content: space-between;
       font-family: var(--font-mono);
-      font-size: 0.66rem;
+      font-size: 0.875rem;
       color: var(--muted);
       margin-top: 0.2rem;
     }
@@ -351,7 +351,7 @@
     .roi-metric-label {
       display: block;
       font-family: var(--font-mono);
-      font-size: 0.67rem;
+      font-size: 0.875rem;
       font-weight: 600;
       letter-spacing: 0.06em;
       text-transform: uppercase;
@@ -377,7 +377,7 @@
 
     .roi-metric-sub {
       font-family: var(--font-mono);
-      font-size: 0.68rem;
+      font-size: 0.875rem;
       color: var(--muted);
       margin-top: 0.25rem;
     }
@@ -385,7 +385,7 @@
     .roi-footnote {
       margin: 0.95rem 0 0;
       font-family: var(--font-mono);
-      font-size: 0.7rem;
+      font-size: 0.875rem;
       line-height: 1.5;
       color: var(--muted);
     }
@@ -412,7 +412,7 @@
 
     .floating-nav-title {
       font-family: var(--font-mono);
-      font-size: 0.62rem;
+      font-size: 0.875rem;
       font-weight: 600;
       letter-spacing: 0.1em;
       text-transform: uppercase;
@@ -434,7 +434,7 @@
       display: block;
       text-decoration: none;
       font-family: var(--font-mono);
-      font-size: 0.67rem;
+      font-size: 0.875rem;
       line-height: 1.32;
       color: var(--muted);
       padding: 0.26rem 0.42rem;
@@ -452,8 +452,8 @@
     }
 
     .floating-nav-list a.is-active {
-      color: #9a4a22;
-      border-left-color: #9a4a22;
+      color: #9b4019;
+      border-left-color: #9b4019;
       background: var(--accent-soft);
       font-weight: 600;
     }
@@ -493,7 +493,7 @@
 
     .toc-label {
       font-family: var(--font-mono);
-      font-size: 0.7rem;
+      font-size: 0.875rem;
       font-weight: 600;
       letter-spacing: 0.12em;
       text-transform: uppercase;
@@ -514,7 +514,7 @@
       display: block;
       text-decoration: none;
       font-family: var(--font-mono);
-      font-size: 0.75rem;
+      font-size: 0.875rem;
       line-height: 1.4;
       color: var(--muted);
       padding: 0.36rem 0.55rem;
@@ -554,7 +554,7 @@
     .kicker {
       display: inline-block;
       font-family: var(--font-mono);
-      font-size: 0.72rem;
+      font-size: 0.875rem;
       font-weight: 600;
       letter-spacing: 0.12em;
       text-transform: uppercase;
@@ -590,7 +590,7 @@
       padding-top: 1.15rem;
       border-top: 1px solid var(--border);
       font-family: var(--font-mono);
-      font-size: 0.75rem;
+      font-size: 0.875rem;
       color: var(--muted);
     }
 
@@ -625,7 +625,7 @@
 
     .kpi-label {
       font-family: var(--font-mono);
-      font-size: 0.69rem;
+      font-size: 0.875rem;
       line-height: 1.35;
       color: var(--muted);
       text-transform: uppercase;
@@ -640,7 +640,7 @@
 
     .pillar-tag {
       font-family: var(--font-mono);
-      font-size: 0.72rem;
+      font-size: 0.875rem;
       font-weight: 600;
       letter-spacing: 0.12em;
       text-transform: uppercase;
@@ -729,7 +729,7 @@
 
     .ops-guide-tag {
       font-family: var(--font-mono);
-      font-size: 0.7rem;
+      font-size: 0.875rem;
       font-weight: 600;
       letter-spacing: 0.09em;
       text-transform: uppercase;
@@ -755,7 +755,7 @@
     .ops-guide-term {
       display: block;
       font-family: var(--font-mono);
-      font-size: 0.77rem;
+      font-size: 0.875rem;
       font-weight: 600;
       color: var(--accent);
       margin-bottom: 0.28rem;
@@ -800,7 +800,7 @@
 
     .walkthrough-tag {
       font-family: var(--font-mono);
-      font-size: 0.7rem;
+      font-size: 0.875rem;
       font-weight: 600;
       letter-spacing: 0.08em;
       text-transform: uppercase;
@@ -843,7 +843,7 @@
 
     .walkthrough-badge {
       font-family: var(--font-mono);
-      font-size: 0.7rem;
+      font-size: 0.875rem;
       font-weight: 600;
       letter-spacing: 0.05em;
       text-transform: uppercase;
@@ -897,7 +897,7 @@
 
     .editorial-figure figcaption strong {
       font-family: var(--font-mono);
-      font-size: 0.74rem;
+      font-size: 0.875rem;
       text-transform: uppercase;
       letter-spacing: 0.08em;
       color: var(--accent);
@@ -935,7 +935,7 @@
 
     .svg-card-tag {
       font-family: var(--font-mono);
-      font-size: 0.7rem;
+      font-size: 0.875rem;
       font-weight: 600;
       letter-spacing: 0.08em;
       text-transform: uppercase;
@@ -1002,7 +1002,7 @@
 
     .tool-num {
       font-family: var(--font-mono);
-      font-size: 0.68rem;
+      font-size: 0.875rem;
       font-weight: 600;
       letter-spacing: 0.1em;
       text-transform: uppercase;
@@ -1039,7 +1039,7 @@
       border: 1px solid var(--border);
       border-radius: 8px;
       font-family: var(--font-mono);
-      font-size: 0.74rem;
+      font-size: 0.875rem;
       line-height: 1.45;
       color: var(--ink);
     }
@@ -1069,7 +1069,7 @@
     thead th {
       background: var(--sand);
       font-family: var(--font-mono);
-      font-size: 0.71rem;
+      font-size: 0.875rem;
       font-weight: 600;
       letter-spacing: 0.07em;
       text-transform: uppercase;
@@ -1098,7 +1098,7 @@
     .status-pill {
       display: inline-block;
       font-family: var(--font-mono);
-      font-size: 0.68rem;
+      font-size: 0.875rem;
       font-weight: 600;
       letter-spacing: 0.06em;
       text-transform: uppercase;
@@ -1131,7 +1131,7 @@
 
     .scope-box strong {
       font-family: var(--font-mono);
-      font-size: 0.74rem;
+      font-size: 0.875rem;
       letter-spacing: 0.08em;
       text-transform: uppercase;
       color: var(--accent);
@@ -1149,7 +1149,7 @@
       gap: 1rem;
       flex-wrap: wrap;
       font-family: var(--font-mono);
-      font-size: 0.74rem;
+      font-size: 0.875rem;
       color: var(--muted);
     }
 
@@ -1215,13 +1215,13 @@
     @media print {
       :root, [data-theme="dark"] {
         --bg: #ffffff;
-        --card: #fbf7f0;
-        --sand: #f3ede2;
-        --ink: #2b2622;
-        --muted: #5a5047;
-        --accent: #9a4a22;
+        --card: #fbf8f2;
+        --sand: #f4ede1;
+        --ink: #211a16;
+        --muted: #54493f;
+        --accent: #9b4019;
         --accent-soft: #f2e2d5;
-        --ochre: #b57a2e;
+        --ochre: #8a5626;
         --ochre-soft: #f4ead6;
         --border: #d9cebb;
         --shadow: none;
@@ -1229,7 +1229,7 @@
 
       body {
         background: #ffffff !important;
-        color: #2b2622 !important;
+        color: #211a16 !important;
         font-size: 10.5pt;
         line-height: 1.54;
       }
@@ -1269,7 +1269,7 @@
       }
 
       a {
-        color: #2b2622 !important;
+        color: #211a16 !important;
         text-decoration: none;
       }
 
@@ -1277,6 +1277,18 @@
         margin: 0.65in;
       }
     }
+    /* House floor: 44px tap targets for controls and menu links (inline links in sentences are exempt); code text at 14px or more */
+    a.brand, nav a, header a, .topbar a, .top-link, .mini-link, .active-pill, .footer-links a, .footer-link, button, select, summary,
+    input:not([type="checkbox"]):not([type="radio"]):not([type="hidden"]) {
+      min-height: 44px;
+    }
+    a.brand, nav a, header a, .topbar a, .top-link, .mini-link, .active-pill, .footer-links a, .footer-link { display: inline-flex; align-items: center; }
+    nav a, .footer-links a { min-width: 44px; justify-content: center; }
+    button { min-width: 44px; }
+    code, kbd, samp { font-size: max(14px, 0.9em); }
+    sup, sub { font-size: max(14px, 0.75em); }
+    /* the text column sits beside the side menu, so wide drawings may extend less */
+    .hk-bleed { --bw: min(var(--min-w, 100%), calc(100vw - 180px)); }
   </style>
 </head>
 <body>
@@ -1456,87 +1468,87 @@
             <span class="svg-card-tag">Inline Architecture Diagram</span>
           </div>
           <div class="svg-wrap">
-            <svg viewBox="0 0 920 390" role="img" aria-label="Six-step ProofGate production workflow from proposed code change to live AI action firewall and multi-computer crash check" xmlns="http://www.w3.org/2000/svg">
+            <div class="hk-wide hk-bleed" tabindex="0" role="group" aria-label="Wide drawing. Scroll sideways inside it if it does not fit." style="--min-w:1289px"><svg viewBox="0 0 920 390" role="img" aria-label="Six-step ProofGate production workflow from proposed code change to live AI action firewall and multi-computer crash check" xmlns="http://www.w3.org/2000/svg">
               <defs>
                 <marker id="arrowRust" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-                  <path d="M 0 1 L 10 5 L 0 9 z" fill="#9a4a22" />
+                  <path d="M 0 1 L 10 5 L 0 9 z" fill="#9b4019" />
                 </marker>
               </defs>
 
               <!-- Background panel -->
-              <rect x="4" y="4" width="912" height="382" rx="14" fill="#ece4d5" stroke="#d9cebb" stroke-width="1.5" />
+              <rect x="4" y="4" width="912" height="382" rx="14" fill="#ece3d3" stroke="#d9cebb" stroke-width="1.5" />
 
               <!-- Row 1 Labels -->
-              <text x="28" y="34" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="600" fill="#9a4a22" letter-spacing="1.2">BEFORE NEW CODE GOES LIVE: CHECK &amp; AUTO-REPAIR</text>
+              <text x="28" y="34" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600" fill="#9b4019" letter-spacing="1.2">BEFORE NEW CODE GOES LIVE: CHECK &amp; AUTO-REPAIR</text>
 
               <!-- Step 1 -->
-              <rect x="28" y="48" width="256" height="118" rx="10" fill="#fbf7f0" stroke="#9a4a22" stroke-width="1.6" />
+              <rect x="28" y="48" width="256" height="118" rx="10" fill="#fbf8f2" stroke="#9b4019" stroke-width="1.6" />
               <rect x="42" y="60" width="54" height="20" rx="10" fill="#f2e2d5" />
-              <text x="69" y="74" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10.5" font-weight="600" fill="#9a4a22">STEP 1</text>
-              <text x="42" y="102" font-family="Fraunces, Georgia, serif" font-size="15.5" font-weight="600" fill="#2b2622">Proposed Code Change</text>
-              <text x="42" y="124" font-family="IBM Plex Mono, monospace" font-size="11" fill="#5a5047">TypeScript · Python · Rust</text>
-              <text x="42" y="142" font-family="IBM Plex Mono, monospace" font-size="11" fill="#5a5047">Go · Solidity + Rule Sheet</text>
+              <text x="69" y="74" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="600" fill="#9b4019">STEP 1</text>
+              <text x="42" y="102" font-family="Fraunces, Georgia, serif" font-size="15.5" font-weight="600" fill="#211a16">Proposed Code Change</text>
+              <text x="42" y="124" font-family="JetBrains Mono, monospace" font-size="11" fill="#54493f">TypeScript · Python · Rust</text>
+              <text x="42" y="142" font-family="JetBrains Mono, monospace" font-size="11" fill="#54493f">Go · Solidity + Rule Sheet</text>
 
               <!-- Arrow 1 -> 2 -->
-              <line x1="284" y1="107" x2="324" y2="107" stroke="#9a4a22" stroke-width="2" marker-end="url(#arrowRust)" />
+              <line x1="284" y1="107" x2="324" y2="107" stroke="#9b4019" stroke-width="2" marker-end="url(#arrowRust)" />
 
               <!-- Step 2 -->
-              <rect x="332" y="48" width="256" height="118" rx="10" fill="#fbf7f0" stroke="#d9cebb" stroke-width="1.6" />
+              <rect x="332" y="48" width="256" height="118" rx="10" fill="#fbf8f2" stroke="#d9cebb" stroke-width="1.6" />
               <rect x="346" y="60" width="54" height="20" rx="10" fill="#f2e2d5" />
-              <text x="373" y="74" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10.5" font-weight="600" fill="#9a4a22">STEP 2</text>
-              <text x="346" y="102" font-family="Fraunces, Georgia, serif" font-size="15.5" font-weight="600" fill="#2b2622">Shortcut &amp; Math Check</text>
-              <text x="346" y="124" font-family="IBM Plex Mono, monospace" font-size="11" fill="#5a5047">Blocks deleted/fake checks</text>
-              <text x="346" y="142" font-family="IBM Plex Mono, monospace" font-size="11" fill="#5a5047">Proves all numeric inputs</text>
+              <text x="373" y="74" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="600" fill="#9b4019">STEP 2</text>
+              <text x="346" y="102" font-family="Fraunces, Georgia, serif" font-size="15.5" font-weight="600" fill="#211a16">Shortcut &amp; Math Check</text>
+              <text x="346" y="124" font-family="JetBrains Mono, monospace" font-size="11" fill="#54493f">Blocks deleted/fake checks</text>
+              <text x="346" y="142" font-family="JetBrains Mono, monospace" font-size="11" fill="#54493f">Proves all numeric inputs</text>
 
               <!-- Arrow 2 -> 3 -->
-              <line x1="588" y1="107" x2="628" y2="107" stroke="#9a4a22" stroke-width="2" marker-end="url(#arrowRust)" />
+              <line x1="588" y1="107" x2="628" y2="107" stroke="#9b4019" stroke-width="2" marker-end="url(#arrowRust)" />
 
               <!-- Step 3 -->
-              <rect x="636" y="48" width="256" height="118" rx="10" fill="#fbf7f0" stroke="#d9cebb" stroke-width="1.6" />
+              <rect x="636" y="48" width="256" height="118" rx="10" fill="#fbf8f2" stroke="#d9cebb" stroke-width="1.6" />
               <rect x="650" y="60" width="54" height="20" rx="10" fill="#f2e2d5" />
-              <text x="677" y="74" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10.5" font-weight="600" fill="#9a4a22">STEP 3</text>
-              <text x="650" y="102" font-family="Fraunces, Georgia, serif" font-size="15.5" font-weight="600" fill="#2b2622">Auto-Repair &amp; Re-Proof</text>
-              <text x="650" y="124" font-family="IBM Plex Mono, monospace" font-size="11" fill="#5a5047">Uses exact failing input</text>
-              <text x="650" y="142" font-family="IBM Plex Mono, monospace" font-size="11" fill="#9a4a22" font-weight="600">Measured: 1.03 s (5 langs)</text>
+              <text x="677" y="74" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="600" fill="#9b4019">STEP 3</text>
+              <text x="650" y="102" font-family="Fraunces, Georgia, serif" font-size="15.5" font-weight="600" fill="#211a16">Auto-Repair &amp; Re-Proof</text>
+              <text x="650" y="124" font-family="JetBrains Mono, monospace" font-size="11" fill="#54493f">Uses exact failing input</text>
+              <text x="650" y="142" font-family="JetBrains Mono, monospace" font-size="11" fill="#9b4019" font-weight="600">Measured: 1.03 s (5 langs)</text>
 
               <!-- Connector Row 1 -> Row 2 -->
-              <path d="M 764 166 L 764 198 L 156 198 L 156 226" fill="none" stroke="#9a4a22" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#arrowRust)" />
-              <rect x="366" y="186" width="188" height="22" rx="11" fill="#fbf7f0" stroke="#d9cebb" stroke-width="1" />
-              <text x="460" y="201" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10" font-weight="600" fill="#5a5047">ZERO BREAKING CASES</text>
+              <path d="M 764 166 L 764 198 L 156 198 L 156 226" fill="none" stroke="#9b4019" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#arrowRust)" />
+              <rect x="366" y="186" width="188" height="22" rx="11" fill="#fbf8f2" stroke="#d9cebb" stroke-width="1" />
+              <text x="460" y="201" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" font-weight="600" fill="#54493f">ZERO BREAKING CASES</text>
 
               <!-- Row 2 Labels -->
-              <text x="28" y="220" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="600" fill="#9a4a22" letter-spacing="1.2">HUMAN SIGN-OFF, RELEASE RECEIPT &amp; LIVE PROTECTION</text>
+              <text x="28" y="220" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600" fill="#9b4019" letter-spacing="1.2">HUMAN SIGN-OFF, RELEASE RECEIPT &amp; LIVE PROTECTION</text>
 
               <!-- Step 4 -->
-              <rect x="28" y="234" width="256" height="122" rx="10" fill="#fbf7f0" stroke="#d9cebb" stroke-width="1.6" />
+              <rect x="28" y="234" width="256" height="122" rx="10" fill="#fbf8f2" stroke="#d9cebb" stroke-width="1.6" />
               <rect x="42" y="246" width="54" height="20" rx="10" fill="#f4ead6" />
-              <text x="69" y="260" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10.5" font-weight="600" fill="#b57a2e">STEP 4</text>
-              <text x="42" y="287" font-family="Fraunces, Georgia, serif" font-size="15.5" font-weight="600" fill="#2b2622">10-Second Human Sign-Off</text>
-              <text x="42" y="309" font-family="IBM Plex Mono, monospace" font-size="11" fill="#5a5047">Plain-English proved rules</text>
-              <text x="42" y="327" font-family="IBM Plex Mono, monospace" font-size="11" fill="#5a5047">No raw code line reading</text>
+              <text x="69" y="260" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="600" fill="#b57a2e">STEP 4</text>
+              <text x="42" y="287" font-family="Fraunces, Georgia, serif" font-size="15.5" font-weight="600" fill="#211a16">10-Second Human Sign-Off</text>
+              <text x="42" y="309" font-family="JetBrains Mono, monospace" font-size="11" fill="#54493f">Plain-English proved rules</text>
+              <text x="42" y="327" font-family="JetBrains Mono, monospace" font-size="11" fill="#54493f">No raw code line reading</text>
 
               <!-- Arrow 4 -> 5 -->
-              <line x1="284" y1="295" x2="324" y2="295" stroke="#9a4a22" stroke-width="2" marker-end="url(#arrowRust)" />
+              <line x1="284" y1="295" x2="324" y2="295" stroke="#9b4019" stroke-width="2" marker-end="url(#arrowRust)" />
 
               <!-- Step 5 -->
-              <rect x="332" y="234" width="256" height="122" rx="10" fill="#fbf7f0" stroke="#d9cebb" stroke-width="1.6" />
+              <rect x="332" y="234" width="256" height="122" rx="10" fill="#fbf8f2" stroke="#d9cebb" stroke-width="1.6" />
               <rect x="346" y="246" width="54" height="20" rx="10" fill="#f4ead6" />
-              <text x="373" y="260" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10.5" font-weight="600" fill="#b57a2e">STEP 5</text>
-              <text x="346" y="287" font-family="Fraunces, Georgia, serif" font-size="15.5" font-weight="600" fill="#2b2622">Receipt &amp; Chip Audit</text>
-              <text x="346" y="309" font-family="IBM Plex Mono, monospace" font-size="11" fill="#5a5047">13 files fingerprinted</text>
-              <text x="346" y="327" font-family="IBM Plex Mono, monospace" font-size="11" fill="#9a4a22" font-weight="600">5,000 chip runs · 117 ms</text>
+              <text x="373" y="260" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="600" fill="#b57a2e">STEP 5</text>
+              <text x="346" y="287" font-family="Fraunces, Georgia, serif" font-size="15.5" font-weight="600" fill="#211a16">Receipt &amp; Chip Audit</text>
+              <text x="346" y="309" font-family="JetBrains Mono, monospace" font-size="11" fill="#54493f">13 files fingerprinted</text>
+              <text x="346" y="327" font-family="JetBrains Mono, monospace" font-size="11" fill="#9b4019" font-weight="600">5,000 chip runs · 117 ms</text>
 
               <!-- Arrow 5 -> 6 -->
-              <line x1="588" y1="295" x2="628" y2="295" stroke="#9a4a22" stroke-width="2" marker-end="url(#arrowRust)" />
+              <line x1="588" y1="295" x2="628" y2="295" stroke="#9b4019" stroke-width="2" marker-end="url(#arrowRust)" />
 
               <!-- Step 6 -->
-              <rect x="636" y="234" width="256" height="122" rx="10" fill="#fbf7f0" stroke="#9a4a22" stroke-width="1.6" />
+              <rect x="636" y="234" width="256" height="122" rx="10" fill="#fbf8f2" stroke="#9b4019" stroke-width="1.6" />
               <rect x="650" y="246" width="54" height="20" rx="10" fill="#f2e2d5" />
-              <text x="677" y="260" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10.5" font-weight="600" fill="#9a4a22">STEP 6</text>
-              <text x="650" y="287" font-family="Fraunces, Georgia, serif" font-size="15.5" font-weight="600" fill="#2b2622">Live Firewall &amp; Crash Check</text>
-              <text x="650" y="309" font-family="IBM Plex Mono, monospace" font-size="11" fill="#5a5047">Live AI spending limits</text>
-              <text x="650" y="327" font-family="IBM Plex Mono, monospace" font-size="11" fill="#9a4a22" font-weight="600">50,000 events · 0 failures</text>
-            </svg>
+              <text x="677" y="260" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="600" fill="#9b4019">STEP 6</text>
+              <text x="650" y="287" font-family="Fraunces, Georgia, serif" font-size="15.5" font-weight="600" fill="#211a16">Live Firewall &amp; Crash Check</text>
+              <text x="650" y="309" font-family="JetBrains Mono, monospace" font-size="11" fill="#54493f">Live AI spending limits</text>
+              <text x="650" y="327" font-family="JetBrains Mono, monospace" font-size="11" fill="#9b4019" font-weight="600">50,000 events · 0 failures</text>
+            </svg></div>
           </div>
           <p class="svg-caption">
             Each step hands checked results to the next. If Step 2 finds a breaking input, Step 3 fixes the code and repeats Step 2 until zero breaking inputs exist.
@@ -1604,7 +1616,7 @@
             </span>
             <span class="hk-plate-meta">PRE-RELEASE PROOF → SIGN-OFF → LIVE ENFORCEMENT</span>
           </div>
-          <svg class="hk-flw" viewBox="0 0 920 220" role="img" aria-label="Isometric architecture of the 6 ProofGate stages: 1. Code Change, 2. Shortcut and Math Gate, 3. Auto-Repair, 4. 10-Sec Human Sign-Off, 5. Signed Receipt plus Chip Audit, 6. Live Firewall and 5-Node Check" xmlns="http://www.w3.org/2000/svg">
+          <div class="hk-wide hk-bleed" tabindex="0" role="group" aria-label="Wide drawing. Scroll sideways inside it if it does not fit." style="--min-w:1464px"><svg class="hk-flw" viewBox="0 0 920 220" role="img" aria-label="Isometric architecture of the 6 ProofGate stages: 1. Code Change, 2. Shortcut and Math Gate, 3. Auto-Repair, 4. 10-Sec Human Sign-Off, 5. Signed Receipt plus Chip Audit, 6. Live Firewall and 5-Node Check" xmlns="http://www.w3.org/2000/svg">
             <defs>
               <marker id="hkArrInk" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
                 <path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="var(--hk-ink)" />
@@ -1713,7 +1725,7 @@
 
             <!-- Bottom drafting rule -->
             <line x1="28" y1="208" x2="892" y2="208" stroke="var(--hk-line)" stroke-width="1" />
-          </svg>
+          </svg></div>
         </figure>
 
         <section class="walkthrough-card" aria-label="Step-by-Step Walkthrough With Real Numbers: One $500 Transfer">
@@ -1964,14 +1976,14 @@
             <span class="svg-card-tag">Real Measured Runs</span>
           </div>
           <div class="svg-wrap">
-            <svg viewBox="0 0 920 350" role="img" aria-label="Bar chart of measured ProofGate execution times and 10 out of 10 passing test suites" xmlns="http://www.w3.org/2000/svg">
+            <div class="hk-wide hk-bleed" tabindex="0" role="group" aria-label="Wide drawing. Scroll sideways inside it if it does not fit." style="--min-w:1289px"><svg viewBox="0 0 920 350" role="img" aria-label="Bar chart of measured ProofGate execution times and 10 out of 10 passing test suites" xmlns="http://www.w3.org/2000/svg">
               <!-- Outer panel -->
-              <rect x="4" y="4" width="912" height="342" rx="14" fill="#ece4d5" stroke="#d9cebb" stroke-width="1.5" />
+              <rect x="4" y="4" width="912" height="342" rx="14" fill="#ece3d3" stroke="#d9cebb" stroke-width="1.5" />
 
               <!-- Left Panel: Execution Wait time (Log-scaled for honest visibility across 5 orders of magnitude) -->
-              <rect x="22" y="22" width="596" height="306" rx="10" fill="#fbf7f0" stroke="#d9cebb" stroke-width="1.2" />
-              <text x="42" y="50" font-family="Fraunces, Georgia, serif" font-size="16" font-weight="600" fill="#2b2622">Execution Wait time (Lower Is Faster)</text>
-              <text x="42" y="68" font-family="IBM Plex Mono, monospace" font-size="10.5" fill="#5a5047">Logarithmic scale · 0.01 ms to 1,500 ms</text>
+              <rect x="22" y="22" width="596" height="306" rx="10" fill="#fbf8f2" stroke="#d9cebb" stroke-width="1.2" />
+              <text x="42" y="50" font-family="Fraunces, Georgia, serif" font-size="16" font-weight="600" fill="#211a16">Execution Wait time (Lower Is Faster)</text>
+              <text x="42" y="68" font-family="JetBrains Mono, monospace" font-size="10.5" fill="#54493f">Logarithmic scale · 0.01 ms to 1,500 ms</text>
 
               <!-- Vertical grid lines (log10 scale: x = 230 + (log10(ms) + 2) / 5.2 * 340) -->
               <!-- 0.01 ms -> x=230; 0.1 ms -> 295; 1 ms -> 361; 10 ms -> 426; 100 ms -> 491; 1000 ms -> 557 -->
@@ -1983,58 +1995,58 @@
               <line x1="557" y1="84" x2="557" y2="286" stroke="#e5dbc9" stroke-width="1" stroke-dasharray="3 3" />
 
               <!-- X-axis labels -->
-              <text x="230" y="305" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10" fill="#5a5047">0.01ms</text>
-              <text x="295" y="305" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10" fill="#5a5047">0.1ms</text>
-              <text x="361" y="305" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10" fill="#5a5047">1ms</text>
-              <text x="426" y="305" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10" fill="#5a5047">10ms</text>
-              <text x="491" y="305" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10" fill="#5a5047">100ms</text>
-              <text x="557" y="305" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10" fill="#5a5047">1,000ms</text>
+              <text x="230" y="305" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" fill="#54493f">0.01ms</text>
+              <text x="295" y="305" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" fill="#54493f">0.1ms</text>
+              <text x="361" y="305" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" fill="#54493f">1ms</text>
+              <text x="426" y="305" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" fill="#54493f">10ms</text>
+              <text x="491" y="305" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" fill="#54493f">100ms</text>
+              <text x="557" y="305" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" fill="#54493f">1,000ms</text>
 
               <!-- Bar 1: Saved Proof Lookup = 0.014 ms -> log10 = -1.854 -> width = 10px (min readable 16px) -->
-              <text x="42" y="109" font-family="IBM Plex Mono, monospace" font-size="11.5" font-weight="600" fill="#2b2622">Saved Proof Lookup</text>
-              <text x="42" y="124" font-family="IBM Plex Mono, monospace" font-size="10" fill="#5a5047">Repeat fingerprint hit</text>
-              <rect x="230" y="95" width="18" height="28" rx="5" fill="#9a4a22" />
-              <text x="256" y="113" font-family="IBM Plex Mono, monospace" font-size="11.5" font-weight="600" fill="#9a4a22">0.014 ms</text>
+              <text x="42" y="109" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="600" fill="#211a16">Saved Proof Lookup</text>
+              <text x="42" y="124" font-family="JetBrains Mono, monospace" font-size="10" fill="#54493f">Repeat fingerprint hit</text>
+              <rect x="230" y="95" width="18" height="28" rx="5" fill="#9b4019" />
+              <text x="256" y="113" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="600" fill="#9b4019">0.014 ms</text>
 
               <!-- Bar 2: Fixed-Time Chip Audit = 117 ms -> log10 = 2.068 -> x = 230 + 4.068/5.2*340 = 496 -> w=266 -->
-              <text x="42" y="160" font-family="IBM Plex Mono, monospace" font-size="11.5" font-weight="600" fill="#2b2622">Chip Timing Audit</text>
-              <text x="42" y="175" font-family="IBM Plex Mono, monospace" font-size="10" fill="#5a5047">5,000 machine runs</text>
+              <text x="42" y="160" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="600" fill="#211a16">Chip Timing Audit</text>
+              <text x="42" y="175" font-family="JetBrains Mono, monospace" font-size="10" fill="#54493f">5,000 machine runs</text>
               <rect x="230" y="146" width="266" height="28" rx="5" fill="#b57a2e" />
-              <text x="504" y="164" font-family="IBM Plex Mono, monospace" font-size="11.5" font-weight="600" fill="#2b2622">117 ms</text>
+              <text x="504" y="164" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="600" fill="#211a16">117 ms</text>
 
               <!-- Bar 3: Crash Simulator = 257 ms -> log10 = 2.41 -> x = 230 + 4.41/5.2*340 = 518 -> w=288 -->
-              <text x="42" y="211" font-family="IBM Plex Mono, monospace" font-size="11.5" font-weight="600" fill="#2b2622">Crash Simulator</text>
-              <text x="42" y="226" font-family="IBM Plex Mono, monospace" font-size="10" fill="#5a5047">50,000 events · 0 fails</text>
-              <rect x="230" y="197" width="288" height="28" rx="5" fill="#9a4a22" />
-              <text x="526" y="215" font-family="IBM Plex Mono, monospace" font-size="11.5" font-weight="600" fill="#2b2622">257 ms</text>
+              <text x="42" y="211" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="600" fill="#211a16">Crash Simulator</text>
+              <text x="42" y="226" font-family="JetBrains Mono, monospace" font-size="10" fill="#54493f">50,000 events · 0 fails</text>
+              <rect x="230" y="197" width="288" height="28" rx="5" fill="#9b4019" />
+              <text x="526" y="215" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="600" fill="#211a16">257 ms</text>
 
               <!-- Bar 4: 5-Language Auto-Repair = 1030 ms -> log10 = 3.013 -> x = 230 + 5.013/5.2*340 = 558 -> w=328 -->
-              <text x="42" y="262" font-family="IBM Plex Mono, monospace" font-size="11.5" font-weight="600" fill="#2b2622">5-Lang Auto-Repair</text>
-              <text x="42" y="277" font-family="IBM Plex Mono, monospace" font-size="10" fill="#5a5047">Repair + full re-proof</text>
-              <rect x="230" y="248" width="328" height="28" rx="5" fill="#5a5047" />
-              <text x="566" y="266" font-family="IBM Plex Mono, monospace" font-size="11.5" font-weight="600" fill="#2b2622">1.03 s</text>
+              <text x="42" y="262" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="600" fill="#211a16">5-Lang Auto-Repair</text>
+              <text x="42" y="277" font-family="JetBrains Mono, monospace" font-size="10" fill="#54493f">Repair + full re-proof</text>
+              <rect x="230" y="248" width="328" height="28" rx="5" fill="#54493f" />
+              <text x="566" y="266" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="600" fill="#211a16">1.03 s</text>
 
               <!-- Right Panel: Coverage & Integrity Scorecard -->
-              <rect x="634" y="22" width="264" height="306" rx="10" fill="#fbf7f0" stroke="#d9cebb" stroke-width="1.2" />
-              <text x="654" y="50" font-family="Fraunces, Georgia, serif" font-size="16" font-weight="600" fill="#2b2622">Verification Coverage</text>
-              <text x="654" y="68" font-family="IBM Plex Mono, monospace" font-size="10.5" fill="#5a5047">End-to-end suite results</text>
+              <rect x="634" y="22" width="264" height="306" rx="10" fill="#fbf8f2" stroke="#d9cebb" stroke-width="1.2" />
+              <text x="654" y="50" font-family="Fraunces, Georgia, serif" font-size="16" font-weight="600" fill="#211a16">Verification Coverage</text>
+              <text x="654" y="68" font-family="JetBrains Mono, monospace" font-size="10.5" fill="#54493f">End-to-end suite results</text>
 
               <!-- Big 10/10 Ring/Meter -->
-              <circle cx="766" cy="148" r="52" fill="none" stroke="#ece4d5" stroke-width="11" />
-              <circle cx="766" cy="148" r="52" fill="none" stroke="#9a4a22" stroke-width="11" stroke-dasharray="326.7" stroke-dashoffset="0" />
-              <text x="766" y="146" text-anchor="middle" font-family="Fraunces, Georgia, serif" font-size="28" font-weight="700" fill="#2b2622">10/10</text>
-              <text x="766" y="166" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10" font-weight="600" fill="#9a4a22">SUITES PASSING</text>
+              <circle cx="766" cy="148" r="52" fill="none" stroke="#ece3d3" stroke-width="11" />
+              <circle cx="766" cy="148" r="52" fill="none" stroke="#9b4019" stroke-width="11" stroke-dasharray="326.7" stroke-dashoffset="0" />
+              <text x="766" y="146" text-anchor="middle" font-family="Fraunces, Georgia, serif" font-size="28" font-weight="700" fill="#211a16">10/10</text>
+              <text x="766" y="166" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" font-weight="600" fill="#9b4019">SUITES PASSING</text>
 
               <!-- Secondary verified counts -->
-              <rect x="654" y="220" width="224" height="30" rx="6" fill="#ece4d5" />
-              <text x="666" y="239" font-family="IBM Plex Mono, monospace" font-size="11" fill="#2b2622"><tspan font-weight="600" fill="#9a4a22">13</tspan> Release files fingerprinted &amp; signed</text>
+              <rect x="654" y="220" width="224" height="30" rx="6" fill="#ece3d3" />
+              <text x="666" y="239" font-family="JetBrains Mono, monospace" font-size="11" fill="#211a16"><tspan font-weight="600" fill="#9b4019">13</tspan> Release files fingerprinted &amp; signed</text>
 
-              <rect x="654" y="256" width="224" height="30" rx="6" fill="#ece4d5" />
-              <text x="666" y="275" font-family="IBM Plex Mono, monospace" font-size="11" fill="#2b2622"><tspan font-weight="600" fill="#9a4a22">6</tspan> Direct AI editor tools live</text>
+              <rect x="654" y="256" width="224" height="30" rx="6" fill="#ece3d3" />
+              <text x="666" y="275" font-family="JetBrains Mono, monospace" font-size="11" fill="#211a16"><tspan font-weight="600" fill="#9b4019">6</tspan> Direct AI editor tools live</text>
 
               <rect x="654" y="292" width="224" height="26" rx="6" fill="#f2e2d5" />
-              <text x="666" y="309" font-family="IBM Plex Mono, monospace" font-size="10.5" font-weight="600" fill="#9a4a22">HTTP 401 automatic alert forgery block</text>
-            </svg>
+              <text x="666" y="309" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="600" fill="#9b4019">HTTP 401 automatic alert forgery block</text>
+            </svg></div>
           </div>
           <p class="svg-caption">
             Wait time is plotted on a logarithmic axis so sub-millisecond cache lookups (<code>0.014 ms</code>) and full five-language automated repair (<code>1,030 ms</code>) can be read accurately on the same chart.
@@ -2223,7 +2235,7 @@
         }
       }
 
-      applyTheme(savedTheme || 'light');
+      applyTheme(savedTheme || ((window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light'));
 
       toggleBtn.addEventListener('click', function () {
         const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';

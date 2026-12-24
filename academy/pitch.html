@@ -5,42 +5,42 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>ProofGate — Investor &amp; Enterprise Pitch Deck</title>
   <meta name="description" content="14-slide Investor and Enterprise Pitch Deck for Rattle Lab: automatic mathematical proof for AI-written software." />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,400;1,9..144,500&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/academy/assets/house/house.css" />
   <style>
     :root {
-      --bg-paper: #f3ede2;
-      --bg-card: #fbf7f0;
-      --bg-sand: #ece4d5;
+      --on-accent: #fbf8f2;
+      --bg-paper: #f4ede1;
+      --bg-card: #fbf8f2;
+      --bg-sand: #ece3d3;
       --bg-sand-deep: #e2d7c4;
-      --ink-espresso: #2b2622;
-      --ink-walnut: #5a5047;
-      --ink-muted: #7b6f64;
-      --accent-rust: #9a4a22;
+      --ink-espresso: #211a16;
+      --ink-walnut: #54493f;
+      --ink-muted: #6b5f54;
+      --accent-rust: #9b4019;
       --accent-rust-deep: #7a3818;
       --accent-rust-soft: rgba(154, 74, 34, 0.10);
       --accent-rust-mid: rgba(154, 74, 34, 0.22);
       --accent-ochre: #b57a2e;
       --accent-ochre-soft: rgba(181, 122, 46, 0.14);
-      --border-hairline: rgba(43, 38, 34, 0.14);
-      --border-strong: rgba(43, 38, 34, 0.26);
-      --shadow-card: 0 10px 28px rgba(43, 38, 34, 0.06), 0 2px 6px rgba(43, 38, 34, 0.04);
-      --shadow-elevated: 0 18px 46px rgba(43, 38, 34, 0.14);
+      --border-hairline: rgba(33, 26, 22, 0.14);
+      --border-strong: rgba(33, 26, 22, 0.26);
+      --shadow-card: 0 10px 28px rgba(33, 26, 22, 0.06), 0 2px 6px rgba(33, 26, 22, 0.04);
+      --shadow-elevated: 0 18px 46px rgba(33, 26, 22, 0.14);
       --font-display: 'Fraunces', Georgia, 'Times New Roman', serif;
-      --font-sans: 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-      --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      --font-sans: "Inter Tight", -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
       --radius-lg: 16px;
       --radius-md: 11px;
       --radius-sm: 7px;
     }
 
     body.dark-stage {
-      --bg-paper: #1c1815;
-      --bg-card: #26211d;
+      --on-accent: #0f0b09;
+      --bg-paper: #0f0b09;
+      --bg-card: #1a1411;
       --bg-sand: #312a24;
       --bg-sand-deep: #3d342d;
-      --ink-espresso: #f3ede2;
+      --ink-espresso: #f4ede1;
       --ink-walnut: #cfc4b4;
       --ink-muted: #a39686;
       --accent-rust: #d87a4a;
@@ -127,7 +127,7 @@
       align-items: center;
       gap: 10px;
       font-family: var(--font-mono);
-      font-size: 12px;
+      font-size: 14px;
       font-weight: 600;
       letter-spacing: 0.1em;
       text-transform: uppercase;
@@ -150,7 +150,7 @@
 
     .top-link {
       font-family: var(--font-mono);
-      font-size: 11.5px;
+      font-size: 14px;
       font-weight: 500;
       color: var(--ink-walnut);
       padding: 5px 10px;
@@ -174,7 +174,7 @@
 
     .top-link.primary-link:hover {
       background: var(--accent-rust);
-      color: #fbf7f0;
+      color: var(--on-accent);
     }
 
     /* Deck Viewport */
@@ -224,7 +224,7 @@
       align-items: center;
       gap: 8px;
       font-family: var(--font-mono);
-      font-size: 11.5px;
+      font-size: 14px;
       font-weight: 600;
       letter-spacing: 0.12em;
       text-transform: uppercase;
@@ -241,7 +241,7 @@
 
     .slide-tag {
       font-family: var(--font-mono);
-      font-size: 12px;
+      font-size: 14px;
       font-weight: 500;
       color: var(--ink-muted);
       letter-spacing: 0.08em;
@@ -292,7 +292,7 @@
       align-items: center;
       justify-content: space-between;
       gap: 16px;
-      font-size: 13.5px;
+      font-size: 14px;
       color: var(--ink-muted);
       flex-shrink: 0;
     }
@@ -372,7 +372,7 @@
       align-items: center;
       gap: 6px;
       font-family: var(--font-mono);
-      font-size: 11px;
+      font-size: 14px;
       font-weight: 600;
       letter-spacing: 0.08em;
       text-transform: uppercase;
@@ -425,7 +425,7 @@
 
     .metric-label {
       font-family: var(--font-mono);
-      font-size: 11.5px;
+      font-size: 14px;
       font-weight: 600;
       letter-spacing: 0.08em;
       text-transform: uppercase;
@@ -435,7 +435,7 @@
 
     .card-kicker {
       font-family: var(--font-mono);
-      font-size: 11px;
+      font-size: 14px;
       font-weight: 600;
       letter-spacing: 0.1em;
       text-transform: uppercase;
@@ -522,7 +522,7 @@
 
     .art-caption {
       font-family: var(--font-mono);
-      font-size: 11px;
+      font-size: 14px;
       color: var(--ink-muted);
       margin-top: 9px;
       display: flex;
@@ -540,7 +540,7 @@
     .data-table th {
       text-align: left;
       font-family: var(--font-mono);
-      font-size: 11px;
+      font-size: 14px;
       font-weight: 600;
       letter-spacing: 0.08em;
       text-transform: uppercase;
@@ -595,7 +595,7 @@
     }
 
     .stat-mini .lbl {
-      font-size: 12.5px;
+      font-size: 14px;
       color: var(--ink-walnut);
       margin-top: 3px;
     }
@@ -613,7 +613,7 @@
       grid-template-columns: 58px 1fr;
       gap: 10px;
       align-items: baseline;
-      font-size: 13.5px;
+      font-size: 14px;
       line-height: 1.4;
       color: var(--ink-walnut);
     }
@@ -624,7 +624,7 @@
 
     .worked-tag {
       font-family: var(--font-mono);
-      font-size: 10.5px;
+      font-size: 14px;
       font-weight: 600;
       text-transform: uppercase;
       letter-spacing: 0.06em;
@@ -720,13 +720,13 @@
       align-items: center;
       gap: 8px;
       font-family: var(--font-mono);
-      font-size: 12.5px;
+      font-size: 14px;
       font-weight: 600;
       padding: 11px 18px;
       border-radius: 999px;
       border: 1px solid var(--accent-rust);
       background: var(--accent-rust);
-      color: #fbf7f0;
+      color: var(--on-accent);
       transition: transform 0.15s ease, background 0.15s ease;
     }
 
@@ -769,7 +769,7 @@
       background: transparent;
       color: var(--ink-espresso);
       font-family: var(--font-mono);
-      font-size: 12px;
+      font-size: 14px;
       font-weight: 600;
       padding: 7px 11px;
       border-radius: 999px;
@@ -786,7 +786,7 @@
 
     .ctrl-btn.active {
       background: var(--accent-rust);
-      color: #fbf7f0;
+      color: var(--on-accent);
     }
 
     .ctrl-divider {
@@ -798,7 +798,7 @@
 
     .slide-counter {
       font-family: var(--font-mono);
-      font-size: 12.5px;
+      font-size: 14px;
       font-weight: 600;
       color: var(--ink-walnut);
       min-width: 62px;
@@ -823,7 +823,7 @@
       background: transparent;
       color: var(--ink-espresso);
       font-family: var(--font-mono);
-      font-size: 12px;
+      font-size: 14px;
       font-weight: 600;
       padding: 4px 8px;
       border-radius: 999px;
@@ -841,7 +841,7 @@
 
     .timer-pill.running {
       background: var(--accent-rust);
-      color: #fbf7f0;
+      color: var(--on-accent);
     }
 
     .timer-reset {
@@ -850,7 +850,7 @@
       background: transparent;
       color: var(--ink-muted);
       font-family: var(--font-mono);
-      font-size: 12px;
+      font-size: 14px;
       font-weight: 600;
       padding: 4px 6px;
       border-radius: 999px;
@@ -894,7 +894,7 @@
 
     .live-proof-code {
       font-family: var(--font-mono);
-      font-size: 12px;
+      font-size: 14px;
       background: var(--bg-sand);
       border: 1px solid var(--border-hairline);
       border-radius: 6px;
@@ -917,9 +917,9 @@
       appearance: none;
       border: 1px solid var(--accent-rust);
       background: var(--accent-rust);
-      color: #fbf7f0;
+      color: var(--on-accent);
       font-family: var(--font-mono);
-      font-size: 11.5px;
+      font-size: 14px;
       font-weight: 600;
       padding: 7px 13px;
       border-radius: 999px;
@@ -946,7 +946,7 @@
 
     .live-btn.secondary:hover:not(:disabled) {
       background: var(--accent-ochre);
-      color: #fbf7f0;
+      color: #fbf8f2;
     }
 
     .live-proof-out {
@@ -958,7 +958,7 @@
       padding-top: 8px;
       border-top: 1px solid var(--border-hairline);
       font-family: var(--font-mono);
-      font-size: 12px;
+      font-size: 14px;
       color: var(--ink-espresso);
     }
 
@@ -973,19 +973,19 @@
       padding: 3px 10px;
       border-radius: 999px;
       font-weight: 700;
-      font-size: 11px;
+      font-size: 14px;
       letter-spacing: 0.06em;
       text-transform: uppercase;
     }
 
     .live-status-pill.blocked {
       background: var(--accent-rust);
-      color: #fbf7f0;
+      color: var(--on-accent);
     }
 
     .live-status-pill.proved {
       background: var(--accent-ochre);
-      color: #fbf7f0;
+      color: #fbf8f2;
     }
 
     .live-status-pill.offline {
@@ -1021,7 +1021,7 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      color: #f3ede2;
+      color: #f4ede1;
       margin-bottom: 22px;
       max-width: 1280px;
       width: 100%;
@@ -1064,7 +1064,7 @@
 
     .thumb-num {
       font-family: var(--font-mono);
-      font-size: 11.5px;
+      font-size: 14px;
       font-weight: 600;
       color: var(--accent-rust);
     }
@@ -1079,7 +1079,7 @@
 
     .thumb-cat {
       font-family: var(--font-mono);
-      font-size: 11px;
+      font-size: 14px;
       color: var(--ink-muted);
       margin-top: 10px;
       text-transform: uppercase;
@@ -1113,8 +1113,8 @@
         width: auto;
         height: auto;
         overflow: visible !important;
-        background: #f3ede2 !important;
-        color: #2b2622 !important;
+        background: #f4ede1 !important;
+        color: #211a16 !important;
         -webkit-print-color-adjust: exact !important;
         print-color-adjust: exact !important;
       }
@@ -1136,7 +1136,7 @@
         padding: 0.45in 0.6in !important;
         page-break-after: always;
         break-after: page;
-        background: #f3ede2 !important;
+        background: #f4ede1 !important;
         animation: none !important;
       }
       .slide:last-child {
@@ -1144,6 +1144,16 @@
         break-after: auto;
       }
     }
+    /* House floor: 44px tap targets for controls and menu links (inline links in sentences are exempt); code text at 14px or more */
+    a.brand, nav a, header a, .topbar a, .top-link, .mini-link, .active-pill, .footer-links a, .footer-link, button, select, summary,
+    input:not([type="checkbox"]):not([type="radio"]):not([type="hidden"]) {
+      min-height: 44px;
+    }
+    a.brand, nav a, header a, .topbar a, .top-link, .mini-link, .active-pill, .footer-links a, .footer-link { display: inline-flex; align-items: center; }
+    nav a, .footer-links a { min-width: 44px; justify-content: center; }
+    button { min-width: 44px; }
+    code, kbd, samp { font-size: max(14px, 0.9em); }
+    sup, sub { font-size: max(14px, 0.75em); }
   </style>
 </head>
 <body>
@@ -1275,7 +1285,7 @@
             <svg class="svg-box" viewBox="0 0 640 315" role="img" aria-label="Chart comparing rapidly rising AI-written code volume against flat human review capacity">
               <defs>
                 <linearGradient id="gapGrad" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="0%" stop-color="#9a4a22" stop-opacity="0.28" />
+                  <stop offset="0%" stop-color="#9b4019" stop-opacity="0.28" />
                   <stop offset="100%" stop-color="#b57a2e" stop-opacity="0.06" />
                 </linearGradient>
               </defs>
@@ -1288,31 +1298,31 @@
               <line x1="68" y1="30" x2="68" y2="262" stroke="currentColor" stroke-opacity="0.35" stroke-width="1.5" />
               <line x1="68" y1="262" x2="608" y2="262" stroke="currentColor" stroke-opacity="0.35" stroke-width="1.5" />
               <!-- Y-axis Labels -->
-              <text x="58" y="44" text-anchor="end" font-family="IBM Plex Mono, monospace" font-size="11" fill="currentColor" opacity="0.65">10x</text>
-              <text x="58" y="106" text-anchor="end" font-family="IBM Plex Mono, monospace" font-size="11" fill="currentColor" opacity="0.65">7.5x</text>
-              <text x="58" y="168" text-anchor="end" font-family="IBM Plex Mono, monospace" font-size="11" fill="currentColor" opacity="0.65">5x</text>
-              <text x="58" y="230" text-anchor="end" font-family="IBM Plex Mono, monospace" font-size="11" fill="currentColor" opacity="0.65">2x</text>
-              <text x="58" y="266" text-anchor="end" font-family="IBM Plex Mono, monospace" font-size="11" fill="currentColor" opacity="0.65">1x</text>
+              <text x="58" y="44" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="11" fill="currentColor" opacity="0.65">10x</text>
+              <text x="58" y="106" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="11" fill="currentColor" opacity="0.65">7.5x</text>
+              <text x="58" y="168" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="11" fill="currentColor" opacity="0.65">5x</text>
+              <text x="58" y="230" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="11" fill="currentColor" opacity="0.65">2x</text>
+              <text x="58" y="266" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="11" fill="currentColor" opacity="0.65">1x</text>
               <!-- X-axis Labels -->
-              <text x="86" y="284" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11" fill="currentColor" opacity="0.7">2023</text>
-              <text x="256" y="284" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11" fill="currentColor" opacity="0.7">2024</text>
-              <text x="426" y="284" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11" fill="currentColor" opacity="0.7">2025</text>
-              <text x="586" y="284" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11" fill="#9a4a22" font-weight="600">2026</text>
+              <text x="86" y="284" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" fill="currentColor" opacity="0.7">2023</text>
+              <text x="256" y="284" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" fill="currentColor" opacity="0.7">2024</text>
+              <text x="426" y="284" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" fill="currentColor" opacity="0.7">2025</text>
+              <text x="586" y="284" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" fill="#9b4019" font-weight="600">2026</text>
               <!-- Shaded Unchecked Code Risk Area -->
               <path d="M 86 244 C 190 232, 310 175, 426 112 C 490 77, 540 54, 586 44 L 586 242 L 86 242 Z" fill="url(#gapGrad)" />
               <!-- AI Code Volume Curve -->
-              <path d="M 86 244 C 190 232, 310 175, 426 112 C 490 77, 540 54, 586 44" fill="none" stroke="#9a4a22" stroke-width="3.5" stroke-linecap="round" />
-              <circle cx="586" cy="44" r="5.5" fill="#9a4a22" />
+              <path d="M 86 244 C 190 232, 310 175, 426 112 C 490 77, 540 54, 586 44" fill="none" stroke="#9b4019" stroke-width="3.5" stroke-linecap="round" />
+              <circle cx="586" cy="44" r="5.5" fill="#9b4019" />
               <!-- Human Review Limit Flat Line -->
               <line x1="86" y1="242" x2="586" y2="242" stroke="#b57a2e" stroke-width="3" stroke-dasharray="7 5" />
               <circle cx="586" cy="242" r="5" fill="#b57a2e" />
               <!-- Direct Annotations -->
-              <text x="428" y="64" font-family="IBM Plex Sans, sans-serif" font-size="13" font-weight="600" fill="#9a4a22">AI-Written Code Volume (10x)</text>
-              <text x="355" y="168" font-family="Fraunces, serif" font-size="16" font-weight="600" fill="#9a4a22">Unchecked Code Gap</text>
-              <text x="355" y="187" font-family="IBM Plex Sans, sans-serif" font-size="12" fill="currentColor" opacity="0.75">Growing faster than teams can inspect</text>
-              <text x="348" y="232" font-family="IBM Plex Sans, sans-serif" font-size="12.5" font-weight="600" fill="#b57a2e">Human Careful Reading Limit (200 lines / hour)</text>
+              <text x="428" y="64" font-family="Inter Tight, sans-serif" font-size="13" font-weight="600" fill="#9b4019">AI-Written Code Volume (10x)</text>
+              <text x="355" y="168" font-family="Fraunces, serif" font-size="16" font-weight="600" fill="#9b4019">Unchecked Code Gap</text>
+              <text x="355" y="187" font-family="Inter Tight, sans-serif" font-size="12" fill="currentColor" opacity="0.75">Growing faster than teams can inspect</text>
+              <text x="348" y="232" font-family="Inter Tight, sans-serif" font-size="12.5" font-weight="600" fill="#b57a2e">Human Careful Reading Limit (200 lines / hour)</text>
               <!-- Footer Note -->
-              <text x="68" y="306" font-family="IBM Plex Mono, monospace" font-size="10.5" fill="currentColor" opacity="0.58">Source: Workplace code-inspection studies &amp; enterprise AI coding adoption benchmarks</text>
+              <text x="68" y="306" font-family="JetBrains Mono, monospace" font-size="10.5" fill="currentColor" opacity="0.58">Source: Workplace code-inspection studies &amp; enterprise AI coding adoption benchmarks</text>
             </svg>
           </div>
           <div class="card-sand" style="display:flex; flex-direction:column; justify-content:space-between;">
@@ -1410,60 +1420,60 @@
           <svg class="svg-box" viewBox="0 0 1120 225" role="img" aria-label="Four-step diagram: State Rules in Plain English, AI Writes Code, Math Checker Tests Every Number, Automatic Fix or Signed Proof Receipt">
             <defs>
               <marker id="arrowRust" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-                <path d="M 0 1 L 10 5 L 0 9 z" fill="#9a4a22" />
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#9b4019" />
               </marker>
               <marker id="arrowOchre" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
                 <path d="M 0 1 L 10 5 L 0 9 z" fill="#b57a2e" />
               </marker>
             </defs>
             <!-- Step 1 -->
-            <rect x="14" y="24" width="232" height="122" rx="14" fill="var(--bg-sand)" stroke="#9a4a22" stroke-opacity="0.38" stroke-width="1.5" />
-            <text x="34" y="52" font-family="IBM Plex Mono, monospace" font-size="11.5" font-weight="600" fill="#9a4a22">STEP 01</text>
+            <rect x="14" y="24" width="232" height="122" rx="14" fill="var(--bg-sand)" stroke="#9b4019" stroke-opacity="0.38" stroke-width="1.5" />
+            <text x="34" y="52" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="600" fill="#9b4019">STEP 01</text>
             <text x="34" y="78" font-family="Fraunces, serif" font-size="19" font-weight="600" fill="currentColor">State Rules Clearly</text>
-            <text x="34" y="102" font-family="IBM Plex Sans, sans-serif" font-size="13" fill="currentColor" opacity="0.78">Write plain-English limits:</text>
-            <text x="34" y="121" font-family="IBM Plex Sans, sans-serif" font-size="13" fill="currentColor" opacity="0.78">never overdraw, never lose funds.</text>
+            <text x="34" y="102" font-family="Inter Tight, sans-serif" font-size="13" fill="currentColor" opacity="0.78">Write plain-English limits:</text>
+            <text x="34" y="121" font-family="Inter Tight, sans-serif" font-size="13" fill="currentColor" opacity="0.78">never overdraw, never lose funds.</text>
             <!-- Arrow 1->2 -->
-            <line x1="248" y1="85" x2="294" y2="85" stroke="#9a4a22" stroke-width="2.5" marker-end="url(#arrowRust)" />
+            <line x1="248" y1="85" x2="294" y2="85" stroke="#9b4019" stroke-width="2.5" marker-end="url(#arrowRust)" />
             <!-- Step 2 -->
-            <rect x="300" y="24" width="232" height="122" rx="14" fill="var(--bg-sand)" stroke="#9a4a22" stroke-opacity="0.38" stroke-width="1.5" />
-            <text x="320" y="52" font-family="IBM Plex Mono, monospace" font-size="11.5" font-weight="600" fill="#9a4a22">STEP 02</text>
+            <rect x="300" y="24" width="232" height="122" rx="14" fill="var(--bg-sand)" stroke="#9b4019" stroke-opacity="0.38" stroke-width="1.5" />
+            <text x="320" y="52" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="600" fill="#9b4019">STEP 02</text>
             <text x="320" y="78" font-family="Fraunces, serif" font-size="19" font-weight="600" fill="currentColor">AI Writes Code</text>
-            <text x="320" y="102" font-family="IBM Plex Sans, sans-serif" font-size="13" fill="currentColor" opacity="0.78">Engineers or AI tools draft</text>
-            <text x="320" y="121" font-family="IBM Plex Sans, sans-serif" font-size="13" fill="currentColor" opacity="0.78">working software at full speed.</text>
+            <text x="320" y="102" font-family="Inter Tight, sans-serif" font-size="13" fill="currentColor" opacity="0.78">Engineers or AI tools draft</text>
+            <text x="320" y="121" font-family="Inter Tight, sans-serif" font-size="13" fill="currentColor" opacity="0.78">working software at full speed.</text>
             <!-- Arrow 2->3 -->
-            <line x1="534" y1="85" x2="580" y2="85" stroke="#9a4a22" stroke-width="2.5" marker-end="url(#arrowRust)" />
+            <line x1="534" y1="85" x2="580" y2="85" stroke="#9b4019" stroke-width="2.5" marker-end="url(#arrowRust)" />
             <!-- Step 3 -->
-            <rect x="586" y="24" width="232" height="122" rx="14" fill="var(--bg-card)" stroke="#9a4a22" stroke-width="2.2" />
-            <text x="606" y="52" font-family="IBM Plex Mono, monospace" font-size="11.5" font-weight="600" fill="#9a4a22">STEP 03 · RATTLE ENGINE</text>
+            <rect x="586" y="24" width="232" height="122" rx="14" fill="var(--bg-card)" stroke="#9b4019" stroke-width="2.2" />
+            <text x="606" y="52" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="600" fill="#9b4019">STEP 03 · RATTLE ENGINE</text>
             <text x="606" y="78" font-family="Fraunces, serif" font-size="19" font-weight="600" fill="currentColor">Check Every Number</text>
-            <text x="606" y="102" font-family="IBM Plex Sans, sans-serif" font-size="13" fill="currentColor" opacity="0.78">Math solver checks all possible</text>
-            <text x="606" y="121" font-family="IBM Plex Sans, sans-serif" font-size="13" fill="currentColor" opacity="0.78">inputs at once in under a second.</text>
+            <text x="606" y="102" font-family="Inter Tight, sans-serif" font-size="13" fill="currentColor" opacity="0.78">Math solver checks all possible</text>
+            <text x="606" y="121" font-family="Inter Tight, sans-serif" font-size="13" fill="currentColor" opacity="0.78">inputs at once in under a second.</text>
             <!-- Arrow 3->4 -->
-            <line x1="820" y1="85" x2="866" y2="85" stroke="#9a4a22" stroke-width="2.5" marker-end="url(#arrowRust)" />
+            <line x1="820" y1="85" x2="866" y2="85" stroke="#9b4019" stroke-width="2.5" marker-end="url(#arrowRust)" />
             <!-- Step 4 -->
             <rect x="872" y="24" width="234" height="122" rx="14" fill="var(--bg-sand)" stroke="#b57a2e" stroke-width="2" />
-            <text x="892" y="52" font-family="IBM Plex Mono, monospace" font-size="11.5" font-weight="600" fill="#b57a2e">STEP 04 · VERIFIED</text>
+            <text x="892" y="52" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="600" fill="#b57a2e">STEP 04 · VERIFIED</text>
             <text x="892" y="78" font-family="Fraunces, serif" font-size="19" font-weight="600" fill="currentColor">Signed Proof Receipt</text>
-            <text x="892" y="102" font-family="IBM Plex Sans, sans-serif" font-size="13" fill="currentColor" opacity="0.78">Code ships with a tamper-evident</text>
-            <text x="892" y="121" font-family="IBM Plex Sans, sans-serif" font-size="13" fill="currentColor" opacity="0.78">record for auditors and leaders.</text>
+            <text x="892" y="102" font-family="Inter Tight, sans-serif" font-size="13" fill="currentColor" opacity="0.78">Code ships with a tamper-evident</text>
+            <text x="892" y="121" font-family="Inter Tight, sans-serif" font-size="13" fill="currentColor" opacity="0.78">record for auditors and leaders.</text>
             <!-- Feedback Loop from Step 3 back to Step 2 -->
             <path d="M 702 148 L 702 198 L 416 198 L 416 152" fill="none" stroke="#b57a2e" stroke-width="2.4" stroke-dasharray="6 4" marker-end="url(#arrowOchre)" />
             <rect x="466" y="182" width="186" height="30" rx="15" fill="var(--bg-card)" stroke="#b57a2e" stroke-width="1.4" />
-            <text x="559" y="201" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11.5" font-weight="600" fill="#b57a2e">Bug Found → Auto-Fix Loop</text>
+            <text x="559" y="201" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="600" fill="#b57a2e">Bug Found → Auto-Fix Loop</text>
           </svg>
         </div>
         <div class="grid-3" style="gap:12px;">
           <div class="card-sand" style="padding:12px 16px;">
             <div class="card-kicker">Exact Breaking Example</div>
-            <p style="font-size:13.5px;">When code violates a rule, ProofGate returns the exact breaking input immediately.</p>
+            <p style="font-size:14px;">When code violates a rule, ProofGate returns the exact breaking input immediately.</p>
           </div>
           <div class="card-sand" style="padding:12px 16px;">
             <div class="card-kicker">No Manual Math Needed</div>
-            <p style="font-size:13.5px;">Engineers never write formal logic proofs by hand; the engine handles verification automatically.</p>
+            <p style="font-size:14px;">Engineers never write formal logic proofs by hand; the engine handles verification automatically.</p>
           </div>
           <div class="card-sand" style="padding:12px 16px;">
             <div class="card-kicker ochre">Audit-Ready Evidence</div>
-            <p style="font-size:13.5px;">Every approved release carries a signed proof receipt showing which rules were mathematically verified.</p>
+            <p style="font-size:14px;">Every approved release carries a signed proof receipt showing which rules were mathematically verified.</p>
           </div>
         </div>
 
@@ -1519,7 +1529,7 @@
                 <li>Shared across product, security, and engineering teams.</li>
               </ul>
             </div>
-            <div style="margin-top:16px; padding-top:12px; border-top:1px solid var(--border-hairline); font-family:var(--font-mono); font-size:11.5px; color:var(--accent-rust);">
+            <div style="margin-top:16px; padding-top:12px; border-top:1px solid var(--border-hairline); font-family:var(--font-mono); font-size:14px; color:var(--accent-rust);">
               ZERO SPECIALIST TRAINING REQUIRED
             </div>
           </div>
@@ -1535,7 +1545,7 @@
                 <li>Returns exact failing values so AI repairs code instantly.</li>
               </ul>
             </div>
-            <div style="margin-top:16px; padding-top:12px; border-top:1px solid var(--border-hairline); font-family:var(--font-mono); font-size:11.5px; color:var(--accent-rust);">
+            <div style="margin-top:16px; padding-top:12px; border-top:1px solid var(--border-hairline); font-family:var(--font-mono); font-size:14px; color:var(--accent-rust);">
               SUB-SECOND FEEDBACK PER MODULE
             </div>
           </div>
@@ -1551,7 +1561,7 @@
                 <li>Real-time dashboard tracking rule coverage across every team.</li>
               </ul>
             </div>
-            <div style="margin-top:16px; padding-top:12px; border-top:1px solid var(--border-hairline); font-family:var(--font-mono); font-size:11.5px; color:var(--accent-ochre);">
+            <div style="margin-top:16px; padding-top:12px; border-top:1px solid var(--border-hairline); font-family:var(--font-mono); font-size:14px; color:var(--accent-ochre);">
               AUDIT-READY ON DAY ONE
             </div>
           </div>
@@ -1579,45 +1589,45 @@
             <div class="card-kicker">5-Language Proof Coverage &amp; Speed (Measured Suite)</div>
             <svg class="svg-box" viewBox="0 0 650 308" role="img" aria-label="Horizontal bar chart showing 11 of 11 proofs verified in 1.03 seconds across TypeScript, Python, Rust, Go, and Solidity">
               <!-- Column Headers -->
-              <text x="16" y="24" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="600" fill="currentColor" opacity="0.6">LANGUAGE</text>
-              <text x="152" y="24" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="600" fill="currentColor" opacity="0.6">VERIFICATION TIME (FASTER = SHORTER)</text>
-              <text x="634" y="24" text-anchor="end" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="600" fill="currentColor" opacity="0.6">PROOFS PASSED</text>
+              <text x="16" y="24" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600" fill="currentColor" opacity="0.6">LANGUAGE</text>
+              <text x="152" y="24" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600" fill="currentColor" opacity="0.6">VERIFICATION TIME (FASTER = SHORTER)</text>
+              <text x="634" y="24" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600" fill="currentColor" opacity="0.6">PROOFS PASSED</text>
               <line x1="16" y1="34" x2="634" y2="34" stroke="currentColor" stroke-opacity="0.16" />
 
               <!-- Row 1: TypeScript -->
               <text x="16" y="70" font-family="Fraunces, serif" font-size="17" font-weight="600" fill="currentColor">TypeScript</text>
               <rect x="152" y="51" width="350" height="26" rx="6" fill="var(--bg-sand)" />
-              <rect x="152" y="51" width="188" height="26" rx="6" fill="#9a4a22" />
-              <text x="350" y="69" font-family="IBM Plex Mono, monospace" font-size="12" font-weight="600" fill="#9a4a22">0.21s</text>
-              <text x="634" y="69" text-anchor="end" font-family="IBM Plex Mono, monospace" font-size="12.5" font-weight="600" fill="currentColor">2 / 2 Proven</text>
+              <rect x="152" y="51" width="188" height="26" rx="6" fill="#9b4019" />
+              <text x="350" y="69" font-family="JetBrains Mono, monospace" font-size="12" font-weight="600" fill="#9b4019">0.21s</text>
+              <text x="634" y="69" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="12.5" font-weight="600" fill="currentColor">2 / 2 Proven</text>
 
               <!-- Row 2: Python -->
               <text x="16" y="122" font-family="Fraunces, serif" font-size="17" font-weight="600" fill="currentColor">Python</text>
               <rect x="152" y="103" width="350" height="26" rx="6" fill="var(--bg-sand)" />
-              <rect x="152" y="103" width="170" height="26" rx="6" fill="#9a4a22" fill-opacity="0.88" />
-              <text x="332" y="121" font-family="IBM Plex Mono, monospace" font-size="12" font-weight="600" fill="#9a4a22">0.19s</text>
-              <text x="634" y="121" text-anchor="end" font-family="IBM Plex Mono, monospace" font-size="12.5" font-weight="600" fill="currentColor">2 / 2 Proven</text>
+              <rect x="152" y="103" width="170" height="26" rx="6" fill="#9b4019" fill-opacity="0.88" />
+              <text x="332" y="121" font-family="JetBrains Mono, monospace" font-size="12" font-weight="600" fill="#9b4019">0.19s</text>
+              <text x="634" y="121" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="12.5" font-weight="600" fill="currentColor">2 / 2 Proven</text>
 
               <!-- Row 3: Rust -->
               <text x="16" y="174" font-family="Fraunces, serif" font-size="17" font-weight="600" fill="currentColor">Rust</text>
               <rect x="152" y="155" width="350" height="26" rx="6" fill="var(--bg-sand)" />
-              <rect x="152" y="155" width="214" height="26" rx="6" fill="#9a4a22" fill-opacity="0.78" />
-              <text x="376" y="173" font-family="IBM Plex Mono, monospace" font-size="12" font-weight="600" fill="#9a4a22">0.24s</text>
-              <text x="634" y="173" text-anchor="end" font-family="IBM Plex Mono, monospace" font-size="12.5" font-weight="600" fill="currentColor">3 / 3 Proven</text>
+              <rect x="152" y="155" width="214" height="26" rx="6" fill="#9b4019" fill-opacity="0.78" />
+              <text x="376" y="173" font-family="JetBrains Mono, monospace" font-size="12" font-weight="600" fill="#9b4019">0.24s</text>
+              <text x="634" y="173" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="12.5" font-weight="600" fill="currentColor">3 / 3 Proven</text>
 
               <!-- Row 4: Go -->
               <text x="16" y="226" font-family="Fraunces, serif" font-size="17" font-weight="600" fill="currentColor">Go</text>
               <rect x="152" y="207" width="350" height="26" rx="6" fill="var(--bg-sand)" />
               <rect x="152" y="207" width="160" height="26" rx="6" fill="#b57a2e" />
-              <text x="322" y="225" font-family="IBM Plex Mono, monospace" font-size="12" font-weight="600" fill="#b57a2e">0.18s</text>
-              <text x="634" y="225" text-anchor="end" font-family="IBM Plex Mono, monospace" font-size="12.5" font-weight="600" fill="currentColor">2 / 2 Proven</text>
+              <text x="322" y="225" font-family="JetBrains Mono, monospace" font-size="12" font-weight="600" fill="#b57a2e">0.18s</text>
+              <text x="634" y="225" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="12.5" font-weight="600" fill="currentColor">2 / 2 Proven</text>
 
               <!-- Row 5: Solidity -->
               <text x="16" y="278" font-family="Fraunces, serif" font-size="17" font-weight="600" fill="currentColor">Solidity</text>
               <rect x="152" y="259" width="350" height="26" rx="6" fill="var(--bg-sand)" />
               <rect x="152" y="259" width="188" height="26" rx="6" fill="#b57a2e" fill-opacity="0.86" />
-              <text x="350" y="277" font-family="IBM Plex Mono, monospace" font-size="12" font-weight="600" fill="#b57a2e">0.21s</text>
-              <text x="634" y="277" text-anchor="end" font-family="IBM Plex Mono, monospace" font-size="12.5" font-weight="600" fill="currentColor">2 / 2 Proven</text>
+              <text x="350" y="277" font-family="JetBrains Mono, monospace" font-size="12" font-weight="600" fill="#b57a2e">0.21s</text>
+              <text x="634" y="277" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="12.5" font-weight="600" fill="currentColor">2 / 2 Proven</text>
             </svg>
           </div>
           <div style="display:flex; flex-direction:column; gap:14px; justify-content:space-between;">
@@ -1726,37 +1736,37 @@
               <line x1="620" y1="30" x2="620" y2="268" stroke="currentColor" stroke-opacity="0.12" stroke-dasharray="4 4" />
 
               <!-- Scale Labels -->
-              <text x="158" y="286" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10.5" fill="currentColor" opacity="0.6">$0</text>
-              <text x="278" y="286" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10.5" fill="currentColor" opacity="0.6">$500M</text>
-              <text x="398" y="286" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10.5" fill="currentColor" opacity="0.6">$1.0B</text>
-              <text x="518" y="286" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10.5" fill="currentColor" opacity="0.6">$1.5B</text>
+              <text x="158" y="286" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" fill="currentColor" opacity="0.6">$0</text>
+              <text x="278" y="286" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" fill="currentColor" opacity="0.6">$500M</text>
+              <text x="398" y="286" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" fill="currentColor" opacity="0.6">$1.0B</text>
+              <text x="518" y="286" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" fill="currentColor" opacity="0.6">$1.5B</text>
 
               <!-- Bar 1: Axiom Math $1.6B+ (384px) -->
               <text x="148" y="64" text-anchor="end" font-family="Fraunces, serif" font-size="16" font-weight="600" fill="currentColor">Axiom Math</text>
-              <rect x="158" y="44" width="384" height="30" rx="6" fill="#9a4a22" />
-              <text x="552" y="64" font-family="IBM Plex Mono, monospace" font-size="13" font-weight="600" fill="#9a4a22">$1.6B+</text>
+              <rect x="158" y="44" width="384" height="30" rx="6" fill="#9b4019" />
+              <text x="552" y="64" font-family="JetBrains Mono, monospace" font-size="13" font-weight="600" fill="#9b4019">$1.6B+</text>
 
               <!-- Bar 2: Harmonic $1.45B (348px) -->
               <text x="148" y="112" text-anchor="end" font-family="Fraunces, serif" font-size="16" font-weight="600" fill="currentColor">Harmonic</text>
-              <rect x="158" y="92" width="348" height="30" rx="6" fill="#9a4a22" fill-opacity="0.84" />
-              <text x="516" y="112" font-family="IBM Plex Mono, monospace" font-size="13" font-weight="600" fill="#9a4a22">$1.45B</text>
+              <rect x="158" y="92" width="348" height="30" rx="6" fill="#9b4019" fill-opacity="0.84" />
+              <text x="516" y="112" font-family="JetBrains Mono, monospace" font-size="13" font-weight="600" fill="#9b4019">$1.45B</text>
 
               <!-- Bar 3: Tessl $750M (180px) -->
               <text x="148" y="160" text-anchor="end" font-family="Fraunces, serif" font-size="16" font-weight="600" fill="currentColor">Tessl</text>
               <rect x="158" y="140" width="180" height="30" rx="6" fill="#b57a2e" />
-              <text x="348" y="160" font-family="IBM Plex Mono, monospace" font-size="13" font-weight="600" fill="#b57a2e">$750M</text>
+              <text x="348" y="160" font-family="JetBrains Mono, monospace" font-size="13" font-weight="600" fill="#b57a2e">$750M</text>
 
               <!-- Bar 4: Antithesis $525M (126px) -->
               <text x="148" y="208" text-anchor="end" font-family="Fraunces, serif" font-size="16" font-weight="600" fill="currentColor">Antithesis</text>
               <rect x="158" y="188" width="126" height="30" rx="6" fill="#b57a2e" fill-opacity="0.82" />
-              <text x="294" y="208" font-family="IBM Plex Mono, monospace" font-size="13" font-weight="600" fill="#b57a2e">$525M</text>
+              <text x="294" y="208" font-family="JetBrains Mono, monospace" font-size="13" font-weight="600" fill="#b57a2e">$525M</text>
 
               <!-- Bar 5: &Truth $70M Seed (28px visual min) -->
               <text x="148" y="254" text-anchor="end" font-family="Fraunces, serif" font-size="16" font-weight="600" fill="currentColor">&amp;Truth</text>
-              <rect x="158" y="234" width="28" height="30" rx="6" fill="#5a5047" />
-              <text x="196" y="254" font-family="IBM Plex Mono, monospace" font-size="13" font-weight="600" fill="currentColor">$70M Seed</text>
+              <rect x="158" y="234" width="28" height="30" rx="6" fill="#54493f" />
+              <text x="196" y="254" font-family="JetBrains Mono, monospace" font-size="13" font-weight="600" fill="currentColor">$70M Seed</text>
 
-              <text x="158" y="308" font-family="IBM Plex Mono, monospace" font-size="10.5" fill="currentColor" opacity="0.58">Reported late-2026 valuations and Seed (early-stage startup) financing across verification leaders</text>
+              <text x="158" y="308" font-family="JetBrains Mono, monospace" font-size="10.5" fill="currentColor" opacity="0.58">Reported late-2026 valuations and Seed (early-stage startup) financing across verification leaders</text>
             </svg>
           </div>
           <div style="display:flex; flex-direction:column; gap:14px; justify-content:space-between;">
@@ -1880,32 +1890,32 @@
 
             <!-- Horizon 1 -->
             <rect x="52" y="138" width="290" height="82" rx="10" fill="var(--bg-sand)" stroke="#b57a2e" stroke-width="1.8" />
-            <text x="72" y="164" font-family="IBM Plex Mono, monospace" font-size="11.5" font-weight="600" fill="#b57a2e">HORIZON 1 · LAND</text>
+            <text x="72" y="164" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="600" fill="#b57a2e">HORIZON 1 · LAND</text>
             <text x="72" y="188" font-family="Fraunces, serif" font-size="19" font-weight="600" fill="currentColor">Team Proof Checks</text>
-            <text x="72" y="208" font-family="IBM Plex Mono, monospace" font-size="12" fill="currentColor" opacity="0.75">$25K – $60K / year per team</text>
+            <text x="72" y="208" font-family="JetBrains Mono, monospace" font-size="12" fill="currentColor" opacity="0.75">$25K – $60K / year per team</text>
 
             <!-- Arrow 1->2 -->
-            <path d="M 346 172 L 386 142" fill="none" stroke="#9a4a22" stroke-width="2.2" stroke-dasharray="5 4" />
+            <path d="M 346 172 L 386 142" fill="none" stroke="#9b4019" stroke-width="2.2" stroke-dasharray="5 4" />
 
             <!-- Horizon 2 -->
-            <rect x="394" y="84" width="304" height="136" rx="10" fill="var(--bg-card)" stroke="#9a4a22" stroke-width="2" />
-            <text x="414" y="112" font-family="IBM Plex Mono, monospace" font-size="11.5" font-weight="600" fill="#9a4a22">HORIZON 2 · EXPAND</text>
+            <rect x="394" y="84" width="304" height="136" rx="10" fill="var(--bg-card)" stroke="#9b4019" stroke-width="2" />
+            <text x="414" y="112" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="600" fill="#9b4019">HORIZON 2 · EXPAND</text>
             <text x="414" y="138" font-family="Fraunces, serif" font-size="20" font-weight="600" fill="currentColor">Enterprise Audit Vault</text>
-            <text x="414" y="164" font-family="IBM Plex Sans, sans-serif" font-size="13.5" fill="currentColor" opacity="0.82">Signed receipts, policy templates,</text>
-            <text x="414" y="182" font-family="IBM Plex Sans, sans-serif" font-size="13.5" fill="currentColor" opacity="0.82">and organization-wide release gates.</text>
-            <text x="414" y="206" font-family="IBM Plex Mono, monospace" font-size="12.5" font-weight="600" fill="#9a4a22">$150K – $400K / year</text>
+            <text x="414" y="164" font-family="Inter Tight, sans-serif" font-size="13.5" fill="currentColor" opacity="0.82">Signed receipts, policy templates,</text>
+            <text x="414" y="182" font-family="Inter Tight, sans-serif" font-size="13.5" fill="currentColor" opacity="0.82">and organization-wide release gates.</text>
+            <text x="414" y="206" font-family="JetBrains Mono, monospace" font-size="12.5" font-weight="600" fill="#9b4019">$150K – $400K / year</text>
 
             <!-- Arrow 2->3 -->
-            <path d="M 702 124 L 742 88" fill="none" stroke="#9a4a22" stroke-width="2.2" stroke-dasharray="5 4" />
+            <path d="M 702 124 L 742 88" fill="none" stroke="#9b4019" stroke-width="2.2" stroke-dasharray="5 4" />
 
             <!-- Horizon 3 -->
-            <rect x="750" y="26" width="304" height="194" rx="10" fill="#9a4a22" />
-            <text x="770" y="56" font-family="IBM Plex Mono, monospace" font-size="11.5" font-weight="600" fill="#f3ede2" opacity="0.88">HORIZON 3 · STANDARD</text>
-            <text x="770" y="84" font-family="Fraunces, serif" font-size="21" font-weight="600" fill="#fbf7f0">Fleet Assurance</text>
-            <text x="770" y="114" font-family="IBM Plex Sans, sans-serif" font-size="13.5" fill="#fbf7f0" opacity="0.92">Continuous mathematical checking</text>
-            <text x="770" y="133" font-family="IBM Plex Sans, sans-serif" font-size="13.5" fill="#fbf7f0" opacity="0.92">for every autonomous AI coding agent</text>
-            <text x="770" y="152" font-family="IBM Plex Sans, sans-serif" font-size="13.5" fill="#fbf7f0" opacity="0.92">and insurer-backed release coverage.</text>
-            <text x="770" y="198" font-family="IBM Plex Mono, monospace" font-size="13.5" font-weight="600" fill="#fbf7f0">$500K – $1.5M+ / year</text>
+            <rect x="750" y="26" width="304" height="194" rx="10" fill="#9b4019" />
+            <text x="770" y="56" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="600" fill="#f4ede1" opacity="0.88">HORIZON 3 · STANDARD</text>
+            <text x="770" y="84" font-family="Fraunces, serif" font-size="21" font-weight="600" fill="#fbf8f2">Fleet Assurance</text>
+            <text x="770" y="114" font-family="Inter Tight, sans-serif" font-size="13.5" fill="#fbf8f2" opacity="0.92">Continuous mathematical checking</text>
+            <text x="770" y="133" font-family="Inter Tight, sans-serif" font-size="13.5" fill="#fbf8f2" opacity="0.92">for every autonomous AI coding agent</text>
+            <text x="770" y="152" font-family="Inter Tight, sans-serif" font-size="13.5" fill="#fbf8f2" opacity="0.92">and insurer-backed release coverage.</text>
+            <text x="770" y="198" font-family="JetBrains Mono, monospace" font-size="13.5" font-weight="600" fill="#fbf8f2">$500K – $1.5M+ / year</text>
           </svg>
         </div>
         <div class="grid-3">
@@ -2013,7 +2023,7 @@
               <span class="pill pill-muted">$30K–$120K/yr</span>
             </div>
             <h3 style="font-size:16.5px; margin-bottom:4px;">Existing-Code Math Gates</h3>
-            <p style="font-size:12.8px; line-height:1.38;">Per-change Z3 checking and auto-fix loops inside Python, TypeScript, Rust, Go, and Solidity repositories.</p>
+            <p style="font-size:14px; line-height:1.38;">Per-change Z3 checking and auto-fix loops inside Python, TypeScript, Rust, Go, and Solidity repositories.</p>
           </div>
           <div class="card" style="padding:11px 15px;">
             <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:4px;">
@@ -2021,7 +2031,7 @@
               <span class="pill pill-ochre">$120K–$300K/yr</span>
             </div>
             <h3 style="font-size:16.5px; margin-bottom:4px;">Autonomous AI Agent Firewalls &amp; Compliance Receipts</h3>
-            <p style="font-size:12.8px; line-height:1.38;">Live rule-checked boundaries on autonomous AI tool calls plus tamper-evident release receipts for auditors.</p>
+            <p style="font-size:14px; line-height:1.38;">Live rule-checked boundaries on autonomous AI tool calls plus tamper-evident release receipts for auditors.</p>
           </div>
           <div class="card-accent" style="padding:11px 15px;">
             <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:4px;">
@@ -2029,14 +2039,14 @@
               <span class="pill">$250K–$500K/yr</span>
             </div>
             <h3 style="font-size:16.5px; margin-bottom:4px;">Proved Cores &amp; Insurance-Backed Software</h3>
-            <p style="font-size:12.8px; line-height:1.38;">Continuous proofs from written rules to compiled machine steps, qualifying for lower cyber-insurance premiums.</p>
+            <p style="font-size:14px; line-height:1.38;">Continuous proofs from written rules to compiled machine steps, qualifying for lower cyber-insurance premiums.</p>
           </div>
         </div>
 
         <div class="hk-plate" style="padding:10px 16px 8px;">
           <div class="hk-plate-head" style="padding-bottom:6px; margin-bottom:6px;">
-            <span class="hk-plate-kicker" style="font-size:0.68rem;">PLATE 13 · 3-HORIZON CONTRACT EXPANSION CURVE (2027–2031)</span>
-            <span class="hk-plate-meta" style="font-size:0.68rem;">ANNUAL CONTRACT BAND · USD / YR</span>
+            <span class="hk-plate-kicker" style="font-size:0.875rem;">PLATE 13 · 3-HORIZON CONTRACT EXPANSION CURVE (2027–2031)</span>
+            <span class="hk-plate-meta" style="font-size:0.875rem;">ANNUAL CONTRACT BAND · USD / YR</span>
           </div>
           <svg class="hk-flw" viewBox="0 0 760 170" style="max-height:126px;" role="img" aria-label="Three-horizon expansion curve: 2027 Existing-Code Math Gates at $30K to $120K per year, 2028 to 2029 AI Agent Firewalls and Audit Receipts at $120K to $300K per year, 2030 to 2031 Proved Cores and Insurance Pricing at $250K to $500K per year" xmlns="http://www.w3.org/2000/svg">
             <!-- Horizontal hairline gridlines -->
@@ -2092,7 +2102,7 @@
 
         <div class="card" style="padding:10px 16px;">
           <div class="card-kicker" style="margin-bottom:4px;">6-Industry Annual Contract Expansion ($30K–$500K / Year)</div>
-          <table class="data-table" style="font-size:12.5px;">
+          <table class="data-table" style="font-size:14px;">
             <thead>
               <tr>
                 <th style="padding:4px 8px;">Industry</th>
@@ -2218,8 +2228,8 @@
   <div class="grid-overlay" id="gridOverlay" role="dialog" aria-modal="true" aria-label="Slide overview grid">
     <div class="grid-top">
       <div>
-        <div style="font-family:var(--font-mono); font-size:12px; letter-spacing:0.12em; color:#d87a4a;">PROOFGATE · SLIDE OVERVIEW · 14 SLIDES</div>
-        <h2 style="color:#f3ede2; font-size:28px; margin-top:4px;">ProofGate — Investor &amp; Enterprise Pitch Deck</h2>
+        <div style="font-family:var(--font-mono); font-size:14px; letter-spacing:0.12em; color:#d87a4a;">PROOFGATE · SLIDE OVERVIEW · 14 SLIDES</div>
+        <h2 style="color:#f4ede1; font-size:28px; margin-top:4px;">ProofGate — Investor &amp; Enterprise Pitch Deck</h2>
       </div>
       <button class="ctrl-btn active" id="btnCloseGrid">Close (Esc)</button>
     </div>
@@ -2465,6 +2475,7 @@
       btnGrid.addEventListener('click', toggleGrid);
       btnCloseGrid.addEventListener('click', closeGrid);
       btnTheme.addEventListener('click', toggleDarkStage);
+      if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) toggleDarkStage();
       btnFull.addEventListener('click', toggleFullscreen);
       btnPrint.addEventListener('click', () => window.print());
 

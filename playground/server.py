@@ -399,13 +399,28 @@ def render_proof_permalink_html(record: dict | None, proof_id: str) -> bytes:
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Proof Receipt Not Found — ProofGate</title>
+  <link rel="stylesheet" href="/academy/assets/house/house.css" />
   <link rel="stylesheet" href="/academy/assets/archival_polish.css" />
   <style>
+    :root {{
+      --pg-paper: #f4ede1; --pg-card: #fbf8f2; --pg-sand: #ece3d3; --pg-ink: #211a16; --pg-muted: #54493f;
+      --pg-rule: rgba(33, 26, 22, 0.16); --pg-rule-strong: rgba(33, 26, 22, 0.28); --pg-rust: #9b4019;
+      --pg-shadow-sm: 0 1px 2px rgba(33, 26, 22, 0.06); --pg-shadow-md: 0 6px 20px rgba(33, 26, 22, 0.08);
+      color-scheme: light;
+    }}
+    @media (prefers-color-scheme: dark) {{
+      :root {{
+        --pg-paper: #0f0b09; --pg-card: #1a1411; --pg-sand: #221a16; --pg-ink: #f1e6d6; --pg-muted: #cdbfad;
+        --pg-rule: rgba(241, 230, 214, 0.16); --pg-rule-strong: rgba(241, 230, 214, 0.3); --pg-rust: #e07a45;
+        --pg-shadow-sm: none; --pg-shadow-md: none;
+        color-scheme: dark;
+      }}
+    }}
     body {{
       margin: 0;
-      background-color: var(--pg-paper, #f3ede2);
-      color: var(--pg-ink, #2b2622);
-      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background-color: var(--pg-paper, #f4ede1);
+      color: var(--pg-ink, #211a16);
+      font-family: "Inter Tight", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
       line-height: 1.65;
     }}
     .wrap {{
@@ -414,19 +429,19 @@ def render_proof_permalink_html(record: dict | None, proof_id: str) -> bytes:
       padding: 0 1.25rem;
     }}
     .card {{
-      background: var(--pg-card, #fbf7f0);
-      border: 1px solid var(--pg-rule-strong, rgba(43,38,34,0.28));
+      background: var(--pg-card, #fbf8f2);
+      border: 1px solid var(--pg-rule-strong, rgba(33,26,22,0.28));
       border-radius: 12px;
       padding: 2.25rem;
       box-shadow: var(--pg-shadow-md);
     }}
     h1 {{
-      font-family: "Newsreader", "Georgia", serif;
+      font-family: "Fraunces", "Georgia", serif;
       font-size: 2rem;
       margin: 0.75rem 0 0.5rem;
       letter-spacing: -0.02em;
     }}
-    p {{ color: var(--pg-muted, #5a5047); }}
+    p {{ color: var(--pg-muted, #54493f); }}
     .actions {{ display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1.5rem; }}
     .btn {{
       display: inline-flex;
@@ -436,14 +451,25 @@ def render_proof_permalink_html(record: dict | None, proof_id: str) -> bytes:
       text-decoration: none;
       font-weight: 600;
       font-size: 0.9rem;
-      border: 1.5px solid var(--pg-ink, #2b2622);
-      color: var(--pg-ink, #2b2622);
-      background: var(--pg-card, #fbf7f0);
+      border: 1.5px solid var(--pg-ink, #211a16);
+      color: var(--pg-ink, #211a16);
+      background: var(--pg-card, #fbf8f2);
     }}
     .btn-primary {{
-      background: var(--pg-ink, #2b2622);
-      color: var(--pg-paper, #f3ede2);
+      background: var(--pg-ink, #211a16);
+      color: var(--pg-paper, #f4ede1);
     }}
+    /* House floor: 44px tap targets for controls and menu links (inline links in sentences are exempt); code text at 14px or more */
+    a.brand, nav a, header a, .topbar a, .top-link, .mini-link, .active-pill, .footer-links a, .footer-link, button, select, summary,
+    input:not([type="checkbox"]):not([type="radio"]):not([type="hidden"]) {{
+      min-height: 44px;
+    }}
+    a.brand, nav a, header a, .topbar a, .top-link, .mini-link, .active-pill, .footer-links a, .footer-link {{ display: inline-flex; align-items: center; }}
+    nav a, .footer-links a {{ min-width: 44px; justify-content: center; }}
+    footer a {{ display: inline-flex; align-items: center; min-height: 44px; }}
+    button {{ min-width: 44px; }}
+    code, kbd, samp {{ font-size: max(14px, 0.9em); }}
+    sup, sub {{ font-size: max(14px, 0.75em); }}
   </style>
 </head>
 <body>
@@ -514,22 +540,34 @@ def render_proof_permalink_html(record: dict | None, proof_id: str) -> bytes:
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>ProofGate Receipt {pid} — {esc(status)}</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/academy/assets/house/house.css" />
   <link rel="stylesheet" href="/academy/assets/archival_polish.css" />
   <style>
+    :root {{
+      --pg-paper: #f4ede1; --pg-card: #fbf8f2; --pg-sand: #ece3d3; --pg-ink: #211a16; --pg-muted: #54493f;
+      --pg-rule: rgba(33, 26, 22, 0.16); --pg-rule-strong: rgba(33, 26, 22, 0.28); --pg-rust: #9b4019;
+      --pg-shadow-sm: 0 1px 2px rgba(33, 26, 22, 0.06); --pg-shadow-md: 0 6px 20px rgba(33, 26, 22, 0.08);
+      color-scheme: light;
+    }}
+    @media (prefers-color-scheme: dark) {{
+      :root {{
+        --pg-paper: #0f0b09; --pg-card: #1a1411; --pg-sand: #221a16; --pg-ink: #f1e6d6; --pg-muted: #cdbfad;
+        --pg-rule: rgba(241, 230, 214, 0.16); --pg-rule-strong: rgba(241, 230, 214, 0.3); --pg-rust: #e07a45;
+        --pg-shadow-sm: none; --pg-shadow-md: none;
+        color-scheme: dark;
+      }}
+    }}
     * {{ box-sizing: border-box; }}
     body {{
       margin: 0;
-      background-color: var(--pg-paper, #f3ede2);
-      color: var(--pg-ink, #2b2622);
-      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background-color: var(--pg-paper, #f4ede1);
+      color: var(--pg-ink, #211a16);
+      font-family: "Inter Tight", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
       line-height: 1.6;
     }}
     .topbar {{
-      border-bottom: 1px solid var(--pg-rule-strong, rgba(43, 38, 34, 0.24));
-      background: var(--pg-card, #fbf7f0);
+      border-bottom: 1px solid var(--pg-rule-strong, rgba(33, 26, 22, 0.24));
+      background: var(--pg-card, #fbf8f2);
     }}
     .topbar-inner {{
       max-width: 1080px;
@@ -543,21 +581,21 @@ def render_proof_permalink_html(record: dict | None, proof_id: str) -> bytes:
       overflow-x: auto;
     }}
     .brand {{
-      font-family: "Newsreader", Georgia, serif;
+      font-family: "Fraunces", Georgia, serif;
       font-size: 1.25rem;
       font-weight: 600;
-      color: var(--pg-ink, #2b2622);
+      color: var(--pg-ink, #211a16);
       text-decoration: none;
       letter-spacing: -0.01em;
       white-space: nowrap;
       flex-shrink: 0;
     }}
     .brand span {{
-      font-family: "IBM Plex Mono", ui-monospace, monospace;
-      font-size: 0.72rem;
+      font-family: "JetBrains Mono", ui-monospace, monospace;
+      font-size: 0.875rem;
       text-transform: uppercase;
       letter-spacing: 0.08em;
-      color: var(--pg-muted, #5a5047);
+      color: var(--pg-muted, #54493f);
       margin-left: 0.5rem;
     }}
     .nav-links {{
@@ -569,12 +607,12 @@ def render_proof_permalink_html(record: dict | None, proof_id: str) -> bytes:
       font-size: 0.88rem;
     }}
     .nav-links a {{
-      color: var(--pg-muted, #5a5047);
+      color: var(--pg-muted, #54493f);
       text-decoration: none;
       font-weight: 500;
     }}
     .nav-links a:hover {{
-      color: var(--pg-rust, #9a4a22);
+      color: var(--pg-rust, #9b4019);
     }}
     .page {{
       max-width: 1080px;
@@ -582,8 +620,8 @@ def render_proof_permalink_html(record: dict | None, proof_id: str) -> bytes:
       padding: 0 1.25rem;
     }}
     .ledger-header {{
-      background: var(--pg-card, #fbf7f0);
-      border: 1px solid var(--pg-rule-strong, rgba(43, 38, 34, 0.24));
+      background: var(--pg-card, #fbf8f2);
+      border: 1px solid var(--pg-rule-strong, rgba(33, 26, 22, 0.24));
       border-radius: 12px;
       padding: 1.75rem 2rem;
       box-shadow: var(--pg-shadow-md);
@@ -600,22 +638,22 @@ def render_proof_permalink_html(record: dict | None, proof_id: str) -> bytes:
       display: inline-flex;
       align-items: center;
       gap: 0.55rem;
-      font-family: "IBM Plex Mono", ui-monospace, monospace;
-      font-size: 0.78rem;
+      font-family: "JetBrains Mono", ui-monospace, monospace;
+      font-size: 0.875rem;
       font-weight: 600;
       letter-spacing: 0.08em;
       text-transform: uppercase;
       padding: 0.42rem 0.9rem;
       border-radius: 6px;
-      background: var(--pg-paper, #f3ede2);
-      color: var(--pg-ink, #2b2622);
+      background: var(--pg-paper, #f4ede1);
+      color: var(--pg-ink, #211a16);
     }}
     .seal-proved {{
-      border: 2px solid var(--pg-ink, #2b2622);
+      border: 2px solid var(--pg-ink, #211a16);
     }}
     .seal-blocked {{
-      border: 4px double var(--pg-rust, #9a4a22);
-      color: var(--pg-rust, #9a4a22);
+      border: 4px double var(--pg-rust, #9b4019);
+      color: var(--pg-rust, #9b4019);
     }}
     .seal-dot {{
       width: 8px;
@@ -631,16 +669,16 @@ def render_proof_permalink_html(record: dict | None, proof_id: str) -> bytes:
       flex-wrap: wrap;
     }}
     .proof-id-tag {{
-      font-family: "IBM Plex Mono", ui-monospace, monospace;
-      font-size: 0.84rem;
-      color: var(--pg-muted, #5a5047);
-      background: var(--pg-sand, #ece4d5);
+      font-family: "JetBrains Mono", ui-monospace, monospace;
+      font-size: 0.875rem;
+      color: var(--pg-muted, #54493f);
+      background: var(--pg-sand, #ece3d3);
       padding: 0.3rem 0.7rem;
       border-radius: 6px;
-      border: 1px solid var(--pg-rule, rgba(43, 38, 34, 0.14));
+      border: 1px solid var(--pg-rule, rgba(33, 26, 22, 0.14));
     }}
     h1 {{
-      font-family: "Newsreader", Georgia, serif;
+      font-family: "Fraunces", Georgia, serif;
       font-size: clamp(1.55rem, 2.8vw, 2.15rem);
       font-weight: 600;
       line-height: 1.2;
@@ -649,7 +687,7 @@ def render_proof_permalink_html(record: dict | None, proof_id: str) -> bytes:
     }}
     .summary-text {{
       font-size: 1.02rem;
-      color: var(--pg-ink, #2b2622);
+      color: var(--pg-ink, #211a16);
       margin: 0 0 1.25rem;
       max-width: 78ch;
     }}
@@ -658,26 +696,26 @@ def render_proof_permalink_html(record: dict | None, proof_id: str) -> bytes:
       grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
       gap: 0.85rem;
       padding-top: 1.15rem;
-      border-top: 1px solid var(--pg-rule, rgba(43, 38, 34, 0.14));
+      border-top: 1px solid var(--pg-rule, rgba(33, 26, 22, 0.14));
     }}
     .meta-item {{
-      background: var(--pg-paper, #f3ede2);
-      border: 1px solid var(--pg-rule, rgba(43, 38, 34, 0.14));
+      background: var(--pg-paper, #f4ede1);
+      border: 1px solid var(--pg-rule, rgba(33, 26, 22, 0.14));
       border-radius: 8px;
       padding: 0.65rem 0.85rem;
     }}
     .meta-label {{
-      font-family: "IBM Plex Mono", ui-monospace, monospace;
-      font-size: 0.68rem;
+      font-family: "JetBrains Mono", ui-monospace, monospace;
+      font-size: 0.875rem;
       text-transform: uppercase;
       letter-spacing: 0.07em;
-      color: var(--pg-muted, #5a5047);
+      color: var(--pg-muted, #54493f);
       margin-bottom: 0.2rem;
     }}
     .meta-val {{
       font-size: 0.9rem;
       font-weight: 600;
-      color: var(--pg-ink, #2b2622);
+      color: var(--pg-ink, #211a16);
       word-break: break-word;
     }}
     .checks-row {{
@@ -687,53 +725,53 @@ def render_proof_permalink_html(record: dict | None, proof_id: str) -> bytes:
       margin-top: 1rem;
     }}
     .check-pill {{
-      font-family: "IBM Plex Mono", ui-monospace, monospace;
-      font-size: 0.72rem;
+      font-family: "JetBrains Mono", ui-monospace, monospace;
+      font-size: 0.875rem;
       padding: 0.22rem 0.6rem;
       border-radius: 999px;
-      background: var(--pg-sand, #ece4d5);
-      border: 1px solid var(--pg-rule, rgba(43, 38, 34, 0.14));
-      color: var(--pg-ink, #2b2622);
+      background: var(--pg-sand, #ece3d3);
+      border: 1px solid var(--pg-rule, rgba(33, 26, 22, 0.14));
+      color: var(--pg-ink, #211a16);
     }}
     .panel {{
       margin-top: 1.35rem;
-      background: var(--pg-card, #fbf7f0);
-      border: 1px solid var(--pg-rule, rgba(43, 38, 34, 0.16));
+      background: var(--pg-card, #fbf8f2);
+      border: 1px solid var(--pg-rule, rgba(33, 26, 22, 0.16));
       border-radius: 12px;
       padding: 1.35rem 1.5rem;
       box-shadow: var(--pg-shadow-sm);
     }}
     .counterexample-panel {{
-      border-left: 4px solid var(--pg-rust, #9a4a22);
+      border-left: 4px solid var(--pg-rust, #9b4019);
     }}
     .panel-kicker {{
-      font-family: "IBM Plex Mono", ui-monospace, monospace;
-      font-size: 0.72rem;
+      font-family: "JetBrains Mono", ui-monospace, monospace;
+      font-size: 0.875rem;
       font-weight: 600;
       letter-spacing: 0.08em;
       text-transform: uppercase;
-      color: var(--pg-rust, #9a4a22);
+      color: var(--pg-rust, #9b4019);
       margin-bottom: 0.4rem;
     }}
     .panel-note {{
       margin: 0 0 0.85rem;
       font-size: 0.9rem;
-      color: var(--pg-muted, #5a5047);
+      color: var(--pg-muted, #54493f);
     }}
     .kv-table {{
       width: 100%;
-      background: var(--pg-paper, #f3ede2);
+      background: var(--pg-paper, #f4ede1);
     }}
     .kv-table th, .kv-table td {{
       text-align: left;
       padding: 0.55rem 0.85rem;
-      border-bottom: 1px solid var(--pg-rule, rgba(43, 38, 34, 0.12));
+      border-bottom: 1px solid var(--pg-rule, rgba(33, 26, 22, 0.12));
       font-size: 0.88rem;
     }}
     .kv-table th {{
       width: 34%;
-      font-family: "IBM Plex Mono", ui-monospace, monospace;
-      color: var(--pg-muted, #5a5047);
+      font-family: "JetBrains Mono", ui-monospace, monospace;
+      color: var(--pg-muted, #54493f);
       font-weight: 600;
     }}
     .kv-table tr:last-child th, .kv-table tr:last-child td {{
@@ -749,8 +787,8 @@ def render_proof_permalink_html(record: dict | None, proof_id: str) -> bytes:
       .code-grid {{ grid-template-columns: 1fr; }}
     }}
     .code-card {{
-      background: var(--pg-card, #fbf7f0);
-      border: 1px solid var(--pg-rule, rgba(43, 38, 34, 0.16));
+      background: var(--pg-card, #fbf8f2);
+      border: 1px solid var(--pg-rule, rgba(33, 26, 22, 0.16));
       border-radius: 12px;
       overflow: hidden;
       box-shadow: var(--pg-shadow-sm);
@@ -760,10 +798,10 @@ def render_proof_permalink_html(record: dict | None, proof_id: str) -> bytes:
       align-items: center;
       justify-content: space-between;
       padding: 0.75rem 1.1rem;
-      background: var(--pg-sand, #ece4d5);
-      border-bottom: 1px solid var(--pg-rule, rgba(43, 38, 34, 0.14));
-      font-family: "IBM Plex Mono", ui-monospace, monospace;
-      font-size: 0.74rem;
+      background: var(--pg-sand, #ece3d3);
+      border-bottom: 1px solid var(--pg-rule, rgba(33, 26, 22, 0.14));
+      font-family: "JetBrains Mono", ui-monospace, monospace;
+      font-size: 0.875rem;
       font-weight: 600;
       letter-spacing: 0.06em;
       text-transform: uppercase;
@@ -772,11 +810,11 @@ def render_proof_permalink_html(record: dict | None, proof_id: str) -> bytes:
       margin: 0;
       padding: 1.1rem;
       overflow-x: auto;
-      font-family: "IBM Plex Mono", ui-monospace, monospace;
-      font-size: 0.84rem;
+      font-family: "JetBrains Mono", ui-monospace, monospace;
+      font-size: 0.875rem;
       line-height: 1.55;
-      color: var(--pg-ink, #2b2622);
-      background: var(--pg-card, #fbf7f0);
+      color: var(--pg-ink, #211a16);
+      background: var(--pg-card, #fbf8f2);
     }}
     .receipt-box {{
       display: flex;
@@ -784,17 +822,17 @@ def render_proof_permalink_html(record: dict | None, proof_id: str) -> bytes:
       justify-content: space-between;
       gap: 0.75rem;
       flex-wrap: wrap;
-      background: var(--pg-paper, #f3ede2);
-      border: 1px solid var(--pg-rule-strong, rgba(43, 38, 34, 0.24));
+      background: var(--pg-paper, #f4ede1);
+      border: 1px solid var(--pg-rule-strong, rgba(33, 26, 22, 0.24));
       border-radius: 8px;
       padding: 0.85rem 1rem;
       margin-top: 0.5rem;
     }}
     .receipt-hash {{
-      font-family: "IBM Plex Mono", ui-monospace, monospace;
-      font-size: 0.82rem;
+      font-family: "JetBrains Mono", ui-monospace, monospace;
+      font-size: 0.875rem;
       word-break: break-all;
-      color: var(--pg-ink, #2b2622);
+      color: var(--pg-ink, #211a16);
     }}
     .actions {{
       display: flex;
@@ -813,9 +851,9 @@ def render_proof_permalink_html(record: dict | None, proof_id: str) -> bytes:
       font-weight: 600;
       text-decoration: none;
       cursor: pointer;
-      border: 1.5px solid var(--pg-ink, #2b2622);
-      background: var(--pg-card, #fbf7f0);
-      color: var(--pg-ink, #2b2622);
+      border: 1.5px solid var(--pg-ink, #211a16);
+      background: var(--pg-card, #fbf8f2);
+      color: var(--pg-ink, #211a16);
       transition: transform 160ms ease, box-shadow 160ms ease, background 160ms ease;
     }}
     .btn:hover {{
@@ -823,29 +861,40 @@ def render_proof_permalink_html(record: dict | None, proof_id: str) -> bytes:
       box-shadow: var(--pg-shadow-sm);
     }}
     .btn-primary {{
-      background: var(--pg-ink, #2b2622);
-      color: var(--pg-paper, #f3ede2);
+      background: var(--pg-ink, #211a16);
+      color: var(--pg-paper, #f4ede1);
     }}
     .btn-rust {{
-      border-color: var(--pg-rust, #9a4a22);
-      color: var(--pg-rust, #9a4a22);
+      border-color: var(--pg-rust, #9b4019);
+      color: var(--pg-rust, #9b4019);
     }}
     .btn-sm {{
       padding: 0.35rem 0.7rem;
-      font-size: 0.76rem;
-      font-family: "IBM Plex Mono", ui-monospace, monospace;
+      font-size: 0.875rem;
+      font-family: "JetBrains Mono", ui-monospace, monospace;
     }}
     footer {{
       margin-top: 2rem;
       padding-top: 1rem;
-      border-top: 1px solid var(--pg-rule, rgba(43, 38, 34, 0.14));
-      font-size: 0.8rem;
-      color: var(--pg-muted, #5a5047);
+      border-top: 1px solid var(--pg-rule, rgba(33, 26, 22, 0.14));
+      font-size: 0.875rem;
+      color: var(--pg-muted, #54493f);
       display: flex;
       justify-content: space-between;
       flex-wrap: wrap;
       gap: 0.5rem;
     }}
+    /* House floor: 44px tap targets for controls and menu links (inline links in sentences are exempt); code text at 14px or more */
+    a.brand, nav a, header a, .topbar a, .top-link, .mini-link, .active-pill, .footer-links a, .footer-link, button, select, summary,
+    input:not([type="checkbox"]):not([type="radio"]):not([type="hidden"]) {{
+      min-height: 44px;
+    }}
+    a.brand, nav a, header a, .topbar a, .top-link, .mini-link, .active-pill, .footer-links a, .footer-link {{ display: inline-flex; align-items: center; }}
+    nav a, .footer-links a {{ min-width: 44px; justify-content: center; }}
+    footer a {{ display: inline-flex; align-items: center; min-height: 44px; }}
+    button {{ min-width: 44px; }}
+    code, kbd, samp {{ font-size: max(14px, 0.9em); }}
+    sup, sub {{ font-size: max(14px, 0.75em); }}
   </style>
 </head>
 <body>

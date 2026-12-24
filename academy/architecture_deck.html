@@ -4,10 +4,12 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>ProofGate — System Architecture &amp; Design Decisions</title>
+  <link rel="stylesheet" href="/academy/assets/house/house.css" />
   <meta name="description" content="14-slide Technical Architecture and System Design Deck for ProofGate: how multi-language mathematical verification, auto-repair, caching, isolation, and tamper-evident receipts work." />
   <link rel="stylesheet" href="/academy/assets/archival_polish.css" />
   <style>
     :root {
+      --on-accent: #fbf8f2;
       --bg-paper: #f4ede1;
       --bg-card: #fbf8f2;
       --bg-sand: #ece3d3;
@@ -34,6 +36,7 @@
     }
 
     body.dark-stage {
+      --on-accent: #0f0b09;
       --bg-paper: #0f0b09;
       --bg-card: #1a1411;
       --bg-sand: #221a16;
@@ -130,7 +133,7 @@
       align-items: center;
       gap: 10px;
       font-family: var(--font-mono);
-      font-size: 12px;
+      font-size: 14px;
       font-weight: 600;
       letter-spacing: 0.1em;
       text-transform: uppercase;
@@ -153,7 +156,7 @@
 
     .top-link {
       font-family: var(--font-mono);
-      font-size: 11.5px;
+      font-size: 14px;
       font-weight: 500;
       color: var(--ink-walnut);
       padding: 5px 10px;
@@ -177,7 +180,7 @@
 
     .top-link.primary-link:hover {
       background: var(--accent-rust);
-      color: #fbf8f2;
+      color: var(--on-accent);
     }
 
     /* Deck Viewport */
@@ -227,7 +230,7 @@
       align-items: center;
       gap: 8px;
       font-family: var(--font-mono);
-      font-size: 11.5px;
+      font-size: 14px;
       font-weight: 600;
       letter-spacing: 0.12em;
       text-transform: uppercase;
@@ -244,7 +247,7 @@
 
     .slide-tag {
       font-family: var(--font-mono);
-      font-size: 12px;
+      font-size: 14px;
       font-weight: 500;
       color: var(--ink-muted);
       letter-spacing: 0.08em;
@@ -295,7 +298,7 @@
       align-items: center;
       justify-content: space-between;
       gap: 16px;
-      font-size: 13px;
+      font-size: 14px;
       color: var(--ink-muted);
       flex-shrink: 0;
     }
@@ -375,7 +378,7 @@
       align-items: center;
       gap: 6px;
       font-family: var(--font-mono);
-      font-size: 10.5px;
+      font-size: 14px;
       font-weight: 600;
       letter-spacing: 0.08em;
       text-transform: uppercase;
@@ -424,7 +427,7 @@
 
     .metric-label {
       font-family: var(--font-mono);
-      font-size: 11px;
+      font-size: 14px;
       font-weight: 600;
       letter-spacing: 0.07em;
       text-transform: uppercase;
@@ -434,7 +437,7 @@
 
     .card-kicker {
       font-family: var(--font-mono);
-      font-size: 10.5px;
+      font-size: 14px;
       font-weight: 600;
       letter-spacing: 0.1em;
       text-transform: uppercase;
@@ -506,7 +509,7 @@
 
     .code-block {
       font-family: var(--font-mono);
-      font-size: 12px;
+      font-size: 14px;
       line-height: 1.45;
       background: var(--bg-sand);
       border: 1px solid var(--border-hairline);
@@ -542,7 +545,7 @@
 
     .art-caption {
       font-family: var(--font-mono);
-      font-size: 10.5px;
+      font-size: 14px;
       color: var(--ink-muted);
       margin-top: 8px;
       display: flex;
@@ -573,7 +576,7 @@
     }
 
     .stat-mini .lbl {
-      font-size: 12px;
+      font-size: 14px;
       color: var(--ink-walnut);
       margin-top: 2px;
       line-height: 1.3;
@@ -583,13 +586,13 @@
     .data-table {
       width: 100%;
       border-collapse: collapse;
-      font-size: 13.5px;
+      font-size: 14px;
     }
 
     .data-table th {
       text-align: left;
       font-family: var(--font-mono);
-      font-size: 10.5px;
+      font-size: 14px;
       font-weight: 600;
       letter-spacing: 0.08em;
       text-transform: uppercase;
@@ -613,7 +616,7 @@
 
     .data-table td.mono-col {
       font-family: var(--font-mono);
-      font-size: 12px;
+      font-size: 14px;
       color: var(--accent-rust);
       white-space: nowrap;
     }
@@ -643,14 +646,14 @@
 
     .schema-title {
       font-family: var(--font-mono);
-      font-size: 12.5px;
+      font-size: 14px;
       font-weight: 600;
       color: var(--accent-rust);
       margin-bottom: 4px;
     }
 
     .schema-desc {
-      font-size: 12.5px;
+      font-size: 14px;
       color: var(--ink-walnut);
       margin-bottom: 8px;
       line-height: 1.35;
@@ -667,7 +670,7 @@
       display: flex;
       justify-content: space-between;
       gap: 8px;
-      font-size: 11.5px;
+      font-size: 14px;
       padding: 4px 0;
       border-bottom: 1px dashed var(--border-hairline);
       color: var(--ink-walnut);
@@ -696,13 +699,13 @@
       align-items: center;
       gap: 7px;
       font-family: var(--font-mono);
-      font-size: 12px;
+      font-size: 14px;
       font-weight: 600;
       padding: 9px 16px;
       border-radius: 999px;
       border: 1px solid var(--accent-rust);
       background: var(--accent-rust);
-      color: #fbf8f2;
+      color: var(--on-accent);
       transition: transform 0.15s ease, background 0.15s ease;
     }
 
@@ -745,7 +748,7 @@
       background: transparent;
       color: var(--ink-espresso);
       font-family: var(--font-mono);
-      font-size: 12px;
+      font-size: 14px;
       font-weight: 600;
       padding: 6px 10px;
       border-radius: 999px;
@@ -762,7 +765,7 @@
 
     .ctrl-btn.active {
       background: var(--accent-rust);
-      color: #fbf8f2;
+      color: var(--on-accent);
     }
 
     .ctrl-divider {
@@ -774,7 +777,7 @@
 
     .slide-counter {
       font-family: var(--font-mono);
-      font-size: 12px;
+      font-size: 14px;
       font-weight: 600;
       color: var(--ink-walnut);
       min-width: 60px;
@@ -799,7 +802,7 @@
       background: transparent;
       color: var(--ink-espresso);
       font-family: var(--font-mono);
-      font-size: 11.5px;
+      font-size: 14px;
       font-weight: 600;
       padding: 4px 8px;
       border-radius: 999px;
@@ -817,7 +820,7 @@
 
     .timer-pill.running {
       background: var(--accent-rust);
-      color: #fbf8f2;
+      color: var(--on-accent);
     }
 
     .timer-reset {
@@ -826,7 +829,7 @@
       background: transparent;
       color: var(--ink-muted);
       font-family: var(--font-mono);
-      font-size: 12px;
+      font-size: 14px;
       font-weight: 600;
       padding: 4px 6px;
       border-radius: 999px;
@@ -902,7 +905,7 @@
 
     .thumb-num {
       font-family: var(--font-mono);
-      font-size: 11px;
+      font-size: 14px;
       font-weight: 600;
       color: var(--accent-rust);
     }
@@ -917,7 +920,7 @@
 
     .thumb-cat {
       font-family: var(--font-mono);
-      font-size: 10.5px;
+      font-size: 14px;
       color: var(--ink-muted);
       margin-top: 8px;
       text-transform: uppercase;
@@ -974,6 +977,16 @@
         break-after: auto;
       }
     }
+    /* House floor: 44px tap targets for controls and menu links (inline links in sentences are exempt); code text at 14px or more */
+    a.brand, nav a, header a, .topbar a, .top-link, .mini-link, .active-pill, .footer-links a, .footer-link, button, select, summary,
+    input:not([type="checkbox"]):not([type="radio"]):not([type="hidden"]) {
+      min-height: 44px;
+    }
+    a.brand, nav a, header a, .topbar a, .top-link, .mini-link, .active-pill, .footer-links a, .footer-link { display: inline-flex; align-items: center; }
+    nav a, .footer-links a { min-width: 44px; justify-content: center; }
+    button { min-width: 44px; }
+    code, kbd, samp { font-size: max(14px, 0.9em); }
+    sup, sub { font-size: max(14px, 0.75em); }
   </style>
 </head>
 <body>
@@ -1507,7 +1520,7 @@
                 <div class="hk-bar-val is-focus">0.014 ms</div>
               </div>
             </div>
-            <p style="font-size:12.5px; color:var(--ink-muted); margin:10px 0 0;">Bar width for 0.014 ms is drawn at a 0.8% minimum floor so it remains visible against the 1,030 ms cold suite.</p>
+            <p style="font-size:14px; color:var(--ink-muted); margin:10px 0 0;">Bar width for 0.014 ms is drawn at a 0.8% minimum floor so it remains visible against the 1,030 ms cold suite.</p>
           </div>
 
           <div style="display:flex; flex-direction:column; gap:12px;">
@@ -1569,7 +1582,7 @@
 # noqa / pragma     (Linter suppression)
 unsafe { ... }      (Unchecked Rust block)
 unchecked { ... }   (Unchecked Solidity math)</pre>
-            <div style="margin-top:12px; padding-top:10px; border-top:1px solid var(--border-hairline); font-size:13.5px; color:var(--ink-espresso);">
+            <div style="margin-top:12px; padding-top:10px; border-top:1px solid var(--border-hairline); font-size:14px; color:var(--ink-espresso);">
               <strong>Fail-Closed Default:</strong> If the parser crashes, the timeout fires, or a bypass token appears, the verdict is always <strong>BLOCKED</strong>—never silently skipped.
             </div>
           </div>
@@ -1938,7 +1951,7 @@ unchecked { ... }   (Unchecked Solidity math)</pre>
             <div class="card-accent">
               <div class="card-kicker">One-Command Full Verification</div>
               <div style="display:flex; align-items:center; justify-content:space-between; gap:12px; margin-bottom:6px;">
-                <code class="code-inline" style="font-size:13px; padding:4px 10px;">proofgate test-all</code>
+                <code class="code-inline" style="font-size:14px; padding:4px 10px;">proofgate test-all</code>
                 <span class="pill">10 / 10 Stages &middot; 20 s</span>
               </div>
               <p>Runs syntax checks, 5-language proof suites, auto-repair benchmarks, constant-time binary audits, 50,000-event crash replay, API route tests, and receipt integrity checks in one command.</p>
@@ -1951,27 +1964,27 @@ unchecked { ... }   (Unchecked Solidity math)</pre>
             <div style="display:grid; grid-template-columns:1fr 1fr; gap:9px; margin-top:10px;">
               <div class="card-sand" style="padding:10px 12px;">
                 <div class="card-kicker" style="margin-bottom:3px;">01 &middot; verify_code</div>
-                <p style="font-size:12.5px;">Checks a function against a rule and returns PROVED or exact failing numbers.</p>
+                <p style="font-size:14px;">Checks a function against a rule and returns PROVED or exact failing numbers.</p>
               </div>
               <div class="card-sand" style="padding:10px 12px;">
                 <div class="card-kicker" style="margin-bottom:3px;">02 &middot; repair_code</div>
-                <p style="font-size:12.5px;">Runs the auto-repair loop and returns a mathematically proved patch.</p>
+                <p style="font-size:14px;">Runs the auto-repair loop and returns a mathematically proved patch.</p>
               </div>
               <div class="card-sand" style="padding:10px 12px;">
                 <div class="card-kicker" style="margin-bottom:3px;">03 &middot; audit_binary</div>
-                <p style="font-size:12.5px;">Checks compiled machine instructions for secret-dependent timing branches.</p>
+                <p style="font-size:14px;">Checks compiled machine instructions for secret-dependent timing branches.</p>
               </div>
               <div class="card-sand" style="padding:10px 12px;">
                 <div class="card-kicker" style="margin-bottom:3px;">04 &middot; check_consensus</div>
-                <p style="font-size:12.5px;">Runs quorum overlap proof and seeded cluster crash replay.</p>
+                <p style="font-size:14px;">Runs quorum overlap proof and seeded cluster crash replay.</p>
               </div>
               <div class="card-sand" style="padding:10px 12px;">
                 <div class="card-kicker ochre" style="margin-bottom:3px;">05 &middot; get_receipt</div>
-                <p style="font-size:12.5px;">Fetches the SHA-256 proof receipt and SOC 2 evidence bundle.</p>
+                <p style="font-size:14px;">Fetches the SHA-256 proof receipt and SOC 2 evidence bundle.</p>
               </div>
               <div class="card-sand" style="padding:10px 12px;">
                 <div class="card-kicker ochre" style="margin-bottom:3px;">06 &middot; scan_guards</div>
-                <p style="font-size:12.5px;">Detects bypass comments (<code class="code-inline"># type: ignore</code>, <code class="code-inline">unsafe</code>) before merge.</p>
+                <p style="font-size:14px;">Detects bypass comments (<code class="code-inline"># type: ignore</code>, <code class="code-inline">unsafe</code>) before merge.</p>
               </div>
             </div>
           </div>
@@ -2056,7 +2069,7 @@ unchecked { ... }   (Unchecked Solidity math)</pre>
   <div class="grid-overlay" id="gridOverlay" role="dialog" aria-modal="true" aria-label="Slide overview grid">
     <div class="grid-top">
       <div>
-        <div style="font-family:var(--font-mono); font-size:12px; letter-spacing:0.12em; color:#ef8a57;">PROOFGATE &middot; SLIDE OVERVIEW &middot; 14 SLIDES</div>
+        <div style="font-family:var(--font-mono); font-size:14px; letter-spacing:0.12em; color:#ef8a57;">PROOFGATE &middot; SLIDE OVERVIEW &middot; 14 SLIDES</div>
         <h2 style="color:#f1e6d6; font-size:28px; margin-top:4px;">ProofGate &mdash; System Architecture &amp; Design Decisions</h2>
       </div>
       <button class="ctrl-btn active" id="btnCloseGrid">Close (Esc)</button>
@@ -2206,6 +2219,7 @@ unchecked { ... }   (Unchecked Solidity math)</pre>
       btnGrid.addEventListener('click', toggleGrid);
       btnCloseGrid.addEventListener('click', closeGrid);
       btnTheme.addEventListener('click', toggleDarkStage);
+      if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) toggleDarkStage();
       btnFull.addEventListener('click', toggleFullscreen);
       btnPrint.addEventListener('click', () => window.print());
 

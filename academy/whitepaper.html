@@ -5,37 +5,37 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>ProofGate Whitepaper — Proof Over Hope: Why AI-Written Software Needs Mathematical Proof | by Rattle Lab</title>
   <meta name="description" content="A zero-background, first-principles guide to computers, testing limits, algebraic proof, rule sheets, translators and Anthropic's Rattle, timing leaks, multi-computer failures, and the late-2026 software proof market." />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&family=IBM+Plex+Mono:wght@400;500;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;0,8..60,600;0,8..60,700;1,8..60,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/academy/assets/house/house.css" />
   <style>
     :root {
-      --bg: #f3ede2;
-      --card: #fbf7f0;
-      --sand: #ece4d5;
+      --on-accent: #fbf8f2;
+      --bg: #f4ede1;
+      --card: #fbf8f2;
+      --sand: #ece3d3;
       --sand-deep: #dfd3bf;
-      --ink: #2b2622;
-      --muted: #5a5047;
-      --accent: #9a4a22;
+      --ink: #211a16;
+      --muted: #54493f;
+      --accent: #9b4019;
       --accent-hover: #7d3a18;
       --accent-soft: #f2e2d5;
       --border: #d9cebb;
       --code-bg: #ebe2d3;
-      --shadow: 0 12px 32px rgba(43, 38, 34, 0.06);
+      --shadow: 0 12px 32px rgba(33, 26, 22, 0.06);
       --radius: 12px;
       --font-display: 'Fraunces', Georgia, serif;
-      --font-body: 'Source Serif 4', Georgia, serif;
-      --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+      --font-body: "Inter Tight", Georgia, serif;
+      --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
     }
 
     [data-theme="dark"] {
-      --bg: #1c1815;
-      --card: #26211d;
+      --on-accent: #0f0b09;
+      --bg: #0f0b09;
+      --card: #1a1411;
       --sand: #2f2924;
       --sand-deep: #3b332c;
       --ink: #efe6d8;
       --muted: #b8a99a;
-      --accent: #d47a49;
+      --accent: #e8875a;
       --accent-hover: #e59365;
       --accent-soft: #3a271d;
       --border: #3d342d;
@@ -119,7 +119,7 @@
       height: 28px;
       border-radius: 6px;
       background: var(--accent);
-      color: #fbf7f0;
+      color: var(--on-accent);
       display: grid;
       place-items: center;
       font-family: var(--font-display);
@@ -144,7 +144,7 @@
 
     .brand-byline {
       font-family: var(--font-mono);
-      font-size: 0.65rem;
+      font-size: 0.875rem;
       font-weight: 500;
       letter-spacing: 0.06em;
       text-transform: uppercase;
@@ -154,7 +154,7 @@
 
     .brand-sub {
       font-family: var(--font-mono);
-      font-size: 0.66rem;
+      font-size: 0.875rem;
       font-weight: 500;
       letter-spacing: 0.07em;
       text-transform: uppercase;
@@ -173,7 +173,7 @@
       text-decoration: none;
       color: var(--muted);
       font-family: var(--font-mono);
-      font-size: 0.76rem;
+      font-size: 0.875rem;
       font-weight: 500;
       padding: 0.42rem 0.78rem;
       border-radius: 6px;
@@ -203,7 +203,7 @@
       background: var(--card);
       color: var(--ink);
       font-family: var(--font-mono);
-      font-size: 0.74rem;
+      font-size: 0.875rem;
       font-weight: 500;
       padding: 0.42rem 0.75rem;
       border-radius: 6px;
@@ -223,9 +223,9 @@
       text-decoration: none;
       border: 1px solid var(--accent);
       background: var(--accent);
-      color: #fbf7f0;
+      color: var(--on-accent);
       font-family: var(--font-mono);
-      font-size: 0.74rem;
+      font-size: 0.875rem;
       font-weight: 600;
       padding: 0.42rem 0.78rem;
       border-radius: 6px;
@@ -235,7 +235,7 @@
     .btn-pdf:hover {
       background: var(--accent-hover);
       border-color: var(--accent-hover);
-      color: #fbf7f0;
+      color: var(--on-accent);
     }
 
     /* Interactive 64-Switch Overflow Explorer */
@@ -270,7 +270,7 @@
 
     .overflow-badge {
       font-family: var(--font-mono);
-      font-size: 0.68rem;
+      font-size: 0.875rem;
       font-weight: 600;
       letter-spacing: 0.08em;
       text-transform: uppercase;
@@ -292,7 +292,7 @@
       padding: 0.7rem 0.95rem;
       margin-bottom: 1rem;
       font-family: var(--font-mono);
-      font-size: 0.8rem;
+      font-size: 0.875rem;
       color: var(--muted);
     }
 
@@ -321,7 +321,7 @@
       justify-content: space-between;
       align-items: baseline;
       font-family: var(--font-mono);
-      font-size: 0.78rem;
+      font-size: 0.875rem;
       color: var(--ink);
       font-weight: 600;
     }
@@ -346,9 +346,9 @@
       appearance: none;
       border: 1px solid var(--accent);
       background: var(--accent);
-      color: #fbf7f0;
+      color: var(--on-accent);
       font-family: var(--font-mono);
-      font-size: 0.75rem;
+      font-size: 0.875rem;
       font-weight: 600;
       padding: 0.5rem 0.85rem;
       border-radius: 6px;
@@ -392,7 +392,7 @@
 
     .overflow-box-kicker {
       font-family: var(--font-mono);
-      font-size: 0.69rem;
+      font-size: 0.875rem;
       font-weight: 600;
       letter-spacing: 0.08em;
       text-transform: uppercase;
@@ -459,7 +459,7 @@
 
     .floating-nav-title {
       font-family: var(--font-mono);
-      font-size: 0.62rem;
+      font-size: 0.875rem;
       font-weight: 600;
       letter-spacing: 0.1em;
       text-transform: uppercase;
@@ -481,7 +481,7 @@
       display: block;
       text-decoration: none;
       font-family: var(--font-mono);
-      font-size: 0.67rem;
+      font-size: 0.875rem;
       line-height: 1.3;
       color: var(--muted);
       padding: 0.25rem 0.4rem;
@@ -499,8 +499,8 @@
     }
 
     .floating-nav-list a.is-active {
-      color: #9a4a22;
-      border-left-color: #9a4a22;
+      color: #9b4019;
+      border-left-color: #9b4019;
       background: var(--accent-soft);
       font-weight: 600;
     }
@@ -540,7 +540,7 @@
 
     .toc-label {
       font-family: var(--font-mono);
-      font-size: 0.7rem;
+      font-size: 0.875rem;
       font-weight: 600;
       letter-spacing: 0.12em;
       text-transform: uppercase;
@@ -561,7 +561,7 @@
       display: block;
       text-decoration: none;
       color: var(--muted);
-      font-size: 0.84rem;
+      font-size: 0.875rem;
       line-height: 1.38;
       padding: 0.35rem 0.55rem;
       border-left: 2px solid transparent;
@@ -612,7 +612,7 @@
     .kicker {
       display: inline-block;
       font-family: var(--font-mono);
-      font-size: 0.73rem;
+      font-size: 0.875rem;
       font-weight: 600;
       letter-spacing: 0.12em;
       text-transform: uppercase;
@@ -647,7 +647,7 @@
       padding-top: 1.15rem;
       border-top: 1px solid var(--border);
       font-family: var(--font-mono);
-      font-size: 0.75rem;
+      font-size: 0.875rem;
       color: var(--muted);
     }
 
@@ -664,7 +664,7 @@
 
     .pillar-tag {
       font-family: var(--font-mono);
-      font-size: 0.73rem;
+      font-size: 0.875rem;
       font-weight: 600;
       letter-spacing: 0.12em;
       text-transform: uppercase;
@@ -735,7 +735,7 @@
 
     .mechanism-box .box-label {
       font-family: var(--font-mono);
-      font-size: 0.7rem;
+      font-size: 0.875rem;
       font-weight: 600;
       letter-spacing: 0.11em;
       text-transform: uppercase;
@@ -771,7 +771,7 @@
 
     .part-vocab-title {
       font-family: var(--font-mono);
-      font-size: 0.72rem;
+      font-size: 0.875rem;
       font-weight: 600;
       letter-spacing: 0.1em;
       text-transform: uppercase;
@@ -780,7 +780,7 @@
 
     .part-vocab-note {
       font-family: var(--font-mono);
-      font-size: 0.68rem;
+      font-size: 0.875rem;
       color: var(--muted);
     }
 
@@ -800,7 +800,7 @@
     .part-vocab-term {
       display: block;
       font-family: var(--font-mono);
-      font-size: 0.78rem;
+      font-size: 0.875rem;
       font-weight: 600;
       color: var(--accent);
       margin-bottom: 0.2rem;
@@ -840,7 +840,7 @@
 
     .editorial-figure figcaption strong {
       font-family: var(--font-mono);
-      font-size: 0.76rem;
+      font-size: 0.875rem;
       text-transform: uppercase;
       letter-spacing: 0.06em;
       color: var(--accent);
@@ -878,7 +878,7 @@
 
     .svg-card-tag {
       font-family: var(--font-mono);
-      font-size: 0.7rem;
+      font-size: 0.875rem;
       font-weight: 600;
       letter-spacing: 0.08em;
       text-transform: uppercase;
@@ -932,7 +932,7 @@
 
     .five-whys-badge {
       font-family: var(--font-mono);
-      font-size: 0.68rem;
+      font-size: 0.875rem;
       font-weight: 600;
       letter-spacing: 0.09em;
       text-transform: uppercase;
@@ -961,7 +961,7 @@
 
     .why-num {
       font-family: var(--font-mono);
-      font-size: 0.72rem;
+      font-size: 0.875rem;
       font-weight: 600;
       color: var(--accent);
       background: var(--sand);
@@ -999,7 +999,7 @@
 
     .root-cause strong {
       font-family: var(--font-mono);
-      font-size: 0.75rem;
+      font-size: 0.875rem;
       letter-spacing: 0.08em;
       text-transform: uppercase;
       color: var(--accent);
@@ -1026,7 +1026,7 @@
     thead th {
       background: var(--sand);
       font-family: var(--font-mono);
-      font-size: 0.72rem;
+      font-size: 0.875rem;
       font-weight: 600;
       letter-spacing: 0.07em;
       text-transform: uppercase;
@@ -1069,7 +1069,7 @@
 
     .playbook-step {
       font-family: var(--font-mono);
-      font-size: 0.7rem;
+      font-size: 0.875rem;
       font-weight: 600;
       letter-spacing: 0.1em;
       text-transform: uppercase;
@@ -1102,7 +1102,7 @@
       flex-wrap: wrap;
       gap: 1rem;
       font-family: var(--font-mono);
-      font-size: 0.76rem;
+      font-size: 0.875rem;
       color: var(--muted);
     }
 
@@ -1168,11 +1168,11 @@
     @media print {
       :root, [data-theme="dark"] {
         --bg: #ffffff;
-        --card: #fbf7f0;
-        --sand: #f3ede2;
-        --ink: #2b2622;
-        --muted: #5a5047;
-        --accent: #9a4a22;
+        --card: #fbf8f2;
+        --sand: #f4ede1;
+        --ink: #211a16;
+        --muted: #54493f;
+        --accent: #9b4019;
         --accent-soft: #f2e2d5;
         --border: #d9cebb;
         --shadow: none;
@@ -1180,7 +1180,7 @@
 
       body {
         background: #ffffff !important;
-        color: #2b2622 !important;
+        color: #211a16 !important;
         font-size: 10.5pt;
         line-height: 1.55;
       }
@@ -1223,7 +1223,7 @@
       }
 
       a {
-        color: #2b2622 !important;
+        color: #211a16 !important;
         text-decoration: none;
       }
 
@@ -1231,6 +1231,16 @@
         margin: 0.7in;
       }
     }
+    /* House floor: 44px tap targets for controls and menu links (inline links in sentences are exempt); code text at 14px or more */
+    a.brand, nav a, header a, .topbar a, .top-link, .mini-link, .active-pill, .footer-links a, .footer-link, button, select, summary,
+    input:not([type="checkbox"]):not([type="radio"]):not([type="hidden"]) {
+      min-height: 44px;
+    }
+    a.brand, nav a, header a, .topbar a, .top-link, .mini-link, .active-pill, .footer-links a, .footer-link { display: inline-flex; align-items: center; }
+    nav a, .footer-links a { min-width: 44px; justify-content: center; }
+    button { min-width: 44px; }
+    code, kbd, samp { font-size: max(14px, 0.9em); }
+    sup, sub { font-size: max(14px, 0.75em); }
   </style>
 </head>
 <body>
@@ -1743,69 +1753,69 @@
             <span class="svg-card-tag">Plain-English System Map</span>
           </div>
           <div class="svg-wrap">
-            <svg viewBox="0 0 760 440" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Seven-layer diagram showing why sample tests fail, how algebraic math checkers work, why rule sheets matter, how Rattle proves 230,000 proofs in 6 minutes down to chip bytes, why timing leaks happen, why five computers can corrupt shared money, and why tools for existing code win commercially.">
-              <rect x="0" y="0" width="760" height="440" rx="10" fill="#f3ede2" />
+            <div class="hk-wide hk-bleed" tabindex="0" role="group" aria-label="Wide drawing. Scroll sideways inside it if it does not fit." style="--min-w:1065px"><svg viewBox="0 0 760 440" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Seven-layer diagram showing why sample tests fail, how algebraic math checkers work, why rule sheets matter, how Rattle proves 230,000 proofs in 6 minutes down to chip bytes, why timing leaks happen, why five computers can corrupt shared money, and why tools for existing code win commercially.">
+              <rect x="0" y="0" width="760" height="440" rx="10" fill="#f4ede1" />
               <!-- Left causal line -->
-              <line x1="64" y1="42" x2="64" y2="398" stroke="#9a4a22" stroke-width="2.5" stroke-dasharray="4 4" />
-              <polygon points="58,394 70,394 64,406" fill="#9a4a22" />
-              <text x="24" y="228" font-family="IBM Plex Mono, monospace" font-size="10" font-weight="600" fill="#9a4a22" transform="rotate(-90 24 228)" text-anchor="middle" letter-spacing="1.4">SEVEN CAUSAL LINKS</text>
+              <line x1="64" y1="42" x2="64" y2="398" stroke="#9b4019" stroke-width="2.5" stroke-dasharray="4 4" />
+              <polygon points="58,394 70,394 64,406" fill="#9b4019" />
+              <text x="24" y="228" font-family="JetBrains Mono, monospace" font-size="10" font-weight="600" fill="#9b4019" transform="rotate(-90 24 228)" text-anchor="middle" letter-spacing="1.4">SEVEN CAUSAL LINKS</text>
 
               <!-- Layer 1 -->
-              <circle cx="64" cy="46" r="14" fill="#9a4a22" />
-              <text x="64" y="50" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="600" fill="#fbf7f0" text-anchor="middle">01</text>
-              <rect x="92" y="24" width="644" height="44" rx="8" fill="#fbf7f0" stroke="#d9cebb" stroke-width="1.2" />
-              <text x="110" y="43" font-family="Fraunces, Georgia, serif" font-size="13.5" font-weight="600" fill="#2b2622">Sample Tests Break at AI Speed</text>
-              <text x="110" y="59" font-family="Source Serif 4, Georgia, serif" font-size="11.5" fill="#5a5047">100x faster code output leaves trillions of untested 64-switch combinations.</text>
-              <text x="720" y="50" font-family="IBM Plex Mono, monospace" font-size="10" font-weight="600" fill="#9a4a22" text-anchor="end">PROBLEM</text>
+              <circle cx="64" cy="46" r="14" fill="#9b4019" />
+              <text x="64" y="50" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600" fill="#fbf8f2" text-anchor="middle">01</text>
+              <rect x="92" y="24" width="644" height="44" rx="8" fill="#fbf8f2" stroke="#d9cebb" stroke-width="1.2" />
+              <text x="110" y="43" font-family="Fraunces, Georgia, serif" font-size="13.5" font-weight="600" fill="#211a16">Sample Tests Break at AI Speed</text>
+              <text x="110" y="59" font-family="Inter Tight, Georgia, serif" font-size="11.5" fill="#54493f">100x faster code output leaves trillions of untested 64-switch combinations.</text>
+              <text x="720" y="50" font-family="JetBrains Mono, monospace" font-size="10" font-weight="600" fill="#9b4019" text-anchor="end">PROBLEM</text>
 
               <!-- Layer 2 -->
-              <circle cx="64" cy="100" r="14" fill="#9a4a22" />
-              <text x="64" y="104" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="600" fill="#fbf7f0" text-anchor="middle">02</text>
-              <rect x="92" y="78" width="644" height="44" rx="8" fill="#fbf7f0" stroke="#d9cebb" stroke-width="1.2" />
-              <text x="110" y="97" font-family="Fraunces, Georgia, serif" font-size="13.5" font-weight="600" fill="#2b2622">Algebraic Math Checkers (Z3 &amp; Lean)</text>
-              <text x="110" y="113" font-family="Source Serif 4, Georgia, serif" font-size="11.5" fill="#5a5047">Checks all 18 quintillion values via equations; AI proposes loop rules, math checks them.</text>
-              <text x="720" y="104" font-family="IBM Plex Mono, monospace" font-size="10" font-weight="600" fill="#9a4a22" text-anchor="end">MATH</text>
+              <circle cx="64" cy="100" r="14" fill="#9b4019" />
+              <text x="64" y="104" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600" fill="#fbf8f2" text-anchor="middle">02</text>
+              <rect x="92" y="78" width="644" height="44" rx="8" fill="#fbf8f2" stroke="#d9cebb" stroke-width="1.2" />
+              <text x="110" y="97" font-family="Fraunces, Georgia, serif" font-size="13.5" font-weight="600" fill="#211a16">Algebraic Math Checkers (Z3 &amp; Lean)</text>
+              <text x="110" y="113" font-family="Inter Tight, Georgia, serif" font-size="11.5" fill="#54493f">Checks all 18 quintillion values via equations; AI proposes loop rules, math checks them.</text>
+              <text x="720" y="104" font-family="JetBrains Mono, monospace" font-size="10" font-weight="600" fill="#9b4019" text-anchor="end">MATH</text>
 
               <!-- Layer 3 -->
-              <circle cx="64" cy="154" r="14" fill="#9a4a22" />
-              <text x="64" y="158" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="600" fill="#fbf7f0" text-anchor="middle">03</text>
-              <rect x="92" y="132" width="644" height="44" rx="8" fill="#fbf7f0" stroke="#d9cebb" stroke-width="1.2" />
-              <text x="110" y="151" font-family="Fraunces, Georgia, serif" font-size="13.5" font-weight="600" fill="#2b2622">The 10-Line Rule Sheet</text>
-              <text x="110" y="167" font-family="Source Serif 4, Georgia, serif" font-size="11.5" fill="#5a5047">Math proves code matches rules, not human intent — test rules with planted bugs.</text>
-              <text x="720" y="158" font-family="IBM Plex Mono, monospace" font-size="10" font-weight="600" fill="#9a4a22" text-anchor="end">RULES</text>
+              <circle cx="64" cy="154" r="14" fill="#9b4019" />
+              <text x="64" y="158" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600" fill="#fbf8f2" text-anchor="middle">03</text>
+              <rect x="92" y="132" width="644" height="44" rx="8" fill="#fbf8f2" stroke="#d9cebb" stroke-width="1.2" />
+              <text x="110" y="151" font-family="Fraunces, Georgia, serif" font-size="13.5" font-weight="600" fill="#211a16">The 10-Line Rule Sheet</text>
+              <text x="110" y="167" font-family="Inter Tight, Georgia, serif" font-size="11.5" fill="#54493f">Math proves code matches rules, not human intent — test rules with planted bugs.</text>
+              <text x="720" y="158" font-family="JetBrains Mono, monospace" font-size="10" font-weight="600" fill="#9b4019" text-anchor="end">RULES</text>
 
               <!-- Layer 4 -->
-              <circle cx="64" cy="208" r="14" fill="#9a4a22" />
-              <text x="64" y="212" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="600" fill="#fbf7f0" text-anchor="middle">04</text>
-              <rect x="92" y="186" width="644" height="44" rx="8" fill="#f2e2d5" stroke="#9a4a22" stroke-width="1.3" />
-              <text x="110" y="205" font-family="Fraunces, Georgia, serif" font-size="13.5" font-weight="600" fill="#2b2622">Code Translators &amp; Anthropic's Rattle</text>
-              <text x="110" y="221" font-family="Source Serif 4, Georgia, serif" font-size="11.5" fill="#5a5047">230,000 math proofs in 6 minutes, verified all the way down to raw chip instructions.</text>
-              <text x="720" y="212" font-family="IBM Plex Mono, monospace" font-size="10" font-weight="600" fill="#9a4a22" text-anchor="end">CHIP</text>
+              <circle cx="64" cy="208" r="14" fill="#9b4019" />
+              <text x="64" y="212" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600" fill="#fbf8f2" text-anchor="middle">04</text>
+              <rect x="92" y="186" width="644" height="44" rx="8" fill="#f2e2d5" stroke="#9b4019" stroke-width="1.3" />
+              <text x="110" y="205" font-family="Fraunces, Georgia, serif" font-size="13.5" font-weight="600" fill="#211a16">Code Translators &amp; Anthropic's Rattle</text>
+              <text x="110" y="221" font-family="Inter Tight, Georgia, serif" font-size="11.5" fill="#54493f">230,000 math proofs in 6 minutes, verified all the way down to raw chip instructions.</text>
+              <text x="720" y="212" font-family="JetBrains Mono, monospace" font-size="10" font-weight="600" fill="#9b4019" text-anchor="end">CHIP</text>
 
               <!-- Layer 5 -->
-              <circle cx="64" cy="262" r="14" fill="#9a4a22" />
-              <text x="64" y="266" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="600" fill="#fbf7f0" text-anchor="middle">05</text>
-              <rect x="92" y="240" width="644" height="44" rx="8" fill="#fbf7f0" stroke="#d9cebb" stroke-width="1.2" />
-              <text x="110" y="259" font-family="Fraunces, Georgia, serif" font-size="13.5" font-weight="600" fill="#2b2622">Clock-Time Secret Leaks</text>
-              <text x="110" y="275" font-family="Source Serif 4, Georgia, serif" font-size="11.5" fill="#5a5047">Right answers still leak keys via chip jumps and fast memory — check final chip bytes.</text>
-              <text x="720" y="266" font-family="IBM Plex Mono, monospace" font-size="10" font-weight="600" fill="#9a4a22" text-anchor="end">TIMING</text>
+              <circle cx="64" cy="262" r="14" fill="#9b4019" />
+              <text x="64" y="266" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600" fill="#fbf8f2" text-anchor="middle">05</text>
+              <rect x="92" y="240" width="644" height="44" rx="8" fill="#fbf8f2" stroke="#d9cebb" stroke-width="1.2" />
+              <text x="110" y="259" font-family="Fraunces, Georgia, serif" font-size="13.5" font-weight="600" fill="#211a16">Clock-Time Secret Leaks</text>
+              <text x="110" y="275" font-family="Inter Tight, Georgia, serif" font-size="11.5" fill="#54493f">Right answers still leak keys via chip jumps and fast memory — check final chip bytes.</text>
+              <text x="720" y="266" font-family="JetBrains Mono, monospace" font-size="10" font-weight="600" fill="#9b4019" text-anchor="end">TIMING</text>
 
               <!-- Layer 6 -->
-              <circle cx="64" cy="316" r="14" fill="#9a4a22" />
-              <text x="64" y="320" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="600" fill="#fbf7f0" text-anchor="middle">06</text>
-              <rect x="92" y="294" width="644" height="44" rx="8" fill="#fbf7f0" stroke="#d9cebb" stroke-width="1.2" />
-              <text x="110" y="313" font-family="Fraunces, Georgia, serif" font-size="13.5" font-weight="600" fill="#2b2622">Five-Computer Network Splits</text>
-              <text x="110" y="329" font-family="Source Serif 4, Georgia, serif" font-size="11.5" fill="#5a5047">Bug-free computers still double-spend on cable cuts — require majority votes + crash replay.</text>
-              <text x="720" y="320" font-family="IBM Plex Mono, monospace" font-size="10" font-weight="600" fill="#9a4a22" text-anchor="end">NETWORK</text>
+              <circle cx="64" cy="316" r="14" fill="#9b4019" />
+              <text x="64" y="320" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600" fill="#fbf8f2" text-anchor="middle">06</text>
+              <rect x="92" y="294" width="644" height="44" rx="8" fill="#fbf8f2" stroke="#d9cebb" stroke-width="1.2" />
+              <text x="110" y="313" font-family="Fraunces, Georgia, serif" font-size="13.5" font-weight="600" fill="#211a16">Five-Computer Network Splits</text>
+              <text x="110" y="329" font-family="Inter Tight, Georgia, serif" font-size="11.5" fill="#54493f">Bug-free computers still double-spend on cable cuts — require majority votes + crash replay.</text>
+              <text x="720" y="320" font-family="JetBrains Mono, monospace" font-size="10" font-weight="600" fill="#9b4019" text-anchor="end">NETWORK</text>
 
               <!-- Layer 7 -->
-              <circle cx="64" cy="370" r="14" fill="#2b2622" />
-              <text x="64" y="374" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="600" fill="#fbf7f0" text-anchor="middle">07</text>
-              <rect x="92" y="348" width="644" height="44" rx="8" fill="#ece4d5" stroke="#2b2622" stroke-width="1.2" />
-              <text x="110" y="367" font-family="Fraunces, Georgia, serif" font-size="13.5" font-weight="600" fill="#2b2622">The $800M+ Proof Market</text>
-              <text x="110" y="383" font-family="Source Serif 4, Georgia, serif" font-size="11.5" fill="#5a5047">Tools that check existing code and auto-fix failures beat brand-new language rewrites.</text>
-              <text x="720" y="374" font-family="IBM Plex Mono, monospace" font-size="10" font-weight="600" fill="#2b2622" text-anchor="end">MARKET</text>
-            </svg>
+              <circle cx="64" cy="370" r="14" fill="#211a16" />
+              <text x="64" y="374" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600" fill="#fbf8f2" text-anchor="middle">07</text>
+              <rect x="92" y="348" width="644" height="44" rx="8" fill="#ece3d3" stroke="#211a16" stroke-width="1.2" />
+              <text x="110" y="367" font-family="Fraunces, Georgia, serif" font-size="13.5" font-weight="600" fill="#211a16">The $800M+ Proof Market</text>
+              <text x="110" y="383" font-family="Inter Tight, Georgia, serif" font-size="11.5" fill="#54493f">Tools that check existing code and auto-fix failures beat brand-new language rewrites.</text>
+              <text x="720" y="374" font-family="JetBrains Mono, monospace" font-size="10" font-weight="600" fill="#211a16" text-anchor="end">MARKET</text>
+            </svg></div>
           </div>
           <p class="svg-caption">
             Each link addresses a failure mode that the layer above it cannot detect, from sample testing all the way down to chip instructions, network splits, and business adoption.
@@ -2178,11 +2188,11 @@
             <span class="svg-card-tag">Market Snapshot</span>
           </div>
           <div class="svg-wrap">
-            <svg viewBox="0 0 760 365" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Horizontal bar chart comparing late-2026 valuations and funding across Axiom Math ($1.6B+), Harmonic ($1.45B), Antithesis ($525M), and &amp;Truth ($70M seed), plus milestone cards for 93.9% Rust proof success, Anthropic Rattle 230,000 proofs in 6 minutes, Amazon Automated Reasoning, and Theorem.">
-              <rect x="0" y="0" width="760" height="365" rx="10" fill="#f3ede2" />
+            <div class="hk-wide hk-bleed" tabindex="0" role="group" aria-label="Wide drawing. Scroll sideways inside it if it does not fit." style="--min-w:1121px"><svg viewBox="0 0 760 365" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Horizontal bar chart comparing late-2026 valuations and funding across Axiom Math ($1.6B+), Harmonic ($1.45B), Antithesis ($525M), and &amp;Truth ($70M seed), plus milestone cards for 93.9% Rust proof success, Anthropic Rattle 230,000 proofs in 6 minutes, Amazon Automated Reasoning, and Theorem.">
+              <rect x="0" y="0" width="760" height="365" rx="10" fill="#f4ede1" />
 
               <!-- Chart header -->
-              <text x="24" y="30" font-family="IBM Plex Mono, monospace" font-size="10.5" font-weight="600" fill="#5a5047" letter-spacing="0.8">DISCLOSED VALUATIONS &amp; SEED FUNDING (US DOLLARS)</text>
+              <text x="24" y="30" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="600" fill="#54493f" letter-spacing="0.8">DISCLOSED VALUATIONS &amp; SEED FUNDING (US DOLLARS)</text>
 
               <!-- Grid lines -->
               <line x1="175" y1="45" x2="175" y2="215" stroke="#d9cebb" stroke-width="1" />
@@ -2192,56 +2202,56 @@
               <line x1="715" y1="45" x2="715" y2="215" stroke="#d9cebb" stroke-width="1" stroke-dasharray="3 3" />
 
               <!-- Axis labels -->
-              <text x="175" y="232" font-family="IBM Plex Mono, monospace" font-size="9.5" fill="#5a5047" text-anchor="middle">$0</text>
-              <text x="310" y="232" font-family="IBM Plex Mono, monospace" font-size="9.5" fill="#5a5047" text-anchor="middle">$0.4B</text>
-              <text x="445" y="232" font-family="IBM Plex Mono, monospace" font-size="9.5" fill="#5a5047" text-anchor="middle">$0.8B</text>
-              <text x="580" y="232" font-family="IBM Plex Mono, monospace" font-size="9.5" fill="#5a5047" text-anchor="middle">$1.2B</text>
-              <text x="715" y="232" font-family="IBM Plex Mono, monospace" font-size="9.5" fill="#5a5047" text-anchor="middle">$1.6B+</text>
+              <text x="175" y="232" font-family="JetBrains Mono, monospace" font-size="9.5" fill="#54493f" text-anchor="middle">$0</text>
+              <text x="310" y="232" font-family="JetBrains Mono, monospace" font-size="9.5" fill="#54493f" text-anchor="middle">$0.4B</text>
+              <text x="445" y="232" font-family="JetBrains Mono, monospace" font-size="9.5" fill="#54493f" text-anchor="middle">$0.8B</text>
+              <text x="580" y="232" font-family="JetBrains Mono, monospace" font-size="9.5" fill="#54493f" text-anchor="middle">$1.2B</text>
+              <text x="715" y="232" font-family="JetBrains Mono, monospace" font-size="9.5" fill="#54493f" text-anchor="middle">$1.6B+</text>
 
               <!-- Bar 1: Axiom Math $1.6B+ -->
-              <text x="164" y="70" font-family="Fraunces, Georgia, serif" font-size="13" font-weight="600" fill="#2b2622" text-anchor="end">Axiom Math</text>
-              <rect x="175" y="52" width="540" height="26" rx="5" fill="#9a4a22" />
-              <text x="704" y="69" font-family="IBM Plex Mono, monospace" font-size="10.5" font-weight="600" fill="#fbf7f0" text-anchor="end">$1.6B+ · 12/12 Putnam Math Exam</text>
+              <text x="164" y="70" font-family="Fraunces, Georgia, serif" font-size="13" font-weight="600" fill="#211a16" text-anchor="end">Axiom Math</text>
+              <rect x="175" y="52" width="540" height="26" rx="5" fill="#9b4019" />
+              <text x="704" y="69" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="600" fill="#fbf8f2" text-anchor="end">$1.6B+ · 12/12 Putnam Math Exam</text>
 
               <!-- Bar 2: Harmonic $1.45B -->
-              <text x="164" y="112" font-family="Fraunces, Georgia, serif" font-size="13" font-weight="600" fill="#2b2622" text-anchor="end">Harmonic</text>
+              <text x="164" y="112" font-family="Fraunces, Georgia, serif" font-size="13" font-weight="600" fill="#211a16" text-anchor="end">Harmonic</text>
               <rect x="175" y="94" width="489" height="26" rx="5" fill="#b46338" />
-              <text x="653" y="111" font-family="IBM Plex Mono, monospace" font-size="10.5" font-weight="600" fill="#fbf7f0" text-anchor="end">$1.45B · Math Olympiad Gold (Lean)</text>
+              <text x="653" y="111" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="600" fill="#fbf8f2" text-anchor="end">$1.45B · Math Olympiad Gold (Lean)</text>
 
               <!-- Bar 3: Antithesis $525M -->
-              <text x="164" y="154" font-family="Fraunces, Georgia, serif" font-size="13" font-weight="600" fill="#2b2622" text-anchor="end">Antithesis</text>
-              <rect x="175" y="136" width="177" height="26" rx="5" fill="#2b2622" />
-              <text x="362" y="153" font-family="IBM Plex Mono, monospace" font-size="10.5" font-weight="600" fill="#2b2622">$525M · ~$10M/yr Sales (Crash Simulator)</text>
+              <text x="164" y="154" font-family="Fraunces, Georgia, serif" font-size="13" font-weight="600" fill="#211a16" text-anchor="end">Antithesis</text>
+              <rect x="175" y="136" width="177" height="26" rx="5" fill="#211a16" />
+              <text x="362" y="153" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="600" fill="#211a16">$525M · ~$10M/yr Sales (Crash Simulator)</text>
 
               <!-- Bar 4: &Truth $70M Seed -->
-              <text x="164" y="196" font-family="Fraunces, Georgia, serif" font-size="13" font-weight="600" fill="#2b2622" text-anchor="end">&amp;Truth</text>
+              <text x="164" y="196" font-family="Fraunces, Georgia, serif" font-size="13" font-weight="600" fill="#211a16" text-anchor="end">&amp;Truth</text>
               <rect x="175" y="178" width="28" height="26" rx="5" fill="#7d3a18" />
-              <text x="213" y="195" font-family="IBM Plex Mono, monospace" font-size="10.5" font-weight="600" fill="#2b2622">$70M Seed (Automated Proof Tools)</text>
+              <text x="213" y="195" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="600" fill="#211a16">$70M Seed (Automated Proof Tools)</text>
 
               <!-- Bottom 4 Milestone Cards -->
-              <rect x="24" y="254" width="170" height="88" rx="8" fill="#fbf7f0" stroke="#d9cebb" stroke-width="1.2" />
-              <text x="36" y="274" font-family="IBM Plex Mono, monospace" font-size="9.5" font-weight="600" fill="#9a4a22">REAL RUST BENCHMARK</text>
-              <text x="36" y="302" font-family="Fraunces, Georgia, serif" font-size="22" font-weight="700" fill="#2b2622">93.9%</text>
-              <text x="36" y="324" font-family="Source Serif 4, Georgia, serif" font-size="10.5" fill="#5a5047">AI proof success rate</text>
+              <rect x="24" y="254" width="170" height="88" rx="8" fill="#fbf8f2" stroke="#d9cebb" stroke-width="1.2" />
+              <text x="36" y="274" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="600" fill="#9b4019">REAL RUST BENCHMARK</text>
+              <text x="36" y="302" font-family="Fraunces, Georgia, serif" font-size="22" font-weight="700" fill="#211a16">93.9%</text>
+              <text x="36" y="324" font-family="Inter Tight, Georgia, serif" font-size="10.5" fill="#54493f">AI proof success rate</text>
 
-              <rect x="206" y="254" width="170" height="88" rx="8" fill="#fbf7f0" stroke="#d9cebb" stroke-width="1.2" />
-              <text x="218" y="274" font-family="IBM Plex Mono, monospace" font-size="9.5" font-weight="600" fill="#9a4a22">ANTHROPIC · DEC 2026</text>
-              <text x="218" y="298" font-family="Fraunces, Georgia, serif" font-size="15.5" font-weight="700" fill="#2b2622">Rattle Preview</text>
-              <text x="218" y="317" font-family="Source Serif 4, Georgia, serif" font-size="10.5" fill="#5a5047">230,000 proofs in 6 min</text>
-              <text x="218" y="331" font-family="Source Serif 4, Georgia, serif" font-size="10.5" fill="#5a5047">down to raw chip bytes</text>
+              <rect x="206" y="254" width="170" height="88" rx="8" fill="#fbf8f2" stroke="#d9cebb" stroke-width="1.2" />
+              <text x="218" y="274" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="600" fill="#9b4019">ANTHROPIC · DEC 2026</text>
+              <text x="218" y="298" font-family="Fraunces, Georgia, serif" font-size="15.5" font-weight="700" fill="#211a16">Rattle Preview</text>
+              <text x="218" y="317" font-family="Inter Tight, Georgia, serif" font-size="10.5" fill="#54493f">230,000 proofs in 6 min</text>
+              <text x="218" y="331" font-family="Inter Tight, Georgia, serif" font-size="10.5" fill="#54493f">down to raw chip bytes</text>
 
-              <rect x="388" y="254" width="170" height="88" rx="8" fill="#fbf7f0" stroke="#d9cebb" stroke-width="1.2" />
-              <text x="400" y="274" font-family="IBM Plex Mono, monospace" font-size="9.5" font-weight="600" fill="#9a4a22">AMAZON IN PRODUCTION</text>
-              <text x="400" y="298" font-family="Fraunces, Georgia, serif" font-size="15.5" font-weight="700" fill="#2b2622">Auto Reasoning</text>
-              <text x="400" y="317" font-family="Source Serif 4, Georgia, serif" font-size="10.5" fill="#5a5047">Hidden math checks inside</text>
-              <text x="400" y="331" font-family="Source Serif 4, Georgia, serif" font-size="10.5" fill="#5a5047">cloud security &amp; Rust</text>
+              <rect x="388" y="254" width="170" height="88" rx="8" fill="#fbf8f2" stroke="#d9cebb" stroke-width="1.2" />
+              <text x="400" y="274" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="600" fill="#9b4019">AMAZON IN PRODUCTION</text>
+              <text x="400" y="298" font-family="Fraunces, Georgia, serif" font-size="15.5" font-weight="700" fill="#211a16">Auto Reasoning</text>
+              <text x="400" y="317" font-family="Inter Tight, Georgia, serif" font-size="10.5" fill="#54493f">Hidden math checks inside</text>
+              <text x="400" y="331" font-family="Inter Tight, Georgia, serif" font-size="10.5" fill="#54493f">cloud security &amp; Rust</text>
 
-              <rect x="570" y="254" width="166" height="88" rx="8" fill="#fbf7f0" stroke="#d9cebb" stroke-width="1.2" />
-              <text x="582" y="274" font-family="IBM Plex Mono, monospace" font-size="9.5" font-weight="600" fill="#9a4a22">FIX-AND-RECHECK</text>
-              <text x="582" y="298" font-family="Fraunces, Georgia, serif" font-size="15.5" font-weight="700" fill="#2b2622">Theorem &amp; Gates</text>
-              <text x="582" y="317" font-family="Source Serif 4, Georgia, serif" font-size="10.5" fill="#5a5047">Automated repair loops on</text>
-              <text x="582" y="331" font-family="Source Serif 4, Georgia, serif" font-size="10.5" fill="#5a5047">proposed code changes</text>
-            </svg>
+              <rect x="570" y="254" width="166" height="88" rx="8" fill="#fbf8f2" stroke="#d9cebb" stroke-width="1.2" />
+              <text x="582" y="274" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="600" fill="#9b4019">FIX-AND-RECHECK</text>
+              <text x="582" y="298" font-family="Fraunces, Georgia, serif" font-size="15.5" font-weight="700" fill="#211a16">Theorem &amp; Gates</text>
+              <text x="582" y="317" font-family="Inter Tight, Georgia, serif" font-size="10.5" fill="#54493f">Automated repair loops on</text>
+              <text x="582" y="331" font-family="Inter Tight, Georgia, serif" font-size="10.5" fill="#54493f">proposed code changes</text>
+            </svg></div>
           </div>
           <p class="svg-caption">
             Math labs (Axiom Math, Harmonic) showed automated proof works on hard math problems; enterprise winners (Antithesis, Amazon, &amp;Truth, Theorem) connect automated checks directly to existing production software.
@@ -2468,7 +2478,7 @@
               <div class="hk-bar-val" style="white-space: nowrap; font-size: 0.96rem;">$30K–$150K/yr</div>
             </div>
           </div>
-          <div style="display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; border-top: 1px solid var(--hk-line); padding-top: 10px; margin-top: 10px; font: 400 0.72rem/1.4 var(--hk-mono); color: var(--hk-quiet);">
+          <div style="display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; border-top: 1px solid var(--hk-line); padding-top: 10px; margin-top: 10px; font: 400 0.875rem/1.4 var(--hk-mono); color: var(--hk-quiet);">
             <span>SCALE: $0 TO $500K/YR UPPER CONTRACT CEILING</span>
             <span>RUST HIGHLIGHT: PRIMARY 2027–2029 ANCHOR VERTICALS</span>
           </div>
@@ -2726,7 +2736,7 @@
         }
       }
 
-      applyTheme(savedTheme || 'light');
+      applyTheme(savedTheme || ((window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light'));
 
       toggleBtn.addEventListener('click', function () {
         const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';

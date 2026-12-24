@@ -240,6 +240,15 @@ class ProofCloudHandler(http.server.BaseHTTPRequestHandler):
                 return self._send_json({"error": "index.html not found"}, status=404)
             return self._send_bytes(index_path.read_bytes(), "text/html; charset=utf-8", status=200)
 
+        if path.startswith("/academy/assets/"):
+            # The shared fonts and house stylesheet. Read-only, and only files inside academy/assets.
+            assets_root = (HERE.parent.parent / "academy" / "assets").resolve()
+            asset = (assets_root / path[len("/academy/assets/"):]).resolve()
+            types = {".css": "text/css; charset=utf-8", ".woff2": "font/woff2", ".js": "text/javascript; charset=utf-8"}
+            if asset.is_file() and asset.is_relative_to(assets_root) and asset.suffix in types:
+                return self._send_bytes(asset.read_bytes(), types[asset.suffix], status=200)
+            return self._send_json({"error": "not found"}, status=404)
+
         if path == "/api/v1/health":
             return self._send_json(
                 {

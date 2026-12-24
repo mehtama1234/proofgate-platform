@@ -4,11 +4,10 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>ProofGate Platform — Unified 8-Tool Control Center</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,400&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Condensed:wght@500;600&family=Source+Serif+4:wght@400;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/academy/assets/house/house.css" />
   <style>
     :root {
+      --on-accent: #fbf8f2;
       --bg: #f4ede1;
       --card: #fbf8f2;
       --sand: #ece3d3;
@@ -18,11 +17,12 @@
       --rule: rgba(33, 26, 22, 0.16);
       --rule-strong: rgba(33, 26, 22, 0.36);
       --font-display: 'Fraunces', Georgia, serif;
-      --font-body: 'Inter Tight', 'Source Serif 4', Georgia, serif;
-      --font-ui: 'Inter Tight', 'IBM Plex Sans Condensed', 'Segoe UI', sans-serif;
-      --font-mono: 'JetBrains Mono', 'IBM Plex Mono', Consolas, monospace;
+      --font-body: 'Inter Tight', "Inter Tight", Georgia, serif;
+      --font-ui: 'Inter Tight', "Inter Tight", 'Segoe UI', sans-serif;
+      --font-mono: 'JetBrains Mono', "JetBrains Mono", Consolas, monospace;
     }
     [data-theme="dark"] {
+      --on-accent: #0f0b09;
       --bg: #0f0b09;
       --card: #1a1411;
       --sand: #221a16;
@@ -40,13 +40,13 @@
       justify-content: space-between; padding: 8px 20px; gap: 12px; flex-wrap: nowrap;
     }
     .brand { font-family: var(--font-display); font-weight: 600; font-size: 17px; white-space: nowrap; flex-shrink: 0; }
-    .nav { display: flex; gap: 10px; flex-wrap: nowrap; white-space: nowrap; font-family: var(--font-ui); font-size: 12px; text-transform: uppercase; letter-spacing: 0.05em; }
+    .nav { display: flex; gap: 10px; flex-wrap: nowrap; white-space: nowrap; font-family: var(--font-ui); font-size: 14px; text-transform: uppercase; letter-spacing: 0.05em; }
     .nav a { color: var(--muted); text-decoration: none; }
     .nav a:hover, .nav a.active { color: var(--accent); font-weight: 600; }
     .controls { display: flex; gap: 8px; flex-shrink: 0; }
     .pill {
       appearance: none; border: 1px solid var(--rule-strong); background: var(--sand); color: var(--ink);
-      font-family: var(--font-ui); font-size: 12px; text-transform: uppercase; letter-spacing: 0.05em;
+      font-family: var(--font-ui); font-size: 14px; text-transform: uppercase; letter-spacing: 0.05em;
       padding: 5px 10px; cursor: pointer;
     }
     .wrap { max-width: 1180px; margin: 0 auto; padding: 24px 22px 64px; }
@@ -54,27 +54,27 @@
     h1 em { color: var(--accent); font-style: italic; font-weight: 400; }
     h2 { font-family: var(--font-display); font-weight: 500; font-size: 20px; margin: 0 0 8px; }
     .h2-icon-row { display: inline-flex; align-items: center; gap: 9px; }
-    h3 { font-family: var(--font-ui); font-size: 12px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); margin: 0 0 6px; }
+    h3 { font-family: var(--font-ui); font-size: 14px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); margin: 0 0 6px; }
     .double-rule { border: 0; height: 4px; border-top: 1px solid var(--rule-strong); border-bottom: 1px solid var(--rule); margin: 22px 0; }
     .grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
     .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
     .card { background: var(--card); border: 1px solid var(--rule-strong); padding: 16px 18px; display: flex; flex-direction: column; justify-content: space-between; }
     .kpi { font-family: var(--font-display); font-size: 28px; line-height: 1.1; margin: 4px 0; }
-    .mono { font-family: var(--font-mono); font-size: 12px; color: var(--muted); }
+    .mono { font-family: var(--font-mono); font-size: 14px; color: var(--muted); }
     .tag {
-      display: inline-block; font-family: var(--font-ui); font-size: 11px; text-transform: uppercase;
+      display: inline-block; font-family: var(--font-ui); font-size: 14px; text-transform: uppercase;
       letter-spacing: 0.07em; padding: 2px 8px; border: 1px solid var(--rule-strong); background: var(--sand);
     }
     .btn {
       appearance: none; border: 1px solid var(--ink); background: var(--card); color: var(--ink);
-      font-family: var(--font-ui); font-size: 12.5px; text-transform: uppercase; letter-spacing: 0.06em;
+      font-family: var(--font-ui); font-size: 14px; text-transform: uppercase; letter-spacing: 0.06em;
       padding: 8px 12px; cursor: pointer; margin-top: 12px;
     }
     .btn:hover { background: var(--sand); }
-    .btn-accent { border-color: var(--accent); background: var(--accent); color: #fbf8f2; }
+    .btn-accent { border-color: var(--accent); background: var(--accent); color: var(--on-accent); }
     .console {
       margin-top: 18px; background: var(--sand); border: 1px solid var(--rule-strong);
-      padding: 16px; font-family: var(--font-mono); font-size: 12.5px; white-space: pre-wrap;
+      padding: 16px; font-family: var(--font-mono); font-size: 14px; white-space: pre-wrap;
       max-height: 360px; overflow: auto;
     }
     .start-banner {
@@ -86,7 +86,7 @@
     }
     .start-banner-title {
       font-family: var(--font-ui);
-      font-size: 12px;
+      font-size: 14px;
       font-weight: 600;
       text-transform: uppercase;
       letter-spacing: 0.08em;
@@ -119,7 +119,7 @@
     .path-role {
       display: block;
       font-family: var(--font-ui);
-      font-size: 11px;
+      font-size: 14px;
       font-weight: 600;
       text-transform: uppercase;
       letter-spacing: 0.07em;
@@ -135,18 +135,18 @@
     }
     .path-note {
       display: block;
-      font-size: 13px;
+      font-size: 14px;
       color: var(--muted);
       margin-top: 2px;
     }
     .card-sub {
-      font-size: 13.5px;
+      font-size: 14px;
       color: var(--muted);
       margin: 0 0 8px;
       line-height: 1.45;
     }
     .kpi-note {
-      font-size: 13px;
+      font-size: 14px;
       color: var(--muted);
       margin-top: 6px;
       line-height: 1.4;
@@ -186,7 +186,7 @@
     }
     .ws-stat-lbl {
       font-family: var(--font-ui);
-      font-size: 11px;
+      font-size: 14px;
       text-transform: uppercase;
       letter-spacing: 0.05em;
       color: var(--muted);
@@ -216,7 +216,7 @@
     }
     .ledger-status {
       font-family: var(--font-mono);
-      font-size: 11px;
+      font-size: 14px;
       font-weight: 600;
       padding: 2px 7px;
       letter-spacing: 0.04em;
@@ -232,7 +232,7 @@
       border: 1px solid var(--accent);
     }
     .ledger-summary {
-      font-size: 13.5px;
+      font-size: 14px;
       color: var(--ink);
       line-height: 1.4;
       margin: 0;
@@ -245,7 +245,7 @@
       gap: 8px;
       flex-wrap: wrap;
       font-family: var(--font-mono);
-      font-size: 11.5px;
+      font-size: 14px;
       color: var(--muted);
     }
     .ledger-links {
@@ -261,7 +261,7 @@
       background: var(--card);
       color: var(--ink);
       font-family: var(--font-ui);
-      font-size: 11.5px;
+      font-size: 14px;
       text-transform: uppercase;
       letter-spacing: 0.05em;
       text-decoration: none;
@@ -292,7 +292,7 @@
     .field-label {
       display: block;
       font-family: var(--font-ui);
-      font-size: 11.5px;
+      font-size: 14px;
       text-transform: uppercase;
       letter-spacing: 0.06em;
       color: var(--muted);
@@ -328,7 +328,7 @@
     }
     .key-code {
       font-family: var(--font-mono);
-      font-size: 12px;
+      font-size: 14px;
       color: var(--ink);
       word-break: break-all;
       background: var(--card);
@@ -343,7 +343,7 @@
       border: 1px solid var(--rule-strong);
       padding: 12px;
       font-family: var(--font-mono);
-      font-size: 12px;
+      font-size: 14px;
       color: var(--ink);
       display: none;
       white-space: pre-wrap;
@@ -381,7 +381,7 @@
     }
     .ent-badge {
       font-family: var(--font-mono);
-      font-size: 10.5px;
+      font-size: 14px;
       font-weight: 600;
       letter-spacing: 0.05em;
       padding: 2px 7px;
@@ -400,13 +400,13 @@
     }
     .ent-provider {
       font-family: var(--font-mono);
-      font-size: 11.5px;
+      font-size: 14px;
       color: var(--muted);
       overflow-wrap: anywhere;
     }
     .ent-env {
       font-family: var(--font-mono);
-      font-size: 11px;
+      font-size: 14px;
       color: var(--ink);
       background: var(--card);
       border: 1px solid var(--rule);
@@ -426,7 +426,7 @@
       border: 1px solid var(--accent);
       border-left: 4px solid var(--accent);
       padding: 11px 14px;
-      font-size: 13.5px;
+      font-size: 14px;
       color: var(--ink);
       line-height: 1.5;
       display: none;
@@ -454,7 +454,7 @@
     }
     .footer-title {
       font-family: var(--font-ui);
-      font-size: 12px;
+      font-size: 14px;
       font-weight: 600;
       text-transform: uppercase;
       letter-spacing: 0.08em;
@@ -473,7 +473,7 @@
       background: var(--sand);
       color: var(--ink);
       font-family: var(--font-ui);
-      font-size: 12px;
+      font-size: 14px;
       text-transform: uppercase;
       letter-spacing: 0.05em;
       text-decoration: none;
@@ -485,7 +485,7 @@
     .footer-link-accent {
       border-color: var(--accent);
       background: var(--accent);
-      color: #fbf8f2;
+      color: var(--on-accent);
     }
     .footer-link-accent:hover {
       color: #fbf8f2;
@@ -500,6 +500,16 @@
       .ws-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .form-row { grid-template-columns: 1fr; }
     }
+    /* House floor: 44px tap targets for controls and menu links (inline links in sentences are exempt); code text at 14px or more */
+    a.brand, nav a, header a, .topbar a, .top-link, .mini-link, .active-pill, .footer-links a, .footer-link, button, select, summary,
+    input:not([type="checkbox"]):not([type="radio"]):not([type="hidden"]) {
+      min-height: 44px;
+    }
+    a.brand, nav a, header a, .topbar a, .top-link, .mini-link, .active-pill, .footer-links a, .footer-link { display: inline-flex; align-items: center; }
+    nav a, .footer-links a { min-width: 44px; justify-content: center; }
+    button { min-width: 44px; }
+    code, kbd, samp { font-size: max(14px, 0.9em); }
+    sup, sub { font-size: max(14px, 0.75em); }
   </style>
 </head>
 <body>
@@ -781,6 +791,10 @@
       modeBtn.textContent = next === 'plain' ? 'Plain words' : 'Code details';
     });
     const themeBtn = document.getElementById('themeBtn');
+    if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+      document.documentElement.dataset.theme = 'dark';
+      themeBtn.textContent = 'Paper';
+    }
     themeBtn.addEventListener('click', () => {
       const next = document.documentElement.dataset.theme === 'light' ? 'dark' : 'light';
       document.documentElement.dataset.theme = next;
