@@ -1369,6 +1369,15 @@
     }
     .nav-pill, .theme-btn { display: inline-flex; align-items: center; }
     .lesson-figure { margin: 28px 0; }
+
+    /* House floor: keep the desktop masthead on one line (AGENTS.md rule 5). */
+    @media (min-width: 1024px) {
+      .masthead-inner, .masthead-actions { flex-wrap: nowrap; }
+      .masthead-actions { flex-shrink: 0; }
+      .brand { min-width: 0; }
+      .brand > div:last-child { min-width: 0; }
+      .brand-sub { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    }
   </style>
 </head>
 <body>

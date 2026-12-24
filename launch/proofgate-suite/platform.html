@@ -510,6 +510,18 @@
     button { min-width: 44px; }
     code, kbd, samp { font-size: max(14px, 0.9em); }
     sup, sub { font-size: max(14px, 0.75em); }
+
+    /* House floor: keep the desktop topbar on one line from 1024px (AGENTS.md rule 5). */
+    @media (min-width: 901px) and (max-width: 1279px) {
+      .nav, .pill { text-transform: none; letter-spacing: 0; }
+      .nav { gap: 8px; }
+      .topbar { gap: 8px; padding-left: 14px; padding-right: 14px; }
+    }
+
+    /* House floor: below 1024px the link row scrolls inside itself instead of pushing the page sideways. */
+    @media (min-width: 901px) and (max-width: 1023px) {
+      .nav { min-width: 0; overflow-x: auto; }
+    }
   </style>
 </head>
 <body>

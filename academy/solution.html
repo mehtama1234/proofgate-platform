@@ -1289,6 +1289,20 @@
     sup, sub { font-size: max(14px, 0.75em); }
     /* the text column sits beside the side menu, so wide drawings may extend less */
     .hk-bleed { --bw: min(var(--min-w, 100%), calc(100vw - 180px)); }
+    /* the text column sits right of the contents list here, so a centred drawing would pass the window edge */
+    @media (max-width: 1279px) { .hk-bleed { --bw: 100%; } }
+
+    /* House floor: keep the desktop topbar on one line (AGENTS.md rule 5). */
+    @media (min-width: 1024px) {
+      .topbar-inner { flex-wrap: nowrap; gap: 0.75rem; }
+      .nav-links { flex-wrap: nowrap; gap: 0.1rem; }
+      .nav-actions { gap: 0.35rem; }
+      .nav-links a, .btn-ghost, .btn-pdf { font-family: var(--font-body); white-space: nowrap; padding-left: 0.6rem; padding-right: 0.6rem; }
+      .brand { flex-shrink: 0; }
+    }
+    @media (min-width: 1024px) and (max-width: 1279px) {
+      .brand-sub, .brand-byline { display: none; }
+    }
   </style>
 </head>
 <body>

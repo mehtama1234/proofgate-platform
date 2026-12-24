@@ -1922,6 +1922,11 @@
     html:root, html[data-theme="dark"] { --hk-rust: var(--ink); --hk-rust-wash: var(--sand); }
     .hero-figure { margin-top: 48px; }
     .receipt-note { margin: 0; padding: 10px 20px 14px; border-top: 1px dashed var(--border); }
+
+    /* House floor: between 720px and 820px the topbar wraps instead of pushing the page sideways. */
+    @media (max-width: 820px) {
+      .topbar-inner, .topbar-controls { flex-wrap: wrap; }
+    }
   </style>
 </head>
 <body>
