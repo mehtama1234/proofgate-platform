@@ -84,7 +84,6 @@ def fig_gate() -> str:
     failed = sum(v for k, v in before.items() if k.endswith("_functions_failed"))
     total = after["total_proved"]                      # "11/11"
     n_lang = len(r["languages_verified"])              # 5
-    sha = r["receipt_sha256"][:8]
     S = Scene(15)
     S.slab(-1, -1, 27, 10, grid=2)
     # five source files, one per language, stacked
@@ -109,7 +108,7 @@ def fig_gate() -> str:
               value=f"{failed} functions failed", side="above")
     S.callout((11.8, 4, 5.8), 10, -50, key="B", name="Math proof gate",
               value=f"{total.replace('/', ' / ')} proved after repair", state="focus", side="above")
-    S.callout((21, 4, 0.9), 30, 55, key="C", name="Signed receipt", value=f"SHA-256 {sha}…", side="below")
+    S.callout((21, 4, 0.9), 30, 55, key="C", name="Signed receipt", value="one fingerprint per file", side="below")
     return _wrap("gate", S.figure(
         f"The demo change: {n_lang} source files go through the math proof gate and leave a signed receipt",
         "Measured here", n=1,
