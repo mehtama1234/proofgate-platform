@@ -1594,37 +1594,37 @@
           </table>
         </div>
 
-        <figure class="s2s-plate" style="margin: 1.5rem 0 1.85rem;" aria-label="Six-Stage Isometric ProofGate Production Architecture">
-          <div class="s2s-plate-head">
-            <span class="s2s-plate-kicker" style="display: inline-flex; align-items: center; gap: 7px;">
-              <svg class="s2s-icon is-rust" viewBox="0 0 24 24" aria-hidden="true">
+        <figure class="hk-plate" style="margin: 1.5rem 0 1.85rem;" aria-label="Six-Stage Isometric ProofGate Production Architecture">
+          <div class="hk-plate-head">
+            <span class="hk-plate-kicker" style="display: inline-flex; align-items: center; gap: 7px;">
+              <svg class="hk-icon is-rust" viewBox="0 0 24 24" aria-hidden="true">
                 <path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3zM12 12l8-4.5M12 12v9M12 12L4 7.5" />
               </svg>
               PLATE 02 · SIX-STAGE ISOMETRIC PRODUCTION ARCHITECTURE
             </span>
-            <span class="s2s-plate-meta">PRE-RELEASE PROOF → SIGN-OFF → LIVE ENFORCEMENT</span>
+            <span class="hk-plate-meta">PRE-RELEASE PROOF → SIGN-OFF → LIVE ENFORCEMENT</span>
           </div>
-          <svg class="s2s-flw" viewBox="0 0 920 220" role="img" aria-label="Isometric architecture of the 6 ProofGate stages: 1. Code Change, 2. Shortcut and Math Gate, 3. Auto-Repair, 4. 10-Sec Human Sign-Off, 5. Signed Receipt plus Chip Audit, 6. Live Firewall and 5-Node Check" xmlns="http://www.w3.org/2000/svg">
+          <svg class="hk-flw" viewBox="0 0 920 220" role="img" aria-label="Isometric architecture of the 6 ProofGate stages: 1. Code Change, 2. Shortcut and Math Gate, 3. Auto-Repair, 4. 10-Sec Human Sign-Off, 5. Signed Receipt plus Chip Audit, 6. Live Firewall and 5-Node Check" xmlns="http://www.w3.org/2000/svg">
             <defs>
-              <marker id="s2sArrInk" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-                <path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="var(--s2s-ink)" />
+              <marker id="hkArrInk" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="var(--hk-ink)" />
               </marker>
-              <marker id="s2sArrRust" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-                <path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="var(--s2s-rust)" />
+              <marker id="hkArrRust" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="var(--hk-rust)" />
               </marker>
-              <pattern id="s2sIsoHatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
-                <line x1="0" y1="0" x2="0" y2="6" stroke="var(--s2s-hatch-line)" stroke-width="1" stroke-opacity="0.45" />
+              <pattern id="hkIsoHatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+                <line x1="0" y1="0" x2="0" y2="6" stroke="var(--hk-hatch-line)" stroke-width="1" stroke-opacity="0.45" />
               </pattern>
             </defs>
 
             <!-- Phase headers -->
-            <line x1="33" y1="18" x2="437" y2="18" stroke="var(--s2s-line-strong)" stroke-width="1" />
+            <line x1="33" y1="18" x2="437" y2="18" stroke="var(--hk-line-strong)" stroke-width="1" />
             <text x="235" y="13" text-anchor="middle" class="mo" font-size="9">BEFORE RELEASE · CHECK &amp; AUTO-REPAIR</text>
-            <line x1="483" y1="18" x2="887" y2="18" stroke="var(--s2s-line-strong)" stroke-width="1" />
+            <line x1="483" y1="18" x2="887" y2="18" stroke="var(--hk-line-strong)" stroke-width="1" />
             <text x="685" y="13" text-anchor="middle" class="mo" font-size="9">APPROVAL, RECEIPT &amp; RUNTIME GUARD</text>
 
             <!-- Auto-repair return loop (Stage 3 -> Stage 2) -->
-            <path class="wire-rust" stroke-dasharray="4 3" d="M 385 52 L 385 34 L 235 34 L 235 49" marker-end="url(#s2sArrRust)" />
+            <path class="wire-rust" stroke-dasharray="4 3" d="M 385 52 L 385 34 L 235 34 L 235 49" marker-end="url(#hkArrRust)" />
             <text x="310" y="30" text-anchor="middle" class="mo fo" font-size="8.8">RE-PROVE LOOP (1.03 s)</text>
 
             <!-- Stage 1: Code Change (cx=85) -->
@@ -1639,7 +1639,7 @@
             </g>
 
             <!-- Wire 1 -> 2 -->
-            <line class="wire-rust" x1="141" y1="95" x2="177" y2="95" marker-end="url(#s2sArrRust)" />
+            <line class="wire-rust" x1="141" y1="95" x2="177" y2="95" marker-end="url(#hkArrRust)" />
 
             <!-- Stage 2: Shortcut & Math Gate (cx=235, rust focus) -->
             <g>
@@ -1653,7 +1653,7 @@
             </g>
 
             <!-- Wire 2 -> 3 -->
-            <line class="wire-rust" x1="291" y1="95" x2="327" y2="95" marker-end="url(#s2sArrRust)" />
+            <line class="wire-rust" x1="291" y1="95" x2="327" y2="95" marker-end="url(#hkArrRust)" />
 
             <!-- Stage 3: Auto-Repair (cx=385) -->
             <g>
@@ -1667,16 +1667,16 @@
             </g>
 
             <!-- Wire 3 -> 4 -->
-            <line class="wire" x1="441" y1="95" x2="477" y2="95" marker-end="url(#s2sArrInk)" />
+            <line class="wire" x1="441" y1="95" x2="477" y2="95" marker-end="url(#hkArrInk)" />
 
             <!-- Stage 4: 10-Sec Human Sign-Off (cx=535, hatched) -->
             <g>
               <polygon class="f-hatch" points="535,56 587,78 535,100 483,78" />
-              <polygon points="535,56 587,78 535,100 483,78" fill="url(#s2sIsoHatch)" />
+              <polygon points="535,56 587,78 535,100 483,78" fill="url(#hkIsoHatch)" />
               <polygon class="f-hatch" points="483,78 535,100 535,134 483,112" />
-              <polygon points="483,78 535,100 535,134 483,112" fill="url(#s2sIsoHatch)" />
+              <polygon points="483,78 535,100 535,134 483,112" fill="url(#hkIsoHatch)" />
               <polygon class="f-hatch" points="535,100 587,78 587,112 535,134" />
-              <polygon points="535,100 587,78 587,112 535,134" fill="url(#s2sIsoHatch)" />
+              <polygon points="535,100 587,78 587,112 535,134" fill="url(#hkIsoHatch)" />
               <text x="535" y="82" text-anchor="middle" class="mo" font-size="10.5">04</text>
               <text x="535" y="156" text-anchor="middle" class="lbl" font-size="11.5">4. 10-Sec Human</text>
               <text x="535" y="171" text-anchor="middle" class="lbl" font-size="11.5">Sign-Off</text>
@@ -1684,7 +1684,7 @@
             </g>
 
             <!-- Wire 4 -> 5 -->
-            <line class="wire" x1="591" y1="95" x2="627" y2="95" marker-end="url(#s2sArrInk)" />
+            <line class="wire" x1="591" y1="95" x2="627" y2="95" marker-end="url(#hkArrInk)" />
 
             <!-- Stage 5: Signed Receipt + Chip Audit (cx=685) -->
             <g>
@@ -1698,7 +1698,7 @@
             </g>
 
             <!-- Wire 5 -> 6 -->
-            <line class="wire" x1="741" y1="95" x2="777" y2="95" marker-end="url(#s2sArrInk)" />
+            <line class="wire" x1="741" y1="95" x2="777" y2="95" marker-end="url(#hkArrInk)" />
 
             <!-- Stage 6: Live Firewall & 5-Node Check (cx=835) -->
             <g>
@@ -1712,7 +1712,7 @@
             </g>
 
             <!-- Bottom drafting rule -->
-            <line x1="28" y1="208" x2="892" y2="208" stroke="var(--s2s-line)" stroke-width="1" />
+            <line x1="28" y1="208" x2="892" y2="208" stroke="var(--hk-line)" stroke-width="1" />
           </svg>
         </figure>
 

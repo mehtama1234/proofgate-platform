@@ -801,32 +801,32 @@
       gap: 8px;
     }
 
-    .s2s-plate-scroll {
+    .hk-plate-scroll {
       width: 100%;
       overflow-x: auto;
       -webkit-overflow-scrolling: touch;
     }
 
-    .s2s-plate-stack {
+    .hk-plate-stack {
       margin-top: 28px;
       display: flex;
       flex-direction: column;
       gap: 20px;
     }
 
-    .s2s-bars-wide .s2s-bar-row {
+    .hk-bars-wide .hk-bar-row {
       grid-template-columns: minmax(175px, 26%) 1fr minmax(215px, 30%);
     }
 
-    .s2s-bars-wide .s2s-bar-val {
+    .hk-bars-wide .hk-bar-val {
       font-size: 0.94rem;
     }
 
     @media (max-width: 640px) {
-      .s2s-plate-scroll svg.s2s-flw {
+      .hk-plate-scroll svg.hk-flw {
         min-width: 640px;
       }
-      .s2s-bars-wide .s2s-bar-row {
+      .hk-bars-wide .hk-bar-row {
         grid-template-columns: 1fr;
       }
     }
@@ -1963,8 +1963,8 @@
           </div>
 
           <h1>
-            <span class="plain-only">Catch AI bugs with <em class="s2s-turn">math</em> and fix them before review.</span>
-            <span class="tech-only">Exact <em class="s2s-turn">Mathematical Proof</em> &amp; Auto-Fix Loop for Python, TypeScript &amp; Rust.</span>
+            <span class="plain-only">Catch AI bugs with <em class="hk-turn">math</em> and fix them before review.</span>
+            <span class="tech-only">Exact <em class="hk-turn">Mathematical Proof</em> &amp; Auto-Fix Loop for Python, TypeScript &amp; Rust.</span>
           </h1>
 
           <!-- Crisp 3-sentence plain pitch -->
@@ -2132,19 +2132,19 @@
           </figure>
         </div>
 
-        <div class="s2s-plate-stack">
+        <div class="hk-plate-stack">
           <!-- PLATE 01: Handcrafted Isometric SVG Cutaway -->
-          <div class="s2s-plate" role="region" aria-label="Plate 01: End-to-End Proof Pipeline isometric cutaway">
-            <div class="s2s-plate-head">
-              <span class="s2s-plate-kicker">PLATE 01 &middot; END-TO-END PROOF PIPELINE</span>
-              <span class="s2s-plate-meta">5-STAGE ISOMETRIC CUTAWAY &middot; AUTOMATED PROOF TO HUMAN BOUNDARY</span>
+          <div class="hk-plate" role="region" aria-label="Plate 01: End-to-End Proof Pipeline isometric cutaway">
+            <div class="hk-plate-head">
+              <span class="hk-plate-kicker">PLATE 01 &middot; END-TO-END PROOF PIPELINE</span>
+              <span class="hk-plate-meta">5-STAGE ISOMETRIC CUTAWAY &middot; AUTOMATED PROOF TO HUMAN BOUNDARY</span>
             </div>
-            <div class="s2s-plate-scroll">
-              <div class="hk-wide" tabindex="0" role="group" aria-label="Drawing: the proof pipeline. Scroll sideways inside it on narrow screens." style="--min-w:1034px"><svg class="s2s-flw" viewBox="0 0 960 260" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Isometric five-block pipeline from AI Code Change through Math Proof Gate, Auto-Repair Loop, SHA-256 Receipt, to hatched Human Sign-Off boundary">
+            <div class="hk-plate-scroll">
+              <div class="hk-wide" tabindex="0" role="group" aria-label="Drawing: the proof pipeline. Scroll sideways inside it on narrow screens." style="--min-w:1034px"><svg class="hk-flw" viewBox="0 0 960 260" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Isometric five-block pipeline from AI Code Change through Math Proof Gate, Auto-Repair Loop, SHA-256 Receipt, to hatched Human Sign-Off boundary">
                 <defs>
-                  <pattern id="s2sHumanHatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
-                    <rect width="8" height="8" fill="var(--s2s-hatch-ground, #efe7da)" />
-                    <line x1="0" y1="0" x2="0" y2="8" stroke="var(--s2s-hatch-line, #7d7268)" stroke-width="1.2" opacity="0.55" />
+                  <pattern id="hkHumanHatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+                    <rect width="8" height="8" fill="var(--hk-hatch-ground, #efe7da)" />
+                    <line x1="0" y1="0" x2="0" y2="8" stroke="var(--hk-hatch-line, #7d7268)" stroke-width="1.2" opacity="0.55" />
                   </pattern>
                 </defs>
 
@@ -2166,7 +2166,7 @@
 
                 <!-- Auto-Repair return loop to Math Proof Gate -->
                 <path d="M 480 74 L 480 48 L 290 48 L 290 68" class="wire-rust" />
-                <polygon points="285,64 290,74 295,64" fill="var(--s2s-rust, #9b4019)" />
+                <polygon points="285,64 290,74 295,64" fill="var(--hk-rust, #9b4019)" />
                 <text x="385" y="42" text-anchor="middle" font-size="13" class="mo fo">COUNTEREXAMPLE RE-PROVE LOOP</text>
 
                 <!-- Block 1: AI Code Change (Paper/Sand) -->
@@ -2182,21 +2182,21 @@
 
                 <!-- Wire 1 -> 2 -->
                 <line x1="164" y1="120" x2="220" y2="120" class="wire" />
-                <polygon points="218,115 227,120 218,125" fill="var(--s2s-ink, #211a16)" />
+                <polygon points="218,115 227,120 218,125" fill="var(--hk-ink, #211a16)" />
 
                 <!-- Block 2: Math Proof Gate (Rust Focal Highlight) -->
                 <g>
                   <polygon points="290,78 352,104 290,130 228,104" class="f-rust-top" />
                   <polygon points="228,104 290,130 290,168 228,142" class="f-rust-left" />
                   <polygon points="290,130 352,104 352,142 290,168" class="f-rust-right" />
-                  <polygon points="290,91 318,104 290,117 262,104" fill="none" stroke="var(--s2s-rust, #9b4019)" stroke-width="1.2" />
+                  <polygon points="290,91 318,104 290,117 262,104" fill="none" stroke="var(--hk-rust, #9b4019)" stroke-width="1.2" />
                   <text x="290" y="196" text-anchor="middle" font-size="13.5" class="lbl fo">Math Proof Gate</text>
                   <text x="290" y="214" text-anchor="middle" font-size="13" class="sub">All 18 quintillion inputs</text>
                 </g>
 
                 <!-- Wire 2 -> 3 -->
                 <line x1="354" y1="120" x2="410" y2="120" class="wire-rust" />
-                <polygon points="408,115 417,120 408,125" fill="var(--s2s-rust, #9b4019)" />
+                <polygon points="408,115 417,120 408,125" fill="var(--hk-rust, #9b4019)" />
 
                 <!-- Block 3: Auto-Repair Loop (Paper/Sand) -->
                 <g>
@@ -2210,27 +2210,27 @@
 
                 <!-- Wire 3 -> 4 -->
                 <line x1="544" y1="120" x2="600" y2="120" class="wire" />
-                <polygon points="598,115 607,120 598,125" fill="var(--s2s-ink, #211a16)" />
+                <polygon points="598,115 607,120 598,125" fill="var(--hk-ink, #211a16)" />
 
                 <!-- Block 4: SHA-256 Receipt (Paper/Sand) -->
                 <g>
                   <polygon points="670,78 732,104 670,130 608,104" class="f-top" />
                   <polygon points="608,104 670,130 670,168 608,142" class="f-left" />
                   <polygon points="670,130 732,104 732,142 670,168" class="f-right" />
-                  <ellipse cx="670" cy="104" rx="18" ry="8" fill="none" stroke="var(--s2s-ink, #211a16)" stroke-width="1.2" />
+                  <ellipse cx="670" cy="104" rx="18" ry="8" fill="none" stroke="var(--hk-ink, #211a16)" stroke-width="1.2" />
                   <text x="670" y="196" text-anchor="middle" font-size="13.5" class="lbl">SHA-256 Receipt</text>
                   <text x="670" y="214" text-anchor="middle" font-size="13" class="sub">SOC 2 CC8.1 signed file</text>
                 </g>
 
                 <!-- Wire 4 -> 5 (Dashed handoff to human boundary) -->
                 <line x1="734" y1="120" x2="790" y2="120" class="wire-dash" />
-                <polygon points="788,115 797,120 788,125" fill="var(--s2s-quiet, #6b5f54)" />
+                <polygon points="788,115 797,120 788,125" fill="var(--hk-quiet, #6b5f54)" />
 
                 <!-- Block 5: Human Sign-Off (Hatched Boundary) -->
                 <g>
-                  <polygon points="860,78 922,104 860,130 798,104" class="f-hatch" style="fill:url(#s2sHumanHatch);" />
-                  <polygon points="798,104 860,130 860,168 798,142" class="f-hatch" style="fill:url(#s2sHumanHatch);" />
-                  <polygon points="860,130 922,104 922,142 860,168" class="f-hatch" style="fill:url(#s2sHumanHatch);" />
+                  <polygon points="860,78 922,104 860,130 798,104" class="f-hatch" style="fill:url(#hkHumanHatch);" />
+                  <polygon points="798,104 860,130 860,168 798,142" class="f-hatch" style="fill:url(#hkHumanHatch);" />
+                  <polygon points="860,130 922,104 922,142 860,168" class="f-hatch" style="fill:url(#hkHumanHatch);" />
                   <text x="860" y="196" text-anchor="middle" font-size="13.5" class="lbl">Human Sign-Off</text>
                   <text x="860" y="214" text-anchor="middle" font-size="13" class="sub">10-sec rule sheet</text>
                   <text x="860" y="232" text-anchor="middle" font-size="13" class="mo">Waiting on Reviewer</text>
@@ -2240,39 +2240,39 @@
           </div>
 
           <!-- PLATE 02: Ruled Benchmark Bar Chart -->
-          <div class="s2s-plate" role="region" aria-label="Plate 02: Input coverage and verification speed comparison">
-            <div class="s2s-plate-head">
-              <span class="s2s-plate-kicker">PLATE 02 &middot; INPUT COVERAGE &amp; SPEED BENCHMARK</span>
-              <span class="s2s-plate-meta">64-BIT SPACE (18.4 QUINTILLION STATES) &middot; MEASURED LOCAL RUNS</span>
+          <div class="hk-plate" role="region" aria-label="Plate 02: Input coverage and verification speed comparison">
+            <div class="hk-plate-head">
+              <span class="hk-plate-kicker">PLATE 02 &middot; INPUT COVERAGE &amp; SPEED BENCHMARK</span>
+              <span class="hk-plate-meta">64-BIT SPACE (18.4 QUINTILLION STATES) &middot; MEASURED LOCAL RUNS</span>
             </div>
-            <div class="s2s-bars s2s-bars-wide">
-              <div class="s2s-bar-row">
-                <div class="s2s-bar-label">ProofGate Full Math Proof</div>
-                <div class="s2s-bar-track" aria-hidden="true">
-                  <div class="s2s-bar-fill is-focus" style="width: 100%;"></div>
+            <div class="hk-bars hk-bars-wide">
+              <div class="hk-bar-row">
+                <div class="hk-bar-label">ProofGate Full Math Proof</div>
+                <div class="hk-bar-track" aria-hidden="true">
+                  <div class="hk-bar-fill is-focus" style="width: 100%;"></div>
                 </div>
-                <div class="s2s-bar-val is-focus">100% of inputs &middot; 1.03 s</div>
+                <div class="hk-bar-val is-focus">100% of inputs &middot; 1.03 s</div>
               </div>
-              <div class="s2s-bar-row">
-                <div class="s2s-bar-label">ProofGate Cached Repeat</div>
-                <div class="s2s-bar-track" aria-hidden="true">
-                  <div class="s2s-bar-fill is-focus" style="width: 100%;"></div>
+              <div class="hk-bar-row">
+                <div class="hk-bar-label">ProofGate Cached Repeat</div>
+                <div class="hk-bar-track" aria-hidden="true">
+                  <div class="hk-bar-fill is-focus" style="width: 100%;"></div>
                 </div>
-                <div class="s2s-bar-val is-focus">100% of inputs &middot; 0.014 ms</div>
+                <div class="hk-bar-val is-focus">100% of inputs &middot; 0.014 ms</div>
               </div>
-              <div class="s2s-bar-row">
-                <div class="s2s-bar-label">Standard Sample Tests</div>
-                <div class="s2s-bar-track" aria-hidden="true">
-                  <div class="s2s-bar-fill" style="width: 2%; min-width: 4px;"></div>
+              <div class="hk-bar-row">
+                <div class="hk-bar-label">Standard Sample Tests</div>
+                <div class="hk-bar-track" aria-hidden="true">
+                  <div class="hk-bar-fill" style="width: 2%; min-width: 4px;"></div>
                 </div>
-                <div class="s2s-bar-val">~20 inputs &middot; 0.0000000000000001%</div>
+                <div class="hk-bar-val">~20 inputs &middot; 0.0000000000000001%</div>
               </div>
-              <div class="s2s-bar-row" style="border-bottom: 0; padding-bottom: 0;">
-                <div class="s2s-bar-label">Manual Code Review</div>
-                <div class="s2s-bar-track" aria-hidden="true">
-                  <div class="s2s-bar-fill" style="width: 14%;"></div>
+              <div class="hk-bar-row" style="border-bottom: 0; padding-bottom: 0;">
+                <div class="hk-bar-label">Manual Code Review</div>
+                <div class="hk-bar-track" aria-hidden="true">
+                  <div class="hk-bar-fill" style="width: 14%;"></div>
                 </div>
-                <div class="s2s-bar-val">15&ndash;45 min per AI change</div>
+                <div class="hk-bar-val">15&ndash;45 min per AI change</div>
               </div>
             </div>
           </div>
@@ -2563,7 +2563,7 @@
           <article class="product-card">
             <span class="product-num">01 · CODE GATE</span>
             <h3>
-              <svg class="s2s-icon is-rust" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2.5L16.5 5v4.8c0 3.7-2.6 6.6-6.5 7.7-3.9-1.1-6.5-4-6.5-7.7V5L10 2.5z"/><path d="M7.2 10.2l2 2 3.8-4.2"/></svg>
+              <svg class="hk-icon is-rust" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2.5L16.5 5v4.8c0 3.7-2.6 6.6-6.5 7.7-3.9-1.1-6.5-4-6.5-7.7V5L10 2.5z"/><path d="M7.2 10.2l2 2 3.8-4.2"/></svg>
               <span>ProofGate</span>
             </h3>
             <p class="product-desc plain-only">Blocks AI shortcut tricks, proves your business rules mathematically across all possible inputs, and posts a signed pass/fail receipt on every proposed code change.</p>
@@ -2575,7 +2575,7 @@
           <article class="product-card">
             <span class="product-num">02 · AUTO-FIX</span>
             <h3>
-              <svg class="s2s-icon is-rust" viewBox="0 0 20 20" aria-hidden="true"><path d="M16 10a6 6 0 0 1-10.4 4.1"/><path d="M4 10a6 6 0 0 1 10.4-4.1"/><polyline points="14.5 3.5 14.8 6.3 12 6.6"/><polyline points="5.5 16.5 5.2 13.7 8 13.4"/></svg>
+              <svg class="hk-icon is-rust" viewBox="0 0 20 20" aria-hidden="true"><path d="M16 10a6 6 0 0 1-10.4 4.1"/><path d="M4 10a6 6 0 0 1 10.4-4.1"/><polyline points="14.5 3.5 14.8 6.3 12 6.6"/><polyline points="5.5 16.5 5.2 13.7 8 13.4"/></svg>
               <span>Auto-Fix Loop</span>
             </h3>
             <p class="product-desc plain-only">When a proof fails, it reads the exact breaking input, rewrites the broken line automatically, re-proves the fix, and explains the repair in plain English.</p>
@@ -2587,7 +2587,7 @@
           <article class="product-card">
             <span class="product-num">03 · READY-TO-USE BLOCKS</span>
             <h3>
-              <svg class="s2s-icon is-rust" viewBox="0 0 20 20" aria-hidden="true"><polygon points="10 2.5 17 6.2 10 10 3 6.2 10 2.5"/><polyline points="3 10.2 10 14 17 10.2"/><polyline points="3 14.2 10 18 17 14.2"/></svg>
+              <svg class="hk-icon is-rust" viewBox="0 0 20 20" aria-hidden="true"><polygon points="10 2.5 17 6.2 10 10 3 6.2 10 2.5"/><polyline points="3 10.2 10 14 17 10.2"/><polyline points="3 14.2 10 18 17 14.2"/></svg>
               <span>Proved Core Blocks</span>
             </h3>
             <p class="product-desc plain-only">Pre-proved building blocks for money-holding accounts (escrow), fixed-size waiting lines (ring buffers), and data-formatting message translators (codecs), ready to drop into existing software.</p>
@@ -2599,7 +2599,7 @@
           <article class="product-card">
             <span class="product-num">04 · SECURITY</span>
             <h3>
-              <svg class="s2s-icon is-rust" viewBox="0 0 20 20" aria-hidden="true"><rect x="4.5" y="4.5" width="11" height="11" rx="1.5"/><path d="M7.5 10h1.5l1-2.5 1.5 5 1-2.5H13"/><path d="M8 2v2.5M12 2v2.5M8 15.5V18M12 15.5V18M2 8h2.5M2 12h2.5M15.5 8H18M15.5 12H18"/></svg>
+              <svg class="hk-icon is-rust" viewBox="0 0 20 20" aria-hidden="true"><rect x="4.5" y="4.5" width="11" height="11" rx="1.5"/><path d="M7.5 10h1.5l1-2.5 1.5 5 1-2.5H13"/><path d="M8 2v2.5M12 2v2.5M8 15.5V18M12 15.5V18M2 8h2.5M2 12h2.5M15.5 8H18M15.5 12H18"/></svg>
               <span>Program Auditor</span>
             </h3>
             <p class="product-desc plain-only">Inspects the final compiled machine program to prove passwords or keys cannot leak through tiny timing differences, and flags any unauthorized build file changes.</p>
@@ -2611,7 +2611,7 @@
           <article class="product-card">
             <span class="product-num">05 · SPEED &amp; MEMORY</span>
             <h3>
-              <svg class="s2s-icon is-rust" viewBox="0 0 20 20" aria-hidden="true"><ellipse cx="10" cy="5.5" rx="6.5" ry="2.5"/><path d="M3.5 5.5v4.5c0 1.4 2.9 2.5 6.5 2.5s6.5-1.1 6.5-2.5V5.5"/><path d="M3.5 10v4.5c0 1.4 2.9 2.5 6.5 2.5s6.5-1.1 6.5-2.5V10"/></svg>
+              <svg class="hk-icon is-rust" viewBox="0 0 20 20" aria-hidden="true"><ellipse cx="10" cy="5.5" rx="6.5" ry="2.5"/><path d="M3.5 5.5v4.5c0 1.4 2.9 2.5 6.5 2.5s6.5-1.1 6.5-2.5V5.5"/><path d="M3.5 10v4.5c0 1.4 2.9 2.5 6.5 2.5s6.5-1.1 6.5-2.5V10"/></svg>
               <span>Proof Cloud</span>
             </h3>
             <p class="product-desc plain-only">Stores a digital fingerprint of every proof your team has already passed so unchanged code verifies in under 5 milliseconds across all automated build checks.</p>

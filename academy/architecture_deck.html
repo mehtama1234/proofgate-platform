@@ -51,21 +51,21 @@
       --border-strong: rgba(241, 230, 214, 0.28);
       --shadow-card: 0 12px 32px rgba(0, 0, 0, 0.36), 0 2px 6px rgba(0, 0, 0, 0.24);
       --shadow-elevated: 0 24px 60px rgba(0, 0, 0, 0.60);
-      --s2s-paper: #0f0b09;
-      --s2s-card: #1a1411;
-      --s2s-sand: #221a16;
-      --s2s-ink: #f1e6d6;
-      --s2s-mute: #cdbfad;
-      --s2s-quiet: #ab9d8b;
-      --s2s-line: #3b3029;
-      --s2s-line-strong: #5a4a3e;
-      --s2s-rust: #ef8a57;
-      --s2s-rust-wash: #3a2318;
-      --s2s-hatch-line: #8e8275;
-      --s2s-hatch-ground: #231b16;
-      --s2s-face-top: #41362c;
-      --s2s-face-left: #2e251e;
-      --s2s-face-right: #1f1814;
+      --hk-paper: #0f0b09;
+      --hk-card: #1a1411;
+      --hk-sand: #221a16;
+      --hk-ink: #f1e6d6;
+      --hk-mute: #cdbfad;
+      --hk-quiet: #ab9d8b;
+      --hk-line: #3b3029;
+      --hk-line-strong: #5a4a3e;
+      --hk-rust: #ef8a57;
+      --hk-rust-wash: #3a2318;
+      --hk-hatch-line: #8e8275;
+      --hk-hatch-ground: #231b16;
+      --hk-face-top: #41362c;
+      --hk-face-left: #2e251e;
+      --hk-face-right: #1f1814;
     }
 
     *, *::before, *::after {
@@ -623,11 +623,11 @@
     }
 
     /* Compact S2S Plate Adjustments for Slide Viewport */
-    .s2s-plate {
+    .hk-plate {
       padding: 14px 18px 12px;
     }
 
-    .s2s-plate-head {
+    .hk-plate-head {
       padding-bottom: 7px;
       margin-bottom: 10px;
     }
@@ -1006,7 +1006,7 @@
         <div class="grid-2-wide" style="align-items:center;">
           <div>
             <span class="pill">14-Slide Engineering Reference &middot; Plain English</span>
-            <h1 class="hero-title">ProofGate System <em class="s2s-turn">Architecture</em> &amp; Design Decisions</h1>
+            <h1 class="hero-title">ProofGate System <em class="hk-turn">Architecture</em> &amp; Design Decisions</h1>
             <p class="hero-lead">How ProofGate reads code across five languages, proves math rules across every possible input, repairs broken lines automatically, and signs tamper-evident audit receipts.</p>
             <div class="stat-strip">
               <div class="stat-mini">
@@ -1045,14 +1045,14 @@
         <span class="slide-tag">02 / 14</span>
       </div>
       <div>
-        <h2 class="slide-title"><em class="s2s-turn">6 Technical Building Blocks</em> in Everyday Words</h2>
+        <h2 class="slide-title"><em class="hk-turn">6 Technical Building Blocks</em> in Everyday Words</h2>
         <p class="slide-subtitle">No prior engineering background is assumed. Every architecture diagram in this deck is built from these six concrete parts.</p>
       </div>
       <div class="slide-body">
         <div class="grid-3">
           <div class="card">
             <div class="card-kicker">
-              <svg class="s2s-icon is-rust" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h10l4 4v12H5z"/><path d="M15 4v4h4"/><path d="M8 12h8M8 16h6"/></svg>
+              <svg class="hk-icon is-rust" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h10l4 4v12H5z"/><path d="M15 4v4h4"/><path d="M8 12h8M8 16h6"/></svg>
               01 &middot; Source Text
             </div>
             <h3>Source Text</h3>
@@ -1060,7 +1060,7 @@
           </div>
           <div class="card">
             <div class="card-kicker">
-              <svg class="s2s-icon is-rust" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="5" r="2.5"/><circle cx="6" cy="18" r="2.5"/><circle cx="18" cy="18" r="2.5"/><path d="M12 7.5v4.5M12 12L6 15.5M12 12l6 3.5"/></svg>
+              <svg class="hk-icon is-rust" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="5" r="2.5"/><circle cx="6" cy="18" r="2.5"/><circle cx="18" cy="18" r="2.5"/><path d="M12 7.5v4.5M12 12L6 15.5M12 12l6 3.5"/></svg>
               02 &middot; Code Tree
             </div>
             <h3>Code Tree</h3>
@@ -1068,7 +1068,7 @@
           </div>
           <div class="card">
             <div class="card-kicker">
-              <svg class="s2s-icon is-rust" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 9h4M9 7v4M14 10h3M14 14h3M7 15h4"/></svg>
+              <svg class="hk-icon is-rust" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 9h4M9 7v4M14 10h3M14 14h3M7 15h4"/></svg>
               03 &middot; Algebra Checker
             </div>
             <h3>Algebra Checker</h3>
@@ -1076,7 +1076,7 @@
           </div>
           <div class="card">
             <div class="card-kicker ochre">
-              <svg class="s2s-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M9 9h6v6H9z"/><path d="M12 4v2M12 18v2M4 12h2M18 12h2"/></svg>
+              <svg class="hk-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M9 9h6v6H9z"/><path d="M12 4v2M12 18v2M4 12h2M18 12h2"/></svg>
               04 &middot; Isolated Worker
             </div>
             <h3>Isolated Worker</h3>
@@ -1084,7 +1084,7 @@
           </div>
           <div class="card">
             <div class="card-kicker ochre">
-              <svg class="s2s-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="6" width="16" height="12" rx="2"/><path d="M8 10h2M12 10h4M8 14h5M15 14h1"/></svg>
+              <svg class="hk-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="6" width="16" height="12" rx="2"/><path d="M8 10h2M12 10h4M8 14h5M15 14h1"/></svg>
               05 &middot; File Fingerprint
             </div>
             <h3>File Fingerprint</h3>
@@ -1092,7 +1092,7 @@
           </div>
           <div class="card-accent">
             <div class="card-kicker">
-              <svg class="s2s-icon is-rust" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5h14v4H5zM5 10h14v4H5zM5 15h14v4H5z"/></svg>
+              <svg class="hk-icon is-rust" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5h14v4H5zM5 10h14v4H5zM5 15h14v4H5z"/></svg>
               06 &middot; Append-Only Log
             </div>
             <h3>Append-Only Log</h3>
@@ -1113,22 +1113,22 @@
         <span class="slide-tag">03 / 14</span>
       </div>
       <div>
-        <h2 class="slide-title">Four Entry Points, <em class="s2s-turn">One Math Proof Gate</em></h2>
+        <h2 class="slide-title">Four Entry Points, <em class="hk-turn">One Math Proof Gate</em></h2>
         <p class="slide-subtitle">Whether code arrives from a browser, GitHub, an AI coding agent, or a terminal command, every request passes through the exact same verification pipeline.</p>
       </div>
       <div class="slide-body">
-        <div class="s2s-plate">
-          <div class="s2s-plate-head">
-            <span class="s2s-plate-kicker">Plate 01 &middot; End-to-End Isometric Request Path</span>
-            <span class="s2s-plate-meta">4 Entry Channels &rarr; Gateway &rarr; Z3 Proof Gate &rarr; Auto-Repair &rarr; Signed Receipt</span>
+        <div class="hk-plate">
+          <div class="hk-plate-head">
+            <span class="hk-plate-kicker">Plate 01 &middot; End-to-End Isometric Request Path</span>
+            <span class="hk-plate-meta">4 Entry Channels &rarr; Gateway &rarr; Z3 Proof Gate &rarr; Auto-Repair &rarr; Signed Receipt</span>
           </div>
-          <svg class="s2s-flw" viewBox="0 0 1120 345" role="img" aria-label="Isometric architecture diagram showing Web Sandbox, GitHub Pull Request, AI Coding Agent, and CLI flowing into Gateway and Auth, then Math Proof Gate, Auto-Repair Loop, and Audit Ledger with Signed Receipt">
+          <svg class="hk-flw" viewBox="0 0 1120 345" role="img" aria-label="Isometric architecture diagram showing Web Sandbox, GitHub Pull Request, AI Coding Agent, and CLI flowing into Gateway and Auth, then Math Proof Gate, Auto-Repair Loop, and Audit Ledger with Signed Receipt">
             <defs>
               <marker id="arrInk3" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
-                <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--s2s-ink)" />
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--hk-ink)" />
               </marker>
               <marker id="arrRust3" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
-                <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--s2s-rust)" />
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--hk-rust)" />
               </marker>
             </defs>
 
@@ -1252,22 +1252,22 @@
         <span class="slide-tag">04 / 14</span>
       </div>
       <div>
-        <h2 class="slide-title">Five Languages Feed <em class="s2s-turn">One Shared Math Checker</em></h2>
+        <h2 class="slide-title">Five Languages Feed <em class="hk-turn">One Shared Math Checker</em></h2>
         <p class="slide-subtitle">Instead of building and maintaining five separate verifiers, ProofGate uses five small language readers that emit one common math format.</p>
       </div>
       <div class="slide-body">
-        <div class="s2s-plate" style="margin-bottom:12px;">
-          <div class="s2s-plate-head">
-            <span class="s2s-plate-kicker">Plate 02 &middot; 5-to-1 Adapter Funnel</span>
-            <span class="s2s-plate-meta">Small Language Front-Ends &rarr; Unified Intermediate Math &rarr; Single Z3 Back-End</span>
+        <div class="hk-plate" style="margin-bottom:12px;">
+          <div class="hk-plate-head">
+            <span class="hk-plate-kicker">Plate 02 &middot; 5-to-1 Adapter Funnel</span>
+            <span class="hk-plate-meta">Small Language Front-Ends &rarr; Unified Intermediate Math &rarr; Single Z3 Back-End</span>
           </div>
-          <svg class="s2s-flw" viewBox="0 0 1120 236" role="img" aria-label="Architecture diagram showing Python, TypeScript, Rust, Go, and Solidity readers feeding one shared Intermediate Math Format and one Z3 Math Engine">
+          <svg class="hk-flw" viewBox="0 0 1120 236" role="img" aria-label="Architecture diagram showing Python, TypeScript, Rust, Go, and Solidity readers feeding one shared Intermediate Math Format and one Z3 Math Engine">
             <defs>
               <marker id="arrInk4" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-                <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--s2s-ink)" />
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--hk-ink)" />
               </marker>
               <marker id="arrRust4" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-                <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--s2s-rust)" />
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--hk-rust)" />
               </marker>
             </defs>
 
@@ -1375,22 +1375,22 @@
         <span class="slide-tag">05 / 14</span>
       </div>
       <div>
-        <h2 class="slide-title">Check, Find Exact Breaking Numbers, <em class="s2s-turn">Edit, Re-Check</em></h2>
+        <h2 class="slide-title">Check, Find Exact Breaking Numbers, <em class="hk-turn">Edit, Re-Check</em></h2>
         <p class="slide-subtitle">When code fails a rule, ProofGate does not guess blindly. It feeds the exact failing numbers back into the repair step and re-proves the edited line.</p>
       </div>
       <div class="slide-body">
-        <div class="s2s-plate" style="margin-bottom:12px;">
-          <div class="s2s-plate-head">
-            <span class="s2s-plate-kicker">Plate 03 &middot; Counterexample-Guided Repair Cycle (CEGIS)</span>
-            <span class="s2s-plate-meta">Measured Benchmark: 11 / 11 Functions Proved in 1.03 Seconds</span>
+        <div class="hk-plate" style="margin-bottom:12px;">
+          <div class="hk-plate-head">
+            <span class="hk-plate-kicker">Plate 03 &middot; Counterexample-Guided Repair Cycle (CEGIS)</span>
+            <span class="hk-plate-meta">Measured Benchmark: 11 / 11 Functions Proved in 1.03 Seconds</span>
           </div>
-          <svg class="s2s-flw" viewBox="0 0 1120 212" role="img" aria-label="Flow diagram tracing Check Code, Find Exact Failing Numbers, Edit Broken Line, and Re-Check Until Proved">
+          <svg class="hk-flw" viewBox="0 0 1120 212" role="img" aria-label="Flow diagram tracing Check Code, Find Exact Failing Numbers, Edit Broken Line, and Re-Check Until Proved">
             <defs>
               <marker id="arrInk5" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
-                <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--s2s-ink)" />
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--hk-ink)" />
               </marker>
               <marker id="arrRust5" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
-                <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--s2s-rust)" />
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--hk-rust)" />
               </marker>
             </defs>
 
@@ -1470,41 +1470,41 @@
         <span class="slide-tag">06 / 14</span>
       </div>
       <div>
-        <h2 class="slide-title">Content-Addressed Caching: <em class="s2s-turn">1.03 s &rarr; 0.014 ms</em></h2>
+        <h2 class="slide-title">Content-Addressed Caching: <em class="hk-turn">1.03 s &rarr; 0.014 ms</em></h2>
         <p class="slide-subtitle">ProofGate hashes each function's exact bytes plus its rule into a SHA-256 key. Unchanged functions return their stored proof immediately.</p>
       </div>
       <div class="slide-body">
         <div class="grid-2-wide">
-          <div class="s2s-plate">
-            <div class="s2s-plate-head">
-              <span class="s2s-plate-kicker">Measured Proof Latency by Stage</span>
-              <span class="s2s-plate-meta">Lower is faster &middot; 73,500&times; speedup on unchanged code</span>
+          <div class="hk-plate">
+            <div class="hk-plate-head">
+              <span class="hk-plate-kicker">Measured Proof Latency by Stage</span>
+              <span class="hk-plate-meta">Lower is faster &middot; 73,500&times; speedup on unchanged code</span>
             </div>
-            <div class="s2s-bars">
-              <div class="s2s-bar-row">
-                <div class="s2s-bar-label">Full 11-Function Cold Suite</div>
-                <div class="s2s-bar-track"><div class="s2s-bar-fill" style="width:100%;"></div></div>
-                <div class="s2s-bar-val">1,030 ms</div>
+            <div class="hk-bars">
+              <div class="hk-bar-row">
+                <div class="hk-bar-label">Full 11-Function Cold Suite</div>
+                <div class="hk-bar-track"><div class="hk-bar-fill" style="width:100%;"></div></div>
+                <div class="hk-bar-val">1,030 ms</div>
               </div>
-              <div class="s2s-bar-row">
-                <div class="s2s-bar-label">Single Complex Function (Cold Z3)</div>
-                <div class="s2s-bar-track"><div class="s2s-bar-fill" style="width:20.4%;"></div></div>
-                <div class="s2s-bar-val">210 ms</div>
+              <div class="hk-bar-row">
+                <div class="hk-bar-label">Single Complex Function (Cold Z3)</div>
+                <div class="hk-bar-track"><div class="hk-bar-fill" style="width:20.4%;"></div></div>
+                <div class="hk-bar-val">210 ms</div>
               </div>
-              <div class="s2s-bar-row">
-                <div class="s2s-bar-label">Average Single Function (Cold Z3)</div>
-                <div class="s2s-bar-track"><div class="s2s-bar-fill" style="width:9.1%;"></div></div>
-                <div class="s2s-bar-val">94 ms</div>
+              <div class="hk-bar-row">
+                <div class="hk-bar-label">Average Single Function (Cold Z3)</div>
+                <div class="hk-bar-track"><div class="hk-bar-fill" style="width:9.1%;"></div></div>
+                <div class="hk-bar-val">94 ms</div>
               </div>
-              <div class="s2s-bar-row">
-                <div class="s2s-bar-label">SHA-256 File Fingerprint Compute</div>
-                <div class="s2s-bar-track"><div class="s2s-bar-fill" style="width:1.4%;"></div></div>
-                <div class="s2s-bar-val">0.08 ms</div>
+              <div class="hk-bar-row">
+                <div class="hk-bar-label">SHA-256 File Fingerprint Compute</div>
+                <div class="hk-bar-track"><div class="hk-bar-fill" style="width:1.4%;"></div></div>
+                <div class="hk-bar-val">0.08 ms</div>
               </div>
-              <div class="s2s-bar-row" style="border-bottom:none; padding-bottom:0;">
-                <div class="s2s-bar-label"><strong>Content-Addressed Cache Hit</strong></div>
-                <div class="s2s-bar-track"><div class="s2s-bar-fill is-focus" style="width:0.8%;"></div></div>
-                <div class="s2s-bar-val is-focus">0.014 ms</div>
+              <div class="hk-bar-row" style="border-bottom:none; padding-bottom:0;">
+                <div class="hk-bar-label"><strong>Content-Addressed Cache Hit</strong></div>
+                <div class="hk-bar-track"><div class="hk-bar-fill is-focus" style="width:0.8%;"></div></div>
+                <div class="hk-bar-val is-focus">0.014 ms</div>
               </div>
             </div>
             <p style="font-size:12.5px; color:var(--ink-muted); margin:10px 0 0;">Bar width for 0.014 ms is drawn at a 0.8% minimum floor so it remains visible against the 1,030 ms cold suite.</p>
@@ -1544,7 +1544,7 @@
         <span class="slide-tag">07 / 14</span>
       </div>
       <div>
-        <h2 class="slide-title">Subprocess Isolation &amp; <em class="s2s-turn">Fail-Closed Guards</em></h2>
+        <h2 class="slide-title">Subprocess Isolation &amp; <em class="hk-turn">Fail-Closed Guards</em></h2>
         <p class="slide-subtitle">User-submitted code is always treated as untrusted input. ProofGate isolates every worker and rejects rule-bypass shortcuts before math even starts.</p>
       </div>
       <div class="slide-body">
@@ -1588,7 +1588,7 @@ unchecked { ... }   (Unchecked Solidity math)</pre>
         <span class="slide-tag">08 / 14</span>
       </div>
       <div>
-        <h2 class="slide-title">Dual Storage &amp; <em class="s2s-turn">Zero-Config Local Boot</em></h2>
+        <h2 class="slide-title">Dual Storage &amp; <em class="hk-turn">Zero-Config Local Boot</em></h2>
         <p class="slide-subtitle">One command boots ProofGate locally on SQLite WAL with zero external services; setting two environment variables switches to PostgreSQL + Redis in production.</p>
       </div>
       <div class="slide-body">
@@ -1651,22 +1651,22 @@ unchecked { ... }   (Unchecked Solidity math)</pre>
         <span class="slide-tag">09 / 14</span>
       </div>
       <div>
-        <h2 class="slide-title">Four-Stage Request Verification to <em class="s2s-turn">Signed Audit Bundle</em></h2>
+        <h2 class="slide-title">Four-Stage Request Verification to <em class="hk-turn">Signed Audit Bundle</em></h2>
         <p class="slide-subtitle">Every inbound webhook or API call is authenticated, rate-limited, proved in isolation, and sealed into an exportable SOC 2 CC8.1 / ISO 27001 evidence bundle.</p>
       </div>
       <div class="slide-body">
-        <div class="s2s-plate" style="margin-bottom:12px;">
-          <div class="s2s-plate-head">
-            <span class="s2s-plate-kicker">Plate 04 &middot; End-to-End Security &amp; Compliance Sequence</span>
-            <span class="s2s-plate-meta">HMAC-SHA256 &rarr; Hashed Key Lookup &rarr; Sliding Window &rarr; Signed Evidence Pack</span>
+        <div class="hk-plate" style="margin-bottom:12px;">
+          <div class="hk-plate-head">
+            <span class="hk-plate-kicker">Plate 04 &middot; End-to-End Security &amp; Compliance Sequence</span>
+            <span class="hk-plate-meta">HMAC-SHA256 &rarr; Hashed Key Lookup &rarr; Sliding Window &rarr; Signed Evidence Pack</span>
           </div>
-          <svg class="s2s-flw" viewBox="0 0 1120 264" role="img" aria-label="Sequence diagram tracing Signed Webhook Check, Hashed API Key Lookup, Sliding-Window Rate Limit, and Signed SOC 2 CC8.1 and ISO 27001 Bundle">
+          <svg class="hk-flw" viewBox="0 0 1120 264" role="img" aria-label="Sequence diagram tracing Signed Webhook Check, Hashed API Key Lookup, Sliding-Window Rate Limit, and Signed SOC 2 CC8.1 and ISO 27001 Bundle">
             <defs>
               <marker id="arrInk9" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-                <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--s2s-ink)" />
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--hk-ink)" />
               </marker>
               <marker id="arrRust9" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-                <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--s2s-rust)" />
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--hk-rust)" />
               </marker>
             </defs>
 
@@ -1751,7 +1751,7 @@ unchecked { ... }   (Unchecked Solidity math)</pre>
         <span class="slide-tag">10 / 14</span>
       </div>
       <div>
-        <h2 class="slide-title">Proving Final Chip Instructions Never Leak Secrets <em class="s2s-turn">Through Clock Time</em></h2>
+        <h2 class="slide-title">Proving Final Chip Instructions Never Leak Secrets <em class="hk-turn">Through Clock Time</em></h2>
         <p class="slide-subtitle">A compiler can optimize safe source code into an early-exit loop that runs faster on some secret keys than others. ProofGate audits the compiled binary itself.</p>
       </div>
       <div class="slide-body">
@@ -1806,7 +1806,7 @@ unchecked { ... }   (Unchecked Solidity math)</pre>
         <span class="slide-tag">11 / 14</span>
       </div>
       <div>
-        <h2 class="slide-title"><em class="s2s-turn">3-of-5 Majority Math</em> &amp; 50,000-Event Crash Replay</h2>
+        <h2 class="slide-title"><em class="hk-turn">3-of-5 Majority Math</em> &amp; 50,000-Event Crash Replay</h2>
         <p class="slide-subtitle">When five servers vote on who leads a database cluster, network splits and sudden restarts must never produce two conflicting leaders at the same time.</p>
       </div>
       <div class="slide-body">
@@ -1860,7 +1860,7 @@ unchecked { ... }   (Unchecked Solidity math)</pre>
         <span class="slide-tag">12 / 14</span>
       </div>
       <div>
-        <h2 class="slide-title"><em class="s2s-turn">6 Core Design Patterns</em> Across the Codebase</h2>
+        <h2 class="slide-title"><em class="hk-turn">6 Core Design Patterns</em> Across the Codebase</h2>
         <p class="slide-subtitle">Each pattern solves one concrete engineering problem and maps directly to a specific module in the repository.</p>
       </div>
       <div class="slide-body">
@@ -1921,7 +1921,7 @@ unchecked { ... }   (Unchecked Solidity math)</pre>
         <span class="slide-tag">13 / 14</span>
       </div>
       <div>
-        <h2 class="slide-title">Built for Humans &amp; <em class="s2s-turn">AI Coding Agents</em> Alike</h2>
+        <h2 class="slide-title">Built for Humans &amp; <em class="hk-turn">AI Coding Agents</em> Alike</h2>
         <p class="slide-subtitle">Clear repository maps, one-command 10-stage testing, and a 6-tool Model Context Protocol (MCP) server let AI agents verify their own edits automatically.</p>
       </div>
       <div class="slide-body">
@@ -1990,7 +1990,7 @@ unchecked { ... }   (Unchecked Solidity math)</pre>
         <span class="slide-tag">14 / 14</span>
       </div>
       <div>
-        <h2 class="slide-title">Deployment Topology &amp; <em class="s2s-turn">Intentional Trade-Offs</em></h2>
+        <h2 class="slide-title">Deployment Topology &amp; <em class="hk-turn">Intentional Trade-Offs</em></h2>
         <p class="slide-subtitle">ProofGate ships as one portable container that runs on Docker Compose, Render, or Fly.io—with clear, documented boundaries on what we intentionally chose.</p>
       </div>
       <div class="slide-body">
