@@ -1128,6 +1128,23 @@
     button { min-width: 44px; }
     code, kbd, samp { font-size: max(14px, 0.9em); }
     sup, sub { font-size: max(14px, 0.75em); }
+    /* One rust mark per page (house style). Accents are ink; only the mark below keeps rust. */
+    html:root { --hk-mark: #9b4019; --hk-on-mark: #fbf8f2; }
+    html body.dark-stage { --hk-mark: #d87a4a; --hk-on-mark: #0f0b09; }
+    html:root, html body.dark-stage {
+      --accent-rust: var(--ink-espresso); --accent-rust-deep: var(--ink-walnut);
+      --accent-rust-soft: var(--bg-sand); --accent-rust-mid: var(--border-strong);
+      --accent-ochre: var(--ink-walnut); --accent-ochre-soft: var(--bg-sand);
+      --hk-rust: var(--ink-espresso); --hk-rust-wash: var(--bg-sand); --on-accent: var(--bg-card);
+    }
+    .brand-dot { background: var(--hk-mark); color: var(--hk-on-mark); }
+    /* House floor: inline code in slides stays at 14px or more. */
+    .code-inline { font-size: max(14px, 0.88em); }
+    /* House floor: a slide whose content is taller than the screen scrolls inside its body
+       instead of running into the title or the controls. */
+    .slide-body { justify-content: safe center; overflow-y: auto; overscroll-behavior: contain; }
+    .slide-body > * { flex-shrink: 0; }
+    .card > .hk-wide { margin-top: 12px; margin-bottom: auto; }
   </style>
 </head>
 <body>
@@ -1259,7 +1276,7 @@
       <div class="slide-body">
         <div class="grid-2-wide">
           <div class="card">
-            <svg class="svg-box" viewBox="0 0 600 300" role="img" aria-label="Chart showing AI instruction output rising steeply while human reading speed stays flat">
+            <div class="hk-wide" tabindex="0" role="group" aria-label="Wide drawing. Scroll sideways inside it if it does not fit." style="--min-w:764px"><svg class="svg-box" viewBox="0 0 600 300" role="img" aria-label="Chart showing AI instruction output rising steeply while human reading speed stays flat">
               <line x1="56" y1="250" x2="570" y2="250" stroke="var(--border-strong)" stroke-width="1.5" />
               <line x1="56" y1="30" x2="56" y2="250" stroke="var(--border-strong)" stroke-width="1.5" />
               <line x1="56" y1="180" x2="570" y2="180" stroke="var(--border-hairline)" stroke-dasharray="4 4" />
@@ -1286,7 +1303,7 @@
               <text x="395" y="274" font-family="JetBrains Mono, monospace" font-size="12" fill="var(--ink-muted)">2025</text>
               <text x="530" y="274" font-family="JetBrains Mono, monospace" font-size="12" fill="var(--ink-muted)">2026+</text>
               <text x="22" y="145" transform="rotate(-90 22 145)" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" fill="var(--ink-muted)">LINES / DAY</text>
-            </svg>
+            </svg></div>
           </div>
           <div style="display:flex; flex-direction:column; gap:16px;">
             <div class="card">
@@ -1371,7 +1388,7 @@
             <p style="font-size:16px; color:var(--ink-walnut); line-height:1.45; margin:8px 0 12px;">
               Check <code class="code-inline">x = 0</code>, <code class="code-inline">x = 1</code>, <code class="code-inline">x = 42</code>, <code class="code-inline">x = 9999</code>...
             </p>
-            <svg class="svg-box" viewBox="0 0 460 112" role="img" aria-label="Number line showing four tested examples while almost all 64-switch numbers remain unchecked">
+            <div class="hk-wide" tabindex="0" role="group" aria-label="Wide drawing. Scroll sideways inside it if it does not fit." style="--min-w:586px"><svg class="svg-box" viewBox="0 0 460 112" role="img" aria-label="Number line showing four tested examples while almost all 64-switch numbers remain unchecked">
               <rect x="10" y="38" width="440" height="28" rx="14" fill="var(--bg-sand)" stroke="var(--border-hairline)" />
               <circle cx="32" cy="52" r="5" fill="var(--ink-walnut)" />
               <circle cx="52" cy="52" r="5" fill="var(--ink-walnut)" />
@@ -1380,7 +1397,7 @@
               <circle cx="436" cy="52" r="6" fill="var(--accent-rust)" />
               <text x="290" y="25" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" fill="var(--ink-muted)">99.9999999999% UNCHECKED</text>
               <text x="436" y="90" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600" fill="var(--accent-rust)">All 64 switches ON: adding 1 resets to 0</text>
-            </svg>
+            </svg></div>
             <div style="margin-top:10px; font-size:15.5px; color:var(--ink-walnut);">
               At 1 billion sample tests per second, checking every 64-switch number takes <strong style="color:var(--ink-espresso);">584 years</strong>.
             </div>
@@ -1657,7 +1674,7 @@
       </div>
       <div class="slide-body">
         <div class="card" style="padding:24px 28px;">
-          <svg class="svg-box" viewBox="0 0 1120 355" role="img" aria-label="Horizontal bar chart showing AI math proof progress from 2023 ReProver to 2026 Axiom Math 12 out of 12 Putnam">
+          <div class="hk-wide" tabindex="0" role="group" aria-label="Wide drawing. Scroll sideways inside it if it does not fit." style="--min-w:1207px"><svg class="svg-box" viewBox="0 0 1120 355" role="img" aria-label="Horizontal bar chart showing AI math proof progress from 2023 ReProver to 2026 Axiom Math 12 out of 12 Putnam">
             <!-- Row 1: ReProver -->
             <text x="10" y="42" font-family="JetBrains Mono, monospace" font-size="13" font-weight="600" fill="var(--ink-muted)">2023</text>
             <text x="72" y="42" font-family="Fraunces, serif" font-size="20" font-weight="600" fill="var(--ink-espresso)">ReProver</text>
@@ -1692,7 +1709,7 @@
             <rect x="295" y="286" width="760" height="36" rx="8" fill="var(--bg-sand)" />
             <rect x="295" y="286" width="760" height="36" rx="8" fill="var(--accent-rust)" />
             <text x="312" y="309" font-family="JetBrains Mono, monospace" font-size="14" font-weight="700" fill="#fbf8f2">12 / 12 PUTNAM EXAM · Zero human hints · Machine-checked</text>
-          </svg>
+          </svg></div>
         </div>
         <div class="plain-note">
           <strong>Plain-English Note:</strong> <strong>Lean 4</strong> is a mathematical proof language and checker—every step written by an AI is verified strictly by algebra rules, so a wrong step is rejected automatically.
@@ -1720,7 +1737,7 @@
           <div class="card">
             <span class="pill">STOPS EARLY ON WRONG LETTER</span>
             <h3 style="font-size:21px; margin:10px 0 8px;">Matching letters take more clock time</h3>
-            <svg class="svg-box" viewBox="0 0 460 155" role="img" aria-label="Stepped clock time chart rising from 14 steps to 22 steps to 31 steps as more password letters match">
+            <div class="hk-wide" tabindex="0" role="group" aria-label="Wide drawing. Scroll sideways inside it if it does not fit." style="--min-w:586px"><svg class="svg-box" viewBox="0 0 460 155" role="img" aria-label="Stepped clock time chart rising from 14 steps to 22 steps to 31 steps as more password letters match">
               <line x1="36" y1="125" x2="440" y2="125" stroke="var(--border-strong)" stroke-width="1.5" />
               <line x1="36" y1="20" x2="36" y2="125" stroke="var(--border-strong)" stroke-width="1.5" />
               <!-- Stepped rising clock time trace -->
@@ -1732,7 +1749,7 @@
               <text x="224" y="61" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700" fill="var(--accent-rust)">22 steps</text>
               <text x="362" y="142" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" fill="var(--ink-muted)">1st &amp; 2nd match</text>
               <text x="362" y="27" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700" fill="var(--accent-rust)">31 steps (slower!)</text>
-            </svg>
+            </svg></div>
             <p style="font-size:15px; color:var(--ink-walnut); margin:10px 0 0;">
               Even if humans write a check that reads every letter, a speed-focused translator (compiler) can quietly rewrite it to stop early.
             </p>
@@ -1741,14 +1758,14 @@
           <div class="card-accent">
             <span class="pill pill-ochre">PROVED FIXED CLOCK TIME</span>
             <h3 style="font-size:21px; margin:10px 0 8px;">Always checks every letter in 18 steps</h3>
-            <svg class="svg-box" viewBox="0 0 460 155" role="img" aria-label="Flat clock time chart staying at exactly 18 steps regardless of how many password letters match">
+            <div class="hk-wide" tabindex="0" role="group" aria-label="Wide drawing. Scroll sideways inside it if it does not fit." style="--min-w:586px"><svg class="svg-box" viewBox="0 0 460 155" role="img" aria-label="Flat clock time chart staying at exactly 18 steps regardless of how many password letters match">
               <line x1="36" y1="125" x2="440" y2="125" stroke="var(--border-strong)" stroke-width="1.5" />
               <line x1="36" y1="20" x2="36" y2="125" stroke="var(--border-strong)" stroke-width="1.5" />
               <line x1="48" y1="72" x2="426" y2="72" stroke="var(--ink-espresso)" stroke-width="4" stroke-linecap="round" />
               <rect x="144" y="38" width="192" height="24" rx="6" fill="var(--accent-ochre-soft)" />
               <text x="240" y="54" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="12" font-weight="700" fill="var(--accent-ochre)">18 STEPS · ALWAYS</text>
               <text x="240" y="142" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" fill="var(--ink-muted)">0, 1, or all letters match → identical steps &amp; timing</text>
-            </svg>
+            </svg></div>
             <p style="font-size:15px; color:var(--ink-walnut); margin:10px 0 0;">
               <strong>Fix:</strong> Check the final translated processor steps after speed rewriting for zero secret-dependent early exits.
             </p>
@@ -1776,7 +1793,7 @@
         <div class="grid-2">
           <div class="card">
             <span class="pill">MAJORITY OVERLAP MATH (3 OF 5)</span>
-            <svg class="svg-box" viewBox="0 0 460 228" style="margin-top:10px;" role="img" aria-label="Five computers separated by a cut cable showing 2 of 5 cannot elect a leader while 3 of 5 can">
+            <div class="hk-wide" tabindex="0" role="group" aria-label="Wide drawing. Scroll sideways inside it if it does not fit." style="--min-w:614px"><svg class="svg-box" viewBox="0 0 460 228" style="margin-top:10px;" role="img" aria-label="Five computers separated by a cut cable showing 2 of 5 cannot elect a leader while 3 of 5 can">
               <!-- Left side (minority) -->
               <rect x="14" y="22" width="170" height="162" rx="14" fill="var(--bg-sand)" stroke="var(--border-hairline)" />
               <text x="99" y="45" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600" fill="var(--ink-muted)">MINORITY (2 OF 5)</text>
@@ -1801,7 +1818,7 @@
               <circle cx="402" cy="106" r="24" fill="var(--bg-card)" stroke="var(--accent-rust)" stroke-width="2.5" />
               <text x="402" y="111" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="13" font-weight="700" fill="var(--accent-rust)">C5</text>
               <text x="335" y="164" text-anchor="middle" font-family="Inter Tight, sans-serif" font-size="12" font-weight="600" fill="var(--ink-espresso)">3 + 3 = 6 &gt; 5 → at most 1 leader</text>
-            </svg>
+            </svg></div>
           </div>
 
           <div class="card" style="display:flex; flex-direction:column; justify-content:space-between; gap:12px;">
@@ -1839,7 +1856,7 @@
       </div>
       <div class="slide-body">
         <div class="card" style="padding:18px 22px;">
-          <svg class="svg-box" viewBox="0 0 1120 385" role="img" aria-label="Four-quadrant market map of software checking companies and cloud providers">
+          <div class="hk-wide" tabindex="0" role="group" aria-label="Wide drawing. Scroll sideways inside it if it does not fit." style="--min-w:1364px"><svg class="svg-box" viewBox="0 0 1120 385" role="img" aria-label="Four-quadrant market map of software checking companies and cloud providers">
             <rect x="85" y="32" width="490" height="156" rx="12" fill="var(--bg-sand)" opacity="0.55" />
             <rect x="585" y="32" width="490" height="156" rx="12" fill="var(--accent-rust-soft)" />
             <rect x="85" y="198" width="490" height="156" rx="12" fill="var(--bg-sand)" opacity="0.35" />
@@ -1895,7 +1912,7 @@
               <text x="16" y="27" font-family="Fraunces, serif" font-size="18" font-weight="700" fill="var(--ink-espresso)">Tessl</text>
               <text x="16" y="48" font-family="Inter Tight, sans-serif" font-size="12.5" fill="var(--ink-walnut)">Rule-first AI software · $125M</text>
             </g>
-          </svg>
+          </svg></div>
         </div>
       </div>
       <div class="slide-foot">
@@ -1963,7 +1980,7 @@
       </div>
       <div class="slide-body">
         <div class="card" style="padding:26px 24px;">
-          <svg class="svg-box" viewBox="0 0 1120 270" role="img" aria-label="Four-step process from Submitted Change to Auto-Fix Loop to Parallel Checkers to Signed Receipt">
+          <div class="hk-wide" tabindex="0" role="group" aria-label="Wide drawing. Scroll sideways inside it if it does not fit." style="--min-w:1426px"><svg class="svg-box" viewBox="0 0 1120 270" role="img" aria-label="Four-step process from Submitted Change to Auto-Fix Loop to Parallel Checkers to Signed Receipt">
             <!-- Step 1 -->
             <rect x="16" y="42" width="232" height="172" rx="14" fill="var(--bg-sand)" stroke="var(--border-strong)" stroke-width="1.5" />
             <text x="34" y="72" font-family="JetBrains Mono, monospace" font-size="12" font-weight="700" fill="var(--accent-rust)">01 · SUBMITTED CHANGE</text>
@@ -2011,7 +2028,7 @@
             <text x="906" y="132" font-family="Inter Tight, sans-serif" font-size="14" fill="var(--ink-walnut)">Tamper-evident signed</text>
             <text x="906" y="152" font-family="Inter Tight, sans-serif" font-size="14" fill="var(--ink-walnut)">receipt for every release.</text>
             <text x="906" y="178" font-family="JetBrains Mono, monospace" font-size="12" font-weight="700" fill="var(--accent-rust)">No proof → No release.</text>
-          </svg>
+          </svg></div>
         </div>
       </div>
       <div class="slide-foot">
@@ -2250,7 +2267,7 @@
   <div class="grid-overlay" id="gridOverlay" role="dialog" aria-modal="true" aria-label="Slide overview grid">
     <div class="grid-top">
       <div>
-        <div style="font-family:var(--font-mono); font-size:14px; letter-spacing:0.12em; color:#d87a4a;">PROOFGATE · SLIDE OVERVIEW · 18 SLIDES</div>
+        <div style="font-family:var(--font-mono); font-size:14px; letter-spacing:0.12em; color:#cdbfad;">PROOFGATE · SLIDE OVERVIEW · 18 SLIDES</div>
         <h2 style="color:#f4ede1; font-size:28px; margin-top:4px;">Proving Software in the Age of AI</h2>
       </div>
       <button class="ctrl-btn active" id="btnCloseGrid">Close (Esc)</button>

@@ -34,7 +34,7 @@ Start the unified local server with `proofgate serve` (or `python rattle_lab.py 
 | `/proof/<id>` | `http://127.0.0.1:8765/proof/<id>` | Shareable plain-English proof receipt permalink with exact failing numbers and downloadable SOC 2 JSON audit bundle. |
 
 **Agent-Ready Guides, Architecture & Offline PDFs:**
-- [`AGENTS.md`](AGENTS.md) — Agent-ready operating manual: 1-command workflows, full repository map, Sense-to-Silicon design guardrails, and live API contracts.
+- [`AGENTS.md`](AGENTS.md) — Agent-ready operating manual: 1-command workflows, full repository map, house style design guardrails, and live API contracts.
 - [`ARCHITECTURE.md`](ARCHITECTURE.md) — Plain-English end-to-end system architecture, design decisions, trade-offs, and 6 core design patterns.
 - [`exports/`](exports/) — All 5 print-ready PDF exports (18-Slide Keynote, 14-Slide Investor Pitch, 14-Slide System Architecture Deck, 8-Part Whitepaper, and Solution Blueprint) also attached to [GitHub Release `v1.1.0`](https://github.com/mehtama1234/proofgate-platform/releases/tag/v1.1.0).
 - [`docs/INVESTOR_DATA_ROOM.md`](docs/INVESTOR_DATA_ROOM.md) — Unit economics (`> 92%` gross margin), 18-month Seed operating plan, 3-minute live demo script, and 30-day design-partner pilot playbook.

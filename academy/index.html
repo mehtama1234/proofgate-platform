@@ -71,7 +71,7 @@
       margin: 0;
       background-color: var(--bg-paper);
       background-image:
-        radial-gradient(rgba(154, 74, 34, 0.04) 1px, transparent 0),
+        radial-gradient(rgba(33, 26, 22, 0.04) 1px, transparent 0),
         linear-gradient(180deg, rgba(255, 255, 255, 0.12), rgba(43, 38, 34, 0.02));
       background-size: 24px 24px, 100% 100%;
       color: var(--ink);
@@ -1378,6 +1378,16 @@
       .brand > div:last-child { min-width: 0; }
       .brand-sub { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     }
+    /* One rust mark per page (house style). Accents are ink; only the mark below keeps rust. */
+    html:root { --hk-mark: #9b4019; --hk-on-mark: #fbf8f2; }
+    html[data-theme="dark"] { --hk-mark: #e07a45; --hk-on-mark: #0f0b09; }
+    html:root, html[data-theme="dark"] {
+      --hk-rust: var(--ink); --hk-rust-wash: var(--bg-sand);
+      --accent: var(--ink); --accent-hover: var(--ink-muted); --accent-soft: var(--bg-sand);
+      --accent-border: var(--border-strong); --ochre: var(--ink-muted); --ochre-soft: var(--bg-sand);
+      --on-accent: var(--bg-card);
+    }
+    /* the one rust mark here is the focus part of the Academy drawing, drawn by tools/house_figures.py */
   </style>
 </head>
 <body>
